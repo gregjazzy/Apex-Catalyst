@@ -1,0 +1,334 @@
+═══════════════════════════════════════════════════════════════════════════════
+🎯 DÉFIS PERSONNALISÉS - LOT 3/17 : MEILLEUR AMI (7 défis)
+═══════════════════════════════════════════════════════════════════════════════
+
+─────────────────────────────────────────────────────────────────────────────────
+[PERSO-09] COMPLIMENTE {best_friend}
+─────────────────────────────────────────────────────────────────────────────────
+📌 BASÉ SUR : COMM-06 (Complimente quelqu'un)
+🎯 PERSONNALISATION : {best_friend} + {main_strength}
+
+📋 INSTRUCTION :
+Aujourd'hui, fais un VRAI compliment à {best_friend}. Pas juste "c'est cool", 
+mais quelque chose de précis.
+
+💡 Si tu connais un point fort de {best_friend}, complimente-le/la dessus !
+
+Exemples :
+• "J'aime bien comment tu dessines"
+• "Tu es vraiment bon à ce jeu"
+• "Tu m'as vraiment aidé, merci"
+
+❓ QUESTIONS DE RÉFLEXION :
+1. Quel compliment tu as fait à {best_friend} ?
+   → [Texte libre, min 20 caractères]
+
+2. Comment {best_friend} a réagi ?
+   → [Choix] 😊 Content | 😳 Gêné | 😲 Surpris
+
+3. Toi, comment tu t'es senti ?
+   → [Texte libre, min 10 caractères]
+
+💡 LEÇON STRATÉGIQUE :
+Faire des compliments sincères à {best_friend} renforce votre amitié ! Quand tu 
+dis du bien de {best_friend}, tu crées une énergie positive entre vous. {best_friend} 
+se sent valorisé(e) et votre lien devient plus fort !
+
+🚀 CONSEIL CONTINUITÉ :
+Si tu fais des vrais compliments à {best_friend} toutes les semaines, tu vas voir 
+que votre amitié devient incroyablement forte. Vous vous soutiendrez mutuellement !
+
+✨ IMPACT LONG TERME :
+• 💙 {best_friend} va t'adorer encore plus
+• 😊 Votre amitié sera très positive
+• 🎯 {best_friend} va te faire des compliments aussi
+• ✨ Vous allez vous encourager mutuellement
+
+📊 MÉTADONNÉES :
+Thème : communication
+Cible : Timidité, Difficulté sociale
+Objectifs : Relations sociales, Communication, Positivité
+XP : 40 (bonus personnalisation)
+Variables : {best_friend}, {main_strength}
+
+─────────────────────────────────────────────────────────────────────────────────
+[PERSO-10] ÉCOUTE LE PROBLÈME DE {best_friend}
+─────────────────────────────────────────────────────────────────────────────────
+📌 BASÉ SUR : SOC-09 (Écoute le problème de quelqu'un)
+🎯 PERSONNALISATION : {best_friend}
+
+📋 INSTRUCTION :
+Aujourd'hui, si {best_friend} a un problème, ÉCOUTE-LE/LA vraiment sans l'interrompre 
+et sans juger.
+
+💡 Technique : Regarde {best_friend}, hoche la tête, dis "Je comprends" ou "Je vois".
+
+❓ QUESTIONS DE RÉFLEXION :
+1. {best_friend} t'a parlé d'un problème ?
+   → [Choix] 😊 Oui | 😐 Non, tout va bien pour lui/elle | 😕 Je ne sais pas
+
+2. Tu as juste écouté sans juger ?
+   → [Choix] 😊 Oui | 😅 J'ai essayé | 😕 Non
+
+3. {best_friend} s'est senti(e) mieux ?
+   → [Choix] 😊 Oui | 😐 Je pense | 😕 Je sais pas
+
+💡 LEÇON STRATÉGIQUE :
+ÉCOUTER vraiment {best_friend}, c'est le plus beau CADEAU que tu peux lui faire ! 
+Parfois, {best_friend} ne veut pas de conseils. Il/elle veut juste être ÉCOUTÉ(E). 
+Tu lui donnes ça. C'est ça, une vraie amitié !
+
+🚀 CONSEIL CONTINUITÉ :
+Si tu écoutes vraiment {best_friend} quand il/elle a des problèmes, tu vas voir 
+que {best_friend} va te confier de plus en plus. Vous deviendrez des vrais meilleurs 
+amis !
+
+✨ IMPACT LONG TERME :
+• 💙 {best_friend} va te faire vraiment confiance
+• 🎯 Votre amitié va devenir très profonde
+• ✨ {best_friend} sera là pour toi aussi
+• 🔥 Vous serez meilleurs amis pour la vie
+
+📊 MÉTADONNÉES :
+Thème : relations_sociales
+Cible : Manque d'empathie, Difficulté sociale
+Objectifs : Écoute active, Empathie, Soutien
+XP : 40 (bonus personnalisation)
+Variable : {best_friend}
+
+─────────────────────────────────────────────────────────────────────────────────
+[PERSO-11] PRÉSENTE-TOI À QUELQU'UN DE NOUVEAU AVEC {best_friend}
+─────────────────────────────────────────────────────────────────────────────────
+📌 BASÉ SUR : COMM-09 (Présente-toi à quelqu'un de nouveau)
+🎯 PERSONNALISATION : {best_friend}
+
+📋 INSTRUCTION :
+Aujourd'hui, avec {best_friend}, présentez-vous ensemble à quelqu'un que vous ne 
+connaissez pas bien (nouveau dans la classe, enfant au parc...).
+
+💡 C'est plus facile à deux !
+
+Phrases pour démarrer :
+• "Salut, nous on est [ton prénom] et {best_friend}, et toi ?"
+• "Tu veux jouer avec nous ?"
+
+❓ QUESTIONS DE RÉFLEXION :
+1. À qui vous vous êtes présentés avec {best_friend} ?
+   → [Texte libre, min 10 caractères]
+
+2. C'était difficile ?
+   → [Choix] 😊 Facile à deux | 😅 Un peu stressant | 😰 Très dur
+
+3. Qu'est-ce qui s'est passé ?
+   → [Texte libre, min 20 caractères]
+
+💡 LEÇON STRATÉGIQUE :
+Oser aller vers les autres AVEC {best_friend}, c'est deux fois plus de COURAGE ! 
+Vous vous soutenez mutuellement. C'est comme ça qu'on se fait de nouveaux amis. 
+Et vous et {best_friend}, vous créez des souvenirs ensemble !
+
+🚀 CONSEIL CONTINUITÉ :
+Si toi et {best_friend} faites le premier pas vers de nouvelles personnes chaque 
+semaine pendant 1 mois, vous allez vous faire plein de nouveaux amis ensemble !
+
+✨ IMPACT LONG TERME :
+• 🎯 Vous allez vous faire des amis plus facilement
+• 💙 Votre amitié avec {best_friend} sera plus forte
+• ✨ Vous ne serez plus timides
+• 🔥 Vous deviendrez un duo ouvert et sociable
+
+📊 MÉTADONNÉES :
+Thème : communication
+Cible : Timidité, Difficulté sociale, Manque de confiance en soi
+Objectifs : Confiance en soi, Relations sociales, Courage
+XP : 40 (bonus personnalisation)
+Variable : {best_friend}
+
+─────────────────────────────────────────────────────────────────────────────────
+[PERSO-12] EXPLIQUE {favorite_game} À {best_friend}
+─────────────────────────────────────────────────────────────────────────────────
+📌 BASÉ SUR : COMM-10 (Explique quelque chose)
+🎯 PERSONNALISATION : {favorite_game} + {best_friend}
+
+📋 INSTRUCTION :
+Aujourd'hui, explique les règles de {favorite_game} à {best_friend} (s'il/elle 
+ne le connaît pas bien) OU à quelqu'un d'autre.
+
+💡 Prends ton temps, sois patient, vérifie qu'il/elle a compris !
+
+❓ QUESTIONS DE RÉFLEXION :
+1. À qui tu as expliqué {favorite_game} ?
+   → [Texte libre, min 5 caractères]
+
+2. La personne a compris ?
+   → [Choix] 😊 Oui, super | 😅 Un peu | 😕 Pas vraiment
+
+3. Tu t'es amusé à expliquer ?
+   → [Choix] 😄 Oui, trop fun | 😊 Oui | 😐 Moyen
+
+💡 LEÇON STRATÉGIQUE :
+Savoir expliquer {favorite_game} clairement, c'est une SUPER compétence ! Quand 
+tu expliques, tu apprends encore mieux toi-même. Et tu aides les autres à découvrir 
+ce que tu aimes. C'est partager ta passion !
+
+🚀 CONSEIL CONTINUITÉ :
+Si tu expliques {favorite_game} ou d'autres choses à tes amis chaque semaine, tu 
+vas devenir super clair dans tes explications. C'est utile toute la vie !
+
+✨ IMPACT LONG TERME :
+• 🎯 Tu vas devenir meilleur pour expliquer
+• 💡 Tu vas mieux comprendre {favorite_game}
+• 💙 Les gens vont venir te demander de l'aide
+• ✨ Tu vas partager tes passions
+
+📊 MÉTADONNÉES :
+Thème : communication
+Cible : Timidité, Manque de confiance en soi
+Objectifs : Communication, Confiance en soi, Pédagogie
+XP : 40 (bonus personnalisation)
+Variables : {favorite_game}, {best_friend}
+
+─────────────────────────────────────────────────────────────────────────────────
+[PERSO-13] FAIS UN CADEAU FAIT MAIN POUR {best_friend}
+─────────────────────────────────────────────────────────────────────────────────
+📌 BASÉ SUR : SOC-10 (Fais un cadeau fait main)
+🎯 PERSONNALISATION : {best_friend}
+
+📋 INSTRUCTION :
+Aujourd'hui, fabrique quelque chose avec tes mains (dessin, origami, bracelet...) 
+et OFFRE-LE à {best_friend}.
+
+💡 Ça n'a pas besoin d'être parfait, c'est le geste qui compte !
+
+❓ QUESTIONS DE RÉFLEXION :
+1. Qu'est-ce que tu as fabriqué pour {best_friend} ?
+   → [Texte libre, min 15 caractères]
+
+2. Comment {best_friend} a réagi ?
+   → [Choix] 😊 Super content | 😲 Surpris | 😐 Normal
+
+3. Tu es content de lui avoir fait plaisir ?
+   → [Choix] 😊 Oui, beaucoup | 😐 Oui | 😕 Bof
+
+💡 LEÇON STRATÉGIQUE :
+Offrir quelque chose que TU AS FAIT à {best_friend}, c'est offrir ton TEMPS et 
+ton CŒUR ! C'est beaucoup plus précieux qu'un objet acheté. Tu montres que 
+{best_friend} compte vraiment pour toi. C'est ça, un vrai cadeau !
+
+🚀 CONSEIL CONTINUITÉ :
+Si tu offres des petits cadeaux faits main à {best_friend} de temps en temps, tu 
+vas voir que votre amitié devient super forte. Ces cadeaux sont des souvenirs précieux !
+
+✨ IMPACT LONG TERME :
+• 💙 {best_friend} va se sentir vraiment spécial(e)
+• 🎨 Tu vas développer ta créativité
+• 🎯 Vous allez créer des souvenirs précieux
+• ✨ {best_friend} va garder ton cadeau longtemps
+
+📊 MÉTADONNÉES :
+Thème : relations_sociales
+Cible : Difficulté sociale, Égocentrisme
+Objectifs : Générosité, Créativité, Relations sociales
+XP : 40 (bonus personnalisation)
+Variable : {best_friend}
+
+─────────────────────────────────────────────────────────────────────────────────
+[PERSO-14] PARTAGE {favorite_activity} AVEC {best_friend}
+─────────────────────────────────────────────────────────────────────────────────
+📌 BASÉ SUR : DIV-02 (Dessine ou crée quelque chose) + Relations sociales
+🎯 PERSONNALISATION : {favorite_activity} + {best_friend}
+
+📋 INSTRUCTION :
+Aujourd'hui, fais {favorite_activity} AVEC {best_friend}. Partage ton activité 
+préférée avec ton meilleur ami !
+
+💡 Montre-lui pourquoi tu aimes ça, apprends-lui si besoin !
+
+❓ QUESTIONS DE RÉFLEXION :
+1. Vous avez fait {favorite_activity} ensemble ?
+   → [Choix] 😊 Oui | 😐 Pas pu se voir | 😕 Non
+
+2. {best_friend} a aimé {favorite_activity} ?
+   → [Choix] 😊 Oui, beaucoup | 😐 Un peu | 😕 Pas trop
+
+3. C'était fun de partager ça avec {best_friend} ?
+   → [Choix] 😊 Oui, super | 😐 Oui | 😕 Bof
+
+💡 LEÇON STRATÉGIQUE :
+Partager {favorite_activity} avec {best_friend}, c'est partager une partie de TOI ! 
+Ce que tu aimes, c'est ce qui te rend unique. En le partageant avec {best_friend}, 
+vous créez une connexion spéciale. Même si {best_friend} n'aime pas autant que toi, 
+il/elle comprend mieux qui tu es !
+
+🚀 CONSEIL CONTINUITÉ :
+Si tu partages {favorite_activity} avec {best_friend} régulièrement, peut-être que 
+ça deviendra VOTRE activité à tous les deux ! Vous allez créer plein de souvenirs !
+
+✨ IMPACT LONG TERME :
+• 💙 {best_friend} va mieux te connaître
+• 😊 Vous aurez une activité en commun
+• 🎯 Votre amitié sera plus forte
+• ✨ Vous créerez des souvenirs précieux
+
+📊 MÉTADONNÉES :
+Thème : relations_sociales
+Cible : Difficulté sociale
+Objectifs : Partage, Amitié, Connexion
+XP : 40 (bonus personnalisation)
+Variables : {favorite_activity}, {best_friend}
+
+─────────────────────────────────────────────────────────────────────────────────
+[PERSO-15] TROUVE 3 CHOSES POSITIVES AVEC {best_friend}
+─────────────────────────────────────────────────────────────────────────────────
+📌 BASÉ SUR : EMO-08 (Trouve 3 choses positives)
+🎯 PERSONNALISATION : {best_friend}
+
+📋 INSTRUCTION :
+Ce soir, avant de dormir, trouve 3 choses POSITIVES qui se sont passées aujourd'hui, 
+dont au moins une avec {best_friend}.
+
+Exemples :
+• "J'ai joué avec {best_friend}"
+• "J'ai réussi un exercice"
+• "{best_friend} m'a fait rire"
+
+❓ QUESTIONS DE RÉFLEXION :
+1. Quelles sont les 3 choses positives ?
+   → [Texte libre, min 30 caractères]
+   Placeholder : "1. ... 2. ... 3. ..."
+
+2. C'était difficile de les trouver ?
+   → [Choix] 😊 Non | 😐 Un peu | 😅 Oui
+
+3. Comment tu te sens maintenant ?
+   → [Choix] 😊 Mieux | 😌 Calme | 😐 Pareil
+
+💡 LEÇON STRATÉGIQUE :
+Chercher du POSITIF dans ta journée ET penser à {best_friend}, c'est double 
+bonheur ! Tu entraînes ton cerveau à voir le BON, et tu réalises à quel point 
+{best_friend} est important dans ta vie. La gratitude rend heureux !
+
+🚀 CONSEIL CONTINUITÉ :
+Si tu trouves 3 choses positives tous les soirs pendant 1 semaine (dont une avec 
+{best_friend}), tu vas voir que tu deviens beaucoup plus heureux et tu apprécies 
+encore plus {best_friend} !
+
+✨ IMPACT LONG TERME :
+• 😊 Tu vas devenir plus heureux et positif
+• 💙 Tu vas apprécier encore plus {best_friend}
+• 🎯 Tu vas voir le bon côté des choses
+• ✨ Tu vas être reconnaissant pour ton amitié
+
+📊 MÉTADONNÉES :
+Thème : gestion_emotions
+Cible : Anxiété, Tristesse, Pensées négatives
+Objectifs : Positivité, Gratitude, Bien-être mental
+XP : 40 (bonus personnalisation)
+Variable : {best_friend}
+
+═══════════════════════════════════════════════════════════════════════════════
+FIN LOT 3/17 - 7 défis personnalisés créés (MEILLEUR AMI)
+Total : 15/50 défis personnalisés
+35 défis restants à personnaliser
+═══════════════════════════════════════════════════════════════════════════════
+

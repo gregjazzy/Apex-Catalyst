@@ -9,6 +9,7 @@
     "error": "Error",
     "back": "Back",
     "cancel": "Cancel",
+    "language": "Language",
     "in": "in"
   },
   "modules": {
@@ -28,8 +29,8 @@
     "m6_desc": "Transform failures into learning and growth opportunities.",
     "m7": "Strategic Creativity",
     "m7_desc": "Develop innovation and creative thinking to solve challenges.",
-    "m8": "Resource Audit",
-    "m8_desc": "Evaluate and optimize the use of available resources.",
+    "m8": "Making Good Choices",
+    "m8_desc": "Learning to choose what's really important and use what we have wisely.",
     "m9": "Economy and Value Exchange",
     "m9_desc": "Understand economic principles and value creation.",
     "m10": "Do What's Right",
@@ -111,6 +112,8 @@
     "scenario_title": "Scenario",
     "instruction_title": "Instruction",
     "lecon_title": "Strategic Lesson",
+    "work_area": "Work Area",
+    "quiz_instruction": "Choose the correct answer.",
     "next": "Next",
     "error_empty_response": "Please write an answer before submitting.",
     "status_pending": "⏳ Your challenge is being evaluated by your mentor.",
@@ -401,29 +404,29 @@
     "defi4": {
       "titre": "Mission: The Heavy Suitcase",
       "scenario": "Vacation time! Your suitcase weighs 20 kg and you must carry it up to the 3rd floor via the stairs (no elevator).\n\nOption 1: Carry it alone in your arms (very tiring)\nOption 2: Ask someone to help you carry it (divide the weight)\nOption 3: Make several trips by dividing the contents into lighter bags\n\nWhat is the SMARTEST solution and why?",
-      "instruction": "1. Which option do you choose?\n\n2. Explain why it's more efficient than the other options (think about effort, cooperation, time).\n\n3. In real life, how do adults transport very heavy loads up stairs without getting tired?\n\n💡 Important words:\n• COOPERATION = working together to share the effort\n• LEVERAGE = tool or method that reduces the effort needed",
-      "leconStrategique": "Smart leaders never force alone. They always seek LEVERAGE:\n\n1. Use TOOLS (machines, carts, elevators)\n2. Use COOPERATION (share the weight, delegate)\n3. Use STRATEGY (divide into multiple trips)\n\nIn this case: no tools available (stairs) → COOPERATION is the best leverage. Asking for help means using available human resources to divide the effort.\n\nPrinciple: Work SMART > Work HARD.",
+      "instruction": "1. Which option do you choose?\n\n2. Explain why it's more efficient than the other options (think about effort, cooperation, time).\n\n3. In real life, how do adults transport very heavy loads up stairs without getting tired?\n\n💡 Important words:\n• COOPERATION = working together to share the effort\n• LEVERAGE = smart trick that makes work easier",
+      "leconStrategique": "📚 Today you learn an important concept: LEVERAGE!\n\n🔑 LEVERAGE = a smart trick that makes work EASIER without forcing.\n\nThe 3 types of leverage to carry something heavy:\n1. 🛠️ Use TOOLS (machines, carts, elevators)\n2. 🤝 Use COOPERATION (ask for help, share the weight)\n3. 🧠 Use STRATEGY (divide into multiple trips)\n\nIn this case: no tools available (stairs) → COOPERATION is the best leverage!\n\nAsking for help = dividing the effort by 2. That's leverage: you use someone's help to make your work easier.\n\n💡 Principle: Work SMART (with a smart trick) rather than Work HARD (alone by forcing).",
       "referenceCroisee": "M3 (Structures and Systems), M8 (Leadership and Team)",
       "briefing": {
         "etape1": {
           "titre": "1. Analyze The Options",
           "type_etape": "validation_case",
-          "instruction": "I understand: Option 1 (alone) = exhausting. Option 2 (help) = divides weight by 2. Option 3 (multiple trips) = lighter but longer. I'm looking for the best effort/time ratio."
+          "instruction": "I understand: Option 1 (alone) = exhausting. Option 2 (with help) = divides weight by 2. Option 3 (multiple trips) = lighter but longer. I'm looking for the best effort/time ratio."
         },
         "etape2": {
           "titre": "2. The Cooperation Principle",
           "type_etape": "texte_guide",
-          "instruction": "In a system without available tools (no elevator, no cart), the best resource is COOPERATION. Two people carry 10 kg each instead of one person carrying 20 kg. The effort is DIVIDED, not DOUBLED. This is the teamwork principle: 1 + 1 = 3 in efficiency!"
+          "instruction": "When there are no tools available (no elevator, no cart), the best solution is COOPERATION = asking for help!\n\nWhy is it great?\n• 1 person carries 20 kg = very hard 😰\n• 2 people carry 10 kg each = much easier! 😊\n\nThe effort is DIVIDED, not DOUBLED. That's the teamwork principle: together, we're stronger!\n\n💡 It's like in sports: when you're in a team, everyone does their part and it's easier for everyone!"
         },
         "etape3": {
-          "titre": "3. My Leader's Reasoning",
+          "titre": "3. My Smart Choice",
           "type_etape": "champ_texte",
           "instruction": "Explain which option you choose and why it's 'working smart'. Use the words COOPERATION or STRATEGY.",
           "placeholder": "I choose option ... because it's working smart because..."
         }
       },
-      "mentorGoal": "Introduce the concepts of SMART WORK, COOPERATION and LEVERAGE. The child must understand that in a system without tools (stairs), human resources (cooperation) are the best leverage to reduce individual effort.",
-      "evaluationCriteria": "1. Coherent choice: Option 2 (help) = optimal for effort/time. 2. Justification: Mentions weight division, cooperation, or teamwork. 3. Real examples: Movers, porters, teamwork. 4. BONUS: The child explains the '1+1=3' principle (synergy) or mentions that without tools, humans ARE the leverage."
+      "mentorGoal": "Introduce the concepts of SMART WORK, COOPERATION and LEVERAGE. The child must understand that asking for help (cooperation) is leverage that makes work easier.",
+      "evaluationCriteria": "1. Coherent choice: Option 2 (help) = optimal for effort/time. 2. Justification: Mentions weight division, cooperation, or teamwork. 3. Real examples: Movers, porters, teamwork. 4. BONUS: The child explains that asking for help makes work easier."
     }
   },
   "m4": {
@@ -471,20 +474,20 @@
       "evaluationCriteria": "1. Correct sequence: A → B → C → D (Cut → Paint → Assemble → Dry). 2. Error explanation: Identifies that C (Assembly) cannot be done before A (Cut) because it's a blockage. 3. Justification for D at the end: Drying must be done after painting. 4. BONUS: The child makes a connection with a real project (construction, cooking recipe) or mentions the term 'Critical Path'."
     },
     "defi3": {
-      "titre": "Quiz: The Rocket Sequence",
-      "question": "A rocket takes off in stages. At each new stage, it adds one more booster to go higher!\n\nHere are the first 4 stages:\n\nStage 1: 🚀 (1 booster)\nStage 2: 🚀🚀 (2 boosters)\nStage 3: 🚀🚀🚀 (3 boosters)\nStage 4: 🚀🚀🚀🚀 (4 boosters)\n\nQuestion: How many boosters will the rocket have at stage 5?",
+      "titre": "Quiz: The Secret Number Code",
+      "question": "You found a secret code! Each number follows a mysterious rule:\n\n2 → 4\n3 → 9\n4 → 16\n5 → 25\n\nQuestion: According to this rule, what does the number 7 give?",
       "options": [
-        "3 boosters",
-        "4 boosters",
-        "5 boosters"
+        "35",
+        "49",
+        "14"
       ],
-      "bonneReponseIndex": 2,
-      "feedbackCorrect": "Well done! 🎉 You found the RULE!\n\nLook carefully:\n→ Stage 1 = 1 booster\n→ Stage 2 = 2 boosters (+1)\n→ Stage 3 = 3 boosters (+1)\n→ Stage 4 = 4 boosters (+1)\n→ Stage 5 = 5 boosters (+1)\n\nThe rule: We always add +1 booster each time!\n\nThis is called LINEAR GROWTH: the number always increases the same way. A leader who sees this rule can predict stage 10, 20, or even 100!",
-      "feedbackIncorrect": "Not quite! Look carefully:\n\n• Stage 2 has ONE more booster than stage 1\n• Stage 3 has ONE more booster than stage 2\n\nHint: Look for the constant rule: What number do we add each time?",
-      "leconStrategique": "Finding the RULE (the pattern) of a system is an essential skill for a leader.\n\nIn real life:\n• A company gaining +10 customers per month = growth rule\n• A project progressing by +1 stage per day = constant rule\n• Sales that double = multiplication rule\n\nA leader who identifies these rules can ANTICIPATE the future and plan resources (team, budget, materials) BEFORE being overwhelmed.\n\nIn business: This is the power of PREDICTION!",
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "Well done! 🎉 You CRACKED THE CODE!\n\nHere's the SECRET RULE:\n• 2 → 4 (because 2 × 2 = 4)\n• 3 → 9 (because 3 × 3 = 9)\n• 4 → 16 (because 4 × 4 = 16)\n• 5 → 25 (because 5 × 5 = 25)\n• 7 → 49 (because 7 × 7 = 49) ✅\n\nThe rule: We multiply the number by ITSELF!\n\n💡 This is called a SQUARE (2², 3², 4²...). You just discovered an important mathematical pattern! A leader who finds the rule can predict any result.",
+      "feedbackIncorrect": "Not quite! Look for the CONNECTION between the starting number and the result.\n\nHint:\n• To get 4 from 2, what can we do with 2?\n• To get 9 from 3, what can we do with 3?\n\n💡 Clue: The answer uses a MULTIPLICATION with the same number repeated twice!\n\nTry to find what 7 must do to give its answer!",
+      "leconStrategique": "Finding the HIDDEN RULE (the pattern) of a system is an essential skill for a leader. Sometimes, the rule isn't obvious at first glance! 🔍\n\nHow to crack a code:\n1. 📊 OBSERVE multiple examples\n2. 🤔 SEARCH for the link between input and output\n3. ✅ TEST your rule on another example\n4. 🎯 PREDICT the next result\n\nIn real life:\n• Understanding how a game works → find the best strategy\n• Observing product sales → predict future sales\n• Analyzing results → find what works\n\nA leader who identifies these rules can ANTICIPATE the future and make better decisions!",
       "referenceCroisee": "M4 (Analysis and Logic), M7 (Systems and Automation)",
-      "mentorGoal": "Introduce GROWTH PATTERN RECOGNITION and PREDICTION. The child must demonstrate they can identify a linear growth sequence (+1) and extrapolate to anticipate what comes next.",
-      "evaluationCriteria": "1. Correct answer: C (5 boosters). 2. BONUS: The child explains the pattern in their own words (e.g., 'we add 1 each time') or correctly predicts stage 10 (10 boosters) to show they understood the general rule."
+      "mentorGoal": "Introduce MATHEMATICAL PATTERN RECOGNITION (squares) and analysis ability through observation. The child must demonstrate they can identify a non-linear rule by observing multiple examples and finding the link between input and output.",
+      "evaluationCriteria": "1. Correct answer: B (49). 2. BONUS: The child explains the rule in their own words (e.g., 'we multiply the number by itself' or 'we do 7 times 7') or correctly predicts another result (e.g., '6 gives 36' or '10 gives 100') to show they understood the general rule."
     },
     "defi4": {
       "titre": "Quiz: The Captain's Choice",
@@ -594,89 +597,89 @@
   "m6": {
     "defi1": {
         "titre": "Mission: The Bridge Failure",
-        "scenario": "You built a LEGO bridge to let a small car pass. But when you place the car on it, the bridge collapses!\n\nYou could be frustrated and give up... But a true leader does differently: they analyze and try again!",
-        "instruction": "Answer in 2-3 short sentences:\n1. What LESSON do you learn from this failure? (What did you learn?)\n2. What is the ONE thing you would change for the next attempt?",
-        "leconStrategique": "FAILURE IS DATA, NOT DEFEAT. This is the concept of GROWTH MINDSET: every mistake teaches you something if you analyze it.\n\nThe 3 steps to transform failure:\n1. ANALYZE: Why didn't it work? (not 'who's to blame?')\n2. ISOLATE: What is the MAIN cause?\n3. ITERATE: Change ONE thing and retest\n\nIn real life:\n• ❌ Your cake fails → ✅ 'Too much liquid, I'll reduce the milk next time'\n• ❌ You lose a match → ✅ 'I didn't defend enough on the left, I'll train on that'\n• ❌ Your presentation is confusing → ✅ 'I need to better structure my ideas with a plan'\n\nIn business: The greatest entrepreneurs (Steve Jobs, Elon Musk) failed multiple times before succeeding. They call it 'FAIL FAST, LEARN FASTER': fail quickly, learn faster!\n\nA leader doesn't say 'I failed', they say 'I learned'.",
+        "scenario": "You built a LEGO bridge to let a small car pass. But when you place the car on it, the bridge collapses! 💥\n\nYou could be frustrated and give up... But a true leader does differently: they understand what didn't work and try again!",
+        "instruction": "Answer in 2-3 short sentences:\n1. What did you LEARN from this failure?\n2. What is the ONE thing you would change for the next attempt?",
+        "leconStrategique": "A failure is like a teacher showing you what doesn't work. It's NORMAL to fail when you try something new! 💪\n\nThe 3 steps to transform failure:\n1. 🤔 UNDERSTAND: What didn't work?\n2. 🎯 FIND THE CAUSE: Why did it break?\n3. 🔧 CHANGE ONE THING: Try differently and retest\n\nExamples:\n• ❌ Your cake fails → ✅ 'Too much milk, I'll use less next time'\n• ❌ You lose a match → ✅ 'I'll train to defend better'\n• ❌ Your LEGO bridge breaks → ✅ 'I'll add a pillar in the middle'\n\n💡 A leader doesn't say 'I failed', they say 'I learned something'!",
         "referenceCroisee": "M3 (Planning and Execution), M5 (Emotional Leadership)",
         "briefing": {
             "etape1": {
-                "titre": "1. Understanding Failure as Data",
+                "titre": "1. Failure Is Okay!",
                 "type_etape": "validation_case",
-                "instruction": "I understand: Failure is NOT a punishment, it's DATA that teaches me something. The right question is 'What didn't work?' not 'Why am I bad?'."
+                "instruction": "I understand: Failure is NOT a punishment, it's a LESSON that teaches me something. The right question is 'What didn't work?' not 'Why am I bad?'."
             },
             "etape2": {
-                "titre": "2. Analyze the Error, not the Emotion",
+                "titre": "2. Understanding What Didn't Work",
                 "type_etape": "texte_guide",
-                "instruction": "Before analyzing, take 3 deep breaths. 😤\n\nFailure creates FRUSTRATION. That's normal! But a leader puts their emotions aside to analyze.\n\nThe right question isn't 'Why am I bad?' but 'What didn't work?'\n\nPossible causes:\n• The bridge wasn't strong enough (weak structure)\n• The bridge couldn't support the WEIGHT (too heavy)\n• The bridge didn't have enough SUPPORT (unstable foundations)\n\n💡 A failure = DATA. Not a punishment!"
+                "instruction": "Before thinking, take 3 deep breaths. 😤\n\nFailure creates FRUSTRATION. That's normal! But instead of getting angry, try to understand.\n\nThe right question: 'What didn't work?'\n\nPossible causes for your bridge:\n• The bridge wasn't STRONG enough\n• The bridge couldn't support the car's WEIGHT\n• The bridge didn't have enough SUPPORT\n\n💡 A failure shows you what needs to be improved!"
             },
             "etape3": {
                 "titre": "3. My Lesson and My Action",
                 "type_etape": "champ_texte",
-                "instruction": "Now, answer the 2 questions:\n\n1. What LESSON do you learn from this failure?\n(Ex: 'My bridge wasn't strong enough')\n\n2. What is the ONE thing you will change?\n(Ex: 'I'll add a pillar in the middle')\n\n⚠️ Why only ONE thing? If you change 3 things at once and it works, you won't know WHICH one worked!\n\nThis is the scientific method: change ONE variable at a time.",
-                "placeholder": "1. My lesson: ...\n2. I will change: ..."
+                "instruction": "Now, answer the 2 questions:\n\n1. What did you LEARN from this failure?\n(Ex: 'My bridge wasn't strong enough')\n\n2. What is the ONE thing you will change?\n(Ex: 'I'll add a pillar in the middle')\n\n⚠️ Why only ONE thing? If you change 3 things at once and it works, you won't know which one helped!",
+                "placeholder": "1. I learned that...\n2. I will change..."
         }
       },
-      "mentorGoal": "Assess the child's ability to transform failure into a learning opportunity (GROWTH MINDSET). The child must demonstrate they can methodically analyze an error without being overwhelmed by emotion and identify a targeted corrective action (ITERATION).",
-      "evaluationCriteria": "1. Lesson identified: The child explains what they learned from the failure (e.g., 'My bridge wasn't strong enough'). 2. Targeted corrective action: The child proposes ONE specific modification (e.g., 'I'll add a pillar in the middle'). 3. Emotion/analysis separation: The child doesn't blame themselves ('I'm bad') but analyzes factually. BONUS: The child uses strategic vocabulary (e.g., 'test', 'analyze', 'cause') or mentions they will 'try again' without giving up."
+      "mentorGoal": "Assess the child's ability to transform failure into a learning opportunity. The child must show they can analyze an error calmly and identify a specific corrective action.",
+      "evaluationCriteria": "1. Lesson identified: The child explains what they learned (e.g., 'My bridge wasn't strong enough'). 2. Corrective action: The child proposes ONE specific modification (e.g., 'I'll add a pillar'). 3. No self-criticism: The child doesn't blame themselves ('I'm bad') but analyzes factually. BONUS: The child mentions they will try again."
     },
     "defi2": {
-        "titre": "Quiz: Procrastination",
-        "question": "You need to start a large project that scares you. What is the best approach to overcome inertia?",
+        "titre": "Quiz: Daring to Start",
+        "question": "You need to start a large project that scares you. What is the best approach to dare to begin?",
       "options": [
         "Wait for last-minute inspiration.",
         "Start with the smallest task to get momentum going.",
         "Ask someone else to do the beginning."
       ],
         "bonneReponseIndex": 1,
-        "feedbackCorrect": "Well done! 🎉 You discovered the FIRST STEP technique!\n\nWhy answer 2 is best:\n• Option 1 ('Wait for inspiration') = Fear grows over time ❌\n• Option 2 ('Smallest task') = ACTION creates momentum ✅\n• Option 3 ('Someone else') = You never start yourself ❌\n\nThis is the 2-MINUTE RULE: start with something so small you can't say no. Once started, your brain wants to continue!\n\nExample: 'I'll just open the document' → You end up writing 3 paragraphs!",
-        "feedbackIncorrect": "Try again! Fear doesn't disappear by waiting... it grows!\n\nThe secret: Don't think about the WHOLE PROJECT, just think about the FIRST SMALL TASK.\n\nThe 2-MINUTE RULE: Find a task so small it takes less than 2 minutes. Once started, your brain wants to continue!\n\nExamples of first small tasks:\n• Presentation project → 'Just write the title'\n• Clean your room → 'Just pick up 3 items'\n• Math homework → 'Just read the first exercise'\n\nWhich option uses this technique?",
-        "leconStrategique": "PROCRASTINATION isn't laziness, it's disguised FEAR. Your brain avoids what's difficult or unknown. The solution? The 2-MINUTE RULE and the FIRST STEP technique.\n\nThe 3 anti-procrastination techniques:\n1. 2-MINUTE RULE: Start with a task under 2 minutes\n2. BREAKDOWN: Break the big project into mini-missions so small they no longer scare you\n3. IMMEDIATE ACTION: Act within 5 seconds before your brain finds an excuse\n\nIn real life:\n• ❌ 'I need to clean my whole room' (too big) → ✅ 'I'll pick up 3 items' (small step)\n• ❌ 'I need to write my 10-page presentation' (paralyzing) → ✅ 'I'll just write the title' (starting)\n• ❌ 'I'll start tomorrow' (procrastination) → ✅ 'I'll start now for 2 minutes' (action)\n\nIn business: Entrepreneurs use the 'START SMALL, SCALE FAST' method: start small, adjust quickly. Nike summed it up in 3 words: 'JUST DO IT' - Do it now!\n\nCourage isn't the absence of fear, it's taking the FIRST STEP despite the fear.",
+        "feedbackCorrect": "Well done! 🎉 You discovered the FIRST STEP technique!\n\nWhy answer 2 is best:\n• Option 1 ('Wait') = Fear grows over time ❌\n• Option 2 ('Small task') = ACTION creates momentum ✅\n• Option 3 ('Someone else') = You never start yourself ❌\n\nThis is the 2-MINUTE RULE: start with something so small you can't say no. Once started, your brain wants to continue!\n\nExample: 'I'll just open my notebook' → You end up writing 3 paragraphs!",
+        "feedbackIncorrect": "Try again! Fear doesn't disappear by waiting... it grows!\n\nThe secret: Don't think about the WHOLE PROJECT, just think about the FIRST SMALL TASK.\n\nThe 2-MINUTE RULE: Find a task so small it takes less than 2 minutes. Once started, your brain wants to continue!\n\nExamples:\n• Presentation → 'Just write the title'\n• Room → 'Just pick up 3 items'\n• Homework → 'Just read the first exercise'\n\nWhich option uses this technique?",
+        "leconStrategique": "When a project scares you, your brain wants to avoid it. That's NORMAL! But waiting only makes the fear bigger. 😰\n\nThe secret? The 2-MINUTE RULE: start with something SO SMALL it's easy!\n\nThe 2 techniques to dare to start:\n1. 🏃 THE FIRST STEP: Choose the smallest task (under 2 minutes)\n2. ✂️ BREAK IT DOWN: Cut the big project into mini-missions\n\nExamples:\n• ❌ 'I need to clean my whole room' (too big!) → ✅ 'I'll pick up 3 items' (easy!)\n• ❌ 'I need to do my presentation' (scary) → ✅ 'I'll just write the title' (I start!)\n\n💡 Once you start, your brain wants to continue. The hardest part is the FIRST STEP!",
       "referenceCroisee": "M2 (Priority Management), M6D1 (Transform Failure)",
-      "mentorGoal": "Assess the ability to transform FEAR (cause of procrastination) into ACTION (FIRST STEP). The child must demonstrate they understand that action creates momentum and that starting small (2-minute rule) is the key to breaking through blockage and fear of failure.",
-      "evaluationCriteria": "1. Correct answer: B (Start with the smallest task). 2. Understanding: The child identifies that starting with a small action breaks inertia. 3. Contrast: The child understands why waiting or delegating doesn't solve the problem. BONUS: The child gives a concrete example of a first small task in their own life."
+      "mentorGoal": "Assess the child's ability to understand that the fear of starting is overcome by action (FIRST STEP). The child must show they understand that starting small (2-minute rule) breaks the blockage.",
+      "evaluationCriteria": "1. Correct answer: B (Start with the smallest task). 2. Understanding: The child identifies that starting with a small action breaks the fear. 3. Contrast: The child understands why waiting or delegating doesn't solve the problem. BONUS: The child gives an example of a first small task."
     },
     "defi3": {
-      "titre": "Mission: The Mental Shield",
-      "scenario": "You did your best on a task, but a friend strongly criticizes you in front of others. How do you react?",
-      "instruction": "Write the calmest and most factual sentence you can use to defend yourself without attacking the other person.",
-      "leconStrategique": "EMOTIONAL CONTROL is a critical leadership skill. When attacked, your brain wants to strike back. But a leader chooses CALM RESPONSE over EMOTIONAL REACTION.\n\nThe 3 steps of the Mental Shield:\n1. PAUSE: Breathe for 3 seconds before responding\n2. FACTUAL: Talk about facts, not emotions ('I did X' not 'You're mean')\n3. DE-ESCALATE: Suggest discussing calmly later\n\nIn real life:\n• ❌ 'You're dumb, you don't understand!' (attack) → ✅ 'I understand you disagree. Can we talk calmly?' (calm)\n• ❌ 'That's not true!' (defensive) → ✅ 'Can you explain what's wrong exactly?' (factual)\n• ❌ Ignore and leave (avoidance) → ✅ 'I did my best. If something's wrong, tell me what specifically.' (assertive)\n\nIn business: The best leaders stay calm under pressure. Steve Jobs said: 'Stay hungry, stay foolish' but should have added 'Stay calm'. A leader who loses their calm loses their authority.\n\nResponding calmly isn't weakness, it's true STRENGTH.",
-      "referenceCroisee": "M5 (Emotional Leadership), M6D1 (Managing Failure)",
+      "titre": "Mission: My Anti-Meanness Shield",
+      "scenario": "You spent 2 hours making a solar system model for your science presentation. You're super proud! 🌍🪐\n\nBut your friend Lucas looks at your model and says in front of the whole class: 'Your thing is terrible! Jupiter isn't even the right size!'\n\nYou feel sad and angry. 😠💔\n\nWhat will you say to him?",
+      "instruction": "Write ONE CALM sentence to respond to Lucas.\n\n💡 Magic trick: Before writing, take 3 deep breaths! 😤😤😤",
+      "leconStrategique": "When someone is mean to you, your heart beats fast and you want to yell or cry. That's NORMAL! ❤️\n\nBut true leaders have a MAGIC SHIELD to stay calm:\n\n🛡️ The 3 Shield Steps\n1. 😤 BREATHE 3 TIMES (it calms your racing heart)\n2. 🗣️ SAY THE FACTS (not 'You're mean!' but 'I did my best')\n3. 🤝 SUGGEST TALKING (calmly, later)\n\nExamples of CALM phrases:\n✅ 'I did my best. If you have a better idea, I'd like to hear it!'\n✅ 'Can you tell me exactly what's wrong?'\n\n❌ 'You're dumb!' → That's attacking\n❌ Walking away without saying anything → That doesn't solve anything\n\n💪 A true leader stays calm even when it's hard!",
+      "referenceCroisee": "M5 (Speaking Well to Convince), M6D1 (Transforming Failure)",
       "briefing": {
         "etape1": {
-          "titre": "1. The 3-Breath Technique",
-          "type_etape": "texte_guide",
-          "instruction": "When attacked, your body reacts automatically: your heart races, you want to shout or flee. That's normal!\n\nBut BEFORE responding, take 3 DEEP BREATHS. 😤😤😤\n\nWhy? Because breathing slows your emotional brain and activates your rational brain.\n\n💡 During these 3 seconds, your brain shifts from 'ATTACK!' to 'Think...'"
+          "titre": "1. Understanding Why It Hurts",
+          "type_etape": "validation_case",
+          "instruction": "I understand: When someone criticizes my work or makes fun of me, my heart beats fast and I want to defend myself strongly. That's a NORMAL reaction from my body! But I can choose to stay calm."
         },
         "etape2": {
-          "titre": "2. The CALM Formula",
+          "titre": "2. The Magic 3-Breath Trick",
           "type_etape": "texte_guide",
-          "instruction": "Use this structure for your response:\n\n'I [what I did]. If [specific problem], I can [concrete action].'\n\nExamples:\n• 'I did my best. If something's wrong, tell me what exactly.'\n• 'I tried this method. If you have a better idea, I'd like to hear it.'\n• 'I understand you're upset. Can you explain calmly what's wrong?'\n\n⚠️ DON'T SAY: 'You're mean', 'It's not my fault', 'You make mistakes too'"
+          "instruction": "BEFORE responding to Lucas, do this magic technique:\n\n😤 Breathe slowly through your nose (count to 3)\n😤 Breathe again (count to 3)\n😤 Breathe one last time (count to 3)\n\n✨ Why is it magic?\nDuring these 9 seconds, your heart slows down and your brain can think better. Instead of yelling, you can choose a CALM phrase.\n\n💡 It's like pressing the PAUSE button on your brain!"
         },
         "etape3": {
-          "titre": "3. My Calm Response",
+          "titre": "3. My Calm Phrase to Lucas",
           "type_etape": "champ_texte",
-          "instruction": "Now, write your CALM and FACTUAL phrase to respond to the criticism.\n\nReminder of the situation: A friend strongly criticizes you in front of other people.\n\n✅ Good phrase: 'I did my best. If something's wrong, tell me specifically what.'\n\n❌ To avoid:\n• 'You're mean!' (attack)\n• 'It's not my fault!' (defensive)\n• 'Leave me alone!' (avoidance)\n\n💡 Remember: Breathe 3 times BEFORE writing your phrase!",
+          "instruction": "Now, write your CALM phrase to respond to Lucas.\n\nReminder: Lucas says your model is terrible and Jupiter isn't the right size.\n\nSimple structure: 'I [what you did]. If [problem], I can [action].'\n\nExamples:\n✅ 'I spent 2 hours on it. If Jupiter isn't perfect, I can redo it!'\n✅ 'I understand you don't like it. Can you tell me how to improve it?'\n\n❌ DON'T say: 'You're mean!' or 'Your model would be worse!'\n\n💪 Remember: Breathe 3 times BEFORE writing!",
           "placeholder": "I... If..., I can..."
         }
       },
-      "mentorGoal": "Assess the ability to handle a VERBAL ATTACK with EMOTIONAL CONTROL. The child must demonstrate they can stay calm, respond factually without counter-attacking, and propose de-escalation (EMOTIONAL INTELLIGENCE).",
-      "evaluationCriteria": "1. Calm: The response is composed, not aggressive or defensive. 2. Factual: The child talks about concrete facts, not emotions ('I did X' not 'You're mean'). 3. De-escalation: The child proposes a calm discussion or asks for specifics. BONUS: The child mentions they will breathe or take a pause before responding."
+      "mentorGoal": "Assess the child's ability to handle hurtful criticism with calm and emotional intelligence. The child must show they can: 1) Take a pause (breathe) before reacting, 2) Respond with facts rather than emotion, 3) Propose constructive dialogue.",
+      "evaluationCriteria": "1. CALM: The response is composed, not aggressive or defensive. The child doesn't yell or insult. 2. FACTUAL: The child talks about what they did ('I spent 2 hours on my model') rather than attacking the other ('You're mean'). 3. OPENNESS: The child suggests talking calmly or asks for specifics. BONUS: The child mentions they will first breathe 3 times or take a pause."
     },
     "defi4": {
-      "titre": "Quiz: The Lesson of Error",
+      "titre": "Quiz: Learning from Mistakes",
       "question": "After a failure, the most important thing to do is:",
       "options": [
         "Blame the situation or others.",
-        "Ask for help and analyze the data.",
+        "Ask for help and analyze what didn't work.",
         "Quickly move on without thinking about it."
       ],
       "bonneReponseIndex": 1,
-      "feedbackCorrect": "Well done! 🎉 You understood: ERROR IS DATA, NOT PUNISHMENT!\n\nWhy answer 2 is best:\n• Option 1 ('Blame') = You learn nothing and push others away ❌\n• Option 2 ('Analyze') = You transform error into LESSON ✅\n• Option 3 ('Move on') = You'll make the same mistake again ❌\n\nAsking for help + analyzing data = double power! You combine someone experienced's intelligence WITH concrete facts.\n\nThis is the scientific method: observe, analyze, learn.",
-      "feedbackIncorrect": "Try again! Failure is NOT a catastrophe, it's an OPPORTUNITY to learn.\n\nThe wrong reaction after failure:\n• Blaming others → You don't take responsibility\n• Ignoring and continuing → You'll make the same mistake\n\nThe right reaction:\n• Ask for help → A mentor sees what you don't see\n• Analyze the DATA → Facts tell you exactly what didn't work\n\nThe greatest inventors (Edison, Wright brothers) failed HUNDREDS of times before succeeding. Their secret? Analyzing each failure.\n\nWhich option transforms failure into learning?",
-      "leconStrategique": "FAILURE IS NOT YOUR ENEMY, IT'S YOUR TEACHER. Successful leaders aren't those who never fail, they're those who LEARN FROM EVERY FAILURE.\n\nThe 3 reflexes after failure:\n1. DATA > OPINIONS: Analyze facts, not emotions\n2. ASK FOR HELP: A mentor sees what you don't see\n3. ADJUST & RETEST: Change ONE thing and try again\n\nIn real life:\n• ❌ 'It's the teacher's fault' (blame) → ✅ 'I'll ask the teacher where I made the mistake' (analysis)\n• ❌ 'Whatever, I forget' (avoidance) → ✅ 'I'll review my notes to understand' (learning)\n• ❌ 'I'm bad' (emotion) → ✅ 'This method doesn't work, I'll try another' (data)\n\nIn business: Successful entrepreneurs fail an AVERAGE of 3-4 times before succeeding. Jeff Bezos (Amazon) says: 'Failure and innovation are inseparable twins'. Failure data is MORE valuable than success data!\n\nThe leader is humble before FACTS, not opinions.",
+      "feedbackCorrect": "Well done! 🎉 You understood: a mistake is a LESSON, not punishment!\n\nWhy answer 2 is best:\n• Option 1 ('Blame') = You learn nothing ❌\n• Option 2 ('Analyze') = You transform error into LESSON ✅\n• Option 3 ('Forget') = You'll make the same mistake again ❌\n\nAsking for help + understanding what didn't work = super combo! An adult or friend can see things you don't see.\n\nThis is how we learn: observe, understand, try again.",
+      "feedbackIncorrect": "Try again! Failure is NOT a catastrophe, it's a chance to learn.\n\nThe wrong reaction:\n• Blaming others → You don't take responsibility\n• Ignoring → You'll make the same mistake\n\nThe right reaction:\n• Ask for help → Someone can help you understand\n• Understand what didn't work → Facts tell you exactly what to improve\n\nThe greatest inventors failed DOZENS of times before succeeding. Their secret? Learning from each mistake.\n\nWhich option transforms failure into learning?",
+      "leconStrategique": "Failure is not your enemy, it's your TEACHER! Successful leaders aren't those who never fail, they're those who LEARN from every failure. 💪\n\nThe 3 reflexes after failure:\n1. 🤔 UNDERSTAND THE FACTS: What exactly didn't work?\n2. 🙋 ASK FOR HELP: An adult or friend sees what you don't see\n3. 🔧 CHANGE ONE THING: Try differently and try again\n\nExamples:\n• ❌ 'It's the teacher's fault' → ✅ 'I'll ask the teacher where I made the mistake'\n• ❌ 'Whatever, I forget' → ✅ 'I'll review my notes to understand'\n• ❌ 'I'm bad' → ✅ 'This method doesn't work, I'll try another'\n\n✨ Did you know that J.K. Rowling (author of Harry Potter) was REJECTED 12 times before a publisher accepted her book? Today, Harry Potter is known worldwide! She learned from each rejection.\n\n💡 Those who succeed often fail at first, but they learn every time!",
       "referenceCroisee": "M4 (Data Analysis), M6D1 (Transform Failure)",
-      "mentorGoal": "Test understanding of POST-FAILURE ANALYSIS and intellectual humility before DATA. The child must demonstrate they understand that asking for help + analyzing facts is the only path to continuous improvement.",
-      "evaluationCriteria": "1. Correct answer: B (Ask for help and analyze data). 2. Understanding: The child identifies that factual (not emotional) analysis enables learning. 3. Contrast: The child understands why blaming or avoiding solves nothing. BONUS: The child mentions the importance of asking for help from a mentor or expert."
+      "mentorGoal": "Test understanding that failure is a learning opportunity. The child must understand that asking for help + analyzing facts allows improvement.",
+      "evaluationCriteria": "1. Correct answer: B (Ask for help and analyze). 2. Understanding: The child identifies that factual analysis enables learning. 3. Contrast: The child understands why blaming or avoiding solves nothing. BONUS: The child mentions the importance of asking for help."
     }
   },
   "m7": {
@@ -759,84 +762,84 @@
         "Search for a solution in a book without talking to anyone."
       ],
       "bonneReponseIndex": 1,
-      "feedbackCorrect": "Excellent! 🎉 You understood the power of COGNITIVE DIVERSITY!\n\nWhy answer 2 is best:\n• Option 1 ('Single expert') = You have ONE viewpoint, even if it's good ❌\n• Option 2 ('Several different people') = You multiply the approaches ✅\n• Option 3 ('Book alone') = No interaction, no new ideas ❌\n\nThe principle: 1 + 1 = 3 in creativity!\n\nWhen you combine people with DIFFERENT experiences (an artist + a scientist + an athlete), each sees the problem differently and brings solutions the others would NEVER have thought of.\n\nThis is COLLECTIVE INTELLIGENCE: the group is smarter than the sum of individuals!",
-      "feedbackIncorrect": "Try again! Think about DIVERSITY of perspectives.\n\nImagine this scenario:\nYou want to invent a new game. Who do you ask for ideas?\n• Option A: A single game expert → They know games well, but will ALWAYS have the same type of ideas\n• Option B: A game expert + an artist + an athlete + a musician → Each brings a DIFFERENT vision and surprising ideas!\n\nThe best innovations come from the MIX of different perspectives.\n\nExamples:\n• Apple: Steve Jobs (design) + Steve Wozniak (engineering) = revolutionary iPhone\n• Pixar: artists + computer engineers = innovative animated films\n• LEGO: designers + educators + children = creative and educational games\n\nOne expert = ONE vision. Several different people = MULTIPLE visions = INNOVATION!\n\nWhich option maximizes diversity of ideas?",
-      "leconStrategique": "COGNITIVE DIVERSITY is the engine of innovation. The more differently people think, the more creative the solutions.\n\nThe 3 principles:\n1. DIVERSITY > EXPERTISE: A diverse group beats a single expert\n2. COMBINATION: The best ideas come from the FUSION of different perspectives\n3. BLIND SPOTS: Each person sees what others don't see\n\nIn your life:\n• ❌ 'I ask my best friend (who thinks like me)' → ✅ 'I ask different people'\n• ❌ 'I do everything alone' → ✅ 'I collaborate, the group is stronger'\n\nThose who succeed don't seek clones, they seek complementary people.",
+      "feedbackCorrect": "Excellent! 🎉 You understood the power of DIFFERENT IDEAS!\n\nWhy answer 2 is best:\n• Option 1 ('Single expert') = You have ONE viewpoint ❌\n• Option 2 ('Several different people') = You have LOTS of different viewpoints ✅\n• Option 3 ('Book alone') = No interaction, no new ideas ❌\n\nThe secret: When you ask DIFFERENT people (an artist + an athlete + a scientist), each sees the problem in THEIR way and has ideas the others would NEVER have thought of!\n\n💡 Example: Imagine you want to invent a new game:\n• If you ask one friend → 1 idea\n• If you ask 5 different friends → 5 different ideas you can MIX!",
+      "feedbackIncorrect": "Try again! Think about DIFFERENT IDEAS.\n\nImagine this scenario:\nYou want to invent a new game. Who do you ask for ideas?\n• Option A: A single game expert → They know games well, but will always have the SAME type of ideas\n• Option B: A game expert + an artist + an athlete + a musician → Each brings a DIFFERENT and surprising idea!\n\nThe best inventions come from the MIX of different ideas.\n\nExamples:\n• LEGO: designers + teachers + children = super creative games!\n• The best movies: artists + technicians + storytellers = amazing films!\n\nOne expert = ONE idea. Several different people = LOTS of ideas = INNOVATION!\n\nWhich option gives the most different ideas?",
+      "leconStrategique": "Why does asking DIFFERENT people give better ideas? Because each person sees things IN THEIR OWN WAY! 🌈\n\nThe 3 reasons:\n1. 👀 DIFFERENT VIEWPOINTS: Each sees things others don't see\n2. 🎨 VARIED IDEAS: More people = more ideas to mix\n3. ✨ MAGIC MIX: The best solutions come from the MIX of different ideas\n\nIn your life:\n• ❌ 'I ask my best friend (who thinks like me)' → ✅ 'I ask different friends'\n• ❌ 'I do everything alone' → ✅ 'I ask for opinions, the group has more ideas!'\n\n💡 Tip: When you have a problem, ask people who are DIFFERENT from you. You'll get surprising ideas!\n\nThose who succeed surround themselves with people who think differently!",
       "referenceCroisee": "M5 (Communication and Influence), M7D1 (Brainstorming)",
-      "mentorGoal": "Test understanding of COGNITIVE DIVERSITY and collective intelligence. The child must demonstrate they understand that multiplicity of perspectives (diversity) generates more innovation than a single expert viewpoint.",
+      "mentorGoal": "Test understanding that diversity of perspectives generates more innovation than a single viewpoint. The child must understand that asking several different people brings more creative ideas.",
       "evaluationCriteria": "1. Correct answer: B (Ask the opinion of several people with different experiences). 2. Understanding: The child identifies that DIVERSITY of perspectives brings more creativity than a single expert. 3. Collective intelligence principle: The child understands the diverse group is stronger than the individual alone. BONUS: The child gives a concrete example where diversity created a better solution (e.g., 'In my sports team, we have different players and each brings a strategy')."
     }
   },
   "m8": {
     "defi1": {
-        "titre": "Mission: The Backpack Audit",
-        "scenario": "You have to go on a week-long excursion and are only allowed 5 essential items in your bag. Perform a resource audit: which 5 items maximize your chances of success?",
-        "instruction": "Write the list of your 5 items AND justify why you chose your item #1 (the most important).",
-        "leconStrategique": "RESOURCE AUDIT is the first step of optimization. When resources are limited, you must prioritize according to VALUE and UTILITY.\n\nThe 3 steps:\n1. IDENTIFY NEEDS: What is truly essential?\n2. EVALUATE VALUE: Which item brings MAXIMUM utility?\n3. PRIORITIZE: Rank by IMPACT (survival first, comfort second)\n\nIn your life:\n• ❌ 'I take everything I like' → ✅ 'I take what I REALLY need'\n• ❌ '5 games for fun' → ✅ '1 Swiss Army knife with 10 functions'\n\nSCARCITY forces EXCELLENCE: the less you have, the better you choose.\n\nThose who succeed do MORE with LESS.",
+        "titre": "Mission: My Perfect Backpack",
+        "scenario": "You have to go on a week-long excursion and are only allowed 5 essential items in your bag. Which 5 items do you choose to maximize your chances of success on your adventure?",
+        "instruction": "Write the list of your 5 items AND explain why you chose your item #1 (the most important).",
+        "leconStrategique": "When you have limits (time, money, space), you must make SMART CHOICES. The key? Choose what has the MOST value! 💡\n\nThe 3 questions to choose well:\n1. 🤔 WHAT DO I REALLY NEED? (not just want)\n2. ⭐ WHICH ITEM HELPS ME THE MOST?\n3. 🎯 WHAT'S PRIORITY? (survival first, comfort after)\n\nExamples:\n• ❌ 'I take everything I like' → ✅ 'I take what I REALLY need'\n• ❌ '5 games for fun' → ✅ '1 Swiss Army knife with 10 functions'\n\n💡 Tip: Choose items that can do MULTIPLE things (multi-function)!\n\nWhen you have less, you choose better!",
         "referenceCroisee": "M1 (Problem Analysis), M3 (Planning)",
         "briefing": {
             "etape1": {
-                "titre": "1. Understanding the Audit",
+                "titre": "1. Understanding Priorities",
                 "type_etape": "validation_case",
-                "instruction": "I understand: When resources are limited, I must PRIORITIZE according to VALUE and UTILITY. A good audit ranks needs by IMPACT: survival first, comfort later."
+                "instruction": "I understand: When I have limits, I must PRIORITIZE according to what's most IMPORTANT. First what I need to survive, then comfort."
             },
             "etape2": {
-                "titre": "2. The Needs Pyramid (Survival First)",
+                "titre": "2. The 2 Levels of Importance",
                 "type_etape": "texte_guide",
-                "instruction": "To survive a week on excursion, you need:\n\n🔴 LEVEL 1 - SURVIVAL (mandatory):\n• WATER: Bottle or purification system\n• FOOD: Energy bars, canned goods\n• WARMTH/SHELTER: Survival blanket, matches\n• HEALTH: First aid kit\n\n🟡 LEVEL 2 - SECURITY (important):\n• ORIENTATION: Map, compass\n• PROTECTION: Knife, whistle\n• LIGHT: Flashlight\n\n🟢 LEVEL 3 - COMFORT (bonus):\n• Communication, entertainment\n\n💡 Strategy: Choose LEVEL 1 items FIRST, then complete with LEVEL 2.\n\nPRO tip: Choose MULTI-FUNCTION items (e.g., a Swiss Army knife is 10 tools in 1)!"
+                "instruction": "Rank your needs in 2 levels:\n\n🔴 LEVEL 1 - SURVIVAL (mandatory):\nWater, food, warmth, protection\nExamples: bottle, blanket, knife\n\n🟢 LEVEL 2 - COMFORT (bonus):\nLight, entertainment\nExamples: flashlight, book\n\n💡 Choose Level 1 FIRST!\n\n✨ Tip: Multi-function items are best!"
             },
             "etape3": {
-                "titre": "3. My Resource Audit",
+                "titre": "3. My List of 5 Items",
                 "type_etape": "champ_texte",
-                "instruction": "Now, do your audit:\n\n1. List your 5 items\n2. Rank them by IMPORTANCE (1 = most vital)\n3. For your item #1, explain WHY it's most important\n\nExample of good answer:\n'1. Swiss Army knife (cuts, opens, repairs - multi-function)\n2. Bottle with filter (drinkable water)\n3. Survival blanket (warmth at night)\n4. Matches (fire, warmth, cooking)\n5. First aid kit (injuries)\n\nMy item #1 is the Swiss Army knife because it has 10+ functions: cut wood, open cans, repair equipment. It's the most VERSATILE tool.'\n\nYour turn!",
-                "placeholder": "1. [Item] (reason)\n2. [Item] (reason)...\n\nMy #1 is important because..."
+                "instruction": "Now, make your list:\n\n1. List your 5 items\n2. Rank them by IMPORTANCE (1 = most vital)\n3. For your item #1, explain WHY it's most important\n\nExample:\n'1. Swiss Army knife\n2. Bottle with filter\n3. Survival blanket\n4. Matches\n5. First aid kit\n\nMy item #1 is the Swiss Army knife because it has many functions: cut wood, open cans, repair. It's the most useful tool!'\n\nYour turn!",
+                "placeholder": "1. [Item]\n2. [Item]...\n\nMy #1 is important because..."
             }
         },
-        "mentorGoal": "Assess AUDIT and PRIORITIZATION ability under resource constraint. The child must demonstrate they can identify essential needs, select items according to their value/utility, and justify logical prioritization (survival > comfort).",
-        "evaluationCriteria": "1. Complete list: 5 items identified. 2. Relevance: Items address real needs (water, food, warmth, security). 3. Logical prioritization: Item #1 is justified as most important with valid reason. 4. Multi-function thinking: The child favors versatile items (e.g., Swiss Army knife, filter bottle). BONUS: The child explicitly mentions needs hierarchy (survival before comfort) or gives a utility/weight ratio."
+        "mentorGoal": "Assess the child's ability to prioritize under resource constraint. The child must show they can identify essential needs, select items according to their value/utility, and justify logical prioritization (survival > comfort).",
+        "evaluationCriteria": "1. Complete list: 5 items identified. 2. Relevance: Items address real needs (water, food, warmth, security). 3. Logical prioritization: Item #1 is justified with valid reason. 4. Multi-function thinking: The child favors versatile items. BONUS: The child mentions needs hierarchy (survival before comfort)."
     },
     "defi2": {
-        "titre": "Quiz: Opportunity Cost",
-        "question": "You have 10€ and can buy a book to learn or a video game to play. If you buy the game, what is the opportunity cost?",
+        "titre": "Quiz: The Hidden Price",
+        "question": "You have 10€ and can buy a book to learn or a video game to play. If you buy the game, what is the hidden price?",
       "options": [
         "The price of the video game.",
         "The knowledge you could have gained from the book.",
         "The time you will spend playing."
       ],
         "bonneReponseIndex": 1,
-        "feedbackCorrect": "Well done! 🎉 You understood OPPORTUNITY COST!\n\nWhy answer 2 is correct:\n• Option 1 ('Game price') = That's the direct cost, not the opportunity cost ❌\n• Option 2 ('Book knowledge') = That's what you GIVE UP by choosing the game ✅\n• Option 3 ('Time playing') = That's a consequence, not the opportunity cost ❌\n\nOpportunity cost = WHAT YOU LOSE by NOT choosing the other option.\n\nWhen you buy the game, you GIVE UP the knowledge you would have gained with the book. That's the real cost!\n\nLeaders always think: 'If I choose A, what do I lose by not choosing B?'",
-        "feedbackIncorrect": "Try again! Opportunity cost is WHAT YOU GIVE UP.\n\nThe question isn't: 'How much does it cost?' (10€)\nThe question is: 'What do I LOSE by not choosing the other option?'\n\nConcrete examples:\n• You choose to play video games for 2h → Opportunity cost = the homework you could have finished\n• You choose to watch TV → Opportunity cost = the football match with friends you miss\n• You choose to buy candy → Opportunity cost = the book you can no longer buy\n\nOpportunity cost is the MISSED GAIN.\n\nIn the exercise: if you buy the video game, what do you GIVE UP?",
-        "leconStrategique": "OPPORTUNITY COST is the gain you abandon by choosing one option over another. It's the key concept of resource optimization.\n\nThe formula:\nOpportunity cost = What you WOULD HAVE GAINED with the unchosen option\n\nThe leader's 3 questions before each decision:\n1. WHAT DO I GAIN with option A?\n2. WHAT DO I GAIN with option B?\n3. WHAT DO I LOSE by not choosing B?\n\nIn real life:\n• ❌ 'I buy this toy for 50€' → ✅ 'If I buy this toy, I give up 5 cinema trips. Is it worth it?'\n• ❌ 'I spend 3h on social media' → ✅ 'These 3h, I give up learning guitar, doing sports, or reading'\n• ❌ 'I choose this school' → ✅ 'By choosing this school, I give up the opportunities of the other school'\n\nIn business: Entrepreneurs ALWAYS calculate opportunity cost. Elon Musk invests in SpaceX → opportunity cost = he could have kept his money risk-free. But the POTENTIAL GAIN (revolutionizing space) is worth the cost!\n\nEvery decision is a TRADE-OFF. The leader chooses knowingly.\n\nA leader doesn't say 'I chose A'. They say 'I chose A knowing I give up B'.",
-      "referenceCroisee": "M9 (Strategic Negotiation), M8D1 (Resource Audit)",
-      "mentorGoal": "Test understanding of OPPORTUNITY COST. The child must demonstrate they understand that every decision involves GIVING UP the gain of the unchosen option.",
-      "evaluationCriteria": "1. Correct answer: B (The knowledge you could have gained from the book). 2. Understanding: The child identifies that opportunity cost is the MISSED GAIN, not the price paid. 3. Reasoning: The child understands that by choosing A, we GIVE UP B. BONUS: The child gives a personal example of opportunity cost in their life (e.g., 'When I choose to play, I give up finishing my homework quickly')."
+        "feedbackCorrect": "Well done! 🎉 You understood the HIDDEN PRICE!\n\nWhy answer 2 is correct:\n• Option 1 ('Game price') = That's the visible price, not the hidden price ❌\n• Option 2 ('Book knowledge') = That's what you leave aside by choosing the game ✅\n• Option 3 ('Time playing') = That's something else ❌\n\nThe HIDDEN PRICE = what you could have had with the other choice.\n\nWhen you buy the game, you leave aside the knowledge you would have had with the book. That's the hidden price!",
+        "feedbackIncorrect": "Try again! The hidden price is what you could have had with the other choice.\n\nThe question isn't: 'How much does it cost?' (10€)\nThe question is: 'What could I have had with the other option?'\n\nExamples:\n• You play video games for 2h → Hidden price = the homework you could have finished\n• You watch TV → Hidden price = the football match with friends\n• You buy candy → Hidden price = the book you can no longer buy\n\nIn the exercise: if you buy the video game, what do you leave aside?",
+        "leconStrategique": "Every time you choose something, there's a HIDDEN PRICE: what you could have had with the other choice. 💰\n\nThe 3 questions before choosing:\n1. 🤔 What do I get with choice A?\n2. 🤔 What do I get with choice B?\n3. 💡 What do I give up if I choose A?\n\nExamples:\n• ❌ 'I buy this toy for 50€' → ✅ 'If I buy this toy, I can no longer go to the cinema 5 times. Is it worth it?'\n• ❌ 'I spend 3h on my tablet' → ✅ 'These 3h, I could learn guitar or play sports'\n\n✨ Elon Musk invested his money in SpaceX (rockets). The hidden price? He could have kept his money safely! But he chose to take a risk to go to space. He thought about the hidden price and still chose!\n\n💡 The best choices = when you know the hidden price AND you still choose!",
+      "referenceCroisee": "M9 (Strategic Negotiation), M8D1 (Making Good Choices)",
+      "mentorGoal": "Test understanding of the hidden price (opportunity cost). The child must understand that every decision has a hidden price: what we could have had with the other choice.",
+      "evaluationCriteria": "1. Correct answer: B (The knowledge you could have gained from the book). 2. Understanding: The child identifies that the hidden price is what we leave aside, not the price paid. 3. Reasoning: The child understands that by choosing A, we can no longer have B. BONUS: The child gives a personal example."
     },
     "defi3": {
       "titre": "Mission: The Festival Budget",
       "scenario": "You are organizing a 3-day festival expecting 15,000 people. The total cost per person is estimated at 5€ per day. What is the minimum total budget to plan for the 3 days?",
       "instruction": "Write the total amount in numbers AND show your calculation (how you arrive at this result).",
-      "leconStrategique": "MASTERING SCALES is essential for managing large projects. Knowing how to quickly calculate a total budget avoids surprises and ensures project viability.\n\nThe DECOMPOSITION calculation method:\n1. IDENTIFY VARIABLES: Who? How much? For how long?\n2. CALCULATE PER UNIT: How much does 1 person cost for 1 day?\n3. MULTIPLY AT SCALE: Apply to ALL × ALL DAYS\n\nIn real life:\n• ❌ 'I don't know how much it will cost, we'll see' → ✅ '5€ × 3 days × 15,000 people = 225,000€'\n• ❌ 'It's too complicated to calculate' → ✅ 'I break it down: first per person, then scale up'\n• ❌ 'I launch the project without a budget' → ✅ 'I calculate BEFORE to avoid bad surprises'\n\nIn business: Entrepreneurs must ALWAYS estimate at scale. A restaurant: '30 customers/day × 15€/customer × 365 days = 164,250€/year'. Tesla: to produce 500,000 cars, they calculate 'cost per car × 500,000' BEFORE launching production!\n\nThe principle of ECONOMY OF SCALE: the more you produce, the more you can reduce unit cost. But you must first CALCULATE the scale!\n\nA leader doesn't guess, they CALCULATE. Large-scale vision starts with mastering numbers.",
+      "leconStrategique": "To calculate a big budget, you must BREAK DOWN the problem into small parts! 🧮\n\nThe method in 3 steps:\n1. 💰 How much does 1 person cost for 1 day?\n2. 📅 How many days?\n3. 👥 How many people?\n\nThen you MULTIPLY everything together!\n\nExample:\n• ❌ 'No idea, we'll see' → ✅ '5€ × 3 days × 15,000 people = 225,000€'\n• ❌ 'It's too complicated' → ✅ 'I break it down: first 1 person, then everyone'\n\n💡 Tip: Calculate first for 1 person, then multiply by the total number. It's easier!\n\nWhen you calculate BEFORE, you avoid bad surprises!",
       "referenceCroisee": "M10 (Decisions Under Pressure), M3 (Planning)",
       "briefing": {
         "etape1": {
-          "titre": "1. Understanding Scale Calculation",
+          "titre": "1. Understanding the Method",
           "type_etape": "validation_case",
-          "instruction": "I understand: To calculate a large-scale budget, I must first identify the VARIABLES (unit cost, number, duration), then MULTIPLY them together. The key is to break down the problem."
+          "instruction": "I understand: To calculate a big budget, I must find how much 1 person costs, then MULTIPLY by the number of people and days."
         },
         "etape2": {
-          "titre": "2. Break Down the Problem (Variables)",
+          "titre": "2. The 3 Important Numbers",
           "type_etape": "texte_guide",
-          "instruction": "A budget is calculated by identifying VARIABLES:\n\n📊 VARIABLE 1: Cost per person per day = 5€\n📊 VARIABLE 2: Number of days = 3 days\n📊 VARIABLE 3: Number of people = 15,000\n\nNow, you must MULTIPLY these 3 variables together:\n\nTotal Budget = Unit cost × Number of days × Number of people\n\n💡 PRO tip: Calculate FIRST for 1 person, THEN multiply by the number of people.\n\nSimplified example:\n• 1 person for 3 days = 5€ × 3 = 15€\n• 15,000 people for 3 days = 15€ × 15,000 = ?\n\nIt's easier this way!"
+          "instruction": "Identify the 3 numbers:\n\n💰 Cost per person per day = 5€\n📅 Number of days = 3 days\n👥 Number of people = 15,000\n\nNow, MULTIPLY everything:\n5€ × 3 days × 15,000 people = ?\n\n💡 Tip: Calculate first for 1 person!\n• 1 person for 3 days = 5€ × 3 = 15€\n• Then 15,000 people = 15€ × 15,000 = ?"
         },
         "etape3": {
-          "titre": "3. My Scale Calculation",
+          "titre": "3. My Calculation",
           "type_etape": "champ_texte",
-          "instruction": "Now, do your complete calculation:\n\n1. Calculate the cost for 1 person over 3 days\n2. Multiply by the total number of people\n3. Give the final result\n\nExample of good answer:\n'Step 1: 5€ × 3 days = 15€ per person\nStep 2: 15€ × 15,000 people = 225,000€\nResult: 225,000€'\n\nYour turn!",
-          "placeholder": "My calculation:\nStep 1: ...\nStep 2: ...\nFinal result: ..."
+          "instruction": "Do your calculation:\n\n1. How much does 1 person cost for 3 days?\n2. How much for 15,000 people?\n3. Final result?\n\nExample:\n'1 person: 5€ × 3 days = 15€\n15,000 people: 15€ × 15,000 = 225,000€\nResult: 225,000€'\n\nYour turn!",
+          "placeholder": "My calculation:\n1 person: ...\nAll people: ...\nResult: ..."
         }
       },
-      "mentorGoal": "Assess SCALE CALCULATION ability and budget management. The child must demonstrate they can break down a complex problem into simple variables, calculate a unit cost, then apply it at large scale.",
-      "evaluationCriteria": "1. Correct result: 225,000€ (5 × 3 × 15,000). 2. Decomposed method: The child shows calculation steps (cost per person, then total). 3. Scale mastery: The child understands we multiply unit cost × volume. 4. Clarity: The calculation is presented in a structured way. BONUS: The child mentions the utility of this calculation (avoid surprises, plan) or talks about economy of scale."
+      "mentorGoal": "Assess the child's ability to calculate a budget by breaking down the problem. The child must show they can identify important numbers, calculate a unit cost, then multiply at large scale.",
+      "evaluationCriteria": "1. Correct result: 225,000€ (5 × 3 × 15,000). 2. Method: The child shows calculation steps. 3. Breakdown: The child calculates first for 1 person. 4. Clarity: The calculation is clear. BONUS: The child mentions why it's useful to calculate before."
     },
     "defi4": {
       "titre": "Quiz: The Versatility Principle",
@@ -847,80 +850,96 @@
         "The order doesn't matter."
       ],
       "bonneReponseIndex": 1,
-      "feedbackCorrect": "Versatility maximizes efficiency in resource-constrained environments. This is the audit principle.",
-      "leconStrategique": "The leader maximizes the versatility of their resources and teams. Being able to do several things is security.",
-      "referenceCroisee": "M7",
-      "mentorGoal": "Test understanding of optimal allocation of limited resources (arbitrage). The child must demonstrate they can make strategic choices.",
-      "evaluationCriteria": "The answer must justify allocation based on ROI (Return on Investment) or strategic priority. Bonus: The child creates a decision matrix or scoring system."
+      "feedbackCorrect": "Great! 🎉 You just learned a new word: VERSATILITY!\n\n📚 VERSATILITY = when something can do SEVERAL different things.\n\nWhy this is the right answer:\n• A tool that does 3 things = 3 tools in 1! You save space ✅\n• A tool that does 1 thing = you need to take 3 different tools ❌\n\nExamples of versatility:\n• A Swiss Army knife (cuts, opens, screws) = versatile!\n• A smartphone (phone, camera, calculator, GPS) = very versatile!\n• You when you can do sports AND math AND music = you are versatile!\n\n💡 When you have little space or little money, choose versatile things!",
+      "feedbackIncorrect": "Not quite! Think carefully: you have little space in your bag.\n\n• If you take the tool that does 1 thing perfectly, you need to take 3 different tools = your bag is full!\n• If you take the tool that does 3 things well, you have 3 functions with 1 tool = you save space!\n\n📚 New word: VERSATILITY = being able to do several different things.\n\nExample: A Swiss Army knife is versatile because it cuts, opens bottles, and screws. That's 3 tools in 1!\n\nWhich option saves space?",
+      "leconStrategique": "Today you learn an important new word: VERSATILITY! 📚\n\n🔑 VERSATILITY = being able to do SEVERAL different things.\n\nWhy is it important?\n• When you have little space → choose versatile\n• When you have little money → choose versatile\n• When you need to be efficient → choose versatile\n\nExamples in life:\n• ❌ 3 different tools (knife, bottle opener, screwdriver) → 3 objects\n• ✅ 1 Swiss Army knife (does all 3) → 1 object = VERSATILE!\n\n• ❌ Learning only 1 thing\n• ✅ Learning several things (sports, music, science) = YOU are versatile!\n\n💡 The more versatile you are, the more you can adapt to different situations!",
+      "referenceCroisee": "M7, M8D1 (My Perfect Backpack)",
+      "mentorGoal": "Introduce the concept of VERSATILITY and test understanding of optimal allocation of limited resources. The child must understand that a multi-function object is more efficient when resources are limited.",
+      "evaluationCriteria": "1. Correct answer: B (The tool that does 3 things well). 2. Understanding: The child explains that versatility saves space/money. 3. New word: The child uses or understands the word 'versatility'. BONUS: The child gives an example of versatility in their life."
     }
   },
   "m9": {
     "defi1": {
-      "titre": "Challenge: The Integrity Test",
-      "scenario": "You find a wallet with money and the owner's ID. What do you do, even if you know no one is looking at you?",
-      "instruction": "Describe your action in one sentence and explain why this is the best thing to do for your own ethical code.",
-      "leconStrategique": "Integrity is what you do when no one is watching. A leader is trustworthy, even when it's difficult.",
-      "referenceCroisee": "M5",
-      "briefing": {
-        "etape1": {
-          "titre": "1. Personal Cost vs. Ethical Value",
-          "type_etape": "validation_case",
-          "instruction": "I have identified that money is a short-term reward, but trust and honesty are long-term values."
-        },
-        "etape2": {
-          "titre": "2. Returning What is Due",
-          "type_etape": "texte_guide",
-          "instruction": "Describe the simple steps to return the wallet. The action must be practical and honest."
-        }
-      },
-      "mentorGoal": "Assess understanding of integrity and trust in economic exchanges. The child must demonstrate they understand reputation is a long-term asset.",
-      "evaluationCriteria": "The answer must choose honesty and justify by the value of reputation and trust. Bonus: The child mentions the concept of 'reputational capital' or 'Golden Rule'."
+      "titre": "Quiz: Why Do We Pay?",
+      "question": "You go to the store and want a toy for 10€. Why do you have to give money to get it?",
+      "options": [
+        "Because it's the law",
+        "Because someone worked to make that toy and deserves to be paid",
+        "Because the store is mean and wants our money"
+      ],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "EXACTLY! Behind everything you buy, there's WORK. Someone made the toy, someone transported it, someone put it on the shelf. Money is used to pay all these people for their work. It's an EXCHANGE: you give money, you get the toy. It's fair!",
+      "feedbackIncorrect": "No! Money isn't 'mean'. It's an EXCHANGE tool. The toy required work: making, transporting, selling. The people who did this work deserve to be paid. Your money pays them. It's a fair exchange: work for money, money for toy.",
+      "leconStrategique": "Economics is simple: people work to create things. Others pay to have those things. Money is just the tool that enables exchange. No magic, just work exchanged for money.",
+      "referenceCroisee": "M13",
+      "mentorGoal": "Introduce the basic concept of economics: work creates value, money enables exchange.",
+      "evaluationCriteria": "Correct answer: Option 2. Bonus: The child explains there are multiple people paid in the chain (manufacturer, transporter, seller)."
     },
     "defi2": {
-      "titre": "Quiz: Positive Impact",
-      "question": "You can spend your afternoon cleaning your room (Personal impact) or helping an elderly neighbour carry their groceries (Community impact). Which choice has a greater positive impact?",
-      "options": [
-        "Cleaning my room.",
-        "Helping the neighbour.",
-        "Doing both quickly."
-      ],
-      "bonneReponseIndex": 1,
-      "feedbackCorrect": "Helping the neighbour has a positive impact on another person and the community. The leader creates value beyond oneself.",
-      "leconStrategique": "Lasting impact is measured by how you have touched the lives of others. The leader uses their time to serve a greater mission.",
-      "referenceCroisee": "M11",
-      "mentorGoal": "Test understanding of the law of supply and demand. The child must demonstrate they know how prices adjust according to the market.",
-      "evaluationCriteria": "The answer must correctly explain how supply and demand affect prices. Bonus: The child gives concrete examples or draws a supply/demand curve."
-    },
-    "defi3": {
-      "titre": "Challenge: The Exchange Rule",
-      "scenario": "You have to give 10 of your toys to a friend who gives you 12. You exchange, but you feel like you 'lost' the best toy. How do you balance the exchange in your mind?",
-      "instruction": "Write in one sentence the item you 'gained' (other than the two extra toys) to balance the exchange.",
-      "leconStrategique": "The true value of an exchange is not just the product, but the relationship. The leader always looks for invisible added value.",
+      "titre": "Mission: My First Exchange",
+      "scenario": "An exchange is when you give something to someone and receive something back. BOTH people are happy!",
+      "instruction": "**Invent an exchange you could make:**\n\n1. **What I give:**\nExample: 2 Pokémon cards, a toy, a drawing I made, my snack...\n⚠️ **DON'T use this example! Invent YOUR own exchange.**\n\n2. **What I receive:**\nExample: 2 other cards, another toy, a book, another snack...\n\n3. **Why am I happy with this exchange?**\nExample: Because I love what I receive and I didn't like what I had\n\n4. **Why is the other person happy?**\nExample: Because they love what I give them\n\n💡 If BOTH are happy, it's a GOOD exchange!",
+      "leconStrategique": "An exchange is when two people give something and receive something. If BOTH are happy, it's a good exchange! That's economics: creating exchanges where everyone wins.",
       "referenceCroisee": "M5",
       "briefing": {
         "etape1": {
-          "titre": "1. Material Value vs. Relational Value",
-          "type_etape": "validation_case",
-          "instruction": "I have identified that toys are the material value. Trust and friendship are the relational value. I focus on the relationship."
+          "titre": "1. Why Exchange?",
+          "type_etape": "texte_guide",
+          "instruction": "You exchange because you prefer what the other has to what you have. He also prefers what YOU have. Both win!"
+        },
+        "etape2": {
+          "titre": "2. My Imagined Exchange",
+          "type_etape": "champ_texte",
+          "instruction": "Invent YOUR exchange (don't use the cards example!):\n• What I give\n• What I receive\n• Why I'm happy\n• Why the other is happy",
+          "placeholder": "I GIVE: ...\nI RECEIVE: ...\nI'M HAPPY BECAUSE: ...\nTHE OTHER IS HAPPY BECAUSE: ..."
         }
       },
-      "mentorGoal": "Assess ability to identify perceived value vs actual value. The child must demonstrate they understand value is subjective.",
-      "evaluationCriteria": "The answer must explain why identical objects can have different values depending on context. Bonus: The child cites marketing or branding examples."
+      "mentorGoal": "Make them understand that an exchange creates value for both parties (win-win).",
+      "evaluationCriteria": "1. The child describes an exchange. 2. They explain why it's good for them AND for the other. Bonus: They understand both win even if no one pays money."
     },
-    "defi4": {
-      "titre": "Quiz: The Team Budget",
-      "question": "Your team has 20€ to buy paint and brushes. The brushes are urgent. The paint is important. What should you buy first if you can't buy everything?",
+    "defi3": {
+      "titre": "Quiz: Why Is It Expensive?",
+      "question": "There are 2 stores in your town. Store A sells candy for 1€. Store B sells the SAME candy for 2€. Why would someone go to Store B?",
       "options": [
-        "The paint (important).",
-        "The brushes (urgent).",
-        "Nothing, save the money."
+        "Because people are stupid",
+        "Because Store B is closer to their home (it saves time)",
+        "Nobody would go to Store B"
       ],
       "bonneReponseIndex": 1,
-      "feedbackCorrect": "The brushes (urgent) are necessary to start. The leader prioritizes the immediate action that allows progress.",
-      "leconStrategique": "Resource allocation is a hierarchy. Urgency allows the process to be unlocked.",
-      "referenceCroisee": "M2",
-      "mentorGoal": "Test understanding of hidden costs and Total Cost of Ownership (TCO). The child must demonstrate they can look beyond purchase price.",
-      "evaluationCriteria": "The answer must identify hidden costs (maintenance, energy, obsolescence). Bonus: The child calculates TCO or compares two options long-term."
+      "feedbackCorrect": "EXACTLY! Price isn't EVERYTHING. If Store B is 2 minutes from your home and Store A is 30 minutes away, you'll pay 1€ more to save 28 minutes! Your TIME has value too. That's smart economics: looking at EVERYTHING (price + time + comfort).",
+      "feedbackIncorrect": "Think carefully: if Store A is 30 minutes away and Store B is 2 minutes from your home, will you spend 1 hour traveling (round trip) to save 1€? NO! Your time is worth something. Paying 1€ more to save 1 hour is smart. Price isn't everything: there's also time, distance, comfort.",
+      "leconStrategique": "People don't always choose the cheapest. They choose what has the most VALUE for them: price + time + comfort. Understanding this helps you understand why some things cost more.",
+      "referenceCroisee": "M13",
+      "mentorGoal": "Make them understand that price isn't the only factor: time, distance, comfort also matter.",
+      "evaluationCriteria": "Correct answer: Option 2. Bonus: The child gives other examples where we pay more to save time or get comfort."
+    },
+    "defi4": {
+      "titre": "Mission: Sell More Than The Product",
+      "scenario": "You sell lemonade at 1€ per glass. A customer buys 1 glass. You earn 1€. BUT smart businesses don't sell ONLY the main product. They sell MORE to the same customer!",
+      "instruction": "**Discover the secret of big companies:**\n\n**Example 1: PlayStation**\n- Main product: Console (300€)\n- They ALSO earn on: Games (50€ each), online subscription (5€/month)\n- **The customer spends 300€ + 600€ on games over 2 years = 900€!**\n\n**Example 2: Lemonade stand**\n- Main product: Lemonade (1€)\n- You can ALSO sell: Cookies (0.50€), large size (1.50€), loyalty card\n- **The customer spends 1€ + 0.50€ = 1.50€ instead of 1€!**\n\n**YOUR MISSION:**\n\nChoose a product you could sell (lemonade, drawings, homework help, car washing...).\n\n**Find 3 ways to earn MORE from the same customer:**\n\n1. **A complementary product**: What can you sell IN ADDITION?\n2. **A premium option**: A more expensive but better version?\n3. **Build loyalty**: How to make them come back?\n\n💡 Successful businesses earn on EVERYTHING, not just the main product!",
+      "leconStrategique": "The real business doesn't stop at the main product. PlayStation earns more on GAMES than on the console. McDonald's earns more on FRIES and DRINKS than on the burger. Apple earns more on APPS than on the iPhone.\n\nWhen you create a business, ALWAYS think: 'What else can I sell to the same customer?' That's what makes the difference between a small business and a BIG business!",
+      "referenceCroisee": "M11, M13",
+      "briefing": {
+        "etape1": {
+          "titre": "1. The Secret of Big Companies",
+          "type_etape": "texte_guide",
+          "instruction": "Smart businesses don't earn on the main product, they earn on EVERYTHING ELSE. Console → Games. Printer → Ink. Lemonade → Cookies. That's the real business!"
+        },
+        "etape2": {
+          "titre": "2. My Product + 3 Ways to Earn More",
+          "type_etape": "champ_texte",
+          "instruction": "Choose a product/service you could sell.\n\nFind 3 ways to earn MORE:\n1. Complementary product\n2. Premium option\n3. Loyalty building",
+          "placeholder": "MY PRODUCT: ...\n\n1. COMPLEMENTARY: ...\n2. PREMIUM: ...\n3. LOYALTY: ..."
+        },
+        "etape3": {
+          "titre": "3. My Calculation",
+          "type_etape": "champ_texte",
+          "instruction": "Calculate: If 10 customers buy your product (1€) + the complement (0.50€), how much MORE do you earn compared to selling just the main product?\n\nAnswer: 10 customers × 0.50€ = 5€ MORE!",
+          "placeholder": "WITHOUT complement: 10 customers × ...€ = ...€\nWITH complement: 10 customers × ...€ = ...€\nEXTRA GAIN: ...€"
+        }
+      },
+      "mentorGoal": "Make them understand that businesses earn on complementary products, not just the main product. Introduction to the concept of 'business model' and added value.",
+      "evaluationCriteria": "1. The child identifies a product/service they could sell. 2. They find 3 ways to earn more (complementary, premium, loyalty). 3. They calculate the additional gain. Bonus: They give examples of known companies using this strategy."
     }
   },
   "m10": {
@@ -999,35 +1018,54 @@
   },
   "m11": {
     "defi1": {
-      "titre": "Challenge: The Master's Advice",
-      "scenario": "A new Explorer is starting the program. They are afraid of failing. What important advice would you give them in one sentence?",
-      "instruction": "Write your advice. It must be inspiring and based on your experience.",
-      "leconStrategique": "Helping others grow with what you've learned is what makes you a good person. Your experience is valuable only if it helps others on their own path.",
+      "titre": "Mission: My Mini-Business Project",
+      "scenario": "You're going to create your FIRST mini-business! You'll sell something (or offer a service) to earn money. It's YOUR project!",
+      "instruction": "**Create your project in 5 steps:**\n\n**1. WHAT DO YOU SELL?**\nExamples: Lemonade, drawings, homework help, lawn mowing, car washing\n\n**2. WHO DO YOU SELL TO?**\nExamples: Neighbors, family, friends, people in the neighborhood\n\n**3. HOW MUCH DO YOU SELL FOR?**\nExample: Lemonade 1€ per cup\n\n**4. WHAT DO YOU NEED TO START?**\nExamples: Lemons (2€), sugar (1€), cups (free at home) = 3€ to start\n\n**5. HOW MUCH CAN YOU EARN?**\nExample: If I sell 20 cups at 1€ = 20€. Minus 3€ expenses = 17€ profit!",
+      "leconStrategique": "Creating a mini-business means applying EVERYTHING you've learned: work = value, exchange, choice, budget. That's how you learn economics: by DOING!",
+      "referenceCroisee": "M9, M13",
+      "briefing": {
+        "etape1": {
+          "titre": "1. My Mini-Business Idea",
+          "type_etape": "texte_guide",
+          "instruction": "Choose something SIMPLE you can do in 1 day or 1 weekend. No need for a big idea, just something people want."
+        },
+        "etape2": {
+          "titre": "2. My Complete Plan",
+          "type_etape": "champ_texte",
+          "instruction": "Write your plan with the 5 steps:\n1. What I sell\n2. To whom\n3. My price\n4. What I need (and how much it costs)\n5. How much I can earn",
+          "placeholder": "1. I SELL: ...\n2. TO WHOM: ...\n3. PRICE: ...\n4. I NEED: ... (cost: ...€)\n5. I CAN EARN: ...€"
+        },
+        "etape3": {
+          "titre": "3. My Commitment",
+          "type_etape": "validation_case",
+          "instruction": "I understand: I will ACTUALLY do this project (with an adult's help if needed). It's not just an idea, it's ACTION!",
+          "placeholder": null
+        }
+      },
+      "mentorGoal": "Have them create a real simple entrepreneurial project they can execute. Goal: move from theory to practice.",
+      "evaluationCriteria": "1. Realistic project doable in 1-2 days. 2. All 5 steps complete. 3. Cost/profit calculation correct. Bonus: The child ACTUALLY does the project and shares results."
+    },
+    "defi2": {
+      "titre": "Mission: My First Business Day",
+      "scenario": "You did your project! Now, tell us: did it work? What did you learn?",
+      "instruction": "**Tell about your project (3 things):**\n\n1. **Did it work?**\nExample: 'I sold 10 cups of lemonade!' OR 'Nobody wanted to buy...'\n\n2. **What did you learn?**\nExample: 'People love fresh lemonade' OR 'It was too cold to sell lemonade'\n\n3. **If you do it again, what do you do differently?**\nExample: 'I add more sugar' OR 'I sell cookies instead of lemonade'\n\n💡 **Important:** Even if you didn't sell anything, it's NOT A PROBLEM! You learned something, that's what counts!",
+      "leconStrategique": "Failure doesn't exist. Either you succeed, or you learn. Each attempt makes you smarter. The greatest entrepreneurs failed 10 times before succeeding!",
       "referenceCroisee": "M6",
       "briefing": {
         "etape1": {
-          "titre": "1. Identify the Fear",
-          "type_etape": "validation_case",
-          "instruction": "I understand that fear is the main obstacle. My advice must speak about courage, action, and learning (not perfection)."
+          "titre": "1. Failure Is Not a Problem",
+          "type_etape": "texte_guide",
+          "instruction": "If your project didn't work, it's NOT a problem! You learned something. That's what counts. Even pros fail their first projects."
+        },
+        "etape2": {
+          "titre": "2. My Story",
+          "type_etape": "champ_texte",
+          "instruction": "Tell about your project in 3 points:\n1. Did it work?\n2. What did you learn?\n3. What would you change?",
+          "placeholder": "1. DID IT WORK?: ...\n2. I LEARNED: ...\n3. I WOULD CHANGE: ..."
         }
       },
-      "mentorGoal": "Assess the child's ability to synthesize and transmit their learning. This challenge tests overall program mastery and ability to guide others.",
-      "evaluationCriteria": "The answer must contain at least 5 concrete pieces of advice based on previous modules, structured logically. Bonus: The child cites personal examples or constructive failures."
-    },
-    "defi2": {
-      "titre": "Quiz: Leading by Example",
-      "question": "Your friends are discouraged by a difficult task. Which action has the greatest power of inspiration?",
-      "options": [
-        "Saying 'You have to do it, it's important'.",
-        "Doing the hardest part of the task yourself first to lead by example.",
-        "Offering a reward if the task is finished."
-      ],
-      "bonneReponseIndex": 1,
-      "feedbackCorrect": "Those who inspire lead by example. Action inspires more than words or rewards.",
-      "leconStrategique": "When you lead by example in difficult moments, others follow you. They imitate what they see, not what they hear.",
-      "referenceCroisee": "M9",
-      "mentorGoal": "Test understanding of long-term vision and legacy. The child must demonstrate they think beyond themselves and the present moment.",
-      "evaluationCriteria": "The answer must clearly define the desired impact on others and the trace to leave. Bonus: The child mentions values or principles that will guide their future actions."
+      "mentorGoal": "Have them tell the experience simply and de-dramatize failure. What matters is learning, not the result.",
+      "evaluationCriteria": "1. The child TRIED the project (regardless of result). 2. They identify a learning. 3. They propose an improvement. Bonus: They want to try again with improvements."
     }
   },
   "mentor": {
@@ -1166,7 +1204,7 @@
       "bonneReponseIndex": 2,
       "feedbackCorrect": "Excellent! You understood: people want to be with someone who makes them feel IMPORTANT. Camille asks questions, listens, shows interest. This is the SECRET #1 of communication! If YOU want others to like you, become like Camille: curious, attentive, joyful.",
       "feedbackIncorrect": "Think about it: who makes you feel GOOD? Someone who ignores you (Alex) or only talks about themselves (Bea)? NO! You prefer Camille because she makes you feel important. This is the golden rule: people love those who LISTEN and care about them.",
-      "leconStrategique": "The best communicators (CEOs, leaders, entrepreneurs) all have this in common: they LISTEN more than they talk. They ask questions. They are TRULY interested in others. It's not manipulation, it's authentic empathy. And it creates powerful connections.",
+      "leconStrategique": "You just discovered EMPATHY: understanding how others feel and showing them they are important.\n\nThe best communicators have this superpower: they LISTEN more than they talk, ask questions, are TRULY interested in others. It's not manipulation, it's authentic empathy. And it creates powerful connections.",
       "referenceCroisee": "M5",
       "mentorGoal": "Introduce the fundamental communication concept: being interested in others BEFORE talking about oneself. The child must understand that active listening is superpower #1.",
       "evaluationCriteria": "Correct answer: Camille (option 3). Bonus: The child explains why listening is important or gives an example from their life."
@@ -1174,25 +1212,25 @@
     "defi2": {
       "titre": "Mission: The 3 Golden Rules of Communication",
       "scenario": "You want to become someone everyone WANTS to be with? There are 3 golden rules that all great communicators use. They're simple, but POWERFUL. If you apply them for a week, you'll see the difference.",
-      "instruction": "Here are the 3 Golden Rules:\n\n**RULE 1: Ask questions about THE OTHER** (not just about you)\nInstead of saying: \"I did this...\"\nSay: \"And you, how did it go for you?\"\n\n**RULE 2: REALLY listen** (look in the eyes, not at your screen)\nWhen someone speaks, look at them, nod your head, don't interrupt.\n\n**RULE 3: Share POSITIVE energy** (smile, encourage)\nSay things like: \"Cool!\" \"That's interesting!\" \"Well done!\"\n\nYOUR MISSION:\n1. Choose ONE person (friend, family, neighbor)\n2. Apply these 3 rules for 5 minutes in a conversation\n3. Observe what happens: does the person smile? Talk more? Feel good?\n4. Write your experience: what did you notice?",
-      "leconStrategique": "The leaders of the 22nd century are not those who talk the loudest, but those who CONNECT best. These 3 rules create trust, influence, opportunities. The best negotiators, entrepreneurs, politicians use them every day.",
+      "instruction": "Apply these 3 Golden Rules with one person for 5 minutes:\n\n• RULE 1: Ask questions, be interested in what they say\n• RULE 2: Really listen (look in the eyes, nod your head)\n• RULE 3: Encourage (smile, say \"Cool!\" \"Great!\")\n\nThen write your experience: Who was the person? What did you notice?",
+      "leconStrategique": "Those who truly succeed are not those who talk the loudest, but those who know how to listen best to others. These 3 rules create trust, influence, strong friendships.",
       "referenceCroisee": "M5",
       "briefing": {
         "etape1": {
           "titre": "1. Why It Works?",
           "type_etape": "texte_guide",
-          "instruction": "People LOVE talking about themselves. If you ask them questions and really listen, they will LOVE you back! It's mathematical: you give attention → you receive affection."
+          "instruction": "People love talking about themselves. If you really listen, they will love you back!"
         },
         "etape2": {
           "titre": "2. The Trap To Avoid",
           "type_etape": "validation_case",
-          "instruction": "I understood: DON'T listen just to wait for my turn to speak. Really listening means being curious about the other.",
+          "instruction": "I understood: Really listening is NOT waiting for my turn to speak.",
           "placeholder": null
         },
         "etape3": {
           "titre": "3. Your Experience",
           "type_etape": "champ_texte",
-          "instruction": "After applying the 3 rules with someone, describe:\n- Who was the person?\n- What did you notice differently?\n- How did the person react?",
+          "instruction": "After applying the 3 rules for 5 minutes, write: Who was the person? What did you notice?",
           "placeholder": "My experience: I talked with... and I noticed that..."
         }
       },
@@ -1210,7 +1248,7 @@
       "bonneReponseIndex": 1,
       "feedbackCorrect": "BINGO! Your BODY speaks LOUDER than your words. Even if you were listening in your head, your friend saw: crossed arms = closed, looking away = not interested. Result? They felt ignored and left. This is the power of NON-VERBAL LANGUAGE: 70% of communication happens through your body, not your words!",
       "feedbackIncorrect": "No! It's your BODY LANGUAGE that ruined everything. Crossed arms + looking away = your body says 'I don't care'. Your friend felt it and left. The SECRET: your body must show you're listening EVEN if you're really listening in your head!",
-      "leconStrategique": "The best leaders master body language. Steve Jobs, Oprah Winfrey, Barack Obama: they know that 70% of communication is NON-VERBAL. Learning to control your body = multiplying your influence by 10.",
+      "leconStrategique": "Your friend left because: crossed arms + looking away = your BODY said \"you don't interest me\", even though in your head you were really listening.\n\nTo really listen: look the person in the eyes, lean towards them, uncross your arms, nod your head. Your body must say: \"You're important!\"\n\nPeople listen to your body as much as your words. It's your secret superpower: master it!",
       "referenceCroisee": "M5",
       "mentorGoal": "Introduce the concept of non-verbal communication and its MAJOR impact. The child must understand that their body speaks louder than their words.",
       "evaluationCriteria": "Correct answer: Option 2 (body language). Bonus: The child gives a personal example where their body sent a wrong message."
@@ -1218,14 +1256,14 @@
     "defi4": {
       "titre": "Mission: The Empathy Test",
       "scenario": "Your little brother (or sister, or cousin) breaks your favorite toy BY ACCIDENT. They start crying. You're angry because your toy is broken. What do you do?",
-      "instruction": "You have 3 options. Read them and choose what you would REALLY do:\n\n**Option A: Immediate reaction**\n\"YOU ALWAYS BREAK EVERYTHING! I HATE YOU!\"\n→ You yell, push them, go see your parents to complain.\n\n**Option B: Escape**\nYou say nothing, take your broken toy, go to your room and sulk.\n→ You ignore your brother/sister who is crying.\n\n**Option C: The 3-Second Pause + Empathy**\nYou breathe for 3 seconds. You look at your brother/sister who is crying.\nYou say: \"I see you're sad too. It was an accident. Can we fix it together?\"\n\nNow, EXPLAIN:\n1. Which option would you REALLY choose in this situation?\n2. Why is Option C the best for a future leader?\n3. Describe a real situation where someone annoyed you: how did you react? What could you have done differently with the 3-Second Pause technique?",
+      "instruction": "Choose the option you would REALLY do:\n\n**A**: You yell \"YOU ALWAYS BREAK EVERYTHING!\"\n\n**B**: You take your toy and go sulk in your room\n\n**C**: You breathe for 3 seconds and say: \"It was an accident. Can we fix it?\"\n\nThen explain: Which option did you choose and why?",
       "leconStrategique": "EMPATHY is not weakness. It's the superpower of the most powerful leaders. Understanding the other's emotions BEFORE reacting gives you a strategic advantage: you control the situation instead of exploding. The 3-Second Pause = technique used by FBI negotiators, CEOs under pressure, diplomats in crisis.",
       "referenceCroisee": "M10",
       "briefing": {
         "etape1": {
           "titre": "1. Why Immediate Anger Is Dangerous",
           "type_etape": "texte_guide",
-          "instruction": "When you react IMMEDIATELY under emotion, you lose control. You say/do things you regret later. Strategic leaders always take 3 seconds to THINK before ACTING."
+          "instruction": "When you react IMMEDIATELY under emotion, you lose control. You say/do things you regret later. Those who succeed always take 3 seconds to THINK before ACTING."
         },
         "etape2": {
           "titre": "2. The Emotional Mirror Technique",
@@ -1236,7 +1274,7 @@
         "etape3": {
           "titre": "3. Your Self-Analysis",
           "type_etape": "champ_texte",
-          "instruction": "Tell a REAL situation where someone annoyed you:\n- What did the person do?\n- How did you react in the moment?\n- If you had taken 3 seconds and used empathy, what would you have said/done differently?",
+          "instruction": "Tell a REAL situation where someone annoyed you. What did you do? If you had taken 3 seconds, what would you have done differently?",
           "placeholder": "Situation: ... My reaction: ... What I could have done: ..."
         }
       },
@@ -1352,7 +1390,7 @@
       "bonneReponseIndex": 1,
       "feedbackCorrect": "Exactly! AI (Artificial Intelligence) has NOTHING magical. It's a very powerful computer that learned by analyzing MILLIONS of examples. If you show it 1000 cat photos, it will recognize a cat. But it doesn't UNDERSTAND what a cat is like YOU understand it. It looks for similarities, that's all. It's impressive, but not magic!",
       "feedbackIncorrect": "No! AI isn't magical. It's a computer that learns from examples. If ChatGPT can talk, it's because it read BILLIONS of sentences written by humans. It copies patterns, it doesn't really think. The difference? YOU understand what you say, AI doesn't.",
-      "leconStrategique": "Understanding how AI works gives you POWER. If you believe it's magic, you're subject to it. If you understand it learns from examples, you know how to use it and what its limits are. The leaders of the 22nd century will master AI, they won't be dominated by it.",
+      "leconStrategique": "Understanding how AI works gives you POWER. If you believe it's magic, you're subject to it. If you understand it learns from examples, you know how to use it and its limits.",
       "referenceCroisee": "M1",
       "mentorGoal": "Demystify AI. The child must understand that AI isn't magical but a tool that learns from examples. This lays the groundwork for using it intelligently.",
       "evaluationCriteria": "Correct answer: Option 2 (super-computer that learns). Bonus: The child explains in their own words how AI learns or gives an example."
@@ -1360,14 +1398,14 @@
     "defi2": {
       "titre": "Mission: Test AI vs You",
       "scenario": "Today, you'll conduct an experiment to understand the DIFFERENCE between AI and YOU. You'll create a funny story, and AI will too. Then you'll compare!",
-      "instruction": "**Step 1: YOU first**\nMake up a funny story about 'A dinosaur goes to school'.\nWrite it (3-5 sentences). Use details from YOUR life, YOUR school, YOUR friends.\n\n**Step 2: AI next**\nAsk ChatGPT (or an adult with ChatGPT):\n'Tell me a funny story about a dinosaur goes to school'\n\n**Step 3: Compare**\nAnswer these questions:\n1. Which story is funnier? Why?\n2. Which story has details from YOUR life?\n3. Did AI understand what makes YOU laugh?\n4. Can you guess that the AI story comes from a machine?\n\n**Step 4: Conclusion**\nExplain: What can YOU do that AI cannot?",
-      "leconStrategique": "AI can generate text quickly. But it doesn't know YOUR life, YOUR emotions, YOUR unique humor. It copies story styles it has seen, but it doesn't create something truly ORIGINAL with your experience. Your HUMAN creativity is irreplaceable.",
+      "instruction": "**Step 1: YOU first**\nMake up a funny story about 'A dinosaur goes to school' (3-5 sentences).\n\n**Step 2: AI next**\nAsk ChatGPT: 'Tell me a funny story about a dinosaur goes to school'\n\n**Step 3: Compare**\nWhich story is funnier? Which has details from YOUR life? What can YOU do that AI cannot?",
+      "leconStrategique": "AI can generate text quickly. But it doesn't know YOUR life, YOUR emotions, YOUR unique humor. It copies story styles it has seen, but it doesn't create something truly YOURS with your experience. Your HUMAN creativity is irreplaceable.",
       "referenceCroisee": "M7",
       "briefing": {
         "etape1": {
           "titre": "1. Why YOU First?",
           "type_etape": "texte_guide",
-          "instruction": "If you ask AI BEFORE thinking yourself, you lose your ability to create. ALWAYS think ALONE first, then use AI as an assistant, never as a replacement."
+          "instruction": "If you ask AI BEFORE thinking, you lose your ability to create. ALWAYS think ALONE first, then use AI as an assistant."
         },
         "etape2": {
           "titre": "2. What AI Doesn't Know",
@@ -1378,7 +1416,7 @@
         "etape3": {
           "titre": "3. Your Experience",
           "type_etape": "champ_texte",
-          "instruction": "Write:\n- Your story (YOU)\n- AI's story\n- Your comparison: what's the main difference?",
+          "instruction": "Write your story, AI's story, and the main difference between them.",
           "placeholder": "My story: ... AI's story: ... Difference: ..."
         }
       },
@@ -1396,7 +1434,7 @@
       "bonneReponseIndex": 0,
       "feedbackCorrect": "EXACTLY! AI is INCREDIBLY fast at calculating, searching through millions of information, recognizing images. It beats humans at these TECHNICAL tasks. BUT it's TERRIBLE at understanding emotions, having empathy, or creating something truly new. Use its strengths (calculation, search), but keep your human strengths (empathy, creativity, ethics)!",
       "feedbackIncorrect": "No! AI is great for fast calculations and information search. But it CANNOT understand emotions (it doesn't 'see' sadness, it guesses patterns) and can't invent something truly original (it mixes what exists). Your HUMAN superpowers are irreplaceable!",
-      "leconStrategique": "Knowing what AI does better than you AND what YOU do better than AI allows you to collaborate with it intelligently. Don't see it as a threat, but as a tool that makes you 10x stronger on certain tasks, while you keep your superiority on human tasks.",
+      "leconStrategique": "Knowing what AI does better than you AND what YOU do better than AI allows you to work well with it. Don't see it as a threat, but as a tool that makes you 10x stronger on certain tasks, while you keep your superiority on human tasks.",
       "referenceCroisee": "M12",
       "mentorGoal": "The child must understand AI's strengths AND weaknesses. It's overpowered for calculation/data, but weak for emotions/creativity/ethics. This lays the groundwork for intelligent collaboration.",
       "evaluationCriteria": "Correct answer: Option 1 (fast calculation). Bonus: The child lists other tasks where AI is strong (search, translation, image recognition) and others where it's weak (empathy, original creativity)."
@@ -1404,7 +1442,7 @@
     "defi4": {
       "titre": "Mission: AI in My Life",
       "scenario": "AI is EVERYWHERE in your life, but you don't always see it. For 3 days, you'll become an 'AI detective' and note ALL the times you encounter AI. You'll be surprised!",
-      "instruction": "**Your detective mission (3 days):**\n\nNote EVERY time you use something with AI:\n\n📱 **YouTube**: Recommended videos (how does YouTube know what you like?)\n📺 **Netflix**: Movie suggestions\n🎮 **Video games**: Automatic opponents, non-player characters\n🗣️ **Voice assistants**: Siri, Alexa, Google Assistant\n📸 **Photos**: Your phone recognizing faces\n🚗 **Car**: GPS calculating the best route\n🛒 **Internet**: Ads that follow you\n\n**After 3 days, answer:**\n1. How many times per day do you interact with AI? (Count!)\n2. Does it help you or does it decide for you?\n3. Could you live without AI for a week?\n4. Are there times when you prefer to decide YOURSELF rather than let AI choose?",
+      "instruction": "**Your detective mission (3 days):**\n\nNote each time you encounter AI:\n📱 YouTube/Netflix (recommendations)\n🎮 Video games (automatic opponents)\n🗣️ Siri, Alexa\n📸 Photos (face recognition)\n🛒 Internet ads\n\n**After 3 days:**\nHow many times per day do you interact with AI? Does it help you or decide for you?",
       "leconStrategique": "AI is already everywhere in 2025. In 10 years, it will be 100x more present. Those who understand how it works will have POWER over their lives. Those who don't understand will be CONTROLLED by it without knowing. You're becoming one who understands. It's a huge advantage.",
       "referenceCroisee": "M2",
       "briefing": {
@@ -1416,13 +1454,13 @@
         "etape2": {
           "titre": "2. Detective Guide",
           "type_etape": "validation_case",
-          "instruction": "I understood: For 3 days, I note EVERY AI interaction. I'll probably discover it's much more than I thought!",
+          "instruction": "I understood: For 3 days, I note EVERY interaction with AI.",
           "placeholder": null
         },
         "etape3": {
           "titre": "3. Your Report",
           "type_etape": "champ_texte",
-          "instruction": "After 3 days, write your detective report:\n- List of ALL AIs you encountered\n- Number of interactions per day (estimate)\n- Your reflection: does it help you or control you?",
+          "instruction": "After 3 days, write: Which AIs did you encounter? How many times per day? Does it help or control you?",
           "placeholder": "Day 1: ... Day 2: ... Day 3: ... Total: ... My conclusion: ..."
         }
       },
@@ -1450,25 +1488,25 @@
     "defi2": {
       "titre": "Mission: The 5-2-1 Method",
       "scenario": "Today, you'll learn the 5-2-1 method: 5 minutes of reflection, 2 specific questions to AI, 1 personal creation. It's THE pro method for collaborating with AI without losing your brain!",
-      "instruction": "**Your challenge: Create a 5-question quiz on a subject you LOVE**\n\n**STEP 1: 5 minutes of reflection (WITHOUT AI)**\n- Choose a subject you love (dinosaurs, football, space, Minecraft, etc.)\n- Note 10 things YOU already know about this subject\n- Invent 2-3 quiz questions (without looking up the answers)\n\n**STEP 2: 2 specific questions to AI**\nNow ask ChatGPT:\n1. 'Give me 5 surprising facts about [your subject] that few people know'\n2. 'What's the most recent information (2024-2025) about [your subject]?'\n\n**STEP 3: 1 personal creation**\nCreate your 5-question quiz by mixing:\n- Your knowledge (step 1)\n- AI's info (step 2)\n- YOUR style, YOUR humor, YOUR jokes\n\n**Share your final quiz + explain:**\nWhat did AI bring you? What did YOU bring that AI couldn't do?",
+      "instruction": "**Your challenge: Create a 5-question quiz on a subject you LOVE**\n\n**5-2-1 Method:**\n\n**5 minutes: Think ALONE**\nChoose a subject you love. Note 5 things YOU already know. Invent 2 quiz questions.\n\n**2 questions to AI:**\nAsk ChatGPT: 'Give me 3 surprising facts about [your subject]'\n\n**1 creation:**\nCreate your 5-question quiz by mixing your ideas + AI's info.\n\nThen explain: What did AI bring you? What did YOU create?",
       "leconStrategique": "The 5-2-1 method prevents you from becoming AI-dependent. By thinking FIRST, you anchor your thought. By asking SPECIFIC questions, you guide AI (instead of it guiding you). By creating the final result YOURSELF, you keep your originality. This method works for EVERYTHING: presentations, projects, artistic creations.",
       "referenceCroisee": "M7",
       "briefing": {
         "etape1": {
           "titre": "1. Why Think BEFORE?",
           "type_etape": "texte_guide",
-          "instruction": "If you go to AI directly, your brain stays passive. By thinking 5 minutes BEFORE, you activate your neurons. AI completes your thought, it doesn't replace it. It's the difference between being ACTIVE and PASSIVE."
+          "instruction": "If you go to AI directly, your brain stays passive. By thinking 5 minutes BEFORE, you activate your thought. AI completes, it doesn't replace."
         },
         "etape2": {
           "titre": "2. Specific Questions = Useful Answers",
           "type_etape": "validation_case",
-          "instruction": "I understood: If I ask 'Tell me about dinosaurs', AI gives me generic info. If I ask 'Which dinosaur had the biggest brain relative to its body?', I get specific and surprising info!",
+          "instruction": "I understood: Specific question = useful answer. 'Which dinosaur had the biggest brain?' is better than 'Tell me about dinosaurs'.",
           "placeholder": null
         },
         "etape3": {
           "titre": "3. Your 5-2-1 Quiz",
           "type_etape": "champ_texte",
-          "instruction": "Share:\n- Your subject\n- Your 5 quiz questions (with answers)\n- What AI brought you vs what YOU created",
+          "instruction": "Share your subject, your 5 quiz questions, and what AI brought you compared to what YOU created.",
           "placeholder": "My subject: ... My 5 questions: 1. ... 2. ... 3. ... 4. ... 5. ... What AI did: ... What I created: ..."
         }
       },
@@ -1494,14 +1532,14 @@
     "defi4": {
       "titre": "Mission: AI = Tool, Not Crutch",
       "scenario": "For 1 week, you'll do a test: use AI INTELLIGENTLY for a real project. You'll see the difference between 'AI-crutch' (weakens you) and 'AI-turbo' (makes you stronger)!",
-      "instruction": "**Your project for the week: Create something cool**\nChoose 1 project among:\n- 📖 Write a 3-page story\n- 🎨 Create a tutorial to learn something (origami, drawing, video game)\n- 🎭 Invent a 5-minute theater sketch\n- 🎮 Draw plans for a video game (characters, rules, levels)\n\n**Rule: Use AI as TURBO, not as CRUTCH**\n\n✅ **AI-TURBO (allowed):**\n- 'Give me 3 title ideas for my story'\n- 'What word could replace 'nice' to describe my hero?'\n- 'Explain how perspective works in drawing'\n\n❌ **AI-CRUTCH (forbidden):**\n- 'Write me the complete story'\n- 'Do all the work for me'\n- 'Give me the answer without me thinking'\n\n**After 1 week, share:**\n1. Your final project\n2. How AI helped you (be specific)\n3. What YOU created that AI couldn't do\n4. Are you proud of your project? Why?",
+      "instruction": "**Your project for the week: Create something cool**\n\nChoose 1 project:\n📖 3-page story\n🎨 Tutorial (origami, drawing...)\n🎭 Theater sketch\n🎮 Video game plans\n\n**Rule: AI-TURBO, not AI-CRUTCH**\n\n✅ **AI-TURBO (good)**: 'Give me 3 title ideas' 'What word to replace nice?'\n\n❌ **AI-CRUTCH (forbidden)**: 'Write everything for me'\n\n**After 1 week:**\nShare your project, how AI helped you, and what YOU created. Are you proud? Why?",
       "leconStrategique": "AI-crutch makes you WEAK (you lose your skills). AI-turbo makes you STRONG (you keep your skills + you go faster/further). The difference? YOU pilot. If you feel AI is doing the work for you, STOP. If you feel it's ASSISTING you while you create, CONTINUE. This feeling is your GPS.",
       "referenceCroisee": "M6",
       "briefing": {
         "etape1": {
           "titre": "1. AI-Crutch vs AI-Turbo",
           "type_etape": "texte_guide",
-          "instruction": "Imagine two students:\n- Student A asks AI: 'Do my presentation'. Copy-pastes. Grade: 15/20. But learned nothing.\n- Student B thinks, creates, then asks AI: 'How to improve this sentence?'. Grade: 17/20. And developed their skills.\n\nIn 5 years, who will be stronger? Student B, obviously. AI-turbo makes you better. AI-crutch makes you dependent."
+          "instruction": "AI-crutch makes you weak (you learn nothing). AI-turbo makes you strong (you learn + you go faster). If AI does everything for you, STOP. If it assists you while YOU create, CONTINUE."
         },
         "etape2": {
           "titre": "2. Your Project",
@@ -1512,7 +1550,7 @@
         "etape3": {
           "titre": "3. Your Final Report",
           "type_etape": "champ_texte",
-          "instruction": "After 1 week, share:\n- Your project (or a summary)\n- 3 specific examples where AI helped you (AI-turbo)\n- What YOU created that AI couldn't do\n- Your pride: are you proud of your project? Why?",
+          "instruction": "Share your project, 3 moments where AI helped you (AI-turbo), and what YOU created. Are you proud of your project?",
           "placeholder": "My project: ... 3 AI-turbo moments: 1. ... 2. ... 3. ... My unique contribution: ... My pride: ..."
         }
       },
@@ -1532,16 +1570,16 @@
       "bonneReponseIndex": 1,
       "feedbackCorrect": "BRAVO! AI will ALWAYS beat humans at calculation, memory, speed. BUT it will NEVER truly understand human emotions, create authentic connections, or have real empathy. Future jobs? Those requiring HUMANITY. Coach, psychologist, leader, artist, negotiator, educator... YOUR humanity is your superpower!",
       "feedbackIncorrect": "No! AI will always be better than you at calculating or memorizing facts. These skills are losing value. BUT AI will NEVER truly understand emotions, create authentic human connections, or have empathy. Your ability to CONNECT with humans will be worth GOLD in 2035. That's AI-proof skills!",
-      "leconStrategique": "Ask yourself: 'Could AI do what I'm doing?' If yes, this skill is losing value. Invest in skills that AI CANNOT copy: empathy, original creativity, leadership, ethics, human relationships. These skills will be worth 10x more in 10 years.",
+      "leconStrategique": "Ask yourself: 'Could AI do what I'm doing?' If yes, this skill is losing value. Invest in skills that AI CANNOT copy: empathy, original creativity, leadership (guide and inspire others), ethics, human relationships. These skills will be worth 10x more in 10 years.",
       "referenceCroisee": "M12",
       "mentorGoal": "Introduce the concept of 'AI-proof' skills. The child must understand that human skills (empathy, creativity, leadership) become increasingly valuable in a world where AI handles technical tasks.",
       "evaluationCriteria": "Correct answer: Option 2 (understand emotions and create connections). Bonus: The child lists 2-3 other AI-proof skills (original creativity, ethics, leadership, etc.)."
     },
     "defi2": {
-      "titre": "Mission: Your AI-Proof Portfolio",
-      "scenario": "Today, you'll create your 'AI-Proof Portfolio': a list of YOUR HUMAN superpowers that AI will NEVER be able to copy. It's your shield against professional obsolescence!",
-      "instruction": "**Step 1: Identify YOUR human superpowers**\n\nAnswer these questions:\n\n1. **Empathy**: Give an example where you understood what someone felt without them saying it.\n2. **Original creativity**: What's the most original thing you've created (drawing, story, game, invention)?\n3. **Human connection**: Who's your best friend? Why? What makes your friendship unique?\n4. **Ethical reflection**: Tell about a time when you had to choose between what was EASY and what was RIGHT.\n5. **Learning from failure**: What's the biggest mistake you've made? What did you learn?\n\n**Step 2: Your training plan**\n\nFor EACH superpower, write 1 concrete action to develop it this week:\n- Empathy: 'I'll ask mom how her day went and really listen'\n- Creativity: 'I'll invent a new game with my friends'\n- Connection: 'I'll write a letter to my friend telling them what I like about them'\n- Ethics: 'If I see someone alone at recess, I'll go talk to them'\n- Learning: 'I'll retry something I failed at'\n\n**Step 3: Share your portfolio + your plan**",
-      "leconStrategique": "Your 'AI-Proof Portfolio' is your professional life insurance. In a world where AI does technical tasks, humans who master HUMANITY will be most sought after. Every day you develop these skills, you increase your value. It's the most profitable investment you can make.",
+      "titre": "Mission: Your AI-Proof Notebook",
+      "scenario": "Today, you'll create your 'AI-Proof Notebook': a collection of YOUR HUMAN superpowers that AI will NEVER be able to copy. It's your shield against professional obsolescence!",
+      "instruction": "**Identify YOUR 3 human superpowers:**\n\n1. **Empathy**: A time when you understood what someone felt\n2. **Creativity**: The most original thing you have created\n3. **Connection**: Why your best friend is your best friend\n\n**Then for EACH superpower, write 1 action for this week:**\n- Empathy: \"I'll ask mom how her day went\"\n- Creativity: \"I'll invent a new game\"\n- Connection: \"I'll tell my friend what I like about them\"\n\n**Share your notebook + your plan**",
+      "leconStrategique": "Your 'AI-Proof Notebook' is your professional life insurance. In a world where AI does technical tasks, humans who master HUMANITY will be most sought after. Every day you develop these skills, you increase your value. It's the most profitable investment you can make.",
       "referenceCroisee": "M6",
       "briefing": {
         "etape1": {
@@ -1550,16 +1588,16 @@
           "instruction": "AI-Proof = AI-resistant. These are skills that AI will NEVER be able to copy. Even in 2050, with AI 1 million times more powerful, it won't be able to feel real emotions, have true original creativity, or understand what friendship is. YOU can. That's your competitive advantage."
         },
         "etape2": {
-          "titre": "2. Your 5 Superpowers",
+          "titre": "2. Your 3 Superpowers",
           "type_etape": "validation_case",
-          "instruction": "I understood: I'm going to identify MY human superpowers by giving concrete examples from my life. Then, I'll create a plan to develop them even more!",
+          "instruction": "I understood: I'm going to identify MY 3 human superpowers (Empathy, Creativity, Connection) with examples from my life, then create an action plan for this week!",
           "placeholder": null
         },
         "etape3": {
-          "titre": "3. Your Portfolio + Plan",
+          "titre": "3. Your Notebook + Plan",
           "type_etape": "champ_texte",
-          "instruction": "Share:\n- Your 5 superpowers with concrete examples\n- Your training plan for the week (1 action per superpower)",
-          "placeholder": "1. EMPATHY - Example: ... Action this week: ...\n2. CREATIVITY - Example: ... Action: ...\n3. CONNECTION - Example: ... Action: ...\n4. ETHICS - Example: ... Action: ...\n5. LEARNING - Example: ... Action: ..."
+          "instruction": "Share:\n- Your 3 superpowers with concrete examples\n- Your action plan for the week (1 action per superpower)",
+          "placeholder": "1. EMPATHY - Example: ... Action this week: ...\n2. CREATIVITY - Example: ... Action: ...\n3. CONNECTION - Example: ... Action: ..."
         }
       },
       "mentorGoal": "Make the child aware of their unique human skills and create a concrete plan to develop them. The goal is to build an 'AI-proof identity': I know what I do better than AI.",
@@ -1584,19 +1622,19 @@
     "defi4": {
       "titre": "Mission: My Superpower Letter",
       "scenario": "Final mission: write YOUR 'Superpower Letter'. It's a letter where you explain to the future (in 2035) what YOU can do that AI will NEVER be able to do. It's your declaration of independence!",
-      "instruction": "**Write your Superpower Letter (10-15 lines)**\n\nMust include:\n\n1. **Your name**: 'I am [your name], and here's what AI will never be in my place...'\n\n2. **3 things YOU do better than AI**:\n   - Example: 'I can make my friend happy just by being there'\n   - Example: 'I can invent a joke that NOBODY has ever made'\n   - Example: 'I can choose to do what's RIGHT even if it's hard'\n\n3. **How you'll use AI WITHOUT losing your humanity**:\n   - Example: 'I'll use AI to go faster, but I'll always think ALONE first'\n   - Example: 'AI will be my assistant, never my replacement'\n\n4. **Your promise for 2035**:\n   - Example: 'In 2035, I'll be a leader who understands AI AND humans'\n   - Example: 'I'll be someone AI can't replace'\n\n**Your letter must sound like a strong DECLARATION! Be PROUD of your humanity!**",
-      "leconStrategique": "Writing your letter anchors your vision of the future. It's a compass. Every time you feel AI is taking too much space, reread your letter. Every time you have a choice (copy-paste AI vs create yourself), think of your letter. This document is your identity for the next 10 years. Take it seriously.\n\n💡 BONUS (for curious minds): This type of letter is also called a 'manifesto' in the professional world. It's what great leaders write to affirm their values!",
+      "instruction": "**Write your Superpower Letter (10-15 lines)**\n\n**Your letter must contain:**\n\n1. **Your name**: \"I am [your name], and here's what AI will never be able to do in my place...\"\n\n2. **Your 3 human superpowers**:\n   - \"I can make my friend happy just by being there\"\n   - \"I can invent a unique joke\"\n   - \"I can choose what's RIGHT even if it's hard\"\n\n3. **How you'll use AI**:\n   - \"AI will be my assistant, never my replacement\"\n\n4. **Your promise for 2035**:\n   - \"In 2035, I'll be someone AI can't replace\"\n\n**Your letter must sound STRONG and PROUD!**",
+      "leconStrategique": "Your letter is your compass for the future. Every time you have a choice (copy-paste AI or create yourself), think of your letter. Reread it regularly: it's YOUR identity for the next 10 years!",
       "referenceCroisee": "M11",
       "briefing": {
         "etape1": {
           "titre": "1. What's a Superpower Letter?",
           "type_etape": "texte_guide",
-          "instruction": "It's a letter that YOU write for YOU in the future. You explain what makes you UNIQUE and that AI will never be able to copy. It's like writing your own 'secret recipe': what makes YOU, YOU!\n\n💡 In the adult world, this is called a 'manifesto'. Famous people like Martin Luther King ('I have a dream') or the Declaration of Independence ('All men are created free') wrote manifestos to change the world! You can write one too."
+          "instruction": "It's a letter where YOU explain what makes you UNIQUE and that AI will never be able to copy. It's your 'secret recipe': what makes YOU, YOU!"
         },
         "etape2": {
           "titre": "2. Your Superpower Letter",
           "type_etape": "champ_texte",
-          "instruction": "Write your Superpower Letter (10-15 lines). Include:\n- Your name\n- 3 things YOU do better than AI\n- How you'll use AI without losing your humanity\n- Your promise for 2035\n\nMake it sound POWERFUL!",
+          "instruction": "Write your Superpower Letter (10-15 lines). Include:\n- Your name\n- Your 3 human superpowers\n- How you'll use AI\n- Your promise for 2035\n\nMake it sound STRONG and PROUD!",
           "placeholder": "I am [your name], and here's what AI will never be in my place...\n\nWhat I do better than AI:\n1. ...\n2. ...\n3. ...\n\nHow I'll use AI:\n...\n\nMy promise for 2035:\n..."
         },
         "etape3": {
@@ -2178,5 +2216,26 @@
     "division": "Division",
     "addition": "Addition",
     "subtraction": "Subtraction"
+  },
+  "daily_challenge": {
+    "title": "Challenge of the Day",
+    "subtitle": "Put what you learn into practice!",
+    "new_challenge": "New challenge available!",
+    "report_title": "My Report",
+    "reports": "Daily Reports",
+    "what_did": "What did you do today?",
+    "how_went": "How did it go?",
+    "what_learned": "What did you learn?",
+    "self_rating": "How do you rate your effort?",
+    "submit": "Submit my report",
+    "congrats": "WELL DONE!",
+    "completed": "You completed your challenge of the day!",
+    "rewards": "Rewards",
+    "base_xp": "Challenge completed",
+    "rating_bonus": "Self-assessment",
+    "mentor_bonus": "Mentor bonus",
+    "total": "TOTAL",
+    "continue": "Continue",
+    "encouragement": "Keep it up! Come back tomorrow for a new challenge!"
   }
 }

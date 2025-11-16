@@ -1,0 +1,336 @@
+═══════════════════════════════════════════════════════════════════════════════
+🎯 DÉFIS PERSONNALISÉS - LOT 4/17 : MEILLEUR AMI (2) + FRATRIE (5)
+═══════════════════════════════════════════════════════════════════════════════
+
+─────────────────────────────────────────────────────────────────────────────────
+[PERSO-16] FÉLICITE {best_friend} POUR SA RÉUSSITE
+─────────────────────────────────────────────────────────────────────────────────
+📌 BASÉ SUR : SOC-05 (Félicite quelqu'un pour sa réussite)
+🎯 PERSONNALISATION : {best_friend}
+
+📋 INSTRUCTION :
+Aujourd'hui, si {best_friend} réussit quelque chose (bonne note, but marqué, beau 
+dessin...), félicite-le/la sincèrement.
+
+Exemples :
+• "Bravo {best_friend}, c'est super !"
+• "Bien joué {best_friend} !"
+• "Tu as vraiment bien fait {best_friend} !"
+
+❓ QUESTIONS DE RÉFLEXION :
+1. Pour quoi tu as félicité {best_friend} ?
+   → [Texte libre, min 15 caractères]
+
+2. Comment {best_friend} a réagi ?
+   → [Choix] 😊 Super content | 😲 Surpris | 😐 Normal
+
+3. Tu étais sincèrement content pour {best_friend} ?
+   → [Choix] 😊 Oui, vraiment | 😐 Oui | 😕 Un peu jaloux
+
+💡 LEÇON STRATÉGIQUE :
+FÉLICITER {best_friend}, c'est montrer que tu n'es pas JALOUX ! Tu es content pour 
+lui/elle. Les vrais amis se réjouissent des succès l'un de l'autre. {best_friend} 
+adorera que tu sois heureux pour lui/elle !
+
+🚀 CONSEIL CONTINUITÉ :
+Si tu félicites les réussites de {best_friend} tous les jours pendant 1 semaine, 
+tu vas voir que {best_friend} va te féliciter aussi. Vous allez vous encourager 
+mutuellement !
+
+✨ IMPACT LONG TERME :
+• 💙 {best_friend} va t'adorer
+• 🎯 Vous allez créer une dynamique positive
+• ✨ Tu ne seras plus jaloux des autres
+• 🔥 Vous allez vous tirer vers le haut
+
+📊 MÉTADONNÉES :
+Thème : relations_sociales
+Cible : Jalousie, Compétition négative
+Objectifs : Générosité, Positivité, Relations sociales
+XP : 40 (bonus personnalisation)
+Variable : {best_friend}
+
+─────────────────────────────────────────────────────────────────────────────────
+[PERSO-17] CONSOLE {best_friend} S'IL/ELLE EST TRISTE
+─────────────────────────────────────────────────────────────────────────────────
+📌 BASÉ SUR : SOC-06 (Console quelqu'un qui est triste)
+🎯 PERSONNALISATION : {best_friend}
+
+📋 INSTRUCTION :
+Aujourd'hui, si tu vois que {best_friend} est triste ou pleure, va le/la voir et 
+console-le/la.
+
+Exemples :
+• "Ça va {best_friend} ? Tu veux en parler ?"
+• "Je suis là {best_friend}"
+• Juste être à côté de {best_friend}
+
+❓ QUESTIONS DE RÉFLEXION :
+1. {best_friend} était triste aujourd'hui ?
+   → [Choix] 😢 Oui | 😐 Non, ça allait
+
+2. Si oui, qu'est-ce que tu as fait ?
+   → [Texte libre, min 20 caractères]
+
+3. {best_friend} s'est senti(e) mieux ?
+   → [Choix] 😊 Oui | 😐 Je pense | 😕 Je sais pas
+
+💡 LEÇON STRATÉGIQUE :
+CONSOLER {best_friend}, c'est de l'EMPATHIE pure ! Tu montres que tu te soucies 
+vraiment de lui/elle. Même si tu ne peux pas résoudre son problème, juste ÊTRE LÀ 
+fait du bien. C'est ça, une vraie amitié avec {best_friend} !
+
+🚀 CONSEIL CONTINUITÉ :
+Si tu consoles {best_friend} quand il/elle est triste, tu vas voir que {best_friend} 
+va te faire vraiment confiance. Vous deviendrez de vrais meilleurs amis pour la vie !
+
+✨ IMPACT LONG TERME :
+• 💙 {best_friend} va te voir comme un vrai ami
+• 🎯 Votre lien sera très fort
+• ✨ Tu vas développer ton empathie
+• 🔥 {best_friend} sera là pour toi aussi
+
+📊 MÉTADONNÉES :
+Thème : relations_sociales
+Cible : Manque d'empathie, Difficulté sociale
+Objectifs : Empathie, Soutien, Amitié
+XP : 50 (bonus personnalisation + challenge émotionnel)
+Variable : {best_friend}
+
+─────────────────────────────────────────────────────────────────────────────────
+[PERSO-18] JOUE AVEC {sibling_name} À CE QU'IL/ELLE VEUT
+─────────────────────────────────────────────────────────────────────────────────
+📌 BASÉ SUR : FAM-07 (Joue avec ton frère/sœur à ce qu'il/elle veut)
+🎯 PERSONNALISATION : {sibling_name}
+⚠️ CONDITION : Si l'enfant a une fratrie
+
+📋 INSTRUCTION :
+Aujourd'hui, propose à {sibling_name} de jouer à CE QU'IL/ELLE VEUT (même si ce 
+n'est pas ton jeu préféré).
+
+❓ QUESTIONS DE RÉFLEXION :
+1. À quoi vous avez joué avec {sibling_name} ?
+   → [Texte libre, min 15 caractères]
+
+2. {sibling_name} était content(e) ?
+   → [Choix] 😊 Oui, très | 😐 Oui | 😕 Pas vraiment
+
+3. Toi, tu t'es amusé quand même ?
+   → [Choix] 😊 Oui | 😐 Un peu | 😕 Non
+
+💡 LEÇON STRATÉGIQUE :
+Accepter ce que {sibling_name} veut, c'est montrer de l'AMOUR ! {sibling_name}, 
+c'est la personne qui sera avec toi toute ta vie. Plus longtemps que tes parents, 
+plus longtemps que tes amis. Construis cette relation maintenant !
+
+🚀 CONSEIL CONTINUITÉ :
+Si tu joues avec {sibling_name} à ce qu'il/elle veut 2 fois par semaine, tu vas 
+voir que votre relation devient super forte. Vous deviendrez de vrais amis !
+
+✨ IMPACT LONG TERME :
+• 💙 Ta relation avec {sibling_name} sera très forte
+• 😊 Vous vous disputerez moins
+• 🎯 Vous serez des alliés pour la vie
+• ✨ Vous aurez de super souvenirs ensemble
+
+📊 MÉTADONNÉES :
+Thème : relations_familiales
+Cible : Conflits fraternels, Égocentrisme
+Objectifs : Relation fraternelle, Compromis, Générosité
+XP : 40 (bonus personnalisation)
+Variable : {sibling_name}
+Condition : has_siblings = true
+
+─────────────────────────────────────────────────────────────────────────────────
+[PERSO-19] ARRÊTE UNE DISPUTE AVEC {sibling_name}
+─────────────────────────────────────────────────────────────────────────────────
+📌 BASÉ SUR : FAM-11 (Arrête une dispute avec ton frère/sœur)
+🎯 PERSONNALISATION : {sibling_name} + {main_challenge_1}
+⚠️ CONDITION : Si l'enfant a une fratrie
+
+📋 INSTRUCTION :
+Aujourd'hui, si tu commences à te disputer avec {sibling_name}, ARRÊTE la dispute 
+AVANT qu'elle devienne grosse.
+
+💡 Technique :
+1. Respire 3 fois
+2. Dis "Je ne veux pas me disputer avec toi {sibling_name}"
+3. Propose une solution ou éloigne-toi calmement
+
+❓ QUESTIONS DE RÉFLEXION :
+1. Tu as réussi à arrêter une dispute avec {sibling_name} ?
+   → [Choix] 😎 Oui ! | 😐 Pas eu de dispute | 😕 Non, on s'est disputés
+
+2. Comment tu as fait ?
+   → [Texte libre, min 15 caractères]
+
+3. {sibling_name} a bien réagi ?
+   → [Choix] 😊 Oui | 😐 Surpris mais ok | 😕 Non
+
+💡 LEÇON STRATÉGIQUE :
+ARRÊTER une dispute avec {sibling_name}, c'est être MATURE ! Il faut DEUX personnes 
+pour se disputer. Si TOI tu arrêtes, la dispute s'arrête. Tu es le plus fort si tu 
+ne te disputes pas avec {sibling_name}. C'est ça, le vrai pouvoir !
+
+🚀 CONSEIL CONTINUITÉ :
+Si tu arrêtes les disputes avec {sibling_name} avant qu'elles commencent pendant 
+1 semaine, tu vas voir que l'ambiance à la maison change complètement. Plus de cris, 
+plus de calme !
+
+✨ IMPACT LONG TERME :
+• 😌 L'ambiance familiale sera plus calme
+• 💙 Ta relation avec {sibling_name} s'améliorera
+• 🎯 Tu apprendras à gérer les conflits
+• ✨ Tu seras plus mature
+
+📊 MÉTADONNÉES :
+Thème : relations_familiales
+Cible : Conflits fraternels, Disputes, Gestion de la colère
+Objectifs : Gestion de conflit, Maturité, Calme
+XP : 50 (bonus personnalisation + challenge émotionnel)
+Variables : {sibling_name}, {main_challenge_1}
+Condition : has_siblings = true
+
+─────────────────────────────────────────────────────────────────────────────────
+[PERSO-20] DÉFENDS {sibling_name} S'IL/ELLE SE FAIT EMBÊTER
+─────────────────────────────────────────────────────────────────────────────────
+📌 BASÉ SUR : FAM-13 (Défends ton frère/sœur s'il se fait embêter)
+🎯 PERSONNALISATION : {sibling_name}
+⚠️ CONDITION : Si l'enfant a une fratrie
+
+📋 INSTRUCTION :
+Aujourd'hui, si {sibling_name} se fait embêter ou critiquer, DÉFENDS-LE/LA (même 
+si vous vous disputez parfois).
+
+💡 La famille, c'est une équipe ! Toi et {sibling_name}, vous êtes ensemble contre 
+les autres !
+
+❓ QUESTIONS DE RÉFLEXION :
+1. Tu as eu l'occasion de défendre {sibling_name} ?
+   → [Choix] 😎 Oui | 😐 Pas eu l'occasion | 😕 Il/elle ne s'est pas fait embêter
+
+2. Si oui, qu'est-ce que tu as fait ?
+   → [Texte libre, min 20 caractères]
+
+3. Comment {sibling_name} a réagi ?
+   → [Choix] 😊 Reconnaissant | 😲 Surpris | 😐 Normal
+
+💡 LEÇON STRATÉGIQUE :
+La FAMILLE, c'est une ÉQUIPE ! Même si tu te disputes avec {sibling_name}, contre 
+les autres, vous êtes ENSEMBLE. Défendre {sibling_name}, c'est montrer de la loyauté. 
+C'est précieux !
+
+🚀 CONSEIL CONTINUITÉ :
+Si tu défends toujours {sibling_name} face aux autres, tu vas voir que votre lien 
+devient TRÈS fort. Vous serez des alliés pour la vie !
+
+✨ IMPACT LONG TERME :
+• 💙 Votre lien fraternel sera indestructible
+• 😊 {sibling_name} fera pareil pour toi
+• 🎯 Vous serez une équipe
+• ✨ Vous aurez confiance l'un en l'autre
+
+📊 MÉTADONNÉES :
+Thème : relations_familiales
+Cible : Conflits fraternels
+Objectifs : Loyauté familiale, Solidarité, Protection
+XP : 50 (bonus personnalisation + challenge courage)
+Variable : {sibling_name}
+Condition : has_siblings = true
+
+─────────────────────────────────────────────────────────────────────────────────
+[PERSO-21] AIDE {sibling_name} DANS SES DEVOIRS
+─────────────────────────────────────────────────────────────────────────────────
+📌 BASÉ SUR : Nouveau défi basé sur aide/soutien fraternel
+🎯 PERSONNALISATION : {sibling_name}
+⚠️ CONDITION : Si l'enfant a une fratrie
+
+📋 INSTRUCTION :
+Aujourd'hui, propose à {sibling_name} de l'aider dans ses devoirs (si il/elle est 
+plus jeune) OU demande-lui de t'aider (si il/elle est plus âgé(e)).
+
+💡 Soyez patients l'un envers l'autre !
+
+❓ QUESTIONS DE RÉFLEXION :
+1. Tu as aidé {sibling_name} ou il/elle t'a aidé ?
+   → [Choix] 😊 J'ai aidé {sibling_name} | 😊 {sibling_name} m'a aidé | 😐 Pas eu besoin
+
+2. Comment ça s'est passé ?
+   → [Texte libre, min 20 caractères]
+
+3. C'était agréable de travailler ensemble ?
+   → [Choix] 😊 Oui | 😐 Moyen | 😅 Compliqué
+
+💡 LEÇON STRATÉGIQUE :
+S'ENTRAIDER entre frères et sœurs, c'est créer une ALLIANCE ! Vous êtes une équipe. 
+Quand tu aides {sibling_name}, tu lui montres qu'il/elle peut compter sur toi. Et 
+inversement. C'est ça, la solidarité familiale !
+
+🚀 CONSEIL CONTINUITÉ :
+Si toi et {sibling_name} vous entraidez dans les devoirs chaque semaine, vous allez 
+voir que vous devenez plus proches ET vous progressez mieux à l'école !
+
+✨ IMPACT LONG TERME :
+• 💙 Votre relation sera basée sur l'entraide
+• 🎯 Vous progresserez mieux tous les deux
+• ✨ Vous serez une équipe soudée
+• 🔥 {sibling_name} sera toujours là pour toi
+
+📊 MÉTADONNÉES :
+Thème : relations_familiales
+Cible : Conflits fraternels, Manque de solidarité
+Objectifs : Entraide, Solidarité fraternelle, Travail d'équipe
+XP : 40 (bonus personnalisation)
+Variable : {sibling_name}
+Condition : has_siblings = true
+
+─────────────────────────────────────────────────────────────────────────────────
+[PERSO-22] PARTAGE TES JOUETS/AFFAIRES AVEC {sibling_name}
+─────────────────────────────────────────────────────────────────────────────────
+📌 BASÉ SUR : SOC-02 (Partage quelque chose)
+🎯 PERSONNALISATION : {sibling_name}
+⚠️ CONDITION : Si l'enfant a une fratrie
+
+📋 INSTRUCTION :
+Aujourd'hui, partage quelque chose avec {sibling_name} (ton goûter, un jouet, 
+ton jeu vidéo...) SANS qu'il/elle te le demande.
+
+❓ QUESTIONS DE RÉFLEXION :
+1. Qu'est-ce que tu as partagé avec {sibling_name} ?
+   → [Texte libre, min 15 caractères]
+
+2. Comment tu t'es senti ?
+   → [Choix] 😊 Content | 😐 Normal | 😕 Difficile
+
+3. {sibling_name} était content(e) ?
+   → [Choix] 😊 Oui, très | 😲 Surpris | 😐 Normal
+
+💡 LEÇON STRATÉGIQUE :
+PARTAGER avec {sibling_name}, c'est montrer de la GÉNÉROSITÉ ! Vous vivez sous 
+le même toit. Quand tu partages spontanément avec {sibling_name}, tu crées une 
+ambiance positive à la maison. {sibling_name} va partager avec toi aussi !
+
+🚀 CONSEIL CONTINUITÉ :
+Si tu partages avec {sibling_name} tous les jours pendant 1 semaine, tu vas voir 
+que {sibling_name} va partager avec toi aussi. Le partage crée le partage !
+
+✨ IMPACT LONG TERME :
+• 💙 Votre relation sera basée sur la générosité
+• 😊 Vous vous disputerez moins pour les affaires
+• 🎯 {sibling_name} partagera avec toi aussi
+• ✨ Vous créerez une belle complicité
+
+📊 MÉTADONNÉES :
+Thème : relations_familiales
+Cible : Égocentrisme, Conflits fraternels
+Objectifs : Générosité, Partage, Relation fraternelle
+XP : 40 (bonus personnalisation)
+Variable : {sibling_name}
+Condition : has_siblings = true
+
+═══════════════════════════════════════════════════════════════════════════════
+FIN LOT 4/17 - 7 défis personnalisés créés (2 MEILLEUR AMI + 5 FRATRIE)
+Total : 22/50 défis personnalisés
+28 défis restants à personnaliser
+═══════════════════════════════════════════════════════════════════════════════
+

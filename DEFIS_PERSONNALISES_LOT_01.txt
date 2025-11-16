@@ -1,0 +1,155 @@
+═══════════════════════════════════════════════════════════════════════════════
+🎯 DÉFIS PERSONNALISÉS - LOT 1/17 : ADDICTION (3 défis)
+═══════════════════════════════════════════════════════════════════════════════
+
+─────────────────────────────────────────────────────────────────────────────────
+[PERSO-01] REMPLACE 1H DE {addiction_detail} PAR UNE ACTIVITÉ RÉELLE
+─────────────────────────────────────────────────────────────────────────────────
+📌 BASÉ SUR : ECRAN-02 (Remplace 1 heure d'écran)
+🎯 PERSONNALISATION : {addiction_type} + {addiction_detail}
+
+📋 INSTRUCTION :
+Aujourd'hui, au lieu de passer 1 heure sur {addiction_detail}, fais une activité 
+RÉELLE (jouer dehors, lire, dessiner, construire quelque chose, sport...).
+
+💡 Si {addiction_detail} = jeu vidéo → "au lieu de jouer à {addiction_detail}"
+💡 Si {addiction_detail} = TikTok → "au lieu de regarder {addiction_detail}"
+💡 Si {addiction_detail} = téléphone → "au lieu d'utiliser ton téléphone"
+
+❓ QUESTIONS DE RÉFLEXION :
+1. Quelle activité réelle tu as faite à la place de {addiction_detail} ?
+   → [Texte libre, min 15 caractères]
+
+2. C'était difficile de résister à {addiction_detail} ?
+   → [Choix] 😰 Très dur | 😅 Un peu | 😊 Facile
+
+3. Tu t'es amusé autant (ou plus) ?
+   → [Choix] 😊 Oui, même plus | 😐 Autant | 😕 Moins
+
+💡 LEÇON STRATÉGIQUE :
+La VRAIE vie est HORS de {addiction_detail} ! C'est amusant, mais ça ne remplace 
+pas les vraies expériences. Jouer dehors, créer avec tes mains, bouger ton corps... 
+c'est ça qui te rend vraiment heureux et qui construit ton cerveau !
+
+🚀 CONSEIL CONTINUITÉ :
+Si tu remplaces 1 heure de {addiction_detail} par une activité réelle tous les 
+jours pendant 1 semaine, tu vas redécouvrir plein de choses. Et tu vas voir que 
+tu peux t'amuser SANS {addiction_detail} !
+
+✨ IMPACT LONG TERME :
+• 😊 Tu vas être plus heureux
+• 💪 Tu vas développer de vraies compétences
+• 🎯 Tu ne seras pas dépendant de {addiction_detail}
+• ✨ Ta vie sera plus riche et variée
+
+📊 MÉTADONNÉES :
+Thème : ecrans
+Cible : Addiction spécifique identifiée par le parent
+Objectifs : Équilibre, Activités alternatives, Bien-être
+XP : 50 (bonus personnalisation)
+Variables : {addiction_type}, {addiction_detail}
+
+─────────────────────────────────────────────────────────────────────────────────
+[PERSO-02] CHOISIS TON TEMPS DE {addiction_detail} À L'AVANCE
+─────────────────────────────────────────────────────────────────────────────────
+📌 BASÉ SUR : ECRAN-05 (Choisis ton jeu vidéo à l'avance)
+🎯 PERSONNALISATION : {addiction_type} + {addiction_detail}
+
+📋 INSTRUCTION :
+Aujourd'hui, AVANT d'utiliser {addiction_detail}, décide :
+• COMBIEN DE TEMPS (ex: 30 minutes)
+• Mets un CHRONOMÈTRE
+
+Et ARRÊTE quand le temps est écoulé, même si tu es en pleine partie/vidéo.
+
+💡 Si {addiction_detail} = jeu vidéo → "même si tu es en pleine partie"
+💡 Si {addiction_detail} = TikTok/YouTube → "même si tu es en pleine vidéo"
+💡 Si {addiction_detail} = téléphone → "même si tu es en train de faire quelque chose"
+
+❓ QUESTIONS DE RÉFLEXION :
+1. Tu as décidé combien de temps avant d'utiliser {addiction_detail} ?
+   → [Nombre] En minutes
+
+2. Tu as respecté le temps prévu ?
+   → [Choix] 😎 Oui ! | 😅 Presque | 😕 Non, j'ai dépassé
+
+3. C'était difficile d'arrêter ?
+   → [Choix] 😰 Très dur | 😅 Un peu | 😊 Facile
+
+💡 LEÇON STRATÉGIQUE :
+DÉCIDER AVANT, c'est garder le CONTRÔLE ! Quand tu utilises {addiction_detail} 
+sans décider avant, c'est {addiction_detail} qui te contrôle. Quand tu décides 
+avant, c'est TOI qui contrôles. Tu reprends le pouvoir !
+
+🚀 CONSEIL CONTINUITÉ :
+Si tu décides ton temps avant chaque utilisation de {addiction_detail} pendant 
+1 semaine, tu vas voir que tu reprends le contrôle. Tu n'es plus esclave de 
+{addiction_detail} !
+
+✨ IMPACT LONG TERME :
+• 💪 Tu vas reprendre le contrôle
+• 🎯 Tu auras du temps pour d'autres activités
+• ✨ {addiction_detail} ne te contrôlera plus
+• 🔥 Tu seras un utilisateur responsable
+
+📊 MÉTADONNÉES :
+Thème : ecrans
+Cible : Addiction spécifique, Perte de contrôle
+Objectifs : Self-control, Discipline, Gestion du temps
+XP : 50 (bonus personnalisation)
+Variables : {addiction_type}, {addiction_detail}
+
+─────────────────────────────────────────────────────────────────────────────────
+[PERSO-03] JOURNÉE SANS {addiction_detail}
+─────────────────────────────────────────────────────────────────────────────────
+📌 BASÉ SUR : ECRAN-06 (Journée sans écran)
+🎯 PERSONNALISATION : {addiction_type} + {addiction_detail}
+
+📋 INSTRUCTION :
+Aujourd'hui (choisis un jour de week-end), passe toute la journée SANS 
+{addiction_detail}.
+
+💡 Prépare plein d'activités alternatives :
+• Sport, jeux dehors
+• Lecture, dessin
+• Jeux de société avec la famille
+• Activité manuelle
+
+❓ QUESTIONS DE RÉFLEXION :
+1. Tu as réussi toute la journée sans {addiction_detail} ?
+   → [Choix] 😎 Oui ! | 😅 Presque | 😕 Non
+
+2. Qu'est-ce que tu as fait à la place ?
+   → [Texte libre, min 30 caractères]
+
+3. Cette journée t'a paru longue ou intéressante ?
+   → [Choix] 😊 Super intéressante | 😐 Normale | 😕 Longue et ennuyeuse
+
+💡 LEÇON STRATÉGIQUE :
+Une journée SANS {addiction_detail}, c'est prouver que tu peux VIVRE sans ! 
+Beaucoup de gens ne peuvent pas passer 1 jour sans {addiction_detail}. Toi tu 
+l'as fait. Tu as prouvé que tu n'es PAS dépendant. C'est du courage et de la force !
+
+🚀 CONSEIL CONTINUITÉ :
+Si tu fais 1 journée sans {addiction_detail} par mois, tu vas voir que ta vie 
+devient plus riche. Tu découvres plein d'activités, tu passes plus de temps avec 
+ta famille. C'est précieux !
+
+✨ IMPACT LONG TERME :
+• 💪 Tu vas prouver que tu n'es pas dépendant de {addiction_detail}
+• 😊 Tu vas découvrir plein d'autres plaisirs
+• 🎯 Tu auras une vie équilibrée
+• ✨ Tu seras libre de {addiction_detail}
+
+📊 MÉTADONNÉES :
+Thème : ecrans
+Cible : Addiction spécifique, Dépendance
+Objectifs : Détox digitale, Équilibre, Liberté
+XP : 60 (bonus personnalisation + challenge)
+Variables : {addiction_type}, {addiction_detail}
+
+═══════════════════════════════════════════════════════════════════════════════
+FIN LOT 1/17 - 3 défis personnalisés créés (ADDICTION)
+47 défis restants à personnaliser
+═══════════════════════════════════════════════════════════════════════════════
+

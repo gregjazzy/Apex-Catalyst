@@ -1,0 +1,361 @@
+═══════════════════════════════════════════════════════════════════════════════
+🎯 DÉFIS PERSONNALISÉS - LOT 6/17 : DÉFIS COMPORTEMENTAUX (7 défis)
+═══════════════════════════════════════════════════════════════════════════════
+
+─────────────────────────────────────────────────────────────────────────────────
+[PERSO-30] PRÉSENTE-TOI (SPÉCIAL TIMIDITÉ)
+─────────────────────────────────────────────────────────────────────────────────
+📌 BASÉ SUR : COMM-09 (Présente-toi à quelqu'un de nouveau)
+🎯 PERSONNALISATION : {main_challenge_1}
+⚠️ CONDITION : Si {main_challenge_1} = "Timidité / Manque de confiance"
+
+📋 INSTRUCTION :
+Aujourd'hui, c'est ton défi spécial pour {main_challenge_1}. Présente-toi à 
+quelqu'un que tu ne connais pas bien (nouveau dans la classe, voisin, enfant au 
+parc...).
+
+💡 Phrases pour démarrer :
+• "Salut, je m'appelle [ton prénom], et toi ?"
+• "Tu es nouveau ici ?"
+• "Tu veux jouer ?"
+
+❓ QUESTIONS DE RÉFLEXION :
+1. À qui tu t'es présenté ?
+   → [Texte libre, min 10 caractères]
+
+2. C'était difficile avec {main_challenge_1} ?
+   → [Choix] 😰 Très dur | 😅 Un peu stressant | 😊 Ça allait
+
+3. Tu es FIER d'avoir surmonté {main_challenge_1} ?
+   → [Choix] 😎 Oui, très fier | 😊 Oui | 😐 Un peu
+
+💡 LEÇON STRATÉGIQUE :
+Oser aller vers les autres malgré {main_challenge_1}, c'est du VRAI COURAGE ! Tu 
+as fait quelque chose de difficile pour toi. Beaucoup de gens avec {main_challenge_1} 
+n'osent pas. TOI tu l'as fait. Tu es en train de SURMONTER {main_challenge_1} !
+
+🚀 CONSEIL CONTINUITÉ :
+Si tu fais le premier pas vers une nouvelle personne chaque semaine malgré 
+{main_challenge_1}, tu vas voir que {main_challenge_1} va DISPARAÎTRE. Tu 
+deviendras de plus en plus à l'aise !
+
+✨ IMPACT LONG TERME :
+• 💪 {main_challenge_1} va disparaître progressivement
+• 🎯 Tu vas te faire des amis plus facilement
+• ✨ Tu ne seras plus bloqué par {main_challenge_1}
+• 🔥 Tu deviendras quelqu'un d'ouvert et sociable
+
+📊 MÉTADONNÉES :
+Thème : communication
+Cible : Timidité spécifiquement
+Objectifs : Dépassement timidité, Confiance en soi, Courage
+XP : 70 (bonus personnalisation + challenge majeur courage)
+Variable : {main_challenge_1}
+Condition : main_challenge_1 = "Timidité / Manque de confiance"
+
+─────────────────────────────────────────────────────────────────────────────────
+[PERSO-31] DÉMARRE TES DEVOIRS EN PREMIER (SPÉCIAL PROCRASTINATION)
+─────────────────────────────────────────────────────────────────────────────────
+📌 BASÉ SUR : ORG-03 (Fais tes devoirs sans qu'on te le demande)
+🎯 PERSONNALISATION : {main_challenge_1}
+⚠️ CONDITION : Si {main_challenge_1} = "Procrastination"
+
+📋 INSTRUCTION :
+Aujourd'hui, c'est ton défi spécial pour {main_challenge_1}. Commence tes devoirs 
+IMMÉDIATEMENT en rentrant (ou après le goûter), SANS attendre.
+
+💡 Règle des 5 secondes : 5-4-3-2-1-GO ! Ne réfléchis pas, lance-toi !
+
+❓ QUESTIONS DE RÉFLEXION :
+1. Tu as commencé tes devoirs sans procrastiner ?
+   → [Choix] 😎 Oui, direct ! | 😅 Après 10 min | 😕 J'ai procrastiné
+
+2. C'était dur de vaincre {main_challenge_1} ?
+   → [Choix] 😰 Très dur | 😅 Un peu | 😊 Ça va
+
+3. Tu te sens mieux d'avoir vaincu {main_challenge_1} aujourd'hui ?
+   → [Choix] 😎 Super bien | 😊 Mieux | 😐 Pareil
+
+💡 LEÇON STRATÉGIQUE :
+Commencer IMMÉDIATEMENT malgré {main_challenge_1}, c'est le secret ! La 
+{main_challenge_1}, c'est dans ta tête. Dès que tu COMMENCES, c'est fini. Tu as 
+prouvé aujourd'hui que tu PEUX vaincre {main_challenge_1}. Tu es CAPABLE !
+
+🚀 CONSEIL CONTINUITÉ :
+Si tu appliques la règle des 5 secondes tous les jours pendant 1 semaine, 
+{main_challenge_1} va disparaître. Tu deviendras quelqu'un d'ACTION, pas de 
+procrastination !
+
+✨ IMPACT LONG TERME :
+• 💪 {main_challenge_1} ne sera plus un problème
+• 🎯 Tu accompliras BEAUCOUP plus de choses
+• ✨ Tu auras de meilleures notes
+• 🔥 Tu seras quelqu'un qui AGIT immédiatement
+
+📊 MÉTADONNÉES :
+Thème : organisation
+Cible : Procrastination spécifiquement
+Objectifs : Action immédiate, Dépassement procrastination, Efficacité
+XP : 70 (bonus personnalisation + victoire sur challenge majeur)
+Variable : {main_challenge_1}
+Condition : main_challenge_1 = "Procrastination"
+
+─────────────────────────────────────────────────────────────────────────────────
+[PERSO-32] NOTE TES PENSÉES ANXIEUSES (SPÉCIAL ANXIÉTÉ)
+─────────────────────────────────────────────────────────────────────────────────
+📌 BASÉ SUR : EMO-05 (Écris ce qui t'énerve)
+🎯 PERSONNALISATION : {main_challenge_1}
+⚠️ CONDITION : Si {main_challenge_1} = "Anxiété / Stress"
+
+📋 INSTRUCTION :
+Aujourd'hui, c'est ton défi spécial pour {main_challenge_1}. Quand tu ressens de 
+{main_challenge_1}, ÉCRIS sur un papier ce qui te stresse ou t'inquiète.
+
+Écris :
+• Ce qui te fait peur
+• Pourquoi ça te stresse
+• Ce que tu pourrais faire
+
+❓ QUESTIONS DE RÉFLEXION :
+1. Tu as ressenti de {main_challenge_1} aujourd'hui ?
+   → [Choix] 😰 Oui | 😐 Un peu | 😊 Non
+
+2. Si oui, tu as écrit tes pensées ?
+   → [Choix] 😊 Oui | 😅 En partie | 😕 Non
+
+3. Écrire t'a aidé à gérer {main_challenge_1} ?
+   → [Choix] 😌 Oui, beaucoup | 😐 Un peu | 😕 Pas trop
+
+💡 LEÇON STRATÉGIQUE :
+ÉCRIRE tes pensées anxieuses, c'est les sortir de ta tête ! Quand {main_challenge_1} 
+reste dans ta tête, ça grandit et ça fait très peur. Quand tu l'écris, tu le vois 
+sur le papier et c'est MOINS effrayant. C'est une technique de gestion de 
+{main_challenge_1} !
+
+🚀 CONSEIL CONTINUITÉ :
+Si tu écris tes pensées anxieuses chaque fois que tu ressens {main_challenge_1} 
+pendant 1 semaine, tu vas voir que {main_challenge_1} diminue BEAUCOUP. Tu 
+reprends le contrôle !
+
+✨ IMPACT LONG TERME :
+• 😌 {main_challenge_1} sera beaucoup plus gérable
+• 🎯 Tu comprendras mieux ce qui te stresse
+• ✨ Tu auras une technique pour gérer {main_challenge_1}
+• 💪 Tu ne seras plus submergé par {main_challenge_1}
+
+📊 MÉTADONNÉES :
+Thème : gestion_emotions
+Cible : Anxiété / Stress spécifiquement
+Objectifs : Gestion anxiété, Expression écrite, Self-awareness
+XP : 60 (bonus personnalisation + gestion émotionnelle ciblée)
+Variable : {main_challenge_1}
+Condition : main_challenge_1 = "Anxiété / Stress"
+
+─────────────────────────────────────────────────────────────────────────────────
+[PERSO-33] INVITE {best_friend} À JOUER (SPÉCIAL DIFFICULTÉ SOCIALE)
+─────────────────────────────────────────────────────────────────────────────────
+📌 BASÉ SUR : COMM-08 (Appelle un ami)
+🎯 PERSONNALISATION : {best_friend} + {main_challenge_1}
+⚠️ CONDITION : Si {main_challenge_1} = "Difficulté sociale"
+
+📋 INSTRUCTION :
+Aujourd'hui, c'est ton défi spécial pour {main_challenge_1}. Prends l'initiative 
+et invite {best_friend} (ou quelqu'un d'autre) à jouer ou à faire une activité.
+
+💡 Phrases pour commencer :
+• "Tu veux jouer avec moi ?"
+• "On fait quelque chose ensemble ?"
+• "Ça te dit qu'on... ?"
+
+❓ QUESTIONS DE RÉFLEXION :
+1. Tu as invité {best_friend} (ou quelqu'un) malgré {main_challenge_1} ?
+   → [Choix] 😎 Oui ! | 😅 J'ai essayé | 😕 J'ai pas osé
+
+2. C'était dur avec {main_challenge_1} ?
+   → [Choix] 😰 Très dur | 😅 Un peu | 😊 Ça allait
+
+3. Vous avez passé un bon moment ?
+   → [Choix] 😊 Oui, super | 😐 Oui | 😕 Non
+
+💡 LEÇON STRATÉGIQUE :
+PRENDRE L'INITIATIVE malgré {main_challenge_1}, c'est ÉNORME ! Beaucoup de gens 
+avec {main_challenge_1} attendent que les autres viennent vers eux. TOI, tu as 
+pris l'initiative. C'est comme ça qu'on surmonte {main_challenge_1} !
+
+🚀 CONSEIL CONTINUITÉ :
+Si tu prends l'initiative d'inviter quelqu'un chaque semaine malgré {main_challenge_1}, 
+tu vas voir que {main_challenge_1} va DISPARAÎTRE. Tu deviendras sociable naturellement !
+
+✨ IMPACT LONG TERME :
+• 💪 {main_challenge_1} va disparaître
+• 🎯 Tu te feras des amis facilement
+• ✨ Tu ne seras plus isolé
+• 🔥 Tu deviendras quelqu'un de sociable
+
+📊 MÉTADONNÉES :
+Thème : communication
+Cible : Difficulté sociale spécifiquement
+Objectifs : Initiative sociale, Dépassement, Relations sociales
+XP : 70 (bonus personnalisation + courage social)
+Variables : {best_friend}, {main_challenge_1}
+Condition : main_challenge_1 = "Difficulté sociale"
+
+─────────────────────────────────────────────────────────────────────────────────
+[PERSO-34] PARTAGE AVEC {sibling_name} OU {best_friend} (SPÉCIAL ÉGOCENTRISME)
+─────────────────────────────────────────────────────────────────────────────────
+📌 BASÉ SUR : SOC-02 (Partage quelque chose)
+🎯 PERSONNALISATION : {sibling_name} + {best_friend} + {main_challenge_1}
+⚠️ CONDITION : Si {main_challenge_1} = "Égocentrisme"
+
+📋 INSTRUCTION :
+Aujourd'hui, c'est ton défi spécial pour {main_challenge_1}. Partage quelque chose 
+d'important pour toi avec {sibling_name} (si tu en as) ou {best_friend}.
+
+💡 Pas juste un truc que tu n'aimes plus ! Quelque chose que TU aimes vraiment.
+
+❓ QUESTIONS DE RÉFLEXION :
+1. Qu'est-ce que tu as partagé et avec qui ?
+   → [Texte libre, min 20 caractères]
+
+2. C'était difficile de partager malgré {main_challenge_1} ?
+   → [Choix] 😰 Très dur | 😅 Un peu | 😊 Ça va
+
+3. Comment tu te sens d'avoir vaincu {main_challenge_1} ?
+   → [Choix] 😎 Fier | 😊 Bien | 😐 Normal
+
+💡 LEÇON STRATÉGIQUE :
+PARTAGER quelque chose que tu aimes malgré {main_challenge_1}, c'est de la 
+GÉNÉROSITÉ ! L'{main_challenge_1}, c'est penser qu'à soi. En partageant, tu 
+montres que les autres comptent aussi. C'est comme ça qu'on surmonte 
+{main_challenge_1} !
+
+🚀 CONSEIL CONTINUITÉ :
+Si tu partages quelque chose d'important chaque jour pendant 1 semaine, 
+{main_challenge_1} va DISPARAÎTRE. Tu deviendras quelqu'un de généreux naturellement !
+
+✨ IMPACT LONG TERME :
+• 💪 {main_challenge_1} ne sera plus un problème
+• 💙 Les gens vont t'adorer
+• 🎯 Tu auras de meilleures relations
+• ✨ Le partage te rendra plus heureux
+
+📊 MÉTADONNÉES :
+Thème : relations_sociales
+Cible : Égocentrisme spécifiquement
+Objectifs : Générosité, Partage, Dépassement égocentrisme
+XP : 60 (bonus personnalisation + développement social)
+Variables : {sibling_name}, {best_friend}, {main_challenge_1}
+Condition : main_challenge_1 = "Égocentrisme"
+
+─────────────────────────────────────────────────────────────────────────────────
+[PERSO-35] TRAVAILLE SUR TON DÉFI SECONDAIRE : {main_challenge_2}
+─────────────────────────────────────────────────────────────────────────────────
+📌 BASÉ SUR : Défis adaptés selon le challenge secondaire
+🎯 PERSONNALISATION : {main_challenge_2}
+⚠️ CONDITION : Si {main_challenge_2} existe
+
+📋 INSTRUCTION :
+Aujourd'hui, travaille sur ton deuxième défi : {main_challenge_2}.
+
+💡 Instructions adaptées selon {main_challenge_2} :
+- Si "Timidité" → Salue 3 personnes aujourd'hui
+- Si "Difficulté concentration" → Utilise la technique Pomodoro (15 min focus)
+- Si "Gestion colère" → Compte jusqu'à 10 avant de réagir
+- Si "Addiction écrans" → Liste 5 activités sans écran
+- Si "Difficulté sociale" → Complimente quelqu'un
+- Si "Procrastination" → Fais la tâche difficile en premier
+- Si "Anxiété" → Respire profondément 3 fois
+- Si "Égocentrisme" → Aide quelqu'un sans qu'il le demande
+- Si "Conflits fratrie" → Fais quelque chose de gentil pour {sibling_name}
+
+❓ QUESTIONS DE RÉFLEXION :
+1. Qu'est-ce que tu as fait pour {main_challenge_2} ?
+   → [Texte libre, min 30 caractères]
+
+2. C'était difficile ?
+   → [Choix] 😰 Très dur | 😅 Un peu | 😊 Ça va
+
+3. Tu progresses sur {main_challenge_2} ?
+   → [Choix] 😊 Oui, je sens la différence | 😐 Un peu | 😕 Pas encore
+
+💡 LEÇON STRATÉGIQUE :
+Travailler AUSSI sur {main_challenge_2}, c'est être COMPLET dans ton développement ! 
+Tu ne te concentres pas que sur un seul défi. Tu travailles sur TOUS tes aspects. 
+C'est ça, la vraie croissance personnelle !
+
+🚀 CONSEIL CONTINUITÉ :
+Si tu travailles sur {main_challenge_2} en plus de {main_challenge_1} chaque 
+semaine, tu vas voir que tu deviens BEAUCOUP meilleur sur tous les plans !
+
+✨ IMPACT LONG TERME :
+• 💪 Tu surmonteras TOUS tes défis
+• 🎯 Tu deviendras meilleur sur tous les plans
+• ✨ Tu seras quelqu'un de complet et équilibré
+• 🔥 Rien ne te bloquera plus
+
+📊 MÉTADONNÉES :
+Thème : developpement_personnel
+Cible : Challenge secondaire identifié par le parent
+Objectifs : Amélioration globale, Développement complet, Équilibre
+XP : 50 (bonus personnalisation + développement secondaire)
+Variables : {main_challenge_2}, {sibling_name}
+Condition : main_challenge_2 existe
+
+─────────────────────────────────────────────────────────────────────────────────
+[PERSO-36] ATTEINS TON OBJECTIF : {parent_goal_1}
+─────────────────────────────────────────────────────────────────────────────────
+📌 BASÉ SUR : Défis adaptés selon l'objectif prioritaire du parent
+🎯 PERSONNALISATION : {parent_goal_1}
+
+📋 INSTRUCTION :
+Aujourd'hui, fais quelque chose qui t'aide à atteindre l'objectif principal : 
+{parent_goal_1}.
+
+💡 Actions selon {parent_goal_1} :
+- Si "Plus de confiance" → Fais quelque chose qui te fait un peu peur
+- Si "Meilleures relations sociales" → Invite quelqu'un à jouer
+- Si "Meilleure gestion émotions" → Nomme tes émotions aujourd'hui
+- Si "Plus d'autonomie" → Fais quelque chose tout seul
+- Si "Réduire temps d'écran" → Remplace 1h d'écran par une activité
+- Si "Améliorer concentration" → Travaille 20 min sans interruption
+- Si "Meilleures relations familiales" → Passe du temps avec ta famille
+- Si "Plus de créativité" → Crée quelque chose de nouveau
+
+❓ QUESTIONS DE RÉFLEXION :
+1. Qu'est-ce que tu as fait pour {parent_goal_1} ?
+   → [Texte libre, min 30 caractères]
+
+2. Tu sens que tu progresses vers {parent_goal_1} ?
+   → [Choix] 😊 Oui, clairement | 😐 Un peu | 😕 Pas sûr
+
+3. Tu es fier de travailler sur {parent_goal_1} ?
+   → [Choix] 😎 Oui, très fier | 😊 Oui | 😐 Un peu
+
+💡 LEÇON STRATÉGIQUE :
+Travailler sur {parent_goal_1}, c'est avancer vers une VERSION MEILLEURE de toi ! 
+Chaque petit pas compte. Tu es en train de devenir exactement la personne que tu 
+veux être. Continue !
+
+🚀 CONSEIL CONTINUITÉ :
+Si tu fais une action pour {parent_goal_1} tous les jours pendant 1 semaine, tu 
+vas voir des progrès INCROYABLES. {parent_goal_1} va devenir réalité !
+
+✨ IMPACT LONG TERME :
+• 💪 Tu vas atteindre {parent_goal_1}
+• 🎯 Tu vas devenir la meilleure version de toi
+• ✨ Tes parents seront super fiers
+• 🔥 Tu auras accompli quelque chose de grand
+
+📊 MÉTADONNÉES :
+Thème : developpement_personnel
+Cible : Objectif prioritaire du parent
+Objectifs : Atteinte objectif, Croissance, Développement ciblé
+XP : 60 (bonus personnalisation + progression objectif)
+Variable : {parent_goal_1}
+
+═══════════════════════════════════════════════════════════════════════════════
+FIN LOT 6/17 - 7 défis personnalisés créés (DÉFIS COMPORTEMENTAUX)
+Total : 36/50 défis personnalisés
+14 défis restants à personnaliser
+═══════════════════════════════════════════════════════════════════════════════
+

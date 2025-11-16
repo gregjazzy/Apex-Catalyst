@@ -1891,6 +1891,89 @@ export const getUnseenBadgesCount = async (userId: string): Promise<number> => {
     }
 };
 
+export interface ChildProfile {
+    id?: string;
+    explorer_id: string;
+    best_friend?: string;
+    favorite_activity?: string;
+    favorite_game?: string;
+    addiction_type?: string;
+    addiction_detail?: string;
+    main_strength?: string;
+    main_challenge_1?: string;
+    main_challenge_2?: string;
+    parent_goal_1?: string;
+    parent_goal_2?: string;
+    sibling_name?: string;
+    sibling_age?: number;
+    parent_notes?: string;
+    questionnaire_completed_at?: string;
+}
+
+export async function getChildProfile(explorerId: string): Promise<ChildProfile | null> {
+    try {
+        const { data, error } = await supabase
+            .from('child_profiles')
+            .select('*')
+            .eq('explorer_id', explorerId)
+            .maybeSingle();
+        
+        if (error) {
+            console.error('Erreur getChildProfile:', error);
+            return null;
+        }
+        
+        return data;
+    } catch (error) {
+        console.error('Erreur getChildProfile:', error);
+        return null;
+    }
+}
+
+export async function saveParentQuestionnaire(explorerId: string, data: Partial<ChildProfile>): Promise<boolean> {
+    try {
+        const { error } = await supabase
+            .from('child_profiles')
+            .upsert({
+                explorer_id: explorerId,
+                ...data,
+                questionnaire_completed_at: new Date().toISOString(),
+            }, {
+                onConflict: 'explorer_id'
+            });
+        
+        if (error) {
+            console.error('Erreur saveParentQuestionnaire:', error);
+            return false;
+        }
+        
+        return true;
+    } catch (error) {
+        console.error('Erreur saveParentQuestionnaire:', error);
+        return false;
+    }
+}
+
+export async function hasParentCompletedQuestionnaire(explorerId: string): Promise<boolean> {
+    try {
+        const { data, error } = await supabase
+            .from('child_profiles')
+            .select('questionnaire_completed_at')
+            .eq('explorer_id', explorerId)
+            .maybeSingle();
+        
+        if (error) {
+            console.error('Erreur hasParentCompletedQuestionnaire:', error);
+            return false;
+        }
+        
+        return !!data?.questionnaire_completed_at;
+    } catch (error) {
+        console.error('Erreur hasParentCompletedQuestionnaire:', error);
+        return false;
+    }
+}
+
 /**
  * Compter les nouvelles sessions Speed Drill non vues
  */

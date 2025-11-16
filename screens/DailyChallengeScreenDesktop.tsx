@@ -1,0 +1,218 @@
+// screens/DailyChallengeScreen.tsx - Écran du défi quotidien (MOBILE)
+
+import React, { useState, useEffect } from 'react';
+import { View, Text, StyleSheet, SafeAreaView, ScrollView, TouchableOpacity, ActivityIndicator, Alert } from 'react-native';
+import { NativeStackScreenProps } from '@react-navigation/native-stack';
+import { LinearGradient } from 'expo-linear-gradient';
+import { useTranslation } from 'react-i18next';
+import { useAuth } from '../hooks/useAuth';
+import { getTodayDailyChallenge, generateDailyChallenge, DailyChallenge } from '../services/dailyChallengeService';
+
+type DailyChallengeScreenProps = NativeStackScreenProps<any, 'DailyChallenge'>;
+
+const DailyChallengeScreen: React.FC<DailyChallengeScreenProps> = ({ navigation }) => {
+    const { t } = useTranslation();
+    const { user } = useAuth();
+    const [challenge, setChallenge] = useState<DailyChallenge | null>(null);
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        loadChallenge();
+    }, [user?.id]);
+
+    const loadChallenge = async () => {
+        if (!user?.id) return;
+        
+        setLoading(true);
+        try {
+            // Essayer de récupérer le défi du jour
+            let todayChallenge = await getTodayDailyChallenge(user.id);
+            
+            // Si pas de défi, en générer un
+            if (!todayChallenge) {
+                todayChallenge = await generateDailyChallenge(user.id);
+            }
+            
+            setChallenge(todayChallenge);
+        } catch (error) {
+            console.error('Erreur chargement défi:', error);
+            Alert.alert('Erreur', 'Impossible de charger le défi quotidien');
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    const handleStartChallenge = () => {
+        if (challenge) {
+            navigation.navigate('DailyReport', { challengeId: challenge.id });
+        }
+    };
+
+    if (loading) {
+        return (
+            <View style={styles.loadingContainer}>
+                <ActivityIndicator size="large" color="#4F46E5" />
+            </View>
+        );
+    }
+
+    if (!challenge) {
+        return (
+            <SafeAreaView style={styles.safeArea}>
+                <View style={styles.emptyContainer}>
+                    <Text style={styles.emptyEmoji}>🎯</Text>
+                    <Text style={styles.emptyTitle}>Aucun défi aujourd'hui</Text>
+                    <Text style={styles.emptyText}>Reviens demain pour un nouveau défi !</Text>
+                </View>
+            </SafeAreaView>
+        );
+    }
+
+    const isCompleted = challenge.status === 'completed';
+
+    return (
+        <SafeAreaView style={styles.safeArea}>
+            <ScrollView contentContainerStyle={styles.scrollContent}>
+                <View style={styles.container}>
+                    {/* Header avec date */}
+                    <View style={styles.header}>
+                        <Text style={styles.dateText}>📅 {new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}</Text>
+                        <Text style={styles.headerTitle}>Défi Quotidien</Text>
+                    </View>
+
+                    {/* Card du défi */}
+                    <LinearGradient
+                        colors={isCompleted ? ['#10B981', '#059669'] : ['#4F46E5', '#7C3AED']}
+                        style={styles.challengeCard}
+                    >
+                        <Text style={styles.challengeEmoji}>🎯</Text>
+                        <Text style={styles.challengeTitle}>{challenge.title}</Text>
+                        <View style={styles.xpBadge}>
+                            <Text style={styles.xpText}>{challenge.xp_earned || 30} XP</Text>
+                        </View>
+                    </LinearGradient>
+
+                    {/* Instructions */}
+                    <View style={styles.instructionCard}>
+                        <Text style={styles.instructionTitle}>📝 Instructions</Text>
+                        <Text style={styles.instructionText}>{challenge.description}</Text>
+                    </View>
+
+                    {/* Objectif */}
+                    {challenge.goal && (
+                        <View style={styles.goalCard}>
+                            <Text style={styles.goalTitle}>🎯 Objectif</Text>
+                            <Text style={styles.goalText}>{challenge.goal}</Text>
+                        </View>
+                    )}
+
+                    {/* Conseils */}
+                    {challenge.tips && challenge.tips.length > 0 && (
+                        <View style={styles.tipsCard}>
+                            <Text style={styles.tipsTitle}>💡 Conseils</Text>
+                            {challenge.tips.map((tip, index) => (
+                                <Text key={index} style={styles.tipText}>• {tip}</Text>
+                            ))}
+                        </View>
+                    )}
+
+                    {/* Bouton d'action */}
+                    {isCompleted ? (
+                        <View style={styles.completedBadge}>
+                            <Text style={styles.completedText}>✅ Défi complété !</Text>
+                        </View>
+                    ) : (
+                        <TouchableOpacity
+                            style={styles.startButton}
+                            onPress={handleStartChallenge}
+                            activeOpacity={0.8}
+                        >
+                            <LinearGradient
+                                colors={['#4F46E5', '#7C3AED']}
+                                style={styles.buttonGradient}
+                            >
+                                <Text style={styles.buttonText}>✨ Commencer le défi</Text>
+                            </LinearGradient>
+                        </TouchableOpacity>
+                    )}
+                </View>
+            </ScrollView>
+        </SafeAreaView>
+    );
+};
+
+const styles = StyleSheet.create({
+    safeArea: { flex: 1, backgroundColor: '#F9FAFB' },
+    loadingContainer: { flex: 1, justifyContent: 'center', alignItems: 'center' },
+    scrollContent: { padding: 20, paddingBottom: 40 },
+    container: { flex: 1 },
+    header: { marginBottom: 24 },
+    dateText: { fontSize: 14, color: '#6B7280', marginBottom: 8 },
+    headerTitle: { fontSize: 28, fontWeight: 'bold', color: '#1F2937' },
+    challengeCard: {
+        borderRadius: 20,
+        padding: 32,
+        alignItems: 'center',
+        marginBottom: 20,
+    },
+    challengeEmoji: { fontSize: 64, marginBottom: 16 },
+    challengeTitle: { fontSize: 24, fontWeight: 'bold', color: '#fff', textAlign: 'center', marginBottom: 16 },
+    xpBadge: {
+        backgroundColor: 'rgba(255,255,255,0.3)',
+        paddingHorizontal: 20,
+        paddingVertical: 8,
+        borderRadius: 20,
+    },
+    xpText: { fontSize: 16, fontWeight: 'bold', color: '#fff' },
+    instructionCard: {
+        backgroundColor: '#fff',
+        borderRadius: 16,
+        padding: 20,
+        marginBottom: 16,
+        borderLeftWidth: 4,
+        borderLeftColor: '#4F46E5',
+    },
+    instructionTitle: { fontSize: 18, fontWeight: '600', color: '#1F2937', marginBottom: 12 },
+    instructionText: { fontSize: 16, color: '#4B5563', lineHeight: 24 },
+    goalCard: {
+        backgroundColor: '#EEF2FF',
+        borderRadius: 16,
+        padding: 20,
+        marginBottom: 16,
+    },
+    goalTitle: { fontSize: 18, fontWeight: '600', color: '#4F46E5', marginBottom: 12 },
+    goalText: { fontSize: 16, color: '#4B5563', lineHeight: 24 },
+    tipsCard: {
+        backgroundColor: '#FEF3C7',
+        borderRadius: 16,
+        padding: 20,
+        marginBottom: 24,
+    },
+    tipsTitle: { fontSize: 18, fontWeight: '600', color: '#92400E', marginBottom: 12 },
+    tipText: { fontSize: 15, color: '#78350F', lineHeight: 22, marginBottom: 8 },
+    startButton: {
+        borderRadius: 16,
+        overflow: 'hidden',
+        marginTop: 8,
+    },
+    buttonGradient: {
+        padding: 18,
+        alignItems: 'center',
+    },
+    buttonText: { fontSize: 18, fontWeight: 'bold', color: '#fff' },
+    completedBadge: {
+        backgroundColor: '#D1FAE5',
+        borderRadius: 16,
+        padding: 20,
+        alignItems: 'center',
+        borderWidth: 2,
+        borderColor: '#10B981',
+    },
+    completedText: { fontSize: 18, fontWeight: 'bold', color: '#065F46' },
+    emptyContainer: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 40 },
+    emptyEmoji: { fontSize: 80, marginBottom: 20 },
+    emptyTitle: { fontSize: 24, fontWeight: 'bold', color: '#1F2937', marginBottom: 12 },
+    emptyText: { fontSize: 16, color: '#6B7280', textAlign: 'center' },
+});
+
+export default DailyChallengeScreen;

@@ -28,8 +28,8 @@
     "m6_desc": "Transformer les échecs en opportunités d'apprentissage et de croissance.",
     "m7": "La Créativité Stratégique",
     "m7_desc": "Développer l'innovation et la pensée créative pour résoudre les défis.",
-    "m8": "L'Audit des Ressources",
-    "m8_desc": "Évaluer et optimiser l'utilisation des ressources disponibles.",
+    "m8": "Faire les Bons Choix",
+    "m8_desc": "Apprendre à choisir ce qui est vraiment important et à bien utiliser ce qu'on a.",
     "m9": "Économie et Échange de Valeur",
     "m9_desc": "Comprendre les principes économiques et la création de valeur.",
     "m10": "Faire Ce Qui Est Bien",
@@ -111,6 +111,8 @@
     "scenario_title": "Scénario",
     "instruction_title": "Instruction",
     "lecon_title": "Leçon Stratégique",
+    "work_area": "Zone de travail",
+    "quiz_instruction": "Choisis la bonne réponse.",
     "next": "Suivant",
     "error_empty_response": "Merci d'écrire une réponse avant de soumettre.",
     "status_pending": "⏳ Ton défi est en cours d'évaluation par ton mentor.",
@@ -401,29 +403,29 @@
     "defi4": {
       "titre": "Mission: La Valise Trop Lourde",
       "scenario": "Départ en vacances ! Ta valise pèse 20 kg et tu dois la monter au 3ème étage par les escaliers (pas d'ascenseur).\n\nOption 1 : La porter seul à bout de bras (très fatigant)\nOption 2 : Demander à quelqu'un de t'aider à la porter (diviser le poids)\nOption 3 : Faire plusieurs voyages en divisant le contenu en sacs plus légers\n\nQuelle est la solution la PLUS INTELLIGENTE et pourquoi ?",
-      "instruction": "1. Quelle option choisis-tu ?\n\n2. Explique pourquoi c'est plus efficace que les autres options (pense à l'effort, à la coopération, au temps).\n\n3. Dans la vraie vie, comment les adultes transportent-ils des charges très lourdes dans les escaliers sans se fatiguer ?\n\n💡 Mots importants :\n• COOPÉRATION = travailler ensemble pour partager l'effort\n• LEVIER = outil ou méthode qui réduit l'effort nécessaire",
-      "leconStrategique": "Les leaders intelligents ne forcent jamais seuls. Ils cherchent toujours l'EFFET DE LEVIER :\n\n1. Utiliser des OUTILS (machines, chariots, ascenseurs)\n2. Utiliser la COOPÉRATION (partager le poids, déléguer)\n3. Utiliser la STRATÉGIE (diviser en plusieurs fois)\n\nDans ce cas : pas d'outil disponible (escaliers) → la COOPÉRATION est le meilleur levier. Demander de l'aide, c'est utiliser les ressources humaines disponibles pour diviser l'effort.\n\nPrincipe : Travailler INTELLIGEMMENT > Travailler DUR.",
+      "instruction": "1. Quelle option choisis-tu ?\n\n2. Explique pourquoi c'est plus efficace que les autres options (pense à l'effort, à la coopération, au temps).\n\n3. Dans la vraie vie, comment les adultes transportent-ils des charges très lourdes dans les escaliers sans se fatiguer ?\n\n💡 Mots importants :\n• COOPÉRATION = travailler ensemble pour partager l'effort\n• EFFET DE LEVIER = truc astucieux qui rend le travail plus facile",
+      "leconStrategique": "📚 Aujourd'hui tu apprends un concept important : l'EFFET DE LEVIER !\n\n🔑 EFFET DE LEVIER = un truc astucieux qui rend le travail PLUS FACILE sans forcer.\n\nLes 3 leviers pour porter quelque chose de lourd :\n1. 🛠️ Utiliser des OUTILS (machines, chariots, ascenseurs)\n2. 🤝 Utiliser la COOPÉRATION (demander de l'aide, partager le poids)\n3. 🧠 Utiliser la STRATÉGIE (diviser en plusieurs fois)\n\nDans ce cas : pas d'outil disponible (escaliers) → la COOPÉRATION est le meilleur levier !\n\nDemander de l'aide = diviser l'effort par 2. C'est ça l'effet de levier : tu utilises l'aide de quelqu'un pour rendre ton travail plus facile.\n\n💡 Principe : Travailler INTELLIGEMMENT (avec un truc astucieux) plutôt que Travailler DUR (tout seul en forçant).",
       "referenceCroisee": "M3 (Structures et Systèmes), M8 (Leadership et Équipe)",
       "briefing": {
         "etape1": {
           "titre": "1. Analyser Les Options",
           "type_etape": "validation_case",
-          "instruction": "J'ai compris : Option 1 (seul) = épuisant. Option 2 (aide) = divise le poids par 2. Option 3 (plusieurs voyages) = moins lourd mais plus long. Je cherche le meilleur ratio effort/temps."
+          "instruction": "J'ai compris : Option 1 (seul) = épuisant. Option 2 (avec aide) = divise le poids par 2. Option 3 (plusieurs voyages) = moins lourd mais plus long. Je cherche le meilleur ratio effort/temps."
         },
         "etape2": {
           "titre": "2. Le Principe De Coopération",
           "type_etape": "texte_guide",
-          "instruction": "Dans un système sans outils disponibles (pas d'ascenseur, pas de chariot), la meilleure ressource est la COOPÉRATION. Deux personnes portent 10 kg chacune au lieu d'une personne qui porte 20 kg. L'effort est DIVISÉ, pas DOUBLÉ. C'est le principe du travail d'équipe : 1 + 1 = 3 en efficacité !"
+          "instruction": "Quand il n'y a pas d'outils disponibles (pas d'ascenseur, pas de chariot), la meilleure solution est la COOPÉRATION = demander de l'aide !\n\nPourquoi c'est génial ?\n• 1 personne porte 20 kg = très dur 😰\n• 2 personnes portent 10 kg chacune = beaucoup plus facile ! 😊\n\nL'effort est DIVISÉ, pas DOUBLÉ. C'est ça le principe du travail d'équipe : ensemble, on est plus forts !\n\n💡 C'est comme en sport : quand tu es en équipe, chacun fait sa part et c'est plus facile pour tout le monde !"
         },
         "etape3": {
-          "titre": "3. Mon Raisonnement De Leader",
+          "titre": "3. Mon Choix Intelligent",
           "type_etape": "champ_texte",
           "instruction": "Explique quelle option tu choisis et pourquoi c'est 'travailler intelligemment'. Utilise les mots COOPÉRATION ou STRATÉGIE.",
           "placeholder": "Je choisis l'option ... car c'est travailler intelligemment parce que..."
         }
       },
-      "mentorGoal": "Introduire les concepts de TRAVAIL INTELLIGENT, COOPÉRATION et EFFET DE LEVIER. L'enfant doit comprendre que dans un système sans outils (escaliers), la ressource humaine (coopération) est le meilleur levier pour réduire l'effort individuel.",
-      "evaluationCriteria": "1. Choix cohérent : Option 2 (aide) = optimal pour effort/temps. 2. Justification : Mentionne division du poids, coopération, ou travail d'équipe. 3. Exemples réels : Déménageurs, porteurs, travail d'équipe. 4. BONUS : L'enfant explique le principe '1+1=3' (synergie) ou mentionne que sans outils, les humains SONT le levier."
+      "mentorGoal": "Introduire les concepts de TRAVAIL INTELLIGENT, COOPÉRATION et EFFET DE LEVIER. L'enfant doit comprendre que demander de l'aide (coopération) est un levier qui rend le travail plus facile.",
+      "evaluationCriteria": "1. Choix cohérent : Option 2 (aide) = optimal pour effort/temps. 2. Justification : Mentionne division du poids, coopération, ou travail d'équipe. 3. Exemples réels : Déménageurs, porteurs, travail d'équipe. 4. BONUS : L'enfant explique que demander de l'aide rend le travail plus facile."
     }
   },
   "m4": {
@@ -471,20 +473,20 @@
       "evaluationCriteria": "1. Séquence correcte : A → B → C → D (Couper → Peindre → Assembler → Sécher). 2. Explication erreur : Identifie que C (Assemblage) ne peut pas se faire avant A (Coupe) car c'est un blocage. 3. Justification D à la fin : Le séchage doit être fait après la peinture. 4. BONUS : L'enfant fait le lien avec un projet réel (construction, recette de cuisine) ou mentionne le terme 'Chemin Critique'."
     },
     "defi3": {
-      "titre": "Quiz: La Séquence de la Fusée",
-      "question": "Une fusée décolle par étapes. À chaque nouvelle étape, elle ajoute un booster supplémentaire pour aller plus haut !\n\nVoici les 4 premières étapes :\n\nÉtape 1 : 🚀 (1 booster)\nÉtape 2 : 🚀🚀 (2 boosters)\nÉtape 3 : 🚀🚀🚀 (3 boosters)\nÉtape 4 : 🚀🚀🚀🚀 (4 boosters)\n\nQuestion : Combien de boosters la fusée aura-t-elle à l'étape 5 ?",
+      "titre": "Quiz: Le Code Secret des Nombres",
+      "question": "Tu as trouvé un code secret ! Chaque nombre suit une règle mystérieuse :\n\n2 → 4\n3 → 9\n4 → 16\n5 → 25\n\nQuestion : Selon cette règle, que donne le nombre 7 ?",
       "options": [
-        "3 boosters",
-        "4 boosters",
-        "5 boosters"
+        "35",
+        "49",
+        "14"
       ],
-      "bonneReponseIndex": 2,
-      "feedbackCorrect": "Bravo ! 🎉 Tu as trouvé la RÈGLE !\n\nObserve bien :\n→ Étape 1 = 1 booster\n→ Étape 2 = 2 boosters (+1)\n→ Étape 3 = 3 boosters (+1)\n→ Étape 4 = 4 boosters (+1)\n→ Étape 5 = 5 boosters (+1)\n\nLa règle : On ajoute toujours +1 booster à chaque fois !\n\nC'est ce qu'on appelle une CROISSANCE LINÉAIRE : le nombre augmente toujours de la même façon. Un leader qui voit cette règle peut prédire l'étape 10, 20, ou même 100 !",
-      "feedbackIncorrect": "Pas tout à fait ! Regarde attentivement :\n\n• L'étape 2 a UN booster de plus que l'étape 1\n• L'étape 3 a UN booster de plus que l'étape 2\n\nAstuce : Cherche la règle constante : Quel nombre ajoute-t-on à chaque fois ?",
-      "leconStrategique": "Trouver la RÈGLE (le pattern) d'un système est une compétence essentielle pour un leader.\n\nDans la vie réelle :\n• Une entreprise qui gagne +10 clients par mois = règle de croissance\n• Un projet qui progresse de +1 étape par jour = règle constante\n• Des ventes qui doublent = règle de multiplication\n\nUn leader qui identifie ces règles peut ANTICIPER l'avenir et planifier ses ressources (équipe, budget, matériel) AVANT d'être débordé.\n\nDans les affaires : C'est le pouvoir de la PRÉVISION !",
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "Bravo ! 🎉 Tu as CASSÉ LE CODE !\n\nVoici la RÈGLE SECRÈTE :\n• 2 → 4 (car 2 × 2 = 4)\n• 3 → 9 (car 3 × 3 = 9)\n• 4 → 16 (car 4 × 4 = 16)\n• 5 → 25 (car 5 × 5 = 25)\n• 7 → 49 (car 7 × 7 = 49) ✅\n\nLa règle : On multiplie le nombre par LUI-MÊME !\n\n💡 C'est ce qu'on appelle un CARRÉ (2², 3², 4²...). Tu viens de découvrir un pattern mathématique important ! Un leader qui trouve la règle peut prédire n'importe quel résultat.",
+      "feedbackIncorrect": "Pas tout à fait ! Cherche le LIEN entre le nombre de départ et le résultat.\n\nAstuce :\n• Pour obtenir 4 à partir de 2, qu'est-ce qu'on peut faire avec le 2 ?\n• Pour obtenir 9 à partir de 3, qu'est-ce qu'on peut faire avec le 3 ?\n\n💡 Indice : La réponse utilise une MULTIPLICATION avec le même nombre répété deux fois !\n\nEssaie de trouver ce que 7 doit faire pour donner sa réponse !",
+      "leconStrategique": "Trouver la RÈGLE CACHÉE (le pattern) d'un système est une compétence essentielle pour un leader. Parfois, la règle n'est pas évidente au premier coup d'œil ! 🔍\n\nComment casser un code :\n1. 📊 OBSERVE plusieurs exemples\n2. 🤔 CHERCHE le lien entre l'entrée et la sortie\n3. ✅ TESTE ta règle sur un autre exemple\n4. 🎯 PRÉDIS le résultat suivant\n\nDans la vie réelle :\n• Comprendre comment fonctionne un jeu → trouver la meilleure stratégie\n• Observer les ventes d'un produit → prédire les ventes futures\n• Analyser des résultats → trouver ce qui marche\n\nUn leader qui identifie ces règles peut ANTICIPER l'avenir et prendre de meilleures décisions !",
       "referenceCroisee": "M4 (Analyse et Logique), M7 (Systèmes et Automatisation)",
-      "mentorGoal": "Introduire la RECONNAISSANCE DE PATTERNS DE CROISSANCE et la PRÉDICTION. L'enfant doit démontrer qu'il peut identifier une séquence de croissance linéaire (+1) et l'extrapoler pour anticiper la suite.",
-      "evaluationCriteria": "1. Réponse correcte : C (5 boosters). 2. BONUS : L'enfant explique le pattern avec ses mots (ex: 'on ajoute 1 à chaque fois') ou prédit correctement l'étape 10 (10 boosters) pour montrer qu'il a compris la règle générale."
+      "mentorGoal": "Introduire la RECONNAISSANCE DE PATTERNS MATHÉMATIQUES (carrés) et la capacité d'analyse par observation. L'enfant doit démontrer qu'il peut identifier une règle non-linéaire en observant plusieurs exemples et en trouvant le lien entre entrée et sortie.",
+      "evaluationCriteria": "1. Réponse correcte : B (49). 2. BONUS : L'enfant explique la règle avec ses mots (ex: 'on multiplie le nombre par lui-même' ou 'on fait 7 fois 7') ou prédit correctement un autre résultat (ex: '6 donne 36' ou '10 donne 100') pour montrer qu'il a compris la règle générale."
     },
     "defi4": {
       "titre": "Quiz: Le Choix du Capitaine",
@@ -594,89 +596,89 @@
   "m6": {
     "defi1": {
         "titre": "Mission: L'Échec du Pont",
-        "scenario": "Tu as construit un pont en LEGO pour faire passer une petite voiture. Mais quand tu poses la voiture dessus, le pont s'effondre!\n\nTu pourrais être frustré et abandonner... Mais un vrai leader fait différemment : il analyse et recommence!",
-        "instruction": "Réponds en 2-3 phrases courtes :\n1. Quelle LEÇON tires-tu de cet échec? (Qu'as-tu appris?)\n2. Quelle est la SEULE chose que tu changerais pour le prochain essai?",
-        "leconStrategique": "L'ÉCHEC EST UNE DONNÉE, PAS UNE DÉFAITE. C'est le concept de GROWTH MINDSET : chaque erreur t'apprend quelque chose si tu l'analyses.\n\nLes 3 étapes pour transformer l'échec :\n1. ANALYSER : Pourquoi ça n'a pas marché? (pas 'qui est coupable?')\n2. ISOLER : Quelle est la CAUSE principale?\n3. ITÉRER : Changer UNE chose et retester\n\nDans la vie réelle :\n• ❌ Ton gâteau rate → ✅ 'Trop de liquide, je réduis le lait la prochaine fois'\n• ❌ Tu perds un match → ✅ 'Je n'ai pas assez défendu à gauche, je vais m'entraîner sur ça'\n• ❌ Ton exposé est confus → ✅ 'Je dois mieux structurer mes idées avec un plan'\n\nDans les affaires : Les plus grands entrepreneurs (Steve Jobs, Elon Musk) ont échoué plusieurs fois avant de réussir. Ils appellent ça 'FAIL FAST, LEARN FASTER' : échoue vite, apprends plus vite!\n\nUn leader ne dit pas 'J'ai échoué', il dit 'J'ai appris'.",
+        "scenario": "Tu as construit un pont en LEGO pour faire passer une petite voiture. Mais quand tu poses la voiture dessus, le pont s'effondre! 💥\n\nTu pourrais être frustré et abandonner... Mais un vrai leader fait différemment : il comprend ce qui n'a pas marché et recommence!",
+        "instruction": "Réponds en 2-3 phrases courtes :\n1. Qu'as-tu APPRIS de cet échec?\n2. Quelle est la SEULE chose que tu changerais pour le prochain essai?",
+        "leconStrategique": "Un échec, c'est comme un professeur qui te montre ce qui ne marche pas. C'est NORMAL d'échouer quand on essaie quelque chose de nouveau ! 💪\n\nLes 3 étapes pour transformer l'échec :\n1. 🤔 COMPRENDRE : Qu'est-ce qui n'a pas marché?\n2. 🎯 TROUVER LA CAUSE : Pourquoi ça a cassé?\n3. 🔧 CHANGER UNE CHOSE : Essayer autrement et retester\n\nExemples :\n• ❌ Ton gâteau rate → ✅ 'Trop de lait, j'en mets moins la prochaine fois'\n• ❌ Tu perds un match → ✅ 'Je vais m'entraîner à mieux défendre'\n• ❌ Ton pont LEGO casse → ✅ 'Je vais ajouter un pilier au milieu'\n\n💡 Un leader ne dit pas 'J'ai échoué', il dit 'J'ai appris quelque chose' !",
         "referenceCroisee": "M3 (Planification et Exécution), M5 (Leadership Émotionnel)",
         "briefing": {
             "etape1": {
-                "titre": "1. Comprendre l'Échec comme Donnée",
+                "titre": "1. L'Échec, C'est Pas Grave !",
                 "type_etape": "validation_case",
-                "instruction": "J'ai compris : Un échec n'est PAS une punition, c'est une DONNÉE qui m'apprend quelque chose. La bonne question est 'Qu'est-ce qui n'a pas fonctionné?' et non 'Pourquoi je suis nul?'."
+                "instruction": "J'ai compris : Un échec n'est PAS une punition, c'est une LEÇON qui m'apprend quelque chose. La bonne question est 'Qu'est-ce qui n'a pas marché?' et non 'Pourquoi je suis nul?'."
             },
             "etape2": {
-                "titre": "2. Analyser l'Erreur, pas l'Émotion",
+                "titre": "2. Comprendre Ce Qui N'a Pas Marché",
                 "type_etape": "texte_guide",
-                "instruction": "Avant d'analyser, prends 3 grandes respirations. 😤\n\nL'échec crée de la FRUSTRATION. C'est normal! Mais un leader met ses émotions de côté pour analyser.\n\nLa bonne question n'est pas 'Pourquoi je suis nul?' mais 'Qu'est-ce qui n'a pas fonctionné?'\n\nCauses possibles :\n• Le pont n'était pas assez SOLIDE (structure faible)\n• Le pont ne pouvait pas supporter le POIDS (trop lourd)\n• Le pont n'avait pas assez de SUPPORT (appuis instables)\n\n💡 Un échec = Une DONNÉE. Pas une punition!"
+                "instruction": "Avant de réfléchir, prends 3 grandes respirations. 😤\n\nL'échec crée de la FRUSTRATION. C'est normal! Mais au lieu de te mettre en colère, essaie de comprendre.\n\nLa bonne question : 'Qu'est-ce qui n'a pas fonctionné?'\n\nCauses possibles pour ton pont :\n• Le pont n'était pas assez SOLIDE\n• Le pont ne pouvait pas supporter le POIDS de la voiture\n• Le pont n'avait pas assez de SUPPORT\n\n💡 Un échec te montre ce qu'il faut améliorer !"
             },
             "etape3": {
                 "titre": "3. Ma Leçon et Mon Action",
                 "type_etape": "champ_texte",
-                "instruction": "Maintenant, réponds aux 2 questions :\n\n1. Quelle LEÇON tires-tu de cet échec?\n(Ex: 'Mon pont n'était pas assez solide')\n\n2. Quelle est la SEULE chose que tu vas changer?\n(Ex: 'Je vais ajouter un pilier au milieu')\n\n⚠️ Pourquoi UNE SEULE chose? Si tu changes 3 choses en même temps et que ça marche, tu ne sauras pas LAQUELLE a fonctionné!\n\nC'est la méthode scientifique : changer UNE variable à la fois.",
-                "placeholder": "1. Ma leçon : ...\n2. Je vais changer : ..."
+                "instruction": "Maintenant, réponds aux 2 questions :\n\n1. Qu'as-tu APPRIS de cet échec?\n(Ex: 'Mon pont n'était pas assez solide')\n\n2. Quelle est la SEULE chose que tu vas changer?\n(Ex: 'Je vais ajouter un pilier au milieu')\n\n⚠️ Pourquoi UNE SEULE chose? Si tu changes 3 choses en même temps et que ça marche, tu ne sauras pas laquelle a aidé !",
+                "placeholder": "1. J'ai appris que...\n2. Je vais changer..."
         }
       },
-      "mentorGoal": "Évaluer la capacité de l'enfant à transformer un échec en opportunité d'apprentissage (GROWTH MINDSET). L'enfant doit démontrer qu'il peut analyser méthodiquement une erreur sans se laisser submerger par l'émotion et identifier une action corrective ciblée (ITÉRATION).",
-      "evaluationCriteria": "1. Leçon identifiée : L'enfant explique ce qu'il a appris de l'échec (ex: 'Mon pont n'était pas assez solide'). 2. Action corrective ciblée : L'enfant propose UNE modification précise (ex: 'Je vais ajouter un pilier au milieu'). 3. Séparation émotion/analyse : L'enfant ne se blâme pas ('je suis nul') mais analyse factuellement. BONUS : L'enfant utilise un vocabulaire stratégique (ex: 'tester', 'analyser', 'cause') ou mentionne qu'il va 'réessayer' sans abandonner."
+      "mentorGoal": "Évaluer la capacité de l'enfant à transformer un échec en opportunité d'apprentissage. L'enfant doit montrer qu'il peut analyser une erreur calmement et identifier une action corrective précise.",
+      "evaluationCriteria": "1. Leçon identifiée : L'enfant explique ce qu'il a appris (ex: 'Mon pont n'était pas assez solide'). 2. Action corrective : L'enfant propose UNE modification précise (ex: 'Je vais ajouter un pilier'). 3. Pas d'auto-critique : L'enfant ne se blâme pas ('je suis nul') mais analyse factuellement. BONUS : L'enfant mentionne qu'il va réessayer."
     },
     "defi2": {
-        "titre": "Quiz: La Procrastination",
-        "question": "Tu dois commencer un grand projet qui te fait peur. Quelle est la meilleure approche pour surmonter l'inertie ?",
+        "titre": "Quiz: Oser Commencer",
+        "question": "Tu dois commencer un grand projet qui te fait peur. Quelle est la meilleure approche pour oser démarrer ?",
       "options": [
         "Attendre l'inspiration de dernière minute.",
         "Commencer par la plus petite tâche pour démarrer le mouvement.",
         "Demander à quelqu'un d'autre de faire le début."
       ],
         "bonneReponseIndex": 1,
-        "feedbackCorrect": "Bravo ! 🎉 Tu as découvert la technique du PREMIER PAS !\n\nPourquoi la réponse 2 est la meilleure :\n• Option 1 ('Attendre l'inspiration') = La peur grandit avec le temps ❌\n• Option 2 ('Plus petite tâche') = L'ACTION crée l'élan ✅\n• Option 3 ('Quelqu'un d'autre') = Tu ne démarres jamais toi-même ❌\n\nC'est la RÈGLE DES 2 MINUTES : commence par quelque chose de si petit que tu ne peux pas dire non. Une fois lancé, ton cerveau veut continuer!\n\nExemple : 'Je vais juste ouvrir le document' → Tu écris finalement 3 paragraphes !",
-        "feedbackIncorrect": "Réessaie ! La peur ne disparaît pas en attendant... elle grandit!\n\nLe secret : Ne pense pas au PROJET ENTIER, pense juste à la PREMIÈRE PETITE TÂCHE.\n\nLa RÈGLE DES 2 MINUTES : Trouve une tâche si petite qu'elle prend moins de 2 minutes. Une fois commencé, ton cerveau veut continuer!\n\nExemples de premières petites tâches :\n• Projet d'exposé → 'Juste écrire le titre'\n• Ranger sa chambre → 'Juste ramasser 3 objets'\n• Devoir de maths → 'Juste lire le premier exercice'\n\nQuelle option utilise cette technique ?",
-        "leconStrategique": "La PROCRASTINATION n'est pas de la paresse, c'est de la PEUR déguisée. Ton cerveau évite ce qui est difficile ou inconnu. La solution? La RÈGLE DES 2 MINUTES et la technique du PREMIER PAS.\n\nLes 3 techniques anti-procrastination :\n1. RÈGLE DES 2 MINUTES : Commence par une tâche de moins de 2 minutes\n2. DÉCOUPAGE : Découpe le gros projet en mini-missions si petites qu'elles ne font plus peur\n3. ACTION IMMÉDIATE : Agis dans les 5 secondes avant que ton cerveau trouve une excuse\n\nDans la vie réelle :\n• ❌ 'Je dois ranger toute ma chambre' (trop gros) → ✅ 'Je ramasse 3 objets' (petit pas)\n• ❌ 'Je dois faire mon exposé de 10 pages' (paralysant) → ✅ 'J'écris juste le titre' (démarrage)\n• ❌ 'Je vais commencer demain' (procrastination) → ✅ 'Je commence maintenant pendant 2 minutes' (action)\n\nDans les affaires : Les entrepreneurs utilisent la méthode 'START SMALL, SCALE FAST' : démarre petit, ajuste vite. Nike l'a résumé en 3 mots : 'JUST DO IT' - Fais-le maintenant!\n\nLe courage n'est pas l'absence de peur, c'est faire le PREMIER PAS malgré la peur.",
+        "feedbackCorrect": "Bravo ! 🎉 Tu as découvert la technique du PREMIER PAS !\n\nPourquoi la réponse 2 est la meilleure :\n• Option 1 ('Attendre') = La peur grandit avec le temps ❌\n• Option 2 ('Petite tâche') = L'ACTION crée l'élan ✅\n• Option 3 ('Quelqu'un d'autre') = Tu ne démarres jamais toi-même ❌\n\nC'est la RÈGLE DES 2 MINUTES : commence par quelque chose de si petit que tu ne peux pas dire non. Une fois lancé, ton cerveau veut continuer!\n\nExemple : 'Je vais juste ouvrir mon cahier' → Tu finis par écrire 3 paragraphes !",
+        "feedbackIncorrect": "Réessaie ! La peur ne disparaît pas en attendant... elle grandit!\n\nLe secret : Ne pense pas au PROJET ENTIER, pense juste à la PREMIÈRE PETITE TÂCHE.\n\nLa RÈGLE DES 2 MINUTES : Trouve une tâche si petite qu'elle prend moins de 2 minutes. Une fois commencé, ton cerveau veut continuer!\n\nExemples :\n• Exposé → 'Juste écrire le titre'\n• Chambre → 'Juste ramasser 3 objets'\n• Devoir → 'Juste lire le premier exercice'\n\nQuelle option utilise cette technique ?",
+        "leconStrategique": "Quand un projet te fait peur, ton cerveau veut éviter. C'est NORMAL ! Mais attendre ne fait que rendre la peur plus grande. 😰\n\nLe secret ? La RÈGLE DES 2 MINUTES : commence par quelque chose de SI PETIT que c'est facile !\n\nLes 2 techniques pour oser commencer :\n1. 🏃 LE PREMIER PAS : Choisis la plus petite tâche (moins de 2 minutes)\n2. ✂️ DÉCOUPE : Coupe le gros projet en mini-missions\n\nExemples :\n• ❌ 'Je dois ranger toute ma chambre' (trop gros !) → ✅ 'Je ramasse 3 objets' (facile !)\n• ❌ 'Je dois faire mon exposé' (ça fait peur) → ✅ 'J'écris juste le titre' (je démarre !)\n\n💡 Une fois que tu commences, ton cerveau veut continuer. Le plus dur, c'est le PREMIER PAS !",
       "referenceCroisee": "M2 (Gestion des Priorités), M6D1 (Transformer l'Échec)",
-      "mentorGoal": "Évaluer la capacité à transformer la PEUR (cause de la procrastination) en ACTION (PREMIER PAS). L'enfant doit démontrer qu'il comprend que l'action crée l'élan et que commencer petit (Règle des 2 minutes) est la clé pour briser le blocage et la peur de l'échec.",
-      "evaluationCriteria": "1. Réponse correcte : B (Commencer par la plus petite tâche). 2. Compréhension : L'enfant identifie que le démarrage par une petite action brise l'inertie. 3. Contraste : L'enfant comprend pourquoi attendre ou déléguer ne résout pas le problème. BONUS : L'enfant donne un exemple concret de première petite tâche dans sa propre vie."
+      "mentorGoal": "Évaluer la capacité de l'enfant à comprendre que la peur de commencer se combat par l'action (PREMIER PAS). L'enfant doit montrer qu'il comprend que commencer petit (Règle des 2 minutes) brise le blocage.",
+      "evaluationCriteria": "1. Réponse correcte : B (Commencer par la plus petite tâche). 2. Compréhension : L'enfant identifie que démarrer par une petite action brise la peur. 3. Contraste : L'enfant comprend pourquoi attendre ou déléguer ne résout pas le problème. BONUS : L'enfant donne un exemple de première petite tâche."
     },
     "defi3": {
-      "titre": "Mission: Le Bouclier Mental",
-      "scenario": "Tu as fait de ton mieux dans une tâche, mais un ami te critique fortement devant d'autres personnes. Comment réagis-tu ?",
-      "instruction": "Écris la phrase la plus calme et factuelle que tu peux utiliser pour te défendre sans attaquer l'autre.",
-      "leconStrategique": "Le CONTRÔLE ÉMOTIONNEL est une compétence de leadership critique. Quand on t'attaque, ton cerveau veut riposter. Mais un leader choisit la RÉPONSE CALME plutôt que la RÉACTION ÉMOTIONNELLE.\n\nLes 3 étapes du Bouclier Mental :\n1. PAUSE : Respire 3 secondes avant de répondre\n2. FACTUEL : Parle des faits, pas des émotions ('J'ai fait X' pas 'Tu es méchant')\n3. DÉSESCALADE : Propose de discuter calmement plus tard\n\nDans la vie réelle :\n• ❌ 'T'es bête, tu comprends rien !' (attaque) → ✅ 'Je comprends que tu n'es pas d'accord. On peut en parler calmement ?' (calme)\n• ❌ 'C'est pas vrai !' (défensif) → ✅ 'Peux-tu m'expliquer ce qui ne va pas exactement ?' (factuel)\n• ❌ Ignorer et partir (évitement) → ✅ 'J'ai fait de mon mieux. Si quelque chose ne va pas, dis-moi quoi précisément.' (assertif)\n\nDans les affaires : Les meilleurs leaders restent calmes sous pression. Steve Jobs disait : 'Stay hungry, stay foolish' mais il aurait dû ajouter 'Stay calm'. Un leader qui perd son calme perd son autorité.\n\nRépondre avec calme n'est pas de la faiblesse, c'est la vraie FORCE.",
-      "referenceCroisee": "M5 (Leadership Émotionnel), M6D1 (Gérer l'Échec)",
+      "titre": "Mission: Mon Bouclier Anti-Méchanceté",
+      "scenario": "Tu as passé 2 heures à faire une maquette du système solaire pour ton exposé de sciences. Tu es super fier ! 🌍🪐\n\nMais ton ami Lucas regarde ta maquette et dit devant toute la classe : 'C'est nul ton truc ! Jupiter est même pas à la bonne taille !'\n\nTu te sens triste et en colère. 😠💔\n\nQue vas-tu lui répondre ?",
+      "instruction": "Écris UNE phrase CALME pour répondre à Lucas.\n\n💡 Truc magique : Avant d'écrire, fais 3 grandes respirations ! 😤😤😤",
+      "leconStrategique": "Quand quelqu'un est méchant avec toi, ton cœur bat vite et tu veux crier ou pleurer. C'est NORMAL ! ❤️\n\nMais les vrais leaders ont un BOUCLIER MAGIQUE pour rester calmes :\n\n🛡️ Les 3 Étapes du Bouclier\n1. 😤 RESPIRE 3 FOIS (ça calme ton cœur qui bat vite)\n2. 🗣️ DIS LES FAITS (pas 'Tu es méchant !' mais 'J'ai fait de mon mieux')\n3. 🤝 PROPOSE DE PARLER (calmement, plus tard)\n\nExemples de phrases CALMES :\n✅ 'J'ai fait de mon mieux. Si tu as une meilleure idée, je veux bien l'entendre !'\n✅ 'Peux-tu me dire ce qui ne va pas exactement ?'\n\n❌ 'T'es bête !' → Ça, c'est attaquer\n❌ Partir sans rien dire → Ça ne règle rien\n\n💪 Un vrai leader reste calme même quand c'est difficile !",
+      "referenceCroisee": "M5 (Bien Parler pour Convaincre), M6D1 (Transformer l'Échec)",
       "briefing": {
         "etape1": {
-          "titre": "1. La Technique des 3 Respirations",
-          "type_etape": "texte_guide",
-          "instruction": "Quand on t'attaque, ton corps réagit automatiquement : ton cœur bat vite, tu veux crier ou fuir. C'est normal!\n\nMais AVANT de répondre, fais 3 GRANDES RESPIRATIONS. 😤😤😤\n\nPourquoi? Parce que respirer ralentit ton cerveau émotionnel et active ton cerveau rationnel.\n\n💡 Pendant ces 3 secondes, ton cerveau passe de 'ATTAQUE!' à 'Réfléchis...'"
+          "titre": "1. Comprendre Pourquoi Ça Fait Mal",
+          "type_etape": "validation_case",
+          "instruction": "J'ai compris : Quand quelqu'un critique mon travail ou se moque de moi, mon cœur bat vite et je veux me défendre fort. C'est une réaction NORMALE de mon corps ! Mais je peux choisir de rester calme."
         },
         "etape2": {
-          "titre": "2. La Formule CALME",
+          "titre": "2. Le Truc des 3 Respirations Magiques",
           "type_etape": "texte_guide",
-          "instruction": "Utilise cette structure pour ta réponse :\n\n'Je [ce que j'ai fait]. Si [problème précis], je peux [action concrète].'\n\nExemples :\n• 'J'ai fait de mon mieux. Si quelque chose ne va pas, dis-moi quoi exactement.'\n• 'J'ai essayé cette méthode. Si tu as une meilleure idée, je veux bien l'entendre.'\n• 'Je comprends que tu n'es pas content. Peux-tu m'expliquer calmement ce qui ne va pas ?'\n\n⚠️ NE DIS PAS : 'T'es méchant', 'C'est pas ma faute', 'Toi aussi tu fais des erreurs'"
+          "instruction": "AVANT de répondre à Lucas, fais cette technique magique :\n\n😤 Respire lentement par le nez (compte jusqu'à 3)\n😤 Respire encore (compte jusqu'à 3)\n😤 Respire une dernière fois (compte jusqu'à 3)\n\n✨ Pourquoi c'est magique ?\nPendant ces 9 secondes, ton cœur ralentit et ton cerveau peut mieux réfléchir. Au lieu de crier, tu peux choisir une phrase CALME.\n\n💡 C'est comme appuyer sur le bouton PAUSE de ton cerveau !"
         },
         "etape3": {
-          "titre": "3. Ma Réponse Calme",
+          "titre": "3. Ma Phrase Calme à Lucas",
           "type_etape": "champ_texte",
-          "instruction": "Maintenant, écris ta phrase CALME et FACTUELLE pour répondre à la critique.\n\nRappel de la situation : Un ami te critique fortement devant d'autres personnes.\n\n✅ Bonne phrase : 'J'ai fait de mon mieux. Si quelque chose ne va pas, dis-moi quoi précisément.'\n\n❌ À éviter :\n• 'T'es méchant !' (attaque)\n• 'C'est pas ma faute !' (défensif)\n• 'Laisse-moi tranquille !' (évitement)\n\n💡 Rappelle-toi : Respire 3 fois AVANT d'écrire ta phrase !",
+          "instruction": "Maintenant, écris ta phrase CALME pour répondre à Lucas.\n\nRappel : Lucas dit que ta maquette est nulle et que Jupiter n'est pas à la bonne taille.\n\nStructure simple : 'J'ai [ce que tu as fait]. Si [problème], je peux [action].'\n\nExemples :\n✅ 'J'ai passé 2 heures dessus. Si Jupiter n'est pas parfait, je peux le refaire !'\n✅ 'Je comprends que tu n'aimes pas. Peux-tu me dire comment l'améliorer ?'\n\n❌ Ne dis PAS : 'T'es méchant !' ou 'Ta maquette serait nulle aussi !'\n\n💪 Rappelle-toi : Respire 3 fois AVANT d'écrire !",
           "placeholder": "J'ai... Si..., je peux..."
         }
       },
-      "mentorGoal": "Évaluer la capacité à gérer une ATTAQUE VERBALE avec CONTRÔLE ÉMOTIONNEL. L'enfant doit démontrer qu'il peut rester calme, répondre factuellement sans contre-attaquer, et proposer une désescalade (INTELLIGENCE ÉMOTIONNELLE).",
-      "evaluationCriteria": "1. Calme : La réponse est posée, pas agressive ni défensive. 2. Factuelle : L'enfant parle de faits concrets, pas d'émotions ('J'ai fait X' pas 'Tu es méchant'). 3. Désescalade : L'enfant propose une discussion calme ou demande des précisions. BONUS : L'enfant mentionne qu'il va respirer ou prendre une pause avant de répondre."
+      "mentorGoal": "Évaluer la capacité de l'enfant à gérer une critique blessante avec calme et intelligence émotionnelle. L'enfant doit montrer qu'il peut : 1) Prendre une pause (respirer) avant de réagir, 2) Répondre avec des faits plutôt qu'avec émotion, 3) Proposer un dialogue constructif.",
+      "evaluationCriteria": "1. CALME : La réponse est posée, pas agressive ni défensive. L'enfant ne crie pas et n'insulte pas. 2. FACTUEL : L'enfant parle de ce qu'il a fait ('J'ai passé 2 heures sur ma maquette') plutôt que d'attaquer l'autre ('Tu es méchant'). 3. OUVERTURE : L'enfant propose d'en parler calmement ou demande des précisions. BONUS : L'enfant mentionne qu'il va d'abord respirer 3 fois ou prendre une pause."
     },
     "defi4": {
-      "titre": "Quiz: La Leçon de l'Erreur",
+      "titre": "Quiz: Apprendre de Ses Erreurs",
       "question": "Après un échec, la chose la plus importante à faire est:",
       "options": [
         "Blâmer la situation ou les autres.",
-        "Demander de l'aide et analyser les données.",
+        "Demander de l'aide et analyser ce qui n'a pas marché.",
         "Passer rapidement à autre chose sans y penser."
       ],
       "bonneReponseIndex": 1,
-      "feedbackCorrect": "Bravo ! 🎉 Tu as compris : l'ERREUR EST UNE DONNÉE, PAS UNE PUNITION !\n\nPourquoi la réponse 2 est la meilleure :\n• Option 1 ('Blâmer') = Tu n'apprends rien et tu repousses les autres ❌\n• Option 2 ('Analyser') = Tu transformes l'erreur en LEÇON ✅\n• Option 3 ('Passer à autre chose') = Tu vas refaire la même erreur ❌\n\nDemander de l'aide + analyser les données = double power! Tu combines l'intelligence de quelqu'un d'expérience AVEC les faits concrets.\n\nC'est la méthode scientifique : observer, analyser, apprendre.",
-      "feedbackIncorrect": "Réessaie ! Un échec n'est PAS une catastrophe, c'est une OPPORTUNITÉ d'apprendre.\n\nLa mauvaise réaction après un échec :\n• Blâmer les autres → Tu ne prends pas de responsabilité\n• Ignorer et continuer → Tu vas refaire la même erreur\n\nLa bonne réaction :\n• Demander de l'aide → Un mentor voit ce que tu ne vois pas\n• Analyser les DONNÉES → Les faits te disent exactement ce qui n'a pas marché\n\nLes plus grands inventeurs (Edison, les frères Wright) ont échoué des CENTAINES de fois avant de réussir. Leur secret? Analyser chaque échec.\n\nQuelle option transforme l'échec en apprentissage?",
-      "leconStrategique": "L'ÉCHEC N'EST PAS TON ENNEMI, C'EST TON PROFESSEUR. Les leaders qui réussissent ne sont pas ceux qui n'échouent jamais, ce sont ceux qui APPRENNENT DE CHAQUE ÉCHEC.\n\nLes 3 réflexes après un échec :\n1. DONNÉES > OPINIONS : Analyse les faits, pas les émotions\n2. DEMANDER DE L'AIDE : Un mentor voit ce que tu ne vois pas\n3. AJUSTER & RETESTER : Change UNE chose et recommence\n\nDans la vie réelle :\n• ❌ 'C'est la faute du prof' (blâme) → ✅ 'Je vais demander au prof où j'ai fait l'erreur' (analyse)\n• ❌ 'Tant pis, j'oublie' (évitement) → ✅ 'Je vais revoir mes notes pour comprendre' (apprentissage)\n• ❌ 'Je suis nul' (émotion) → ✅ 'Cette méthode ne marche pas, j'en essaie une autre' (données)\n\nDans les affaires : Les entrepreneurs qui réussissent échouent en MOYENNE 3-4 fois avant leur succès. Jeff Bezos (Amazon) dit : 'L'échec et l'innovation sont des jumeaux inséparables'. Les données d'échec sont PLUS précieuses que les données de succès!\n\nLe leader est humble face aux FAITS, pas face aux opinions.",
+      "feedbackCorrect": "Bravo ! 🎉 Tu as compris : une erreur, c'est une LEÇON, pas une punition !\n\nPourquoi la réponse 2 est la meilleure :\n• Option 1 ('Blâmer') = Tu n'apprends rien ❌\n• Option 2 ('Analyser') = Tu transformes l'erreur en LEÇON ✅\n• Option 3 ('Oublier') = Tu vas refaire la même erreur ❌\n\nDemander de l'aide + comprendre ce qui n'a pas marché = super combo ! Un adulte ou un ami peut voir des choses que tu ne vois pas.\n\nC'est comme ça qu'on apprend : observer, comprendre, réessayer.",
+      "feedbackIncorrect": "Réessaie ! Un échec n'est PAS une catastrophe, c'est une chance d'apprendre.\n\nLa mauvaise réaction :\n• Blâmer les autres → Tu ne prends pas de responsabilité\n• Ignorer → Tu vas refaire la même erreur\n\nLa bonne réaction :\n• Demander de l'aide → Quelqu'un peut t'aider à comprendre\n• Comprendre ce qui n'a pas marché → Les faits te disent exactement quoi améliorer\n\nLes plus grands inventeurs ont échoué des DIZAINES de fois avant de réussir. Leur secret ? Apprendre de chaque erreur.\n\nQuelle option transforme l'échec en apprentissage?",
+      "leconStrategique": "L'échec n'est pas ton ennemi, c'est ton PROFESSEUR ! Les leaders qui réussissent ne sont pas ceux qui n'échouent jamais, ce sont ceux qui APPRENNENT de chaque échec. 💪\n\nLes 3 réflexes après un échec :\n1. 🤔 COMPRENDRE LES FAITS : Qu'est-ce qui n'a pas marché exactement ?\n2. 🙋 DEMANDER DE L'AIDE : Un adulte ou ami voit ce que tu ne vois pas\n3. 🔧 CHANGER UNE CHOSE : Essaie autrement et recommence\n\nExemples :\n• ❌ 'C'est la faute du prof' → ✅ 'Je vais demander au prof où j'ai fait l'erreur'\n• ❌ 'Tant pis, j'oublie' → ✅ 'Je vais revoir mes notes pour comprendre'\n• ❌ 'Je suis nul' → ✅ 'Cette méthode ne marche pas, j'en essaie une autre'\n\n✨ Savais-tu que J.K. Rowling (l'auteure d'Harry Potter) a été REFUSÉE 12 fois avant qu'un éditeur accepte son livre ? Aujourd'hui, Harry Potter est connu dans le monde entier ! Elle a appris de chaque refus.\n\n💡 Ceux qui réussissent échouent souvent au début, mais ils apprennent à chaque fois !",
       "referenceCroisee": "M4 (Analyse de Données), M6D1 (Transformer l'Échec)",
-      "mentorGoal": "Tester la compréhension de l'ANALYSE POST-ÉCHEC et de l'humilité intellectuelle face aux DONNÉES. L'enfant doit démontrer qu'il comprend que demander de l'aide + analyser les faits est la seule voie vers l'amélioration continue.",
-      "evaluationCriteria": "1. Réponse correcte : B (Demander de l'aide et analyser les données). 2. Compréhension : L'enfant identifie que l'analyse factuelle (pas émotionnelle) permet d'apprendre. 3. Contraste : L'enfant comprend pourquoi blâmer ou éviter ne résout rien. BONUS : L'enfant mentionne l'importance de demander de l'aide à un mentor ou expert."
+      "mentorGoal": "Tester la compréhension que l'échec est une opportunité d'apprentissage. L'enfant doit comprendre que demander de l'aide + analyser les faits permet de s'améliorer.",
+      "evaluationCriteria": "1. Réponse correcte : B (Demander de l'aide et analyser). 2. Compréhension : L'enfant identifie que l'analyse factuelle permet d'apprendre. 3. Contraste : L'enfant comprend pourquoi blâmer ou éviter ne résout rien. BONUS : L'enfant mentionne l'importance de demander de l'aide."
     }
   },
   "m7": {
@@ -759,84 +761,84 @@
         "Chercher une solution dans un livre sans parler à personne."
       ],
       "bonneReponseIndex": 1,
-      "feedbackCorrect": "Excellent ! 🎉 Tu as compris le pouvoir de la DIVERSITÉ COGNITIVE !\n\nPourquoi la réponse 2 est la meilleure :\n• Option 1 ('Un seul expert') = Tu as UN seul point de vue, même s'il est bon ❌\n• Option 2 ('Plusieurs personnes différentes') = Tu multiplies les angles d'approche ✅\n• Option 3 ('Livre seul') = Pas d'interaction, pas de nouvelles idées ❌\n\nLe principe : 1 + 1 = 3 en créativité !\n\nQuand tu combines des personnes avec des expériences DIFFÉRENTES (un artiste + un scientifique + un sportif), chacun voit le problème différemment et apporte des solutions auxquelles les autres n'auraient JAMAIS pensé.\n\nC'est l'INTELLIGENCE COLLECTIVE : le groupe est plus intelligent que la somme des individus!",
-      "feedbackIncorrect": "Réessaie ! Pense à la DIVERSITÉ des perspectives.\n\nImagine ce scénario :\nTu veux inventer un nouveau jeu. À qui demandes-tu des idées?\n• Option A : Un seul expert en jeux → Il connaît bien les jeux, mais il aura TOUJOURS le même type d'idées\n• Option B : Un expert en jeux + un artiste + un sportif + un musicien → Chacun apporte une vision DIFFÉRENTE et des idées surprenantes!\n\nLes meilleures innovations viennent du MÉLANGE de perspectives différentes.\n\nExemples :\n• Apple : Steve Jobs (design) + Steve Wozniak (ingénierie) = iPhone révolutionnaire\n• Pixar : artistes + ingénieurs informatiques = films d'animation innovants\n• LEGO : designers + éducateurs + enfants = jeux créatifs et pédagogiques\n\nUn seul expert = UNE vision. Plusieurs personnes différentes = MULTIPLES visions = INNOVATION!\n\nQuelle option maximise la diversité des idées?",
-      "leconStrategique": "La DIVERSITÉ COGNITIVE est le moteur de l'innovation. Plus les gens pensent différemment, plus les solutions sont créatives.\n\nLes 3 principes :\n1. DIVERSITÉ > EXPERTISE : Un groupe diversifié bat un expert seul\n2. COMBINAISON : Les meilleures idées viennent de la FUSION de perspectives différentes\n3. ANGLES MORTS : Chaque personne voit ce que les autres ne voient pas\n\nDans ta vie :\n• ❌ 'Je demande à mon meilleur ami (qui pense comme moi)' → ✅ 'Je demande à des gens différents'\n• ❌ 'Je fais tout seul' → ✅ 'Je collabore, le groupe est plus fort'\n\nCeux qui réussissent ne cherchent pas des clones, ils cherchent des complémentaires.",
+      "feedbackCorrect": "Excellent ! 🎉 Tu as compris le pouvoir des IDÉES DIFFÉRENTES !\n\nPourquoi la réponse 2 est la meilleure :\n• Option 1 ('Un seul expert') = Tu as UN seul point de vue ❌\n• Option 2 ('Plusieurs personnes différentes') = Tu as PLEIN de points de vue différents ✅\n• Option 3 ('Livre seul') = Pas d'interaction, pas de nouvelles idées ❌\n\nLe secret : Quand tu demandes à des gens DIFFÉRENTS (un artiste + un sportif + un scientifique), chacun voit le problème à SA manière et a des idées auxquelles les autres n'auraient JAMAIS pensé !\n\n💡 Exemple : Imagine que tu veux inventer un nouveau jeu :\n• Si tu demandes à un seul ami → 1 idée\n• Si tu demandes à 5 amis différents → 5 idées différentes que tu peux MÉLANGER !",
+      "feedbackIncorrect": "Réessaie ! Pense aux IDÉES DIFFÉRENTES.\n\nImagine ce scénario :\nTu veux inventer un nouveau jeu. À qui demandes-tu des idées?\n• Option A : Un seul expert en jeux → Il connaît bien les jeux, mais il aura toujours le MÊME type d'idées\n• Option B : Un expert en jeux + un artiste + un sportif + un musicien → Chacun apporte une idée DIFFÉRENTE et surprenante !\n\nLes meilleures inventions viennent du MÉLANGE d'idées différentes.\n\nExemples :\n• LEGO : designers + professeurs + enfants = jeux super créatifs !\n• Les meilleurs films : artistes + techniciens + conteurs = films géniaux !\n\nUn seul expert = UNE idée. Plusieurs personnes différentes = PLEIN d'idées = INNOVATION !\n\nQuelle option donne le plus d'idées différentes ?",
+      "leconStrategique": "Pourquoi demander à des gens DIFFÉRENTS donne de meilleures idées ? Parce que chaque personne voit les choses À SA MANIÈRE ! 🌈\n\nLes 3 raisons :\n1. 👀 POINTS DE VUE DIFFÉRENTS : Chacun voit des choses que les autres ne voient pas\n2. 🎨 IDÉES VARIÉES : Plus de personnes = plus d'idées à mélanger\n3. ✨ MÉLANGE MAGIQUE : Les meilleures solutions viennent du MIX d'idées différentes\n\nDans ta vie :\n• ❌ 'Je demande à mon meilleur ami (qui pense comme moi)' → ✅ 'Je demande à des amis différents'\n• ❌ 'Je fais tout seul' → ✅ 'Je demande des avis, le groupe a plus d'idées !'\n\n💡 Astuce : Quand tu as un problème, demande à des gens qui sont DIFFÉRENTS de toi. Tu auras des idées surprenantes !\n\nCeux qui réussissent s'entourent de gens qui pensent différemment !",
       "referenceCroisee": "M5 (Communication et Influence), M7D1 (Brainstorming)",
-      "mentorGoal": "Tester la compréhension de la DIVERSITÉ COGNITIVE et de l'intelligence collective. L'enfant doit démontrer qu'il comprend que la multiplicité des perspectives (diversité) génère plus d'innovation qu'un seul point de vue expert.",
+      "mentorGoal": "Tester la compréhension que la diversité des perspectives génère plus d'innovation qu'un seul point de vue. L'enfant doit comprendre que demander à plusieurs personnes différentes apporte plus d'idées créatives.",
       "evaluationCriteria": "1. Réponse correcte : B (Demander l'avis de plusieurs personnes avec des expériences différentes). 2. Compréhension : L'enfant identifie que la DIVERSITÉ des perspectives apporte plus de créativité qu'un seul expert. 3. Principe d'intelligence collective : L'enfant comprend que le groupe diversifié est plus fort que l'individu seul. BONUS : L'enfant donne un exemple concret où la diversité a créé une meilleure solution (ex: 'Dans mon équipe de sport, on a des joueurs différents et chacun apporte une stratégie')."
     }
   },
   "m8": {
     "defi1": {
-        "titre": "Mission: L'Audit du Sac à Dos",
-        "scenario": "Tu dois partir en excursion d'une semaine et tu n'as le droit qu'à 5 objets essentiels dans ton sac. Fais l'audit des ressources : quels 5 objets maximisent tes chances de succès ?",
-        "instruction": "Écris la liste de tes 5 objets ET justifie pourquoi tu as choisi ton objet n°1 (le plus important).",
-        "leconStrategique": "L'AUDIT DE RESSOURCES est la première étape de l'optimisation. Quand les ressources sont limitées, tu dois prioriser selon la VALEUR et l'UTILITÉ.\n\nLes 3 étapes :\n1. IDENTIFIER LES BESOINS : Qu'est-ce qui est vraiment essentiel?\n2. ÉVALUER LA VALEUR : Quel objet apporte le MAXIMUM d'utilité?\n3. PRIORISER : Classe par IMPACT (survie d'abord, confort ensuite)\n\nDans ta vie :\n• ❌ 'Je prends tout ce qui me plaît' → ✅ 'Je prends ce dont j'ai VRAIMENT besoin'\n• ❌ '5 jeux pour m'amuser' → ✅ '1 couteau suisse qui fait 10 fonctions'\n\nLa RARETÉ force l'EXCELLENCE : moins tu as, mieux tu choisis.\n\nCeux qui réussissent font PLUS avec MOINS.",
+        "titre": "Mission: Mon Sac à Dos Parfait",
+        "scenario": "Tu dois partir en excursion d'une semaine et tu n'as le droit qu'à 5 objets essentiels dans ton sac. Quels 5 objets choisis-tu pour maximiser tes chances de réussir ton aventure ?",
+        "instruction": "Écris la liste de tes 5 objets ET explique pourquoi tu as choisi ton objet n°1 (le plus important).",
+        "leconStrategique": "Quand tu as des limites (temps, argent, espace), tu dois faire des CHOIX INTELLIGENTS. La clé ? Choisir ce qui a le PLUS de valeur ! 💡\n\nLes 3 questions pour bien choisir :\n1. 🤔 DE QUOI AI-JE VRAIMENT BESOIN ? (pas juste envie)\n2. ⭐ QUEL OBJET M'AIDE LE PLUS ?\n3. 🎯 QU'EST-CE QUI EST PRIORITAIRE ? (survie d'abord, confort après)\n\nExemples :\n• ❌ 'Je prends tout ce qui me plaît' → ✅ 'Je prends ce dont j'ai VRAIMENT besoin'\n• ❌ '5 jeux pour m'amuser' → ✅ '1 couteau suisse qui fait 10 fonctions'\n\n💡 Astuce : Choisis des objets qui peuvent faire PLUSIEURS choses (multi-fonctions) !\n\nQuand tu as moins, tu choisis mieux !",
         "referenceCroisee": "M1 (Analyse de Problèmes), M3 (Planification)",
         "briefing": {
             "etape1": {
-                "titre": "1. Comprendre l'Audit",
+                "titre": "1. Comprendre les Priorités",
                 "type_etape": "validation_case",
-                "instruction": "J'ai compris : Quand les ressources sont limitées, je dois PRIORISER selon la VALEUR et l'UTILITÉ. Un bon audit classe les besoins par IMPACT : survie d'abord, confort ensuite."
+                "instruction": "J'ai compris : Quand j'ai des limites, je dois PRIORISER selon ce qui est le plus IMPORTANT. D'abord ce dont j'ai besoin pour survivre, ensuite le confort."
             },
             "etape2": {
-                "titre": "2. La Pyramide des Besoins (Survie d'abord)",
+                "titre": "2. Les 2 Niveaux d'Importance",
                 "type_etape": "texte_guide",
-                "instruction": "Pour survivre une semaine en excursion, tu as besoin de :\n\n🔴 NIVEAU 1 - SURVIE (obligatoire) :\n• EAU : Gourde ou système de purification\n• NOURRITURE : Barres énergétiques, conserves\n• CHALEUR/ABRI : Couverture de survie, allumettes\n• SANTÉ : Trousse de premiers soins\n\n🟡 NIVEAU 2 - SÉCURITÉ (important) :\n• ORIENTATION : Carte, boussole\n• PROTECTION : Couteau, sifflet\n• LUMIÈRE : Lampe torche\n\n🟢 NIVEAU 3 - CONFORT (bonus) :\n• Communication, divertissement\n\n💡 Stratégie : Choisis d'ABORD les objets de NIVEAU 1, puis complète avec NIVEAU 2.\n\nAstuce PRO : Choisis des objets MULTI-FONCTIONS (ex: un couteau suisse fait 10 outils en 1)!"
+                "instruction": "Classe tes besoins en 2 niveaux :\n\n🔴 NIVEAU 1 - SURVIE (obligatoire) :\nEau, nourriture, chaleur, protection\nExemples : gourde, couverture, couteau\n\n🟢 NIVEAU 2 - CONFORT (bonus) :\nLumière, divertissement\nExemples : lampe, livre\n\n💡 Choisis d'ABORD le Niveau 1 !\n\n✨ Astuce : Les objets multi-fonctions sont les meilleurs !"
             },
             "etape3": {
-                "titre": "3. Mon Audit de Ressources",
+                "titre": "3. Ma Liste de 5 Objets",
                 "type_etape": "champ_texte",
-                "instruction": "Maintenant, fais ton audit :\n\n1. Liste tes 5 objets\n2. Classe-les par IMPORTANCE (1 = le plus vital)\n3. Pour ton objet n°1, explique POURQUOI c'est le plus important\n\nExemple de bonne réponse :\n'1. Couteau suisse (coupe, ouvre, répare - multi-fonction)\n2. Gourde avec filtre (eau potable)\n3. Couverture de survie (chaleur la nuit)\n4. Allumettes (feu, chaleur, cuisson)\n5. Trousse premiers soins (blessures)\n\nMon objet n°1 est le couteau suisse car il a 10+ fonctions : couper du bois, ouvrir des conserves, réparer du matériel. C'est l'outil le plus POLYVALENT.'\n\nÀ toi!",
-                "placeholder": "1. [Objet] (raison)\n2. [Objet] (raison)...\n\nMon n°1 est important parce que..."
+                "instruction": "Maintenant, fais ta liste :\n\n1. Liste tes 5 objets\n2. Classe-les par IMPORTANCE (1 = le plus vital)\n3. Pour ton objet n°1, explique POURQUOI c'est le plus important\n\nExemple :\n'1. Couteau suisse\n2. Gourde avec filtre\n3. Couverture de survie\n4. Allumettes\n5. Trousse premiers soins\n\nMon objet n°1 est le couteau suisse car il a plein de fonctions : couper du bois, ouvrir des conserves, réparer. C'est l'outil le plus utile !'\n\nÀ toi !",
+                "placeholder": "1. [Objet]\n2. [Objet]...\n\nMon n°1 est important parce que..."
             }
         },
-        "mentorGoal": "Évaluer la capacité d'AUDIT et de PRIORISATION sous contrainte de ressources. L'enfant doit démontrer qu'il peut identifier les besoins essentiels, sélectionner les objets selon leur valeur/utilité, et justifier une priorisation logique (survie > confort).",
-        "evaluationCriteria": "1. Liste complète : 5 objets identifiés. 2. Pertinence : Les objets répondent à des besoins réels (eau, nourriture, chaleur, sécurité). 3. Priorisation logique : L'objet n°1 est justifié comme le plus important avec une raison valide. 4. Pensée multi-fonction : L'enfant privilégie les objets polyvalents (ex: couteau suisse, gourde filtrante). BONUS : L'enfant mentionne explicitement la hiérarchie des besoins (survie avant confort) ou donne un ratio utilité/poids."
+        "mentorGoal": "Évaluer la capacité de l'enfant à prioriser sous contrainte de ressources. L'enfant doit montrer qu'il peut identifier les besoins essentiels, sélectionner les objets selon leur valeur/utilité, et justifier une priorisation logique (survie > confort).",
+        "evaluationCriteria": "1. Liste complète : 5 objets identifiés. 2. Pertinence : Les objets répondent à des besoins réels (eau, nourriture, chaleur, sécurité). 3. Priorisation logique : L'objet n°1 est justifié avec une raison valide. 4. Pensée multi-fonction : L'enfant privilégie les objets polyvalents. BONUS : L'enfant mentionne la hiérarchie des besoins (survie avant confort)."
     },
     "defi2": {
-        "titre": "Quiz: Coût d'Opportunité",
-        "question": "Tu as 10€ et tu peux acheter un livre pour apprendre ou un jeu vidéo pour jouer. Si tu achètes le jeu, quel est le coût d'opportunité ?",
+        "titre": "Quiz: Le Prix Caché",
+        "question": "Tu as 10€ et tu peux acheter un livre pour apprendre ou un jeu vidéo pour jouer. Si tu achètes le jeu, quel est le prix caché ?",
       "options": [
         "Le prix du jeu vidéo.",
         "La connaissance que tu aurais pu acquérir avec le livre.",
         "Le temps que tu vas passer à jouer."
       ],
         "bonneReponseIndex": 1,
-        "feedbackCorrect": "Bravo ! 🎉 Tu as compris le COÛT D'OPPORTUNITÉ !\n\nPourquoi la réponse 2 est correcte :\n• Option 1 ('Le prix du jeu') = C'est le coût direct, pas le coût d'opportunité ❌\n• Option 2 ('La connaissance du livre') = C'est ce à quoi tu RENONCES en choisissant le jeu ✅\n• Option 3 ('Le temps à jouer') = C'est une conséquence, pas le coût d'opportunité ❌\n\nLe coût d'opportunité = CE QUE TU PERDS en ne choisissant PAS l'autre option.\n\nQuand tu achètes le jeu, tu RENONCES à la connaissance que tu aurais acquise avec le livre. C'est ça le vrai coût!\n\nLes leaders pensent toujours : 'Si je choisis A, qu'est-ce que je perds en ne choisissant pas B?'",
-        "feedbackIncorrect": "Réessaie ! Le coût d'opportunité est CE À QUOI TU RENONCES.\n\nLa question n'est pas : 'Combien ça coûte?' (10€)\nLa question est : 'Qu'est-ce que je PERDS en ne choisissant pas l'autre option?'\n\nExemples concrets :\n• Tu choisis de jouer 2h aux jeux vidéo → Coût d'opportunité = les devoirs que tu aurais pu finir\n• Tu choisis de regarder la TV → Coût d'opportunité = le match de foot avec tes amis que tu rates\n• Tu choisis d'acheter des bonbons → Coût d'opportunité = le livre que tu ne peux plus acheter\n\nLe coût d'opportunité, c'est le GAIN MANQUÉ.\n\nDans l'exercice : si tu achètes le jeu vidéo, tu RENONCES à quoi?",
-        "leconStrategique": "Le COÛT D'OPPORTUNITÉ est le gain que tu abandonnes en choisissant une option plutôt qu'une autre. C'est le concept-clé de l'optimisation des ressources.\n\nLa formule :\nCoût d'opportunité = Ce que tu AURAIS GAGNÉ avec l'option non choisie\n\nLes 3 questions du leader avant chaque décision :\n1. QU'EST-CE QUE JE GAGNE avec l'option A?\n2. QU'EST-CE QUE JE GAGNE avec l'option B?\n3. QU'EST-CE QUE JE PERDS en ne choisissant pas B?\n\nDans la vie réelle :\n• ❌ 'J'achète ce jouet à 50€' → ✅ 'Si j'achète ce jouet, je renonce à 5 sorties au cinéma. Ça vaut le coup?'\n• ❌ 'Je passe 3h sur les réseaux sociaux' → ✅ 'Ces 3h, je renonce à apprendre la guitare, faire du sport, ou lire'\n• ❌ 'Je choisis cette école' → ✅ 'En choisissant cette école, je renonce aux opportunités de l'autre école'\n\nDans les affaires : Les entrepreneurs calculent TOUJOURS le coût d'opportunité. Elon Musk investit dans SpaceX → coût d'opportunité = il aurait pu garder son argent sans risque. Mais le GAIN POTENTIEL (révolutionner l'espace) vaut le coût!\n\nChaque décision est un RENONCEMENT. Le leader choisit en connaissance de cause.\n\nUn leader ne dit pas 'J'ai choisi A'. Il dit 'J'ai choisi A en sachant que je renonce à B'.",
-      "referenceCroisee": "M9 (Négociation Stratégique), M8D1 (Audit des Ressources)",
-      "mentorGoal": "Tester la compréhension du COÛT D'OPPORTUNITÉ (opportunity cost). L'enfant doit démontrer qu'il comprend que chaque décision implique un RENONCEMENT au gain de l'option non choisie.",
-      "evaluationCriteria": "1. Réponse correcte : B (La connaissance que tu aurais pu acquérir avec le livre). 2. Compréhension : L'enfant identifie que le coût d'opportunité est le GAIN MANQUÉ, pas le prix payé. 3. Raisonnement : L'enfant comprend qu'en choisissant A, on RENONCE à B. BONUS : L'enfant donne un exemple personnel de coût d'opportunité dans sa vie (ex: 'Quand je choisis de jouer, je renonce à finir mes devoirs rapidement')."
+        "feedbackCorrect": "Bravo ! 🎉 Tu as compris le PRIX CACHÉ !\n\nPourquoi la réponse 2 est correcte :\n• Option 1 ('Le prix du jeu') = C'est le prix visible, pas le prix caché ❌\n• Option 2 ('La connaissance du livre') = C'est ce que tu laisses de côté en choisissant le jeu ✅\n• Option 3 ('Le temps à jouer') = C'est autre chose ❌\n\nLe PRIX CACHÉ = ce que tu aurais pu avoir avec l'autre choix.\n\nQuand tu achètes le jeu, tu laisses de côté la connaissance que tu aurais eue avec le livre. C'est ça le prix caché !",
+        "feedbackIncorrect": "Réessaie ! Le prix caché, c'est ce que tu aurais pu avoir avec l'autre choix.\n\nLa question n'est pas : 'Combien ça coûte?' (10€)\nLa question est : 'Qu'est-ce que j'aurais pu avoir avec l'autre option?'\n\nExemples :\n• Tu joues 2h aux jeux vidéo → Prix caché = les devoirs que tu aurais pu finir\n• Tu regardes la TV → Prix caché = le match de foot avec tes amis\n• Tu achètes des bonbons → Prix caché = le livre que tu ne peux plus acheter\n\nDans l'exercice : si tu achètes le jeu vidéo, qu'est-ce que tu laisses de côté ?",
+        "leconStrategique": "Chaque fois que tu choisis quelque chose, il y a un PRIX CACHÉ : c'est ce que tu aurais pu avoir avec l'autre choix. 💰\n\nLes 3 questions avant de choisir :\n1. 🤔 Qu'est-ce que j'obtiens avec le choix A ?\n2. 🤔 Qu'est-ce que j'obtiens avec le choix B ?\n3. 💡 À quoi je renonce si je choisis A ?\n\nExemples :\n• ❌ 'J'achète ce jouet à 50€' → ✅ 'Si j'achète ce jouet, je ne peux plus faire 5 sorties au cinéma. Ça vaut le coup ?'\n• ❌ 'Je passe 3h sur ma tablette' → ✅ 'Ces 3h, je pourrais apprendre la guitare ou faire du sport'\n\n✨ Elon Musk a investi son argent dans SpaceX (les fusées). Le prix caché ? Il aurait pu garder son argent en sécurité ! Mais il a choisi de prendre un risque pour aller dans l'espace. Il a pensé au prix caché et a quand même choisi !\n\n💡 Les meilleurs choix = quand tu connais le prix caché ET que tu choisis quand même !",
+      "referenceCroisee": "M9 (Négociation Stratégique), M8D1 (Faire les Bons Choix)",
+      "mentorGoal": "Tester la compréhension du prix caché (coût d'opportunité). L'enfant doit comprendre que chaque décision a un prix caché : ce qu'on aurait pu avoir avec l'autre choix.",
+      "evaluationCriteria": "1. Réponse correcte : B (La connaissance que tu aurais pu acquérir avec le livre). 2. Compréhension : L'enfant identifie que le prix caché est ce qu'on laisse de côté, pas le prix payé. 3. Raisonnement : L'enfant comprend qu'en choisissant A, on ne peut plus avoir B. BONUS : L'enfant donne un exemple personnel."
     },
     "defi3": {
       "titre": "Mission: Le Budget du Festival",
       "scenario": "Tu organises un festival de 3 jours qui attend 15 000 personnes. Le coût total par personne est estimé à 5€ par jour. Quel est le budget total minimum à prévoir pour les 3 jours ?",
       "instruction": "Écris le montant total en chiffres ET montre ton calcul (comment tu arrives à ce résultat).",
-      "leconStrategique": "La MAÎTRISE DES ÉCHELLES est essentielle pour gérer de grands projets. Savoir calculer rapidement un budget total évite les surprises et assure la viabilité du projet.\n\nLa méthode de calcul par DÉCOMPOSITION :\n1. IDENTIFIER LES VARIABLES : Qui? Combien? Pendant combien de temps?\n2. CALCULER PAR UNITÉ : Combien coûte 1 personne pour 1 jour?\n3. MULTIPLIER À L'ÉCHELLE : Appliquer à TOUS x TOUS LES JOURS\n\nDans la vie réelle :\n• ❌ 'Je ne sais pas combien ça va coûter, on verra' → ✅ '5€ x 3 jours x 15 000 personnes = 225 000€'\n• ❌ 'C'est trop compliqué de calculer' → ✅ 'Je décompose : d'abord par personne, ensuite j'augmente l'échelle'\n• ❌ 'Je lance le projet sans budget' → ✅ 'Je calcule AVANT pour éviter les mauvaises surprises'\n\nDans les affaires : Les entrepreneurs doivent TOUJOURS estimer à l'échelle. Un restaurant : '30 clients/jour x 15€/client x 365 jours = 164 250€/an'. Tesla : pour produire 500 000 voitures, ils calculent 'coût par voiture x 500 000' AVANT de lancer la production!\n\nLe principe d'ÉCONOMIE D'ÉCHELLE : plus tu produis, plus tu peux réduire le coût unitaire. Mais tu dois d'abord CALCULER l'échelle!\n\nUn leader ne devine pas, il CALCULE. La vision à grande échelle commence par la maîtrise des nombres.",
+      "leconStrategique": "Pour calculer un grand budget, tu dois DÉCOMPOSER le problème en petites parties ! 🧮\n\nLa méthode en 3 étapes :\n1. 💰 Combien coûte 1 personne pour 1 jour ?\n2. 📅 Combien de jours ?\n3. 👥 Combien de personnes ?\n\nPuis tu MULTIPLIES tout ensemble !\n\nExemple :\n• ❌ 'Aucune idée, on verra' → ✅ '5€ × 3 jours × 15 000 personnes = 225 000€'\n• ❌ 'C'est trop compliqué' → ✅ 'Je décompose : d'abord 1 personne, puis tout le monde'\n\n💡 Astuce : Calcule d'abord pour 1 personne, puis multiplie par le nombre total. C'est plus facile !\n\nQuand tu calcules AVANT, tu évites les mauvaises surprises !",
       "referenceCroisee": "M10 (Décisions Sous Pression), M3 (Planification)",
       "briefing": {
         "etape1": {
-          "titre": "1. Comprendre le Calcul d'Échelle",
+          "titre": "1. Comprendre la Méthode",
           "type_etape": "validation_case",
-          "instruction": "J'ai compris : Pour calculer un budget à grande échelle, je dois d'abord identifier les VARIABLES (coût unitaire, nombre, durée), puis les MULTIPLIER ensemble. La clé est de décomposer le problème."
+          "instruction": "J'ai compris : Pour calculer un grand budget, je dois trouver combien coûte 1 personne, puis MULTIPLIER par le nombre de personnes et de jours."
         },
         "etape2": {
-          "titre": "2. Décomposer le Problème (Variables)",
+          "titre": "2. Les 3 Nombres Importants",
           "type_etape": "texte_guide",
-          "instruction": "Un budget se calcule en identifiant les VARIABLES :\n\n📊 VARIABLE 1 : Coût par personne par jour = 5€\n📊 VARIABLE 2 : Nombre de jours = 3 jours\n📊 VARIABLE 3 : Nombre de personnes = 15 000\n\nMaintenant, tu dois MULTIPLIER ces 3 variables ensemble :\n\nBudget Total = Coût unitaire × Nombre de jours × Nombre de personnes\n\n💡 Astuce PRO : Calcule d'ABORD pour 1 personne, PUIS multiplie par le nombre de personnes.\n\nExemple simplifié :\n• 1 personne pour 3 jours = 5€ × 3 = 15€\n• 15 000 personnes pour 3 jours = 15€ × 15 000 = ?\n\nC'est plus facile comme ça!"
+          "instruction": "Identifie les 3 nombres :\n\n💰 Coût par personne par jour = 5€\n📅 Nombre de jours = 3 jours\n👥 Nombre de personnes = 15 000\n\nMaintenant, MULTIPLIE tout :\n5€ × 3 jours × 15 000 personnes = ?\n\n💡 Astuce : Calcule d'abord pour 1 personne !\n• 1 personne pour 3 jours = 5€ × 3 = 15€\n• Puis 15 000 personnes = 15€ × 15 000 = ?"
         },
         "etape3": {
-          "titre": "3. Mon Calcul à l'Échelle",
+          "titre": "3. Mon Calcul",
           "type_etape": "champ_texte",
-          "instruction": "Maintenant, fais ton calcul complet :\n\n1. Calcule le coût pour 1 personne sur 3 jours\n2. Multiplie par le nombre total de personnes\n3. Donne le résultat final\n\nExemple de bonne réponse :\n'Étape 1 : 5€ × 3 jours = 15€ par personne\nÉtape 2 : 15€ × 15 000 personnes = 225 000€\nRésultat : 225 000€'\n\nÀ toi!",
-          "placeholder": "Mon calcul :\nÉtape 1 : ...\nÉtape 2 : ...\nRésultat final : ..."
+          "instruction": "Fais ton calcul :\n\n1. Combien coûte 1 personne pour 3 jours ?\n2. Combien pour 15 000 personnes ?\n3. Résultat final ?\n\nExemple :\n'1 personne : 5€ × 3 jours = 15€\n15 000 personnes : 15€ × 15 000 = 225 000€\nRésultat : 225 000€'\n\nÀ toi !",
+          "placeholder": "Mon calcul :\n1 personne : ...\nToutes les personnes : ...\nRésultat : ..."
         }
       },
-      "mentorGoal": "Évaluer la capacité de CALCUL À L'ÉCHELLE et de gestion budgétaire. L'enfant doit démontrer qu'il peut décomposer un problème complexe en variables simples, calculer un coût unitaire, puis l'appliquer à grande échelle.",
-      "evaluationCriteria": "1. Résultat correct : 225 000€ (5 × 3 × 15 000). 2. Méthode décomposée : L'enfant montre les étapes de calcul (coût par personne, puis total). 3. Maîtrise des échelles : L'enfant comprend qu'on multiplie coût unitaire × volume. 4. Clarté : Le calcul est présenté de façon structurée. BONUS : L'enfant mentionne l'utilité de ce calcul (éviter les surprises, planifier) ou parle d'économie d'échelle."
+      "mentorGoal": "Évaluer la capacité de l'enfant à calculer un budget en décomposant le problème. L'enfant doit montrer qu'il peut identifier les nombres importants, calculer un coût unitaire, puis multiplier à grande échelle.",
+      "evaluationCriteria": "1. Résultat correct : 225 000€ (5 × 3 × 15 000). 2. Méthode : L'enfant montre les étapes de calcul. 3. Décomposition : L'enfant calcule d'abord pour 1 personne. 4. Clarté : Le calcul est clair. BONUS : L'enfant mentionne pourquoi c'est utile de calculer avant."
     },
     "defi4": {
       "titre": "Quiz: Le Principe de Polyvalence",
@@ -847,80 +849,96 @@
         "L'ordre n'a pas d'importance."
       ],
       "bonneReponseIndex": 1,
-      "feedbackCorrect": "La polyvalence maximise l'efficacité dans les environnements à ressources limitées. C'est le principe de l'audit.",
-      "leconStrategique": "Le leader maximise la polyvalence de ses ressources et de ses équipes. Savoir faire plusieurs choses est une sécurité.",
-      "referenceCroisee": "M7",
-      "mentorGoal": "Tester la compréhension de l'allocation optimale des ressources limitées (arbitrage). L'enfant doit démontrer qu'il sait faire des choix stratégiques.",
-      "evaluationCriteria": "La réponse doit justifier l'allocation en fonction du ROI (Retour sur Investissement) ou de la priorité stratégique. Bonus: L'enfant crée une matrice de décision ou un scoring."
+      "feedbackCorrect": "Bravo ! 🎉 Tu viens d'apprendre un nouveau mot : la POLYVALENCE !\n\n📚 POLYVALENCE = quand quelque chose peut faire PLUSIEURS choses différentes.\n\nPourquoi c'est la bonne réponse :\n• Un outil qui fait 3 choses = 3 outils en 1 ! Tu gagnes de la place ✅\n• Un outil qui fait 1 chose = tu dois prendre 3 outils différents ❌\n\nExemples de polyvalence :\n• Un couteau suisse (coupe, ouvre, visse) = polyvalent !\n• Un smartphone (téléphone, appareil photo, calculatrice, GPS) = très polyvalent !\n• Toi quand tu sais faire du sport ET des maths ET de la musique = tu es polyvalent !\n\n💡 Quand tu as peu de place ou peu d'argent, choisis des choses polyvalentes !",
+      "feedbackIncorrect": "Pas tout à fait ! Réfléchis bien : tu as peu de place dans ton sac.\n\n• Si tu prends l'outil qui fait 1 chose parfaitement, tu dois prendre 3 outils différents = ton sac est plein !\n• Si tu prends l'outil qui fait 3 choses bien, tu as 3 fonctions avec 1 seul outil = tu gagnes de la place !\n\n📚 Nouveau mot : POLYVALENCE = pouvoir faire plusieurs choses différentes.\n\nExemple : Un couteau suisse est polyvalent car il coupe, ouvre des bouteilles, et visse. C'est 3 outils en 1 !\n\nQuelle option gagne de la place ?",
+      "leconStrategique": "Aujourd'hui tu apprends un nouveau mot important : la POLYVALENCE ! 📚\n\n🔑 POLYVALENCE = pouvoir faire PLUSIEURS choses différentes.\n\nPourquoi c'est important ?\n• Quand tu as peu de place → choisis polyvalent\n• Quand tu as peu d'argent → choisis polyvalent\n• Quand tu dois être efficace → choisis polyvalent\n\nExemples dans la vie :\n• ❌ 3 outils différents (couteau, ouvre-bouteille, tournevis) → 3 objets\n• ✅ 1 couteau suisse (fait les 3) → 1 objet = POLYVALENT !\n\n• ❌ Apprendre seulement 1 chose\n• ✅ Apprendre plusieurs choses (sport, musique, sciences) = TU es polyvalent !\n\n💡 Plus tu es polyvalent, plus tu peux t'adapter à différentes situations !",
+      "referenceCroisee": "M7, M8D1 (Mon Sac à Dos Parfait)",
+      "mentorGoal": "Introduire le concept de POLYVALENCE et tester la compréhension de l'allocation optimale des ressources limitées. L'enfant doit comprendre qu'un objet multi-fonctions est plus efficace quand les ressources sont limitées.",
+      "evaluationCriteria": "1. Réponse correcte : B (L'outil qui fait 3 choses bien). 2. Compréhension : L'enfant explique que la polyvalence permet d'économiser de l'espace/argent. 3. Nouveau mot : L'enfant utilise ou comprend le mot 'polyvalence'. BONUS : L'enfant donne un exemple de polyvalence dans sa vie."
     }
   },
   "m9": {
     "defi1": {
-      "titre": "Défi: Le Test d'Intégrité",
-      "scenario": "Tu trouves un porte-monnaie avec de l'argent et la carte d'identité du propriétaire. Que fais-tu, même si tu sais que personne ne te regarde ?",
-      "instruction": "Décris ton action en une phrase et explique pourquoi c'est la meilleure chose à faire pour ton propre code éthique.",
-      "leconStrategique": "L'intégrité est ce que tu fais quand personne ne regarde. Un leader est digne de confiance, même si c'est difficile.",
-      "referenceCroisee": "M5",
-      "briefing": {
-        "etape1": {
-          "titre": "1. Le Coût Personnel vs. La Valeur Éthique",
-          "type_etape": "validation_case",
-          "instruction": "J'ai identifié que l'argent est une récompense à court terme, mais la confiance et l'honnêteté sont des valeurs à long terme."
-        },
-        "etape2": {
-          "titre": "2. Rendre ce qui est Dû",
-          "type_etape": "texte_guide",
-          "instruction": "Décris les étapes simples pour rendre le porte-monnaie. L'action doit être pratique et honnête."
-        }
-      },
-      "mentorGoal": "Évaluer la compréhension de l'intégrité et de la confiance dans les échanges économiques. L'enfant doit démontrer qu'il comprend que la réputation est un actif à long terme.",
-      "evaluationCriteria": "La réponse doit choisir l'honnêteté et justifier par la valeur de la réputation et de la confiance. Bonus: L'enfant mentionne le concept de 'capital réputationnel' ou de 'Règle d'Or'."
+      "titre": "Quiz: Pourquoi On Paie ?",
+      "question": "Tu vas au magasin et tu veux un jouet à 10€. Pourquoi tu dois donner de l'argent pour l'avoir ?",
+      "options": [
+        "Parce que c'est la loi",
+        "Parce que quelqu'un a travaillé pour fabriquer ce jouet et mérite d'être payé",
+        "Parce que le magasin est méchant et veut notre argent"
+      ],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "EXACT ! Derrière chaque chose que tu achètes, il y a du TRAVAIL. Quelqu'un a fabriqué le jouet, quelqu'un l'a transporté, quelqu'un l'a mis en rayon. L'argent sert à payer tous ces gens pour leur travail. C'est un ÉCHANGE : tu donnes de l'argent, tu reçois le jouet. C'est juste !",
+      "feedbackIncorrect": "Non ! L'argent n'est pas 'méchant'. C'est un outil d'ÉCHANGE. Le jouet a demandé du travail : fabriquer, transporter, vendre. Les gens qui ont fait ce travail méritent d'être payés. Ton argent les paie. C'est un échange juste : travail contre argent, argent contre jouet.",
+      "leconStrategique": "L'économie, c'est simple : les gens travaillent pour créer des choses. D'autres paient pour avoir ces choses. L'argent est juste l'outil qui permet l'échange. Pas de magie, juste du travail échangé contre de l'argent.",
+      "referenceCroisee": "M13",
+      "mentorGoal": "Introduire le concept de base de l'économie : le travail crée de la valeur, l'argent permet l'échange.",
+      "evaluationCriteria": "Réponse correcte : Option 2. Bonus : L'enfant explique qu'il y a plusieurs personnes payées dans la chaîne (fabricant, transporteur, vendeur)."
     },
     "defi2": {
-      "titre": "Quiz: Impact Positif",
-      "question": "Tu peux passer ton après-midi à nettoyer ta chambre (Impact personnel) ou aider un voisin âgé à porter ses courses (Impact communautaire). Quel choix a un impact positif plus grand ?",
-      "options": [
-        "Nettoyer ma chambre.",
-        "Aider le voisin.",
-        "Faire les deux rapidement."
-      ],
-      "bonneReponseIndex": 1,
-      "feedbackCorrect": "Aider le voisin a un impact positif sur une autre personne et sur la communauté. Le leader crée une valeur au-delà de soi.",
-      "leconStrategique": "L'impact durable se mesure par la façon dont tu as touché la vie des autres. Le leader utilise son temps pour servir une mission plus grande.",
-      "referenceCroisee": "M11",
-      "mentorGoal": "Tester la compréhension de la loi de l'offre et de la demande. L'enfant doit démontrer qu'il sait comment les prix s'ajustent en fonction du marché.",
-      "evaluationCriteria": "La réponse doit expliquer correctement comment l'offre et la demande affectent les prix. Bonus: L'enfant donne des exemples concrets ou dessine une courbe d'offre/demande."
-    },
-    "defi3": {
-      "titre": "Défi: La Règle des Échanges",
-      "scenario": "Tu dois donner 10 de tes jouets à un ami qui t'en donne 12. Vous échangez, mais tu as l'impression d'avoir 'perdu' le meilleur jouet. Comment équilibres-tu l'échange dans ta tête ?",
-      "instruction": "Écris en une phrase l'élément que tu as 'gagné' (autre que les deux jouets supplémentaires) pour équilibrer l'échange.",
-      "leconStrategique": "La vraie valeur d'un échange n'est pas seulement le produit, mais la relation. Le leader cherche toujours la valeur ajoutée invisible.",
+      "titre": "Mission: Mon Premier Échange",
+      "scenario": "Un échange, c'est quand tu donnes quelque chose à quelqu'un et que tu reçois quelque chose en retour. Les DEUX personnes sont contentes !",
+      "instruction": "**Invente un échange que tu pourrais faire :**\n\n1. **Ce que je donne :**\nExemple : 2 cartes Pokémon, un jouet, un dessin que j'ai fait, mon goûter...\n⚠️ **N'utilise PAS cet exemple ! Invente TON échange à toi.**\n\n2. **Ce que je reçois :**\nExemple : 2 autres cartes, un autre jouet, un livre, un autre goûter...\n\n3. **Pourquoi je suis content de cet échange ?**\nExemple : Parce que j'adore ce que je reçois et je n'aimais pas ce que j'avais\n\n4. **Pourquoi l'autre personne est contente ?**\nExemple : Parce qu'elle adore ce que je lui donne\n\n💡 Si les DEUX sont contents, c'est un BON échange !",
+      "leconStrategique": "Un échange, c'est quand deux personnes donnent quelque chose et reçoivent quelque chose. Si les DEUX sont contents, c'est un bon échange ! C'est ça, l'économie : créer des échanges où tout le monde gagne.",
       "referenceCroisee": "M5",
       "briefing": {
         "etape1": {
-          "titre": "1. Valeur Matérielle vs. Valeur Relationnelle",
-          "type_etape": "validation_case",
-          "instruction": "J'ai identifié que les jouets sont la valeur matérielle. La confiance et l'amitié sont la valeur relationnelle. Je me concentre sur la relation."
+          "titre": "1. Pourquoi Échanger ?",
+          "type_etape": "texte_guide",
+          "instruction": "Tu échanges parce que tu préfères ce que l'autre a à ce que tu as. Lui aussi préfère ce que TU as. Les deux gagnent !"
+        },
+        "etape2": {
+          "titre": "2. Mon Échange Imaginé",
+          "type_etape": "champ_texte",
+          "instruction": "Invente TON échange (n'utilise pas l'exemple des cartes !) :\n• Ce que je donne\n• Ce que je reçois\n• Pourquoi je suis content\n• Pourquoi l'autre est content",
+          "placeholder": "JE DONNE : ...\nJE REÇOIS : ...\nJE SUIS CONTENT CAR : ...\nL'AUTRE EST CONTENT CAR : ..."
         }
       },
-      "mentorGoal": "Évaluer la capacité à identifier la valeur perçue vs la valeur réelle. L'enfant doit démontrer qu'il comprend que la valeur est subjective.",
-      "evaluationCriteria": "La réponse doit expliquer pourquoi des objets identiques peuvent avoir des valeurs différentes selon le contexte. Bonus: L'enfant cite des exemples de marketing ou de branding."
+      "mentorGoal": "Faire comprendre qu'un échange crée de la valeur pour les deux parties (win-win).",
+      "evaluationCriteria": "1. L'enfant décrit un échange. 2. Il explique pourquoi c'est bon pour lui ET pour l'autre. Bonus : Il comprend que les deux gagnent même si personne ne paie d'argent."
     },
-    "defi4": {
-      "titre": "Quiz: Le Budget de l'Équipe",
-      "question": "Ton équipe a 20€ pour acheter de la peinture et des pinceaux. Les pinceaux sont urgents. La peinture est importante. Que dois-tu acheter en premier si tu ne peux pas tout acheter ?",
+    "defi3": {
+      "titre": "Quiz: Pourquoi C'est Cher ?",
+      "question": "Il y a 2 magasins dans ta ville. Le Magasin A vend des bonbons à 1€. Le Magasin B vend les MÊMES bonbons à 2€. Pourquoi quelqu'un irait au Magasin B ?",
       "options": [
-        "La peinture (important).",
-        "Les pinceaux (urgent).",
-        "Rien, économiser."
+        "Parce que les gens sont bêtes",
+        "Parce que le Magasin B est plus proche de chez eux (ça économise du temps)",
+        "Personne n'irait au Magasin B"
       ],
       "bonneReponseIndex": 1,
-      "feedbackCorrect": "Les pinceaux (urgent) sont nécessaires pour commencer. Le leader priorise l'action immédiate qui permet d'avancer.",
-      "leconStrategique": "L'allocation des ressources est une hiérarchie. L'urgent permet de débloquer le processus.",
-      "referenceCroisee": "M2",
-      "mentorGoal": "Tester la compréhension des coûts cachés et du coût total de possession (TCO). L'enfant doit démontrer qu'il sait regarder au-delà du prix d'achat.",
-      "evaluationCriteria": "La réponse doit identifier des coûts cachés (maintenance, énergie, obsolescence). Bonus: L'enfant calcule le TCO ou compare deux options sur le long terme."
+      "feedbackCorrect": "EXACT ! Le prix n'est pas TOUT. Si le Magasin B est à 2 minutes de chez toi et le Magasin A à 30 minutes, tu vas payer 1€ de plus pour économiser 28 minutes ! Ton TEMPS a de la valeur aussi. C'est ça, l'économie intelligente : regarder TOUT (prix + temps + confort).",
+      "feedbackIncorrect": "Pense bien : si le Magasin A est à 30 minutes et le Magasin B à 2 minutes de chez toi, tu vas faire 1h de trajet (aller-retour) pour économiser 1€ ? NON ! Ton temps vaut quelque chose. Payer 1€ de plus pour économiser 1h, c'est intelligent. Le prix n'est pas tout : il y a aussi le temps, la distance, le confort.",
+      "leconStrategique": "Les gens ne choisissent pas toujours le moins cher. Ils choisissent ce qui a le plus de VALEUR pour eux : prix + temps + confort. Comprendre ça, c'est comprendre pourquoi certaines choses coûtent plus cher.",
+      "referenceCroisee": "M13",
+      "mentorGoal": "Faire comprendre que le prix n'est pas le seul facteur : temps, distance, confort comptent aussi.",
+      "evaluationCriteria": "Réponse correcte : Option 2. Bonus : L'enfant donne d'autres exemples où on paie plus cher pour gagner du temps ou du confort."
+    },
+    "defi4": {
+      "titre": "Mission: Vendre Plus Que Le Produit",
+      "scenario": "Tu vends de la limonade à 1€ le verre. Un client achète 1 verre. Tu gagnes 1€. MAIS les entreprises intelligentes ne vendent pas QUE le produit principal. Elles vendent PLUS au même client !",
+      "instruction": "**Découvre le secret des grandes entreprises :**\n\n**Exemple 1 : PlayStation**\n- Produit principal : Console (300€)\n- Ils gagnent AUSSI sur : Jeux (50€ chacun), abonnement en ligne (5€/mois)\n- **Le client dépense 300€ + 600€ de jeux sur 2 ans = 900€ !**\n\n**Exemple 2 : Stand de limonade**\n- Produit principal : Limonade (1€)\n- Tu peux AUSSI vendre : Cookies (0,50€), grand format (1,50€), carte de fidélité\n- **Le client dépense 1€ + 0,50€ = 1,50€ au lieu de 1€ !**\n\n**TA MISSION :**\n\nChoisis un produit que tu pourrais vendre (limonade, dessins, aide aux devoirs, lavage de voitures...).\n\n**Trouve 3 façons de gagner PLUS avec le même client :**\n\n1. **Un produit complémentaire** : Qu'est-ce que tu peux vendre EN PLUS ?\n2. **Une option premium** : Une version plus chère mais meilleure ?\n3. **Fidéliser le client** : Comment le faire revenir ?\n\n💡 Les entreprises qui réussissent gagnent sur TOUT, pas juste sur le produit principal !",
+      "leconStrategique": "Le vrai business ne s'arrête pas au produit principal. PlayStation gagne plus sur les JEUX que sur la console. McDonald's gagne plus sur les FRITES et les BOISSONS que sur le burger. Apple gagne plus sur les APPS que sur l'iPhone.\n\nQuand tu crées une entreprise, pense TOUJOURS : 'Qu'est-ce que je peux vendre EN PLUS au même client ?' C'est ça qui fait la différence entre un petit business et un GRAND business !",
+      "referenceCroisee": "M11, M13",
+      "briefing": {
+        "etape1": {
+          "titre": "1. Le Secret des Grandes Entreprises",
+          "type_etape": "texte_guide",
+          "instruction": "Les entreprises intelligentes ne gagnent pas sur le produit principal, elles gagnent sur TOUT LE RESTE. Console → Jeux. Imprimante → Encre. Limonade → Cookies. C'est ça, le vrai business !"
+        },
+        "etape2": {
+          "titre": "2. Mon Produit + 3 Façons de Gagner Plus",
+          "type_etape": "champ_texte",
+          "instruction": "Choisis un produit/service que tu pourrais vendre.\n\nTrouve 3 façons de gagner PLUS :\n1. Produit complémentaire\n2. Option premium\n3. Fidélisation",
+          "placeholder": "MON PRODUIT : ...\n\n1. COMPLÉMENTAIRE : ...\n2. PREMIUM : ...\n3. FIDÉLISATION : ..."
+        },
+        "etape3": {
+          "titre": "3. Mon Calcul",
+          "type_etape": "champ_texte",
+          "instruction": "Calcule : Si 10 clients achètent ton produit (1€) + le complément (0,50€), combien tu gagnes en PLUS par rapport à vendre juste le produit principal ?\n\nRéponse : 10 clients × 0,50€ = 5€ de PLUS !",
+          "placeholder": "SANS complément : 10 clients × ...€ = ...€\nAVEC complément : 10 clients × ...€ = ...€\nGAIN EN PLUS : ...€"
+        }
+      },
+      "mentorGoal": "Faire comprendre que les entreprises gagnent sur les produits complémentaires, pas juste sur le produit principal. Introduction au concept de 'business model' et de valeur ajoutée.",
+      "evaluationCriteria": "1. L'enfant identifie un produit/service qu'il pourrait vendre. 2. Il trouve 3 façons de gagner plus (complémentaire, premium, fidélisation). 3. Il calcule le gain supplémentaire. Bonus : Il donne des exemples d'entreprises connues qui utilisent cette stratégie."
     }
   },
   "m10": {
@@ -999,35 +1017,54 @@
   },
   "m11": {
     "defi1": {
-      "titre": "Défi: Le Conseil du Maître",
-      "scenario": "Un nouvel Explorateur commence le programme. Il a peur d'échouer. Quel conseil important lui donnes-tu en une phrase ?",
-      "instruction": "Écris ton conseil. Il doit être inspirant et basé sur ton expérience.",
-      "leconStrategique": "Aider les autres grandit avec ce que tu as appris, c'est ça devenir quelqu'un de bien. Ton expérience a de la valeur seulement si elle sert à aider les autres sur leur propre chemin.",
+      "titre": "Mission: Mon Projet de Mini-Entreprise",
+      "scenario": "Tu vas créer ta PREMIÈRE mini-entreprise ! Tu vas vendre quelque chose (ou offrir un service) pour gagner de l'argent. C'est TON projet !",
+      "instruction": "**Créé ton projet en 5 étapes :**\n\n**1. QU'EST-CE QUE TU VENDS ?**\nExemples : Limonade, dessins, aide aux devoirs, tonte de pelouse, lavage de voitures\n\n**2. À QUI TU VENDS ?**\nExemples : Voisins, famille, copains, gens du quartier\n\n**3. COMBIEN TU VENDS ?**\nExemple : Limonade 1€ le verre\n\n**4. DE QUOI TU AS BESOIN POUR COMMENCER ?**\nExemples : Citrons (2€), sucre (1€), verres (gratuit à la maison) = 3€ de départ\n\n**5. COMBIEN TU PEUX GAGNER ?**\nExemple : Si je vends 20 verres à 1€ = 20€. Moins 3€ de dépenses = 17€ de bénéfice !",
+      "leconStrategique": "Créer une mini-entreprise, c'est appliquer TOUT ce que tu as appris : travail = valeur, échange, choix, budget. C'est comme ça qu'on apprend l'économie : en FAISANT !",
+      "referenceCroisee": "M9, M13",
+      "briefing": {
+        "etape1": {
+          "titre": "1. Mon Idée de Mini-Entreprise",
+          "type_etape": "texte_guide",
+          "instruction": "Choisis quelque chose de SIMPLE que tu peux faire en 1 journée ou 1 weekend. Pas besoin d'une grande idée, juste quelque chose que les gens veulent."
+        },
+        "etape2": {
+          "titre": "2. Mon Plan Complet",
+          "type_etape": "champ_texte",
+          "instruction": "Écris ton plan avec les 5 étapes :\n1. Ce que je vends\n2. À qui\n3. Mon prix\n4. Ce dont j'ai besoin (et combien ça coûte)\n5. Combien je peux gagner",
+          "placeholder": "1. JE VENDS : ...\n2. À QUI : ...\n3. PRIX : ...\n4. J'AI BESOIN DE : ... (coût : ...€)\n5. JE PEUX GAGNER : ...€"
+        },
+        "etape3": {
+          "titre": "3. Mon Engagement",
+          "type_etape": "validation_case",
+          "instruction": "J'ai compris : Je vais VRAIMENT faire ce projet (avec l'aide d'un adulte si besoin). C'est pas juste une idée, c'est une ACTION !",
+          "placeholder": null
+        }
+      },
+      "mentorGoal": "Faire créer un vrai projet entrepreneurial simple que l'enfant peut exécuter. Objectif : passer de la théorie à la pratique.",
+      "evaluationCriteria": "1. Projet réaliste et faisable en 1-2 jours. 2. Les 5 étapes sont complètes. 3. Calcul coûts/bénéfices correct. Bonus : L'enfant FAIT vraiment le projet et partage les résultats."
+    },
+    "defi2": {
+      "titre": "Mission: Mon Premier Jour d'Entreprise",
+      "scenario": "Tu as fait ton projet ! Maintenant, raconte : est-ce que ça a marché ? Qu'est-ce que tu as appris ?",
+      "instruction": "**Raconte ton projet (3 choses) :**\n\n1. **Est-ce que ça a marché ?**\nExemple : 'J'ai vendu 10 verres de limonade !' OU 'Personne n'a voulu acheter...'\n\n2. **Qu'est-ce que tu as appris ?**\nExemple : 'Les gens aiment la limonade fraîche' OU 'Il faisait trop froid pour vendre de la limonade'\n\n3. **Si tu recommences, tu fais quoi différemment ?**\nExemple : 'Je mets plus de sucre' OU 'Je vends des cookies au lieu de limonade'\n\n💡 **Important :** Même si tu n'as rien vendu, ce n'est PAS GRAVE ! Tu as appris quelque chose, c'est ça qui compte !",
+      "leconStrategique": "L'échec n'existe pas. Soit tu réussis, soit tu apprends. Chaque essai te rend plus intelligent. Les plus grands entrepreneurs ont échoué 10 fois avant de réussir !",
       "referenceCroisee": "M6",
       "briefing": {
         "etape1": {
-          "titre": "1. Identifier la Peur",
-          "type_etape": "validation_case",
-          "instruction": "J'ai compris que la peur est le principal obstacle. Mon conseil doit parler de courage, d'action et d'apprentissage (et non de perfection)."
+          "titre": "1. L'Échec N'Est Pas Grave",
+          "type_etape": "texte_guide",
+          "instruction": "Si ton projet n'a pas marché, ce n'est PAS grave ! Tu as appris quelque chose. C'est ça qui compte. Même les pros ratent leurs premiers projets."
+        },
+        "etape2": {
+          "titre": "2. Mon Histoire",
+          "type_etape": "champ_texte",
+          "instruction": "Raconte ton projet en 3 points :\n1. Ça a marché ?\n2. Qu'as-tu appris ?\n3. Tu changerais quoi ?",
+          "placeholder": "1. ÇA A MARCHÉ ? : ...\n2. J'AI APPRIS : ...\n3. JE CHANGERAIS : ..."
         }
       },
-      "mentorGoal": "Évaluer la capacité de l'enfant à synthétiser et transmettre son apprentissage. Ce défi teste la maîtrise globale du programme et la capacité à guider les autres.",
-      "evaluationCriteria": "La réponse doit contenir au moins 5 conseils concrets basés sur les modules précédents, structurés de manière logique. Bonus: L'enfant cite des exemples personnels ou des échecs constructifs."
-    },
-    "defi2": {
-      "titre": "Quiz: Montrer l'Exemple",
-      "question": "Tes copains sont découragés par une tâche difficile. Quelle action a le plus grand pouvoir d'inspiration ?",
-      "options": [
-        "Dire 'Vous devez le faire, c'est important'.",
-        "Faire la tâche la plus difficile toi-même en premier pour montrer l'exemple.",
-        "Offrir une récompense si la tâche est finie."
-      ],
-      "bonneReponseIndex": 1,
-      "feedbackCorrect": "Celui qui inspire montre l'exemple. L'action inspire plus que les mots ou les récompenses.",
-      "leconStrategique": "Quand tu montres l'exemple dans les moments difficiles, les autres te suivent. Ils imitent ce qu'ils voient, pas ce qu'ils entendent.",
-      "referenceCroisee": "M9",
-      "mentorGoal": "Tester la compréhension de la vision à long terme et de l'héritage. L'enfant doit démontrer qu'il pense au-delà de lui-même et de l'instant présent.",
-      "evaluationCriteria": "La réponse doit définir clairement l'impact souhaité sur les autres et la trace à laisser. Bonus: L'enfant mentionne des valeurs ou des principes qui guideront ses actions futures."
+      "mentorGoal": "Faire raconter l'expérience de manière simple et dédramatiser l'échec. L'important est l'apprentissage, pas le résultat.",
+      "evaluationCriteria": "1. L'enfant a ESSAYÉ le projet (peu importe le résultat). 2. Il identifie un apprentissage. 3. Il propose une amélioration. Bonus : Il veut recommencer avec les améliorations."
     }
   },
   "mentor": {

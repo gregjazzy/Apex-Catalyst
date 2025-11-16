@@ -11,7 +11,8 @@ import { useAuth } from '../hooks/useAuth';
 import { DiscussionModal } from '../components/DiscussionModal';
 import { ExplorerCreationModal } from '../components/ExplorerCreationModal';
 import { MentorEvaluationModal } from '../components/MentorEvaluationModal';
-import { fetchMentorExplorers, ExplorerProfile, fetchExplorerProgress, ExplorerProgressItem, fetchAllExplorerSpeedDrillStats, SpeedDrillStats } from '../services/dataService';
+import ParentQuestionnaireModal from '../components/ParentQuestionnaireModal';
+import { fetchMentorExplorers, ExplorerProfile, fetchExplorerProgress, ExplorerProgressItem, fetchAllExplorerSpeedDrillStats, SpeedDrillStats, hasParentCompletedQuestionnaire } from '../services/dataService';
 import PremiumTheme from '../config/premiumTheme';
 
 const { width } = Dimensions.get('window');
@@ -22,6 +23,7 @@ const MAX_WIDTH = 900;
 interface ExplorerProfileWithProgress extends ExplorerProfile {
     progress: ExplorerProgressItem[];
     loadingProgress: boolean;
+    hasParentQuestionnaire?: boolean;
 }
 
 const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = ({ navigation }) => {
@@ -31,7 +33,10 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
   const [loading, setLoading] = useState(true);
   const [isCreationModalVisible, setIsCreationModalVisible] = useState(false);
   
-  // États pour le filtrage
+  const [isParentQuestionnaireVisible, setIsParentQuestionnaireVisible] = useState(false);
+  const [newExplorerUuid, setNewExplorerUuid] = useState('');
+  const [newExplorerName, setNewExplorerName] = useState('');
+  
   const [filterStatus, setFilterStatus] = useState<'ALL' | 'PENDING' | 'TRAINING'>('ALL');
   const [speedDrillStats, setSpeedDrillStats] = useState<Record<string, SpeedDrillStats>>({});
   
@@ -46,20 +51,42 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
   const [currentDefiTitle, setCurrentDefiTitle] = useState('');
   const [currentDefiContent, setCurrentDefiContent] = useState<any>(null);
 
+  const handleExplorerCreated = (explorerUuid?: string, explorerName?: string) => {
+    if (explorerUuid && explorerName) {
+      setNewExplorerUuid(explorerUuid);
+      setNewExplorerName(explorerName);
+      setIsCreationModalVisible(false);
+      setIsParentQuestionnaireVisible(true);
+    } else {
+      loadExplorers();
+    }
+  };
+
+  const handleQuestionnaireComplete = () => {
+    setIsParentQuestionnaireVisible(false);
+    loadExplorers();
+  };
+
+  const handleQuestionnaireSkip = () => {
+    setIsParentQuestionnaireVisible(false);
+    loadExplorers();
+  };
+
   // Fonction pour charger la progression pour TOUS les explorateurs
   const loadAllExplorerProgress = useCallback(async (initialExplorers: ExplorerProfile[]) => {
     const explorersWithLoading: ExplorerProfileWithProgress[] = initialExplorers.map(exp => ({
       ...exp,
       progress: [],
       loadingProgress: true,
+      hasParentQuestionnaire: false,
     }));
     setExplorersWithProgress(explorersWithLoading);
 
     const newExplorersData: ExplorerProfileWithProgress[] = await Promise.all(
       initialExplorers.map(async (explorer) => {
         const progress = await fetchExplorerProgress(explorer.explorer_uuid);
+        const hasQuestionnaire = await hasParentCompletedQuestionnaire(explorer.explorer_uuid);
         
-        // Calcul du XP total
         const xpTotal = progress.reduce((sum, item) => sum + item.xpEarned, 0);
 
         return {
@@ -67,6 +94,7 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
           progress: progress,
           xp_total: xpTotal,
           loadingProgress: false,
+          hasParentQuestionnaire: hasQuestionnaire,
         };
       })
     );
@@ -508,7 +536,15 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
       <ExplorerCreationModal
         isVisible={isCreationModalVisible}
         onClose={() => setIsCreationModalVisible(false)}
-        onProfileCreated={loadExplorers}
+        onProfileCreated={handleExplorerCreated}
+      />
+
+      <ParentQuestionnaireModal
+        visible={isParentQuestionnaireVisible}
+        explorerId={newExplorerUuid}
+        explorerName={newExplorerName}
+        onComplete={handleQuestionnaireComplete}
+        onSkip={handleQuestionnaireSkip}
       />
       
       <DiscussionModal

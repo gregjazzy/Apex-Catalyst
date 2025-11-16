@@ -21,7 +21,10 @@ import DefiScreen from './screens/DefiScreen';
 import SpeedDrillScreen from './screens/SpeedDrillScreen'; 
 import SpeedDrillStatsScreen from './screens/SpeedDrillStatsScreen';
 import BadgesScreen from './screens/BadgesScreen';
-import HallOfFameScreen from './screens/HallOfFameScreen'; 
+import HallOfFameScreen from './screens/HallOfFameScreen';
+import DailyChallengeScreen from './screens/DailyChallengeScreen';
+import DailyReportScreen from './screens/DailyReportScreen';
+import DailyRewardScreen from './screens/DailyRewardScreen'; 
 
 const Stack = createNativeStackNavigator();
 
@@ -185,6 +188,35 @@ const AppContent: React.FC = () => {
             options={{ 
               headerShown: false,
               animation: 'slide_from_bottom',
+              presentation: 'modal',
+            }}
+          />
+          <Stack.Screen 
+            name="DailyChallenge" 
+            component={DailyChallengeScreen as any}
+            options={{ 
+              headerTitle: 'Défi Quotidien',
+              headerBackVisible: true,
+              headerRight: () => <HeaderRightExplorer logout={logout} i18n={i18n} />,
+              animation: 'slide_from_right',
+            }}
+          />
+          <Stack.Screen 
+            name="DailyReport" 
+            component={DailyReportScreen as any}
+            options={{ 
+              headerTitle: 'Rapport',
+              headerBackVisible: true,
+              headerRight: () => <HeaderRightExplorer logout={logout} i18n={i18n} />,
+              animation: 'slide_from_right',
+            }}
+          />
+          <Stack.Screen 
+            name="DailyReward" 
+            component={DailyRewardScreen as any}
+            options={{ 
+              headerShown: false,
+              animation: 'fade',
               presentation: 'modal',
             }}
           />

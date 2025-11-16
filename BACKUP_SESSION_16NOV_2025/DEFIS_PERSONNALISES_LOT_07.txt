@@ -1,0 +1,358 @@
+═══════════════════════════════════════════════════════════════════════════════
+🎯 DÉFIS PERSONNALISÉS - LOT 7/17 : OBJECTIFS PRIORITAIRES (7 défis)
+═══════════════════════════════════════════════════════════════════════════════
+
+─────────────────────────────────────────────────────────────────────────────────
+[PERSO-37] TRAVAILLE SUR TON SECOND OBJECTIF : {parent_goal_2}
+─────────────────────────────────────────────────────────────────────────────────
+📌 BASÉ SUR : Défis adaptés selon l'objectif secondaire du parent
+🎯 PERSONNALISATION : {parent_goal_2}
+⚠️ CONDITION : Si {parent_goal_2} existe
+
+📋 INSTRUCTION :
+Aujourd'hui, fais quelque chose qui t'aide aussi à atteindre ton deuxième objectif : 
+{parent_goal_2}.
+
+💡 Actions selon {parent_goal_2} :
+- Si "Plus de confiance" → Lève la main en classe
+- Si "Meilleures relations sociales" → Discute avec quelqu'un de nouveau
+- Si "Meilleure gestion émotions" → Exprime calmement une émotion
+- Si "Plus d'autonomie" → Prends une décision tout seul
+- Si "Réduire temps d'écran" → Trouve une alternative sans écran
+- Si "Améliorer concentration" → Élimine 3 distractions
+- Si "Meilleures relations familiales" → Aide un membre de ta famille
+- Si "Plus de créativité" → Invente quelque chose
+
+❓ QUESTIONS DE RÉFLEXION :
+1. Qu'est-ce que tu as fait pour {parent_goal_2} ?
+   → [Texte libre, min 30 caractères]
+
+2. C'est plus facile que {parent_goal_1} ou plus dur ?
+   → [Choix] 😊 Plus facile | 😐 Pareil | 😰 Plus dur
+
+3. Tu es content de travailler sur 2 objectifs en même temps ?
+   → [Choix] 😎 Oui, je suis fort | 😊 Oui | 😐 C'est beaucoup
+
+💡 LEÇON STRATÉGIQUE :
+Travailler sur {parent_goal_2} EN PLUS de {parent_goal_1}, c'est être AMBITIEUX ! 
+Tu ne te contentes pas d'un seul objectif. Tu veux devenir meilleur sur PLUSIEURS 
+aspects. C'est ça, l'excellence !
+
+🚀 CONSEIL CONTINUITÉ :
+Si tu travailles sur {parent_goal_2} ET {parent_goal_1} chaque semaine, tu vas 
+devenir quelqu'un d'EXCEPTIONNEL sur tous les plans !
+
+✨ IMPACT LONG TERME :
+• 💪 Tu atteindras TOUS tes objectifs
+• 🎯 Tu deviendras quelqu'un de complet
+• ✨ Tu seras fier de toi sur tous les plans
+• 🔥 Rien ne t'arrêtera
+
+📊 MÉTADONNÉES :
+Thème : developpement_personnel
+Cible : Objectif secondaire du parent
+Objectifs : Développement multiple, Ambition, Excellence
+XP : 50 (bonus personnalisation + objectif secondaire)
+Variables : {parent_goal_2}, {parent_goal_1}
+Condition : parent_goal_2 existe
+
+─────────────────────────────────────────────────────────────────────────────────
+[PERSO-38] JOUE AVEC {sibling_name} SANS DISPUTE
+─────────────────────────────────────────────────────────────────────────────────
+📌 BASÉ SUR : FAM-03 (Passe du temps avec un frère/sœur)
+🎯 PERSONNALISATION : {sibling_name}
+⚠️ CONDITION : Si {sibling_name} existe
+
+📋 INSTRUCTION :
+Aujourd'hui, joue avec {sibling_name} ({sibling_age} ans) pendant au moins 20 
+minutes, SANS te disputer.
+
+💡 Conseils :
+• Laisse {sibling_name} choisir le jeu
+• Accepte ses règles
+• Si tu t'énerves, respire 3 fois avant de parler
+
+❓ QUESTIONS DE RÉFLEXION :
+1. Vous avez fait quoi ensemble ?
+   → [Texte libre, min 20 caractères]
+
+2. Vous vous êtes disputés ?
+   → [Choix] 😊 Non ! | 😅 Un peu | 😡 Oui
+
+3. {sibling_name} était content(e) de jouer avec toi ?
+   → [Choix] 😊 Oui, très content | 😐 Oui | 😕 Je sais pas
+
+💡 LEÇON STRATÉGIQUE :
+Jouer SANS dispute avec {sibling_name}, c'est respecter son frère/sa sœur ! 
+{sibling_name} a {sibling_age} ans, il/elle est différent(e) de toi. Accepter ses 
+différences, c'est de la MATURITÉ. Tu as montré que tu es grand !
+
+🚀 CONSEIL CONTINUITÉ :
+Si tu joues avec {sibling_name} sans dispute chaque jour pendant 1 semaine, votre 
+relation va devenir SUPER. Plus de disputes, que des bons moments !
+
+✨ IMPACT LONG TERME :
+• 💙 Vous serez les meilleurs amis du monde
+• 🎯 Plus de disputes à la maison
+• ✨ Tes parents seront contents et fiers
+• 🔥 Vous aurez des souvenirs géniaux ensemble
+
+📊 MÉTADONNÉES :
+Thème : relations_familiales
+Cible : Relations fratrie
+Objectifs : Harmonie familiale, Respect, Empathie
+XP : 50 (bonus personnalisation fratrie)
+Variables : {sibling_name}, {sibling_age}
+Condition : sibling_name existe
+
+─────────────────────────────────────────────────────────────────────────────────
+[PERSO-39] APPRENDS QUELQUE CHOSE À {sibling_name}
+─────────────────────────────────────────────────────────────────────────────────
+📌 BASÉ SUR : FAM-05 (Aide un membre de ta famille)
+🎯 PERSONNALISATION : {sibling_name} + {sibling_age}
+⚠️ CONDITION : Si {sibling_name} existe
+
+📋 INSTRUCTION :
+Aujourd'hui, apprends quelque chose à {sibling_name} ({sibling_age} ans). Quelque 
+chose que TU sais faire et que lui/elle ne sait pas encore.
+
+💡 Idées selon l'âge de {sibling_name} :
+- Si {sibling_age} < 6 ans → Apprends-lui à faire ses lacets, à compter, à dessiner
+- Si {sibling_age} 6-10 ans → Apprends-lui un jeu, une technique, une astuce
+- Si {sibling_age} > 10 ans → Partage une compétence cool
+
+❓ QUESTIONS DE RÉFLEXION :
+1. Qu'est-ce que tu as appris à {sibling_name} ?
+   → [Texte libre, min 20 caractères]
+
+2. Il/Elle a réussi à apprendre ?
+   → [Choix] 😊 Oui, vite ! | 😐 Oui, mais dur | 😅 Pas encore
+
+3. Tu étais patient(e) avec {sibling_name} ?
+   → [Choix] 😊 Oui, très patient | 😐 Assez patient | 😅 Un peu impatient
+
+💡 LEÇON STRATÉGIQUE :
+TRANSMETTRE ce que tu sais à {sibling_name}, c'est être un MENTOR ! Tu n'es pas 
+juste un grand frère/grande sœur, tu es quelqu'un qui AIDE. {sibling_name} va se 
+souvenir toute sa vie que TU lui as appris ça. C'est puissant !
+
+🚀 CONSEIL CONTINUITÉ :
+Si tu apprends quelque chose à {sibling_name} chaque semaine, tu vas devenir son 
+HÉROS. Il/Elle va t'admirer et vous serez super proches !
+
+✨ IMPACT LONG TERME :
+• 💙 {sibling_name} va t'admirer toute sa vie
+• 🎯 Tu seras son modèle
+• ✨ Vous aurez des liens super forts
+• 🔥 Tu développeras tes compétences de leadership
+
+📊 MÉTADONNÉES :
+Thème : relations_familiales
+Cible : Mentorat fratrie, Leadership
+Objectifs : Transmission, Patience, Relations fratrie
+XP : 60 (bonus personnalisation + mentorat)
+Variables : {sibling_name}, {sibling_age}
+Condition : sibling_name existe
+
+─────────────────────────────────────────────────────────────────────────────────
+[PERSO-40] CRÉE UN MOMENT SPÉCIAL AVEC {sibling_name}
+─────────────────────────────────────────────────────────────────────────────────
+📌 BASÉ SUR : FAM-06 (Organise une soirée en famille)
+🎯 PERSONNALISATION : {sibling_name} + {favorite_activity}
+⚠️ CONDITION : Si {sibling_name} existe
+
+📋 INSTRUCTION :
+Aujourd'hui, organise un moment spécial juste pour toi et {sibling_name}. Pas tes 
+parents, juste vous deux !
+
+💡 Idées :
+• Jeu de société ensemble
+• Construire quelque chose ensemble
+• {favorite_activity} ensemble si {sibling_name} aime aussi
+• Inventer une histoire à deux
+• Faire un spectacle pour vos parents
+
+❓ QUESTIONS DE RÉFLEXION :
+1. Qu'est-ce que vous avez fait ensemble ?
+   → [Texte libre, min 30 caractères]
+
+2. {sibling_name} était content(e) de ce moment spécial ?
+   → [Choix] 😊 Oui, très content | 😐 Oui | 😕 Pas trop
+
+3. Toi aussi tu as aimé ce moment avec {sibling_name} ?
+   → [Choix] 😊 Oui, beaucoup | 😐 Oui, ça va | 😕 Pas trop
+
+💡 LEÇON STRATÉGIQUE :
+CRÉER des moments spéciaux avec {sibling_name}, c'est construire des SOUVENIRS ! 
+Ces moments-là, vous vous en souviendrez toute votre vie. Plus tard, quand vous 
+serez adultes, vous vous direz : "Tu te souviens quand..." C'est ça, la vraie 
+relation fratrie !
+
+🚀 CONSEIL CONTINUITÉ :
+Si tu crées un moment spécial avec {sibling_name} chaque semaine, vous aurez des 
+CENTAINES de souvenirs géniaux ensemble. Votre lien sera incassable !
+
+✨ IMPACT LONG TERME :
+• 💙 Des souvenirs incroyables avec {sibling_name}
+• 🎯 Un lien fraternel super fort toute votre vie
+• ✨ Plus besoin que vos parents vous forcent à être ensemble
+• 🔥 Vous serez les meilleurs amis du monde
+
+📊 MÉTADONNÉES :
+Thème : relations_familiales
+Cible : Création souvenirs fratrie
+Objectifs : Complicité, Souvenirs, Relations durables
+XP : 60 (bonus personnalisation + création liens)
+Variables : {sibling_name}, {favorite_activity}
+Condition : sibling_name existe
+
+─────────────────────────────────────────────────────────────────────────────────
+[PERSO-41] DÉCOUVRE LE JEU PRÉFÉRÉ DE {best_friend}
+─────────────────────────────────────────────────────────────────────────────────
+📌 BASÉ SUR : SOC-06 (Apprends quelque chose sur un ami)
+🎯 PERSONNALISATION : {best_friend} + {favorite_game}
+⚠️ CONDITION : Si {best_friend} existe
+
+📋 INSTRUCTION :
+Aujourd'hui, demande à {best_friend} de te montrer son jeu préféré (jeu de société, 
+sport, jeu vidéo, jeu imaginaire...).
+
+💡 Si {best_friend} joue à un jeu différent de {favorite_game} (ton jeu préféré), 
+essaie de comprendre POURQUOI il/elle aime ça !
+
+❓ QUESTIONS DE RÉFLEXION :
+1. Quel est le jeu préféré de {best_friend} ?
+   → [Texte libre, min 20 caractères]
+
+2. C'est différent de {favorite_game} (ton jeu préféré) ?
+   → [Choix] 😮 Oui, très différent | 😐 Un peu différent | 😊 Similaire
+
+3. Tu comprends mieux {best_friend} maintenant ?
+   → [Choix] 😊 Oui, beaucoup mieux | 😐 Un peu mieux | 😕 Pas vraiment
+
+💡 LEÇON STRATÉGIQUE :
+S'INTÉRESSER aux goûts de {best_friend}, c'est montrer que tu l'apprécies vraiment ! 
+Toi tu aimes {favorite_game}, lui/elle a peut-être d'autres goûts. Respecter les 
+différences, c'est ça l'amitié ! {best_friend} va voir que tu t'intéresses vraiment 
+à lui/elle.
+
+🚀 CONSEIL CONTINUITÉ :
+Si tu t'intéresses régulièrement aux goûts de {best_friend} (même s'ils sont 
+différents des tiens), votre amitié va devenir SUPER forte. Il/Elle fera pareil 
+avec toi !
+
+✨ IMPACT LONG TERME :
+• 💙 {best_friend} sera ton ami(e) pour toujours
+• 🎯 Vous vous comprendrez vraiment
+• ✨ Vous respecterez vos différences
+• 🔥 Votre amitié sera incassable
+
+📊 MÉTADONNÉES :
+Thème : relations_sociales
+Cible : Compréhension mutuelle, Respect des différences
+Objectifs : Empathie, Écoute, Amitié durable
+XP : 50 (bonus personnalisation amitié)
+Variables : {best_friend}, {favorite_game}
+Condition : best_friend existe
+
+─────────────────────────────────────────────────────────────────────────────────
+[PERSO-42] PARTAGE {favorite_activity} AVEC QUELQU'UN
+─────────────────────────────────────────────────────────────────────────────────
+📌 BASÉ SUR : SOC-04 (Organise une activité avec des amis)
+🎯 PERSONNALISATION : {favorite_activity} + {best_friend}
+⚠️ CONDITION : Si {favorite_activity} existe
+
+📋 INSTRUCTION :
+Aujourd'hui, partage ta passion {favorite_activity} avec quelqu'un (idéalement 
+{best_friend}, ou un autre ami, ou un membre de ta famille).
+
+💡 But : Faire découvrir ce que TU aimes et pourquoi tu aimes ça !
+
+❓ QUESTIONS DE RÉFLEXION :
+1. Tu as partagé {favorite_activity} avec qui ?
+   → [Texte libre, min 15 caractères]
+
+2. Cette personne a aimé {favorite_activity} ?
+   → [Choix] 😊 Oui, beaucoup ! | 😐 Un peu | 😕 Pas trop
+
+3. Tu es content d'avoir partagé ta passion ?
+   → [Choix] 😊 Oui, très content | 😐 Oui | 😕 Pas vraiment
+
+💡 LEÇON STRATÉGIQUE :
+PARTAGER ce que tu aimes ({favorite_activity}), c'est partager une partie de TOI ! 
+Quand tu montres tes passions, les gens te connaissent VRAIMENT. C'est comme ça 
+qu'on crée des liens profonds. Même si la personne n'a pas aimé {favorite_activity}, 
+elle a appris quelque chose sur toi !
+
+🚀 CONSEIL CONTINUITÉ :
+Si tu partages régulièrement tes passions avec les autres, tu vas trouver des gens 
+qui aiment les MÊMES choses que toi. Vous aurez des liens super forts !
+
+✨ IMPACT LONG TERME :
+• 💙 Tu trouveras des amis qui partagent ta passion
+• 🎯 Les gens te connaîtront vraiment
+• ✨ Tu seras authentique et ouvert
+• 🔥 Tu créeras des amitiés basées sur tes vrais goûts
+
+📊 MÉTADONNÉES :
+Thème : relations_sociales
+Cible : Partage de passions, Authenticité
+Objectifs : Expression de soi, Liens profonds, Ouverture
+XP : 50 (bonus personnalisation passion)
+Variables : {favorite_activity}, {best_friend}
+Condition : favorite_activity existe
+
+─────────────────────────────────────────────────────────────────────────────────
+[PERSO-43] INVITE {best_friend} À FAIRE {favorite_activity}
+─────────────────────────────────────────────────────────────────────────────────
+📌 BASÉ SUR : COMM-08 (Appelle un ami) + SOC-04 (Organise activité)
+🎯 PERSONNALISATION : {best_friend} + {favorite_activity}
+⚠️ CONDITION : Si {best_friend} ET {favorite_activity} existent
+
+📋 INSTRUCTION :
+Aujourd'hui, invite {best_friend} à faire {favorite_activity} avec toi !
+
+💡 Phrases pour inviter :
+• "{best_friend}, ça te dit de faire {favorite_activity} avec moi ?"
+• "J'ai trop envie de faire {favorite_activity}, tu viens ?"
+• "On pourrait faire {favorite_activity} ensemble ?"
+
+❓ QUESTIONS DE RÉFLEXION :
+1. Tu as invité {best_friend} à faire {favorite_activity} ?
+   → [Choix] 😊 Oui ! | 😅 J'ai essayé | 😕 J'ai pas osé
+
+2. Il/Elle a accepté ?
+   → [Choix] 😊 Oui, direct ! | 😐 Oui, mais plus tard | 😕 Non
+
+3. Si vous avez fait {favorite_activity} ensemble, c'était bien ?
+   → [Choix] 😊 Oui, génial ! | 😐 Oui | 😕 Pas encore fait | ❌ On a pas pu
+
+💡 LEÇON STRATÉGIQUE :
+INVITER {best_friend} à faire {favorite_activity}, c'est combiner AMITIÉ + PASSION ! 
+Tu partages ce que tu aimes avec quelqu'un que tu aimes. C'est les meilleurs moments 
+de la vie ! Même si {best_friend} n'a pas pu, tu as OSÉ inviter. C'est ça l'important !
+
+🚀 CONSEIL CONTINUITÉ :
+Si tu invites régulièrement {best_friend} à faire des activités que tu aimes, vous 
+allez créer des TONNES de souvenirs ensemble. Votre amitié sera super forte !
+
+✨ IMPACT LONG TERME :
+• 💙 Des souvenirs incroyables avec {best_friend}
+• 🎯 Une amitié basée sur des moments partagés
+• ✨ Vous serez les meilleurs amis du monde
+• 🔥 Tu auras des souvenirs pour toute ta vie
+
+📊 MÉTADONNÉES :
+Thème : relations_sociales
+Cible : Création expériences partagées
+Objectifs : Initiative, Amitié, Souvenirs
+XP : 60 (bonus personnalisation double: ami + activité)
+Variables : {best_friend}, {favorite_activity}
+Condition : best_friend ET favorite_activity existent
+
+═══════════════════════════════════════════════════════════════════════════════
+FIN LOT 7/17 - 7 défis personnalisés créés (OBJECTIFS + RELATIONS)
+Total : 43/50 défis personnalisés
+7 défis restants à personnaliser
+═══════════════════════════════════════════════════════════════════════════════
+

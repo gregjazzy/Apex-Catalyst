@@ -1,0 +1,250 @@
+═══════════════════════════════════════════════════════════════════════════════
+🎯 DÉFIS PERSONNALISÉS - LOT 2/17 : ADDICTION (2) + MEILLEUR AMI (3)
+═══════════════════════════════════════════════════════════════════════════════
+
+─────────────────────────────────────────────────────────────────────────────────
+[PERSO-04] DEMANDE-TOI "POURQUOI ?" AVANT D'UTILISER {addiction_detail}
+─────────────────────────────────────────────────────────────────────────────────
+📌 BASÉ SUR : ECRAN-13 (Demande-toi "pourquoi ?" avant d'allumer)
+🎯 PERSONNALISATION : {addiction_type} + {addiction_detail}
+
+📋 INSTRUCTION :
+Aujourd'hui, chaque fois que tu veux utiliser {addiction_detail}, ARRÊTE-TOI et 
+demande-toi : "POURQUOI je veux utiliser {addiction_detail} maintenant ?"
+
+Réponses possibles :
+• Je m'ennuie
+• Je veux me détendre
+• C'est juste une habitude
+• Tous mes amis en parlent
+
+Si la réponse est "je m'ennuie" ou "habitude", trouve une autre activité !
+
+❓ QUESTIONS DE RÉFLEXION :
+1. Combien de fois tu t'es demandé "pourquoi" aujourd'hui ?
+   → [Nombre] Entre 0 et 10
+
+2. Combien de fois tu as finalement choisi une autre activité au lieu de {addiction_detail} ?
+   → [Nombre] Entre 0 et 10
+
+3. Cette technique t'a aidé à réduire ton utilisation de {addiction_detail} ?
+   → [Choix] 😊 Oui | 😐 Un peu | 😕 Non
+
+💡 LEÇON STRATÉGIQUE :
+La CONSCIENCE tue l'automatisme ! La plupart du temps, on utilise {addiction_detail} 
+sans réfléchir. C'est automatique. Quand tu te demandes "POURQUOI ?", tu reprends 
+le contrôle. Tu CHOISIS au lieu de subir !
+
+🚀 CONSEIL CONTINUITÉ :
+Si tu te demandes "pourquoi" avant chaque utilisation de {addiction_detail} pendant 
+1 semaine, tu vas voir que tu réduis naturellement ton temps dessus. Tu deviens 
+conscient de tes choix !
+
+✨ IMPACT LONG TERME :
+• 🧠 Tu deviendras conscient de tes choix
+• 🎯 Tu reprendras le contrôle de {addiction_detail}
+• ✨ Tu n'agiras plus en automatique
+• 💪 Tu seras maître de ton temps
+
+📊 MÉTADONNÉES :
+Thème : ecrans
+Cible : Automatisme, Utilisation inconsciente
+Objectifs : Conscience, Choix intentionnel, Self-awareness
+XP : 50 (bonus personnalisation)
+Variables : {addiction_type}, {addiction_detail}
+
+─────────────────────────────────────────────────────────────────────────────────
+[PERSO-05] LISTE 5 ACTIVITÉS SANS {addiction_detail} QUE TU AIMES
+─────────────────────────────────────────────────────────────────────────────────
+📌 BASÉ SUR : ECRAN-09 (Liste 5 activités sans écran que tu aimes)
+🎯 PERSONNALISATION : {addiction_type} + {addiction_detail} + {favorite_activity}
+
+📋 INSTRUCTION :
+Aujourd'hui, écris une liste de 5 activités que tu AIMES faire et qui ne nécessitent 
+PAS {addiction_detail}.
+
+💡 Suggestions basées sur tes goûts :
+• {favorite_activity} (que tu adores !)
+• Jouer dehors
+• Dessiner
+• Lire
+• Construire des Lego
+
+Accroche cette liste près de ton écran/console pour t'en rappeler !
+
+❓ QUESTIONS DE RÉFLEXION :
+1. Quelles sont tes 5 activités sans {addiction_detail} ?
+   → [Texte libre, min 50 caractères]
+
+2. Tu as fait au moins une de ces activités aujourd'hui ?
+   → [Choix] 😊 Oui | 😐 Pas encore | 😕 Non
+
+3. Tu vas accrocher la liste ?
+   → [Choix] 😊 Oui | 😐 Peut-être | 😕 Non
+
+💡 LEÇON STRATÉGIQUE :
+Tu as plein d'OPTIONS sans {addiction_detail} ! Parfois, on se dit "je m'ennuie" 
+et on utilise {addiction_detail} par automatisme. Mais tu as plein d'autres choses 
+que tu aimes faire ! Cette liste te rappelle que tu as le CHOIX !
+
+🚀 CONSEIL CONTINUITÉ :
+Si tu regardes cette liste chaque fois que tu veux utiliser {addiction_detail} 
+pendant 1 semaine, tu vas voir que tu fais plus d'activités variées. Ta vie devient 
+plus riche !
+
+✨ IMPACT LONG TERME :
+• 🎯 Tu auras plus de choix
+• 😊 Tu feras plus d'activités variées
+• ✨ Tu ne prendras plus {addiction_detail} par automatisme
+• 💪 Tu seras plus créatif
+
+📊 MÉTADONNÉES :
+Thème : ecrans
+Cible : Ennui, Automatisme
+Objectifs : Alternatives, Choix conscient, Variété
+XP : 50 (bonus personnalisation)
+Variables : {addiction_type}, {addiction_detail}, {favorite_activity}
+
+─────────────────────────────────────────────────────────────────────────────────
+[PERSO-06] POSE 3 QUESTIONS À {best_friend}
+─────────────────────────────────────────────────────────────────────────────────
+📌 BASÉ SUR : COMM-02 (Pose 3 questions)
+🎯 PERSONNALISATION : {best_friend}
+
+📋 INSTRUCTION :
+Aujourd'hui, quand tu parles avec {best_friend}, pose-lui 3 VRAIES questions sur 
+ce qu'il/elle raconte. Des questions qui montrent que tu es intéressé.
+
+Exemples de vraies questions :
+• "Pourquoi tu aimes ça ?"
+• "Comment tu t'es senti ?"
+• "C'était quoi le meilleur moment ?"
+
+❓ QUESTIONS DE RÉFLEXION :
+1. Quelles questions tu as posées à {best_friend} ?
+   → [Texte libre, min 20 caractères]
+
+2. Qu'est-ce que tu as appris sur {best_friend} ?
+   → [Texte libre, min 15 caractères]
+
+3. Comment {best_friend} a réagi ?
+   → [Choix] 😊 Content | 😲 Surpris | 😐 Normal
+
+💡 LEÇON STRATÉGIQUE :
+Poser de vraies questions à {best_friend}, c'est montrer qu'il/elle est IMPORTANT(E) 
+pour toi. Tu as découvert des choses sur {best_friend} que tu ne savais pas ! Les 
+gens adorent qu'on s'intéresse vraiment à eux.
+
+🚀 CONSEIL CONTINUITÉ :
+Si tu poses des vraies questions à {best_friend} tous les jours pendant 1 semaine, 
+tu vas voir que votre amitié devient beaucoup plus forte. Tu vas vraiment connaître 
+{best_friend} !
+
+✨ IMPACT LONG TERME :
+• 💙 {best_friend} va te faire beaucoup plus confiance
+• 🗣️ {best_friend} va ADORER parler avec toi
+• 🎯 Tu vas découvrir des choses fascinantes sur {best_friend}
+• ✨ Vous allez devenir de VRAIS meilleurs amis
+
+📊 MÉTADONNÉES :
+Thème : communication
+Cible : Timidité, Difficulté sociale
+Objectifs : Relations sociales, Communication, Confiance en soi
+XP : 40 (bonus personnalisation)
+Variable : {best_friend}
+
+─────────────────────────────────────────────────────────────────────────────────
+[PERSO-07] APPELLE {best_friend} POUR DISCUTER
+─────────────────────────────────────────────────────────────────────────────────
+📌 BASÉ SUR : COMM-08 (Appelle un ami)
+🎯 PERSONNALISATION : {best_friend}
+
+📋 INSTRUCTION :
+Aujourd'hui, appelle {best_friend} juste pour discuter. Pas pour les devoirs, 
+juste pour parler !
+
+Sujets possibles :
+• "Tu as fait quoi aujourd'hui ?"
+• "Tu veux qu'on joue ensemble ce week-end ?"
+• "Tu as vu le dernier épisode de... ?"
+
+❓ QUESTIONS DE RÉFLEXION :
+1. Tu as appelé {best_friend} ?
+   → [Choix] 😊 Oui | 😐 Pas réussi à le/la joindre | 😕 J'ai pas osé
+
+2. De quoi vous avez parlé ?
+   → [Texte libre, min 20 caractères]
+
+3. C'était agréable ?
+   → [Choix] 😊 Oui, super | 😅 Un peu gênant | 😐 Normal
+
+💡 LEÇON STRATÉGIQUE :
+Appeler {best_friend} pour discuter, c'est entretenir votre amitié ! Les vraies 
+amitiés se construisent en dehors de l'école aussi. Prendre le temps d'appeler 
+{best_friend} montre que tu tiens à lui/elle.
+
+🚀 CONSEIL CONTINUITÉ :
+Si tu appelles {best_friend} une fois par semaine pendant 1 mois, tu vas voir que 
+votre amitié devient TRÈS forte. Les vraies amitiés se nourrissent !
+
+✨ IMPACT LONG TERME :
+• 💙 Ton amitié avec {best_friend} va devenir très forte
+• 🗣️ Tu vas être plus à l'aise au téléphone
+• 🎯 {best_friend} va savoir qu'il/elle compte pour toi
+• ✨ Tu vas garder le contact même quand tu ne le/la vois pas
+
+📊 MÉTADONNÉES :
+Thème : communication
+Cible : Timidité, Difficulté sociale
+Objectifs : Relations sociales, Communication, Amitié
+XP : 40 (bonus personnalisation)
+Variable : {best_friend}
+
+─────────────────────────────────────────────────────────────────────────────────
+[PERSO-08] JOUE À CE QUE {best_friend} VEUT
+─────────────────────────────────────────────────────────────────────────────────
+📌 BASÉ SUR : SOC-04 (Joue à ce que l'autre veut)
+🎯 PERSONNALISATION : {best_friend}
+
+📋 INSTRUCTION :
+Aujourd'hui, quand tu joues avec {best_friend}, demande-lui CE QU'IL/ELLE veut 
+faire et joue à ça (même si c'est pas ton jeu préféré).
+
+❓ QUESTIONS DE RÉFLEXION :
+1. À quoi vous avez joué avec {best_friend} ?
+   → [Texte libre, min 15 caractères]
+
+2. C'était difficile d'accepter le choix de {best_friend} ?
+   → [Choix] 😊 Non | 😅 Un peu | 😰 Oui
+
+3. {best_friend} était content(e) ?
+   → [Choix] 😊 Oui, beaucoup | 😐 Normal | 😕 Je sais pas
+
+💡 LEÇON STRATÉGIQUE :
+Accepter ce que {best_friend} veut, c'est montrer que son plaisir compte autant 
+que le tien ! L'amitié, c'est pas toujours faire ce que TU veux. C'est aussi faire 
+plaisir à {best_friend}. C'est ça, l'équilibre !
+
+🚀 CONSEIL CONTINUITÉ :
+Si tu alternes (un jour ce que tu veux, un jour ce que {best_friend} veut) pendant 
+1 semaine, tu vas voir que votre amitié devient plus forte. Chacun se sent respecté !
+
+✨ IMPACT LONG TERME :
+• 💙 {best_friend} va te faire confiance encore plus
+• 🎯 Vous allez moins vous disputer
+• ✨ {best_friend} va aussi accepter tes choix
+• 🔥 Votre amitié va devenir vraiment solide
+
+📊 MÉTADONNÉES :
+Thème : relations_sociales
+Cible : Égocentrisme, Difficulté sociale
+Objectifs : Compromis, Empathie, Amitié
+XP : 40 (bonus personnalisation)
+Variable : {best_friend}
+
+═══════════════════════════════════════════════════════════════════════════════
+FIN LOT 2/17 - 5 défis personnalisés créés (2 ADDICTION + 3 MEILLEUR AMI)
+Total : 8/50 défis personnalisés
+42 défis restants à personnaliser
+═══════════════════════════════════════════════════════════════════════════════
+
