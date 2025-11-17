@@ -42,6 +42,9 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
   const [filterStatus, setFilterStatus] = useState<'ALL' | 'PENDING' | 'TRAINING'>('ALL');
   const [speedDrillStats, setSpeedDrillStats] = useState<Record<string, SpeedDrillStats>>({});
   
+  // Nouvel état pour l'explorateur sélectionné (liste → détails sur mobile)
+  const [selectedExplorerId, setSelectedExplorerId] = useState<string | null>(null);
+  
   // États pour le Modal de Discussion
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [currentDiscussionQuestions, setCurrentDiscussionQuestions] = useState<string[]>([]);
@@ -197,6 +200,17 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
     }, 0);
   }, [explorersWithProgress]);
 
+  // Obtenir l'explorateur sélectionné
+  const selectedExplorer = useMemo(() => {
+    if (!selectedExplorerId) return null;
+    return explorersWithProgress.find(exp => exp.explorer_uuid === selectedExplorerId) || null;
+  }, [selectedExplorerId, explorersWithProgress]);
+
+  // Revenir à la liste (mobile)
+  const handleBackToList = () => {
+    setSelectedExplorerId(null);
+  };
+
   // Ouvre le Modal de Discussion
   const handleOpenDiscussion = (item: ExplorerProgressItem) => {
     const key = `${item.moduleId.toLowerCase()}_${item.defiId}`;
@@ -233,8 +247,183 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
       loadExplorers();
     }
   };
+
+  // Rendu d'un item de la liste d'explorateurs (mobile)
+  const renderExplorerListItemMobile = (explorer: ExplorerProfileWithProgress) => {
+    const pendingCount = explorer.progress.filter(p => p.evaluationStatus === 'SOUMIS').length;
+
+    return (
+      <TouchableOpacity
+        key={explorer.explorer_uuid}
+        style={styles.mobileExplorerItem}
+        onPress={() => setSelectedExplorerId(explorer.explorer_uuid)}
+        activeOpacity={0.7}
+      >
+        <View style={styles.mobileExplorerItemHeader}>
+          <Text style={styles.mobileExplorerName}>{explorer.name}</Text>
+          {pendingCount > 0 && (
+            <View style={styles.pendingBadgeSmall}>
+              <Text style={styles.pendingBadgeSmallText}>{pendingCount}</Text>
+            </View>
+          )}
+        </View>
+        <Text style={styles.mobileExplorerXP}>{explorer.xp_total} XP • PIN: {explorer.pin_code}</Text>
+      </TouchableOpacity>
+    );
+  };
+
+  // Rendu des détails pour l'explorateur sélectionné (mobile - plein écran)
+  const renderMobileExplorerDetails = () => {
+    if (!selectedExplorer) return null;
+
+    const pendingCount = selectedExplorer.progress.filter(p => p.evaluationStatus === 'SOUMIS').length;
+
+    return (
+      <ScrollView style={styles.mobileDetailsContainer} showsVerticalScrollIndicator={false}>
+        {/* Header avec bouton retour */}
+        <View style={styles.mobileDetailsHeader}>
+          <TouchableOpacity onPress={handleBackToList} style={styles.mobileBackButton}>
+            <Text style={styles.mobileBackButtonText}>← Retour</Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={styles.mobilePersonalizeButton}
+            onPress={() => {
+              setNewExplorerUuid(selectedExplorer.explorer_uuid);
+              setNewExplorerName(selectedExplorer.name);
+              setIsParentQuestionnaireVisible(true);
+            }}
+          >
+            <Text style={styles.mobilePersonalizeButtonText}>⚙️</Text>
+          </TouchableOpacity>
+        </View>
+
+        {/* Carte En-tête */}
+        <View style={styles.mobileDetailCard}>
+          <Text style={styles.mobileDetailExplorerName}>{selectedExplorer.name}</Text>
+          <View style={styles.mobileDetailStats}>
+            <View style={styles.mobileDetailStatItem}>
+              <Text style={styles.mobileDetailStatLabel}>CODE PIN</Text>
+              <Text style={styles.mobileDetailStatValue}>{selectedExplorer.pin_code}</Text>
+            </View>
+            <View style={styles.mobileDetailStatItem}>
+              <Text style={styles.mobileDetailStatLabel}>XP TOTAL</Text>
+              <Text style={styles.mobileDetailStatValue}>{selectedExplorer.xp_total}</Text>
+            </View>
+            <View style={styles.mobileDetailStatItem}>
+              <Text style={styles.mobileDetailStatLabel}>STATUT</Text>
+              <Text style={[styles.mobileDetailStatValue, { color: pendingCount > 0 ? '#F59E0B' : '#10B981' }]}>
+                {pendingCount > 0 ? `${pendingCount} à évaluer` : '✓ À jour'}
+              </Text>
+            </View>
+          </View>
+        </View>
+
+        {/* Carte Défis Quotidiens */}
+        <View style={styles.mobileDetailCard}>
+          <Text style={styles.mobileDetailCardTitle}>📅 Défis Quotidiens</Text>
+          {selectedExplorer.loadingChallenges ? (
+            <ActivityIndicator size="small" color="#F59E0B" style={{ marginVertical: 20 }} />
+          ) : selectedExplorer.recentChallenges && selectedExplorer.recentChallenges.length > 0 ? (
+            selectedExplorer.recentChallenges.map((challenge, index) => (
+              <View key={challenge.id} style={styles.mobileChallengeCard}>
+                <View style={styles.mobileChallengeCardHeader}>
+                  <Text style={styles.mobileChallengeCardTitle}>
+                    {index === 0 ? '🔄 ' : '✅ '}
+                    {challenge.title}
+                  </Text>
+                  <View style={[
+                    styles.mobileChallengeCardBadge,
+                    { backgroundColor: challenge.status === 'completed' ? '#D1FAE5' : '#FEF3C7' }
+                  ]}>
+                    <Text style={[
+                      styles.mobileChallengeCardBadgeText,
+                      { color: challenge.status === 'completed' ? '#10B981' : '#F59E0B' }
+                    ]}>
+                      {challenge.status === 'completed' ? 'Complété' : 'En cours'}
+                    </Text>
+                  </View>
+                </View>
+                <Text style={styles.mobileChallengeCardDate}>
+                  {new Date(challenge.challenge_date).toLocaleDateString('fr-FR', {
+                    day: 'numeric',
+                    month: 'short'
+                  })}
+                </Text>
+                {challenge.status === 'completed' && challenge.completed_at && (
+                  <Text style={styles.mobileChallengeCardCompleted}>
+                    +{challenge.xp_earned} XP
+                  </Text>
+                )}
+              </View>
+            ))
+          ) : (
+            <Text style={styles.mobileDetailCardEmpty}>Aucun défi quotidien</Text>
+          )}
+        </View>
+
+        {/* Carte Progrès Récents */}
+        <View style={styles.mobileDetailCard}>
+          <Text style={styles.mobileDetailCardTitle}>📚 Progrès Récents</Text>
+          {selectedExplorer.loadingProgress ? (
+            <ActivityIndicator size="small" color="#3B82F6" style={{ marginVertical: 20 }} />
+          ) : selectedExplorer.progress.length > 0 ? (
+            selectedExplorer.progress.slice(0, 10).map((progress) => {
+              const statusColor =
+                progress.evaluationStatus === 'SOUMIS'
+                  ? '#F59E0B'
+                  : progress.evaluationStatus === 'VALIDE'
+                  ? '#10B981'
+                  : '#3B82F6';
+
+              return (
+                <View key={progress.id} style={styles.mobileProgressCard}>
+                  <View style={styles.mobileProgressCardHeader}>
+                    <Text style={styles.mobileProgressCardTitle}>
+                      {progress.moduleId.toUpperCase()}/{progress.defiId.toUpperCase().replace('DEFI', 'D')}
+                    </Text>
+                    {progress.evaluationStatus && (
+                      <View style={[styles.mobileProgressCardBadge, { backgroundColor: statusColor }]}>
+                        <Text style={styles.mobileProgressCardBadgeText}>
+                          {progress.evaluationStatus === 'SOUMIS'
+                            ? 'SOUMIS'
+                            : progress.evaluationStatus === 'VALIDE'
+                            ? 'VALIDÉ'
+                            : 'RÉVISION'}
+                        </Text>
+                      </View>
+                    )}
+                  </View>
+                  <Text style={styles.mobileProgressCardDate}>
+                    {new Date(progress.completedAt).toLocaleDateString('fr-FR')}
+                  </Text>
+                  {progress.responseText && (
+                    <TouchableOpacity
+                      style={[
+                        styles.mobileProgressCardButton,
+                        { backgroundColor: progress.evaluationStatus === 'SOUMIS' ? '#FEF3C7' : '#EBF5FF' }
+                      ]}
+                      onPress={() => handleOpenEvaluation(progress)}
+                    >
+                      <Text style={[
+                        styles.mobileProgressCardButtonText,
+                        { color: progress.evaluationStatus === 'SOUMIS' ? '#F59E0B' : '#3B82F6' }
+                      ]}>
+                        📝 Voir
+                      </Text>
+                    </TouchableOpacity>
+                  )}
+                </View>
+              );
+            })
+          ) : (
+            <Text style={styles.mobileDetailCardEmpty}>Aucun progrès récent</Text>
+          )}
+        </View>
+      </ScrollView>
+    );
+  };
     
-  // Rendu d'un profil Explorateur
+  // Ancien rendu - CONSERVÉ pour compatibilité
   const renderExplorerItem = ({ item }: { item: ExplorerProfileWithProgress }) => {
     // Calculer le nombre de soumissions en attente pour cet explorateur
     const pendingCount = item.progress.filter(p => p.evaluationStatus === 'SOUMIS').length;
@@ -534,72 +723,27 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
 
   return (
     <SafeAreaView style={styles.safeArea}>
-      <View style={styles.container}>
-        {filterStatus === 'TRAINING' ? (
-          <FlatList
-            ListHeaderComponent={renderListHeader}
-            data={explorersWithProgress}
-            keyExtractor={(item) => item.explorer_uuid}
-            renderItem={({ item }) => {
-              const stats = speedDrillStats[item.explorer_uuid];
-              return (
-                <View style={styles.explorerCard}>
-                  <Text style={styles.explorerName}>{item.name}</Text>
-                  {stats && stats.totalSessions > 0 ? (
-                    <>
-                      <View style={styles.trainingStatsContainer}>
-                        <View style={styles.statRow}>
-                          <Text style={styles.statLabel}>🏆 Meilleur Global:</Text>
-                          <Text style={styles.statValue}>
-                            {stats.bestScore}/10 en {stats.bestTime}s
-                          </Text>
-                        </View>
-                        <Text style={styles.categorySubtitle}>
-                          ({t(`speed_drills.${stats.bestOperation.toLowerCase()}`)} / {t(`speed_drills.${stats.bestDifficulty.toLowerCase()}`)})
-                        </Text>
-                        <View style={styles.statRow}>
-                          <Text style={styles.statLabel}>📊 Sessions Totales:</Text>
-                          <Text style={styles.statValue}>{stats.totalSessions}</Text>
-                        </View>
-                      </View>
-                      
-                      {stats.byCategory && stats.byCategory.length > 0 && (
-                        <View style={styles.categoryDetailsContainer}>
-                          <Text style={styles.categoryHeader}>{t('speed_drills.stats_by_category')}</Text>
-                          {stats.byCategory.map((cat, idx) => (
-                            <View key={idx} style={styles.categoryRow}>
-                              <Text style={styles.categoryLabel}>
-                                {t(`speed_drills.${cat.operation.toLowerCase()}`)} ({t(`speed_drills.${cat.difficulty.toLowerCase()}`)})
-                              </Text>
-                              <Text style={styles.categoryValue}>
-                                {cat.bestScore}/10 en {cat.bestTime}s • {cat.sessions} session{cat.sessions > 1 ? 's' : ''}
-                              </Text>
-                            </View>
-                          ))}
-                        </View>
-                      )}
-                    </>
-                  ) : (
-                    <Text style={styles.noTrainingText}>{t('speed_drills.no_training_yet')}</Text>
-                  )}
-                </View>
-              );
-            }}
-            ListEmptyComponent={
-              <Text style={styles.emptyText}>{t('mentor.no_explorers_yet') || "Aucun explorateur lié."}</Text>
-            }
-          />
-        ) : (
-          <FlatList
-            ListHeaderComponent={renderListHeader}
-            data={filteredExplorers}
-            keyExtractor={(item) => item.explorer_uuid}
-            renderItem={renderExplorerItem}
-            contentContainerStyle={styles.listContent}
-            ListEmptyComponent={<Text style={styles.emptyText}>{t('mentor.no_explorers_yet') || "Vous n'avez pas encore d'explorateurs liés."}</Text>}
-          />
-        )}
-      </View>
+      {/* Si un explorateur est sélectionné → afficher ses détails plein écran */}
+      {selectedExplorer ? (
+        renderMobileExplorerDetails()
+      ) : (
+        /* Sinon → afficher la liste avec header */
+        <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
+          {/* Header avec KPIs */}
+          {renderListHeader()}
+
+          {/* Liste des explorateurs */}
+          <View style={styles.mobileExplorersList}>
+            {explorersWithProgress.length > 0 ? (
+              explorersWithProgress.map(explorer => renderExplorerListItemMobile(explorer))
+            ) : (
+              <Text style={styles.mobileExplorersListEmpty}>
+                Aucun explorateur
+              </Text>
+            )}
+          </View>
+        </ScrollView>
+      )}
       
       <ExplorerCreationModal
         isVisible={isCreationModalVisible}
@@ -1054,6 +1198,224 @@ const styles = StyleSheet.create({
     color: '#4B5563',
     lineHeight: 18,
     marginTop: 4,
+  },
+  // Nouveaux styles Mobile pour le layout liste → détails
+  mobileExplorersList: {
+    marginTop: 20,
+  },
+  mobileExplorerItem: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 12,
+    padding: 16,
+    marginBottom: 12,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.08,
+    shadowRadius: 8,
+    elevation: 3,
+  },
+  mobileExplorerItemHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 6,
+  },
+  mobileExplorerName: {
+    fontSize: 18,
+    fontWeight: '700',
+    color: '#1F2937',
+  },
+  pendingBadgeSmall: {
+    backgroundColor: '#FEF3C7',
+    borderRadius: 12,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+  },
+  pendingBadgeSmallText: {
+    fontSize: 12,
+    fontWeight: '700',
+    color: '#F59E0B',
+  },
+  mobileExplorerXP: {
+    fontSize: 14,
+    color: '#6B7280',
+  },
+  mobileExplorersListEmpty: {
+    textAlign: 'center',
+    color: '#9CA3AF',
+    fontSize: 16,
+    marginTop: 40,
+  },
+  // Détails mobile (plein écran)
+  mobileDetailsContainer: {
+    flex: 1,
+    backgroundColor: '#F9FAFB',
+  },
+  mobileDetailsHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    padding: 16,
+    backgroundColor: '#FFFFFF',
+    borderBottomWidth: 1,
+    borderBottomColor: '#E5E7EB',
+  },
+  mobileBackButton: {
+    padding: 8,
+  },
+  mobileBackButtonText: {
+    fontSize: 16,
+    color: '#4F46E5',
+    fontWeight: '600',
+  },
+  mobilePersonalizeButton: {
+    backgroundColor: '#EEF2FF',
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: '#C7D2FE',
+  },
+  mobilePersonalizeButtonText: {
+    fontSize: 20,
+  },
+  mobileDetailCard: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 12,
+    padding: 16,
+    margin: 16,
+    marginBottom: 12,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.08,
+    shadowRadius: 8,
+    elevation: 3,
+  },
+  mobileDetailExplorerName: {
+    fontSize: 24,
+    fontWeight: '700',
+    color: '#1F2937',
+    marginBottom: 16,
+  },
+  mobileDetailStats: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+  mobileDetailStatItem: {
+    flex: 1,
+  },
+  mobileDetailStatLabel: {
+    fontSize: 11,
+    color: '#6B7280',
+    marginBottom: 4,
+    fontWeight: '600',
+  },
+  mobileDetailStatValue: {
+    fontSize: 18,
+    fontWeight: '700',
+    color: '#1F2937',
+  },
+  mobileDetailCardTitle: {
+    fontSize: 18,
+    fontWeight: '700',
+    color: '#1F2937',
+    marginBottom: 12,
+  },
+  mobileDetailCardEmpty: {
+    textAlign: 'center',
+    color: '#9CA3AF',
+    fontSize: 14,
+    paddingVertical: 16,
+  },
+  // Cartes de défis (mobile)
+  mobileChallengeCard: {
+    backgroundColor: '#FFFBEB',
+    padding: 12,
+    borderRadius: 8,
+    marginBottom: 10,
+    borderLeftWidth: 3,
+    borderLeftColor: '#F59E0B',
+  },
+  mobileChallengeCardHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'flex-start',
+    marginBottom: 6,
+    gap: 8,
+  },
+  mobileChallengeCardTitle: {
+    fontSize: 14,
+    fontWeight: '700',
+    color: '#1F2937',
+    flex: 1,
+  },
+  mobileChallengeCardBadge: {
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: 10,
+  },
+  mobileChallengeCardBadgeText: {
+    fontSize: 10,
+    fontWeight: '700',
+    textTransform: 'uppercase',
+  },
+  mobileChallengeCardDate: {
+    fontSize: 12,
+    color: '#6B7280',
+    marginBottom: 4,
+  },
+  mobileChallengeCardCompleted: {
+    fontSize: 11,
+    color: '#10B981',
+    fontWeight: '600',
+  },
+  // Cartes de progrès (mobile)
+  mobileProgressCard: {
+    backgroundColor: '#F9FAFB',
+    padding: 12,
+    borderRadius: 8,
+    marginBottom: 10,
+    borderLeftWidth: 3,
+    borderLeftColor: '#3B82F6',
+  },
+  mobileProgressCardHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 4,
+  },
+  mobileProgressCardTitle: {
+    fontSize: 14,
+    fontWeight: '700',
+    color: '#1F2937',
+  },
+  mobileProgressCardBadge: {
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: 10,
+  },
+  mobileProgressCardBadgeText: {
+    fontSize: 10,
+    fontWeight: '700',
+    color: '#FFFFFF',
+    textTransform: 'uppercase',
+  },
+  mobileProgressCardDate: {
+    fontSize: 12,
+    color: '#6B7280',
+    marginBottom: 8,
+  },
+  mobileProgressCardButton: {
+    paddingVertical: 8,
+    paddingHorizontal: 12,
+    borderRadius: 6,
+    alignItems: 'center',
+  },
+  mobileProgressCardButtonText: {
+    fontSize: 13,
+    fontWeight: '600',
   },
 });
 
