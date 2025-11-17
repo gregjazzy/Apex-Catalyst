@@ -106,7 +106,7 @@ const AppContent: React.FC = () => {
         headerShown: true,
         headerBackVisible: true,
         headerBackTitle: t('global.back') || 'Retour',
-        headerTitle: "Apex Junior Explorer", 
+        headerTitle: userRole === 'mentor' ? "Apex Mentor" : "Apex Junior Explorer", 
         headerTitleStyle: { fontWeight: 'bold' },
         // NOUVEAU: Animations de transition premium
         animation: 'slide_from_right',
