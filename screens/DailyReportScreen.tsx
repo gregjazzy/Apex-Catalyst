@@ -20,7 +20,7 @@ const DailyReportScreen: React.FC<DailyReportScreenProps> = ({ navigation, route
 
     const handleSubmit = async () => {
         if (!whatDid.trim() || !howWent.trim() || !whatLearned.trim() || rating === null) {
-            Alert.alert('Attention', 'Merci de répondre à toutes les questions');
+            Alert.alert(t('daily_challenge.attention'), t('daily_challenge.fill_all_fields'));
             return;
         }
 
@@ -36,11 +36,11 @@ const DailyReportScreen: React.FC<DailyReportScreenProps> = ({ navigation, route
             if (success) {
                 navigation.navigate('DailyReward', { xpEarned: 30 });
             } else {
-                Alert.alert('Erreur', 'Impossible de soumettre le rapport');
+                Alert.alert(t('global.error'), 'Impossible de soumettre le rapport');
             }
         } catch (error) {
             console.error('Erreur soumission:', error);
-            Alert.alert('Erreur', 'Une erreur est survenue');
+            Alert.alert(t('global.error'), 'Une erreur est survenue');
         } finally {
             setSubmitting(false);
         }
@@ -50,15 +50,15 @@ const DailyReportScreen: React.FC<DailyReportScreenProps> = ({ navigation, route
         <SafeAreaView style={styles.safeArea}>
             <ScrollView contentContainerStyle={styles.scrollContent}>
                 <View style={styles.container}>
-                    <Text style={styles.title}>📝 Raconte ton défi</Text>
-                    <Text style={styles.subtitle}>Partage ton expérience pour gagner tes XP !</Text>
+                    <Text style={styles.title}>📝 {t('daily_challenge.report_title')}</Text>
+                    <Text style={styles.subtitle}>{t('daily_challenge.report_subtitle')}</Text>
 
                     {/* Question 1 */}
                     <View style={styles.questionCard}>
-                        <Text style={styles.questionTitle}>1️⃣ Qu'est-ce que tu as fait ?</Text>
+                        <Text style={styles.questionTitle}>1️⃣ {t('daily_challenge.what_did')}</Text>
                         <TextInput
                             style={styles.textInput}
-                            placeholder="Décris ce que tu as fait..."
+                            placeholder={t('daily_challenge.what_did_placeholder')}
                             multiline
                             numberOfLines={4}
                             value={whatDid}
@@ -68,10 +68,10 @@ const DailyReportScreen: React.FC<DailyReportScreenProps> = ({ navigation, route
 
                     {/* Question 2 */}
                     <View style={styles.questionCard}>
-                        <Text style={styles.questionTitle}>2️⃣ Comment ça s'est passé ?</Text>
+                        <Text style={styles.questionTitle}>2️⃣ {t('daily_challenge.how_went')}</Text>
                         <TextInput
                             style={styles.textInput}
-                            placeholder="C'était facile ? Difficile ? Comment tu t'es senti ?"
+                            placeholder={t('daily_challenge.how_went_placeholder')}
                             multiline
                             numberOfLines={4}
                             value={howWent}
@@ -81,10 +81,10 @@ const DailyReportScreen: React.FC<DailyReportScreenProps> = ({ navigation, route
 
                     {/* Question 3 */}
                     <View style={styles.questionCard}>
-                        <Text style={styles.questionTitle}>3️⃣ Qu'est-ce que tu as appris ?</Text>
+                        <Text style={styles.questionTitle}>3️⃣ {t('daily_challenge.what_learned')}</Text>
                         <TextInput
                             style={styles.textInput}
-                            placeholder="Qu'est-ce que tu as découvert ou compris ?"
+                            placeholder={t('daily_challenge.what_learned_placeholder')}
                             multiline
                             numberOfLines={4}
                             value={whatLearned}
@@ -94,7 +94,7 @@ const DailyReportScreen: React.FC<DailyReportScreenProps> = ({ navigation, route
 
                     {/* Auto-évaluation */}
                     <View style={styles.ratingCard}>
-                        <Text style={styles.ratingTitle}>⭐ Comment tu t'évalues ?</Text>
+                        <Text style={styles.ratingTitle}>⭐ {t('daily_challenge.self_rating')}</Text>
                         <View style={styles.ratingButtons}>
                             {[1, 2, 3, 4, 5].map((star) => (
                                 <TouchableOpacity
@@ -115,8 +115,8 @@ const DailyReportScreen: React.FC<DailyReportScreenProps> = ({ navigation, route
                             ))}
                         </View>
                         <View style={styles.ratingLabels}>
-                            <Text style={styles.ratingLabel}>😕 Pas bien</Text>
-                            <Text style={styles.ratingLabel}>😊 Très bien</Text>
+                            <Text style={styles.ratingLabel}>😕 {t('daily_challenge.rating_not_good')}</Text>
+                            <Text style={styles.ratingLabel}>😊 {t('daily_challenge.rating_very_good')}</Text>
                         </View>
                     </View>
 
@@ -130,7 +130,7 @@ const DailyReportScreen: React.FC<DailyReportScreenProps> = ({ navigation, route
                         {submitting ? (
                             <ActivityIndicator color="#fff" />
                         ) : (
-                            <Text style={styles.submitButtonText}>✨ Valider mon défi</Text>
+                            <Text style={styles.submitButtonText}>✨ {t('daily_challenge.submit')}</Text>
                         )}
                     </TouchableOpacity>
                 </View>

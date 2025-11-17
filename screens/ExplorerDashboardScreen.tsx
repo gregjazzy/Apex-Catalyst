@@ -479,10 +479,11 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                         </Animatable.View>
                     )}
 
-                    {/* SECTION SPEED DRILLS PREMIUM AVEC ACCORDÉON */}
-                    <Animatable.View animation="fadeIn" delay={300} style={styles.speedDrillContainer}>
+                    {/* SECTION SPEED DRILLS ET DAILY CHALLENGE */}
+                    <Animatable.View animation="fadeIn" delay={300} style={styles.challengesContainer}>
+                        {/* Speed Drill */}
                         <TouchableOpacity 
-                            style={styles.speedDrillButton} 
+                            style={styles.challengeButton} 
                             onPress={handleGoToSpeedDrills}
                             activeOpacity={0.9}
                         >
@@ -490,18 +491,35 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                 colors={PremiumTheme.gradients.speedDrill.colors}
                                 start={PremiumTheme.gradients.speedDrill.start}
                                 end={PremiumTheme.gradients.speedDrill.end}
-                                style={styles.speedDrillGradient}
+                                style={styles.challengeGradient}
                             >
-                                <Text style={styles.speedDrillButtonText}>⚡ {t('speed_drills.button')}</Text>
+                                <Text style={styles.challengeButtonText}>{t('speed_drills.button')}</Text>
                                 {speedDrillStats && speedDrillStats.totalSessions > 0 && (
-                                    <Text style={styles.speedDrillStats}>
-                                        🏆 {t('dashboard.best_score')}: {speedDrillStats.bestScore}/10 {t('global.in')} {speedDrillStats.bestTime}s
+                                    <Text style={styles.challengeStats}>
+                                        Best: {speedDrillStats.bestScore}/10 {t('global.in')} {speedDrillStats.bestTime}s
                                     </Text>
                                 )}
                             </LinearGradient>
                         </TouchableOpacity>
 
-                        {/* BOUTON POUR DÉPLIER/REPLIER LES DÉTAILS - SUPPRIMÉ POUR SIMPLIFIER */}
+                        {/* Daily Challenge */}
+                        <TouchableOpacity 
+                            style={styles.challengeButton} 
+                            onPress={() => navigation.navigate('DailyChallenge')}
+                            activeOpacity={0.9}
+                        >
+                            <LinearGradient
+                                colors={['#F59E0B', '#EF4444']}
+                                start={{ x: 0, y: 0 }}
+                                end={{ x: 1, y: 1 }}
+                                style={styles.challengeGradient}
+                            >
+                                <Text style={styles.challengeButtonText}>{t('daily_challenge.title')}</Text>
+                                <Text style={styles.challengeStats}>
+                                    {t('daily_challenge.new_challenge')}
+                                </Text>
+                            </LinearGradient>
+                        </TouchableOpacity>
                     </Animatable.View>
 
                     <View style={styles.sectionHeader}>
@@ -1094,13 +1112,18 @@ const styles = StyleSheet.create({
         color: PremiumTheme.colors.primary,
         fontWeight: PremiumTheme.typography.fontWeight.semibold,
     },
-    speedDrillContainer: {
+    challengesContainer: {
         marginBottom: PremiumTheme.spacing.lg,
+        flexDirection: 'row',
+        gap: PremiumTheme.spacing.md,
+        justifyContent: 'space-between',
     },
-    speedDrillButton: {
+    challengeButton: {
+        flex: 1,
+        minWidth: 0,
+        maxWidth: '48%',
         borderRadius: PremiumTheme.borderRadius.large,
         overflow: 'hidden',
-        marginBottom: PremiumTheme.spacing.md,
         // Ombres cross-platform
         ...(isWeb 
             ? { boxShadow: '0 4px 12px rgba(0, 0, 0, 0.12)' }
@@ -1113,17 +1136,25 @@ const styles = StyleSheet.create({
             }
         ),
     },
-    speedDrillGradient: {
+    challengeGradient: {
         paddingVertical: PremiumTheme.spacing.lg,
-        paddingHorizontal: PremiumTheme.spacing.xl,
+        paddingHorizontal: PremiumTheme.spacing.md,
         alignItems: 'center',
+        justifyContent: 'center',
+        height: 100,
     },
-    speedDrillButtonText: {
-        fontSize: isWeb ? PremiumTheme.typography.fontSize.xl : PremiumTheme.typography.fontSize.lg,
+    challengeIcon: {
+        fontSize: 32,
+        marginBottom: 4,
+        textAlign: 'center',
+    },
+    challengeButtonText: {
+        fontSize: isWeb ? PremiumTheme.typography.fontSize.lg : PremiumTheme.typography.fontSize.md,
         fontWeight: PremiumTheme.typography.fontWeight.bold,
         color: PremiumTheme.colors.white,
+        textAlign: 'center',
     },
-    speedDrillStats: {
+    challengeStats: {
         fontSize: isWeb ? PremiumTheme.typography.fontSize.sm : PremiumTheme.typography.fontSize.xs,
         fontWeight: PremiumTheme.typography.fontWeight.medium,
         color: PremiumTheme.colors.white,

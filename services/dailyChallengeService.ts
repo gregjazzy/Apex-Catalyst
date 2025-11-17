@@ -23,6 +23,9 @@ export interface DailyChallenge {
     description: string;
     goal: string | null;
     tips: string[];
+    lecon_strategique: string | null;
+    conseil_continuite: string | null;
+    impact_long_terme: string[];
     report_what_did: string | null;
     report_how_went: string | null;
     report_what_learned: string | null;
@@ -35,14 +38,34 @@ export interface DailyChallenge {
     updated_at: string;
 }
 
-export async function getTodayDailyChallenge(explorerId: string): Promise<DailyChallenge | null> {
-    const today = new Date().toISOString().split('T')[0];
+export async function getTodayDailyChallenge(explorerId: string, language: string = 'fr'): Promise<DailyChallenge | null> {
+    const today = new Date();
+    const dayOfWeek = today.getDay();
+    
+    let challengeDate = new Date(today);
+    
+    if (dayOfWeek === 0) {
+        // Dimanche : utilise aujourd'hui
+    } else if (dayOfWeek >= 1 && dayOfWeek <= 2) {
+        // Lundi ou mardi : utilise le dimanche précédent
+        challengeDate.setDate(today.getDate() - dayOfWeek);
+    } else if (dayOfWeek === 3) {
+        // Mercredi : utilise aujourd'hui
+    } else {
+        // Jeudi à samedi : utilise le mercredi précédent
+        challengeDate.setDate(today.getDate() - (dayOfWeek - 3));
+    }
+    
+    const challengeDateStr = challengeDate.toISOString().split('T')[0];
+    
+    console.log('📅 Aujourd\'hui:', today.toISOString().split('T')[0], '| Jour:', dayOfWeek);
+    console.log('📅 Date du défi à chercher:', challengeDateStr);
     
     const { data, error } = await supabase
         .from('daily_challenges')
         .select('*')
         .eq('explorer_id', explorerId)
-        .eq('challenge_date', today)
+        .eq('challenge_date', challengeDateStr)
         .maybeSingle();
     
     if (error) {
@@ -50,6 +73,40 @@ export async function getTodayDailyChallenge(explorerId: string): Promise<DailyC
         return null;
     }
     
+    if (!data) {
+        console.log('⚠️ Aucun défi trouvé pour cette période');
+        return null;
+    }
+    
+    const templateId = data.template_id;
+    const baseTemplateId = templateId.replace('-FR', '').replace('-EN', '');
+    const targetTemplateId = `${baseTemplateId}-${language.toUpperCase()}`;
+    
+    console.log('🔍 Template actuel:', templateId);
+    console.log('🔍 Template cible:', targetTemplateId);
+    
+    const { data: template, error: templateError } = await supabase
+        .from('daily_challenge_templates')
+        .select('titre, instruction, lecon_strategique, conseil_continuite')
+        .eq('id', targetTemplateId)
+        .maybeSingle();
+    
+    if (templateError) {
+        console.error('❌ Erreur récupération template:', templateError);
+    }
+    
+    if (template) {
+        console.log('✅ Template trouvé:', template.titre);
+        return {
+            ...data,
+            title: template.titre,
+            description: template.instruction,
+            lecon_strategique: template.lecon_strategique,
+            conseil_continuite: template.conseil_continuite
+        };
+    }
+    
+    console.log('⚠️ Template non trouvé, retour des données originales');
     return data;
 }
 
@@ -116,6 +173,7 @@ export async function submitDailyReport(
 
 export async function generateDailyChallenge(
     explorerId: string,
+    language: string = 'fr',
     date: string = new Date().toISOString().split('T')[0]
 ): Promise<DailyChallenge | null> {
     try {
@@ -131,7 +189,10 @@ export async function generateDailyChallenge(
         }
         
         const { data: challengeId, error: rpcError } = await supabase
-            .rpc('generate_daily_challenge_for_explorer', { p_explorer_id: explorerId });
+            .rpc('generate_daily_challenge_for_explorer', { 
+                p_explorer_id: explorerId,
+                p_language: language
+            });
         
         if (rpcError) {
             console.error('Erreur RPC:', rpcError);

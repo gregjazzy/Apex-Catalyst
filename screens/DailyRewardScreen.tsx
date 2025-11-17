@@ -39,8 +39,8 @@ const DailyRewardScreen: React.FC<DailyRewardScreenProps> = ({ navigation, route
                         delay={300}
                         duration={800}
                     >
-                        <Text style={styles.title}>Bravo !</Text>
-                        <Text style={styles.subtitle}>Tu as complété ton défi quotidien</Text>
+                        <Text style={styles.title}>{t('daily_challenge.congrats')}</Text>
+                        <Text style={styles.subtitle}>{t('daily_challenge.completed')}</Text>
                     </Animatable.View>
 
                     {/* XP Badge */}
@@ -64,10 +64,7 @@ const DailyRewardScreen: React.FC<DailyRewardScreenProps> = ({ navigation, route
                         style={styles.encouragementContainer}
                     >
                         <Text style={styles.encouragementText}>
-                            Continue comme ça ! 💪
-                        </Text>
-                        <Text style={styles.encouragementSubtext}>
-                            Chaque défi te rend plus fort
+                            {t('daily_challenge.encouragement')} 💪
                         </Text>
                     </Animatable.View>
 
@@ -84,7 +81,7 @@ const DailyRewardScreen: React.FC<DailyRewardScreenProps> = ({ navigation, route
                             activeOpacity={0.8}
                         >
                             <Text style={styles.continueButtonText}>
-                                ✨ Continuer mon aventure
+                                ✨ {t('daily_challenge.continue')}
                             </Text>
                         </TouchableOpacity>
                     </Animatable.View>

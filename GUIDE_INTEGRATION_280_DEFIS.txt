@@ -1,0 +1,162 @@
+═══════════════════════════════════════════════════════════════════════════════
+  GUIDE D'INTÉGRATION - 280 DÉFIS QUOTIDIENS (FR + EN)
+═══════════════════════════════════════════════════════════════════════════════
+
+📦 CONTENU
+- 140 défis en FRANÇAIS
+- 140 défis en ANGLAIS
+- Total : 280 défis quotidiens
+
+═══════════════════════════════════════════════════════════════════════════════
+  ÉTAPE 1 : PRÉPARATION
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ Fichiers prêts :
+   - IMPORT_280_DEFIS_COMPLET.sql (2097 lignes)
+   - Contient FR + EN
+
+⚠️ ATTENTION : L'import va SUPPRIMER tous les défis existants et les remplacer
+              par les 280 nouveaux défis.
+
+═══════════════════════════════════════════════════════════════════════════════
+  ÉTAPE 2 : EXÉCUTION DANS SUPABASE
+═══════════════════════════════════════════════════════════════════════════════
+
+1. Ouvre ton projet Supabase : https://supabase.com/dashboard
+
+2. Va dans "SQL Editor" (menu de gauche)
+
+3. Clique sur "+ New query"
+
+4. Copie-colle le contenu COMPLET de : IMPORT_280_DEFIS_COMPLET.sql
+
+5. Clique sur "Run" (bouton en bas à droite)
+
+6. Attends la fin de l'exécution (~30 secondes)
+
+7. Vérifie les résultats dans les onglets ci-dessous
+
+═══════════════════════════════════════════════════════════════════════════════
+  ÉTAPE 3 : VÉRIFICATION
+═══════════════════════════════════════════════════════════════════════════════
+
+Exécute cette requête pour vérifier :
+
+```sql
+-- Compte par langue
+SELECT 
+    language,
+    COUNT(*) as total_defis
+FROM daily_challenge_templates
+WHERE language IN ('fr', 'en')
+GROUP BY language
+ORDER BY language;
+```
+
+✅ RÉSULTAT ATTENDU :
+   language | total_defis
+   ---------+------------
+   en       | 140
+   fr       | 140
+
+
+-- Vérifie quelques défis
+SELECT id, titre, language 
+FROM daily_challenge_templates 
+WHERE id IN ('COMM-01-FR', 'COMM-01-EN', 'CONF-01-FR', 'CONF-01-EN')
+ORDER BY language, id;
+
+═══════════════════════════════════════════════════════════════════════════════
+  ÉTAPE 4 : TEST DANS L'APPLICATION
+═══════════════════════════════════════════════════════════════════════════════
+
+1. Ouvre l'application Apex
+
+2. Va dans "Défi Quotidien"
+
+3. Vérifie qu'un nouveau défi apparaît
+
+4. Change la langue de l'app (FR ⟷ EN)
+
+5. Vérifie que le défi est bien dans la langue correspondante
+
+═══════════════════════════════════════════════════════════════════════════════
+  STRUCTURE DES DÉFIS
+═══════════════════════════════════════════════════════════════════════════════
+
+Chaque défi contient :
+- id : Identifiant unique (ex: COMM-01-FR, COMM-01-EN)
+- titre : Titre du défi
+- instruction : Consignes détaillées
+- theme : Catégorie (communication, confidence, emotions, etc.)
+- target_challenges : Défis comportementaux ciblés (métadonnées)
+- target_goals : Objectifs parentaux ciblés (métadonnées)
+- xp : Points d'expérience (30 XP par défi)
+- lecon_strategique : Leçon affichée après complétion
+- conseil_continuite : Encouragement à continuer
+- impact_long_terme : Impacts à long terme
+- variables : NULL (pas de personnalisation pour le moment)
+- language : 'fr' ou 'en'
+
+═══════════════════════════════════════════════════════════════════════════════
+  THÈMES DES DÉFIS
+═══════════════════════════════════════════════════════════════════════════════
+
+📱 COMMUNICATION (15 défis)
+💪 CONFIDENCE (15 défis)
+😊 EMOTIONS (10 défis)
+👨‍👩‍👧 FAMILY (7 défis)
+📊 ORGANIZATION (8 défis)
+🤝 SOCIAL (15 défis)
+🧩 PROBLEM SOLVING (15 défis)
+📱 SCREENS (15 défis)
+🤖 DIGITAL AI (5 défis)
+🎯 CONCENTRATION (15 défis)
+🌍 DIVERSITY (5 défis)
+🌱 PERSONAL GROWTH (15 défis)
+
+═══════════════════════════════════════════════════════════════════════════════
+  EN CAS DE PROBLÈME
+═══════════════════════════════════════════════════════════════════════════════
+
+❌ Erreur "duplicate key" ?
+   → Les défis existent déjà. Le script utilise UPSERT (ON CONFLICT) donc
+     ça devrait fonctionner. Vérifie que tu as bien copié tout le fichier.
+
+❌ Erreur "foreign key constraint" ?
+   → Des défis quotidiens (daily_challenges) référencent encore les anciens
+     templates. Le script supprime d'abord les daily_challenges.
+
+❌ Les défis n'apparaissent pas dans l'app ?
+   → Vérifie que la colonne 'is_active' est à TRUE
+   → Lance : UPDATE daily_challenge_templates SET is_active = true;
+
+❌ Mauvaise langue affichée ?
+   → Vérifie la fonction generate_daily_challenge_for_explorer
+   → Elle doit passer le paramètre p_language correctement
+
+═══════════════════════════════════════════════════════════════════════════════
+  PROCHAINES ÉTAPES (OPTIONNEL)
+═══════════════════════════════════════════════════════════════════════════════
+
+Si tu veux ACTIVER la personnalisation plus tard :
+1. Remplis le questionnaire parent pour un explorateur
+2. Exécute : SQL_FIX_COMPLET_TOUTES_VARIABLES.sql
+3. Les défis utiliseront automatiquement les données du questionnaire
+
+Pour le moment, tous les défis utilisent du texte fixe (pas de variables).
+
+═══════════════════════════════════════════════════════════════════════════════
+  RÉSUMÉ
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ 280 défis prêts (140 FR + 140 EN)
+✅ Pas de personnalisation (texte fixe)
+✅ UPSERT pour éviter les doublons
+✅ Tous les champs pédagogiques inclus
+✅ Prêt pour production
+
+FICHIER À EXÉCUTER : IMPORT_280_DEFIS_COMPLET.sql
+
+═══════════════════════════════════════════════════════════════════════════════
+

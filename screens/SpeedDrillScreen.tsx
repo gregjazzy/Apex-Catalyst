@@ -47,6 +47,11 @@ const SpeedDrillScreen: React.FC<SpeedDrillScreenProps> = ({ navigation }) => {
     const [difficulty, setDifficulty] = useState<DifficultyLevel>('easy');
     const [operationType, setOperationType] = useState<OperationType>('multiplication');
     
+    // Fonction pour retourner au dashboard
+    const handleBack = () => {
+        navigation.goBack();
+    };
+    
     // État du jeu
     const [gameState, setGameState] = useState<GameState>('setup');
     const [questions, setQuestions] = useState<Question[]>([]);
@@ -298,6 +303,16 @@ const SpeedDrillScreen: React.FC<SpeedDrillScreenProps> = ({ navigation }) => {
         navigation.setOptions({
             headerTitle: t('speed_drills.title'),
             headerShown: true,
+            headerLeft: () => (
+                <TouchableOpacity 
+                    onPress={handleBack}
+                    style={{ marginLeft: 15, padding: 5 }}
+                >
+                    <Text style={{ fontSize: 16, color: PremiumTheme.colors.primary, fontWeight: '600' }}>
+                        ← {t('global.back')}
+                    </Text>
+                </TouchableOpacity>
+            ),
         });
     }, [navigation, t]);
 

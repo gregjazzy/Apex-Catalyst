@@ -1932,19 +1932,44 @@ export async function getChildProfile(explorerId: string): Promise<ChildProfile 
 
 export async function saveParentQuestionnaire(explorerId: string, data: Partial<ChildProfile>): Promise<boolean> {
     try {
-        const { error } = await supabase
+        const { data: existing, error: checkError } = await supabase
             .from('child_profiles')
-            .upsert({
-                explorer_id: explorerId,
-                ...data,
-                questionnaire_completed_at: new Date().toISOString(),
-            }, {
-                onConflict: 'explorer_id'
-            });
+            .select('id')
+            .eq('explorer_id', explorerId)
+            .maybeSingle();
         
-        if (error) {
-            console.error('Erreur saveParentQuestionnaire:', error);
-            return false;
+        if (checkError && checkError.code !== 'PGRST116') {
+            console.error('Erreur vérification:', checkError);
+        }
+        
+        const payload = {
+            ...data,
+            questionnaire_completed_at: new Date().toISOString(),
+        };
+        
+        if (existing?.id) {
+            const { error: updateError } = await supabase
+                .from('child_profiles')
+                .update(payload)
+                .eq('explorer_id', explorerId);
+            
+            if (updateError) {
+                console.error('Erreur update:', updateError);
+                return false;
+            }
+        } else {
+            const { error: insertError } = await supabase
+                .from('child_profiles')
+                .insert({
+                    explorer_id: explorerId,
+                    ...payload,
+                });
+            
+            if (insertError) {
+                console.error('Erreur insert détaillée:', insertError);
+                console.log('Explorer ID:', explorerId);
+                return false;
+            }
         }
         
         return true;

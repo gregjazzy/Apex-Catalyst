@@ -11,26 +11,26 @@ import { getTodayDailyChallenge, generateDailyChallenge, DailyChallenge } from '
 type DailyChallengeScreenProps = NativeStackScreenProps<any, 'DailyChallenge'>;
 
 const DailyChallengeScreen: React.FC<DailyChallengeScreenProps> = ({ navigation }) => {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
     const { user } = useAuth();
     const [challenge, setChallenge] = useState<DailyChallenge | null>(null);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
         loadChallenge();
-    }, [user?.id]);
+    }, [user?.id, i18n.language]);
 
     const loadChallenge = async () => {
         if (!user?.id) return;
         
         setLoading(true);
         try {
-            // Essayer de récupérer le défi du jour
-            let todayChallenge = await getTodayDailyChallenge(user.id);
+            const userLanguage = i18n.language === 'en' ? 'en' : 'fr';
             
-            // Si pas de défi, en générer un
+            let todayChallenge = await getTodayDailyChallenge(user.id, userLanguage);
+            
             if (!todayChallenge) {
-                todayChallenge = await generateDailyChallenge(user.id);
+                todayChallenge = await generateDailyChallenge(user.id, userLanguage);
             }
             
             setChallenge(todayChallenge);
@@ -61,8 +61,8 @@ const DailyChallengeScreen: React.FC<DailyChallengeScreenProps> = ({ navigation 
             <SafeAreaView style={styles.safeArea}>
                 <View style={styles.emptyContainer}>
                     <Text style={styles.emptyEmoji}>🎯</Text>
-                    <Text style={styles.emptyTitle}>Aucun défi aujourd'hui</Text>
-                    <Text style={styles.emptyText}>Reviens demain pour un nouveau défi !</Text>
+                    <Text style={styles.emptyTitle}>{t('daily_challenge.no_challenge_title')}</Text>
+                    <Text style={styles.emptyText}>{t('daily_challenge.no_challenge_text')}</Text>
                 </View>
             </SafeAreaView>
         );
@@ -76,8 +76,8 @@ const DailyChallengeScreen: React.FC<DailyChallengeScreenProps> = ({ navigation 
                 <View style={styles.container}>
                     {/* Header avec date */}
                     <View style={styles.header}>
-                        <Text style={styles.dateText}>📅 {new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}</Text>
-                        <Text style={styles.headerTitle}>Défi Quotidien</Text>
+                        <Text style={styles.dateText}>📅 {new Date().toLocaleDateString(i18n.language === 'en' ? 'en-US' : 'fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}</Text>
+                        <Text style={styles.headerTitle}>{t('daily_challenge.title')}</Text>
                     </View>
 
                     {/* Card du défi */}
@@ -94,32 +94,30 @@ const DailyChallengeScreen: React.FC<DailyChallengeScreenProps> = ({ navigation 
 
                     {/* Instructions */}
                     <View style={styles.instructionCard}>
-                        <Text style={styles.instructionTitle}>📝 Instructions</Text>
+                        <Text style={styles.instructionTitle}>📝 {t('daily_challenge.instructions')}</Text>
                         <Text style={styles.instructionText}>{challenge.description}</Text>
                     </View>
 
-                    {/* Objectif */}
-                    {challenge.goal && (
+                    {/* Objectif (Leçon Stratégique) */}
+                    {challenge.lecon_strategique && (
                         <View style={styles.goalCard}>
-                            <Text style={styles.goalTitle}>🎯 Objectif</Text>
-                            <Text style={styles.goalText}>{challenge.goal}</Text>
+                            <Text style={styles.goalTitle}>🎯 {t('daily_challenge.goal')}</Text>
+                            <Text style={styles.goalText}>{challenge.lecon_strategique}</Text>
                         </View>
                     )}
 
-                    {/* Conseils */}
-                    {challenge.tips && challenge.tips.length > 0 && (
+                    {/* Conseils (Conseil Continuité) */}
+                    {challenge.conseil_continuite && (
                         <View style={styles.tipsCard}>
-                            <Text style={styles.tipsTitle}>💡 Conseils</Text>
-                            {challenge.tips.map((tip, index) => (
-                                <Text key={index} style={styles.tipText}>• {tip}</Text>
-                            ))}
+                            <Text style={styles.tipsTitle}>💡 {t('daily_challenge.tips')}</Text>
+                            <Text style={styles.tipText}>• {challenge.conseil_continuite}</Text>
                         </View>
                     )}
 
                     {/* Bouton d'action */}
                     {isCompleted ? (
                         <View style={styles.completedBadge}>
-                            <Text style={styles.completedText}>✅ Défi complété !</Text>
+                            <Text style={styles.completedText}>✅ {t('daily_challenge.completed_badge')}</Text>
                         </View>
                     ) : (
                         <TouchableOpacity
@@ -131,7 +129,7 @@ const DailyChallengeScreen: React.FC<DailyChallengeScreenProps> = ({ navigation 
                                 colors={['#4F46E5', '#7C3AED']}
                                 style={styles.buttonGradient}
                             >
-                                <Text style={styles.buttonText}>✨ Commencer le défi</Text>
+                                <Text style={styles.buttonText}>✨ {t('daily_challenge.start_challenge')}</Text>
                             </LinearGradient>
                         </TouchableOpacity>
                     )}

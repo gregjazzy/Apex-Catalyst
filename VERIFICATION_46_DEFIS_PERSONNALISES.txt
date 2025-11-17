@@ -1,0 +1,303 @@
+═══════════════════════════════════════════════════════════════════════════════
+  LISTE DES 46 DÉFIS PERSONNALISÉS - VÉRIFICATION FACILE
+═══════════════════════════════════════════════════════════════════════════════
+
+Total : 46 défis avec variables intégrées dans le texte
+Variables disponibles : {best_friend}, {favorite_activity}, {favorite_game}, 
+                       {addiction_type}, {addiction_detail}, {main_strength},
+                       {main_challenge_1}, {parent_goal_1}, {sibling_name}
+
+═══════════════════════════════════════════════════════════════════════════════
+  COMMUNICATION (12 défis)
+═══════════════════════════════════════════════════════════════════════════════
+
+[COMM-02-FR] POSE 3 QUESTIONS
+Variables : {best_friend}
+Texte : "Aujourd'hui, quand tu parles avec {best_friend}, pose-lui 3 VRAIES 
+        questions sur ce qu'il/elle te raconte."
+
+[COMM-03-FR] DIS MERCI 5 FOIS
+Variables : {best_friend}
+Texte : "Aujourd'hui, dis 'Merci' 5 fois à différentes personnes, en 
+        commençant par {best_friend}."
+
+[COMM-05-FR] DEMANDE DE L'AIDE
+Variables : {best_friend}, {main_challenge_1}
+Texte : "Aujourd'hui, demande à {best_friend} ou un adulte de l'aide pour 
+        surmonter {main_challenge_1}."
+
+[COMM-07-FR] COMPLIMENTE 3 PERSONNES
+Variables : {best_friend}
+Texte : "Aujourd'hui, fais un VRAI compliment à {best_friend} et 2 autres 
+        personnes."
+
+[COMM-08-FR] PRÉSENTE-TOI À QUELQU'UN DE NOUVEAU
+Variables : {sibling_name}
+Texte : "Aujourd'hui, présente {sibling_name} ou toi à quelqu'un que tu/il ne 
+        connais pas."
+
+[COMM-09-FR] RÉSOUS UN MALENTENDU
+Variables : {best_friend}
+Texte : "Aujourd'hui, s'il y a un malentendu ou conflit avec {best_friend} ou 
+        quelqu'un d'autre, parle CALMEMENT pour le résoudre."
+
+[COMM-10-FR] PARTAGE UNE HISTOIRE DRÔLE
+Variables : {best_friend}
+Texte : "Aujourd'hui, raconte une histoire drôle ou rigolote qui t'est arrivée 
+        à {best_friend} ou à ta famille."
+
+[COMM-11-FR] INVITE {best_friend} À JOUER
+Variables : {best_friend}
+Texte : "Aujourd'hui, invite {best_friend} à faire une activité ensemble 
+        (jouer, faire du sport, dessiner...)."
+
+[COMM-12-FR] APPELLE UN AMI AU LIEU DE TEXTER
+Variables : {best_friend}
+Texte : "Aujourd'hui, appelle {best_friend} au téléphone au lieu d'envoyer des 
+        messages."
+
+[COMM-13-FR] DÉFENDS QUELQU'UN
+Variables : {best_friend}, {main_strength}
+Texte : "Aujourd'hui, si tu vois {best_friend} ou quelqu'un se faire embêter, 
+        utilise {main_strength} pour le défendre."
+
+[COMM-14-FR] EXCUSE-TOI SINCÈREMENT
+Variables : {best_friend}
+Texte : "Aujourd'hui, si tu as blessé {best_friend} ou quelqu'un, excuse-toi 
+        SINCÈREMENT."
+
+[COMM-15-FR] PARLE À UN ADULTE DE CONFIANCE
+Variables : {main_challenge_1}
+Texte : "Aujourd'hui, parle à un adulte de confiance de {main_challenge_1} qui 
+        te préoccupe."
+
+═══════════════════════════════════════════════════════════════════════════════
+  CONFIDENCE (7 défis)
+═══════════════════════════════════════════════════════════════════════════════
+
+[CONF-01-FR] ESSAIE QUELQUE CHOSE DE NOUVEAU
+Variables : {favorite_activity}
+Texte : "Aujourd'hui, essaie {favorite_activity} d'une nouvelle façon ou essaie 
+        quelque chose de complètement nouveau."
+
+[CONF-03-FR] ACCEPTE UN DÉFI
+Variables : {best_friend}
+Texte : "Aujourd'hui, quand {best_friend} ou quelqu'un te met au défi, ACCEPTE 
+        même si tu as peur de perdre."
+
+[CONF-05-FR] MONTRE TA CRÉATION
+Variables : {favorite_activity}
+Texte : "Aujourd'hui, montre une création de {favorite_activity} à au moins 2 
+        personnes."
+
+[CONF-06-FR] CHOISIS POUR LE GROUPE
+Variables : {favorite_game}
+Texte : "Aujourd'hui, propose à ton groupe de jouer à {favorite_game} ou fais 
+        une autre proposition."
+
+[CONF-08-FR] DIS CE DANS QUOI TU ES BON
+Variables : {main_strength}
+Texte : "Aujourd'hui, parle de {main_strength} et 2 autres choses dans quoi tu 
+        es bon."
+
+[CONF-09-FR] PORTE QUELQUE CHOSE QUE TU AIMES
+Variables : {favorite_activity}
+Texte : "Aujourd'hui, porte un vêtement ou accessoire lié à {favorite_activity} 
+        que tu aimes vraiment."
+
+[CONF-10-FR] DIRIGE UNE ACTIVITÉ
+Variables : {favorite_game}, {best_friend}
+Texte : "Aujourd'hui, propose de diriger {favorite_game} ou une autre activité 
+        avec {best_friend} et tes amis."
+
+═══════════════════════════════════════════════════════════════════════════════
+  EMOTIONS (6 défis)
+═══════════════════════════════════════════════════════════════════════════════
+
+[EMO-01-FR] NOMME TON ÉMOTION
+Variables : {main_challenge_1}
+Texte : "Aujourd'hui, chaque fois que tu ressens une émotion FORTE liée à 
+        {main_challenge_1} (colère, joie, tristesse, peur...), dis À VOIX HAUTE 
+        ce que tu ressens."
+
+[EMO-02-FR] RESPIRE 5 FOIS
+Variables : {main_challenge_1}
+Texte : "Aujourd'hui, quand tu sens {main_challenge_1} ou le stress monter, 
+        ARRÊTE-TOI et respire PROFONDÉMENT 5 fois."
+
+[EMO-03-FR] ATTENDS 10 SECONDES
+Variables : {main_challenge_1}
+Texte : "Aujourd'hui, quand {main_challenge_1} te fait avoir envie de crier ou 
+        frapper, ATTENDS 10 secondes avant de réagir."
+
+[EMO-04-FR] ÉCRIS TES ÉMOTIONS
+Variables : {main_challenge_1}
+Texte : "Aujourd'hui, écris sur papier (ou tablette) ce que tu ressens sur 
+        {main_challenge_1} quand tu as une émotion forte."
+
+[EMO-05-FR] TROUVE LE DÉCLENCHEUR
+Variables : {main_challenge_1}
+Texte : "Aujourd'hui, quand tu ressens {main_challenge_1}, demande-toi : 
+        'Qu'est-ce qui m'a fait ressentir ça exactement ?'"
+
+[EMO-07-FR] FAIS QUELQUE CHOSE QUI TE CALME
+Variables : {favorite_game}
+Texte : "Aujourd'hui, quand tu te sens stressé ou triste, fais une activité qui 
+        te CALME (dessiner, écouter de la musique, jouer à {favorite_game}, 
+        sortir dehors...)."
+
+═══════════════════════════════════════════════════════════════════════════════
+  FAMILY (5 défis)
+═══════════════════════════════════════════════════════════════════════════════
+
+[FAM-01-FR] AIDE À LA MAISON
+Variables : {parent_goal_1}
+Texte : "Aujourd'hui, aide à la maison pour atteindre {parent_goal_1} SANS 
+        qu'on te le demande."
+
+[FAM-02-FR] PARLE AVEC TES PARENTS
+Variables : {parent_goal_1}
+Texte : "Aujourd'hui, aie une VRAIE conversation avec un parent pendant 15 
+        minutes sur {parent_goal_1} (sa journée, sa vie, ses rêves...)."
+
+[FAM-03-FR] JOUE AVEC {sibling_name}
+Variables : {sibling_name}
+Texte : "Aujourd'hui, joue avec {sibling_name} pendant AU MOINS 30 minutes. 
+        Fais quelque chose qu'IL/ELLE veut !"
+
+[FAM-04-FR] REPAS EN FAMILLE
+Variables : {sibling_name}
+Texte : "Aujourd'hui, mange AU MOINS un repas tous ensemble en famille avec 
+        {sibling_name} (pas d'écrans, pas de distractions !)."
+
+[FAM-06-FR] FAIS LA PAIX AVEC TON FRÈRE/SŒUR
+Variables : {sibling_name}
+Texte : "Aujourd'hui, si tu te disputes avec {sibling_name}, fais le premier 
+        pas pour FAIRE LA PAIX."
+
+═══════════════════════════════════════════════════════════════════════════════
+  SOCIAL (4 défis)
+═══════════════════════════════════════════════════════════════════════════════
+
+[SOC-01-FR] INCLUS QUELQU'UN
+Variables : {best_friend}
+Texte : "Aujourd'hui, invite quelqu'un qui est seul (comme {best_friend} quand 
+        il était nouveau) à jouer ou travailler avec toi et ton groupe."
+
+[SOC-03-FR] PARTAGE QUELQUE CHOSE
+Variables : {favorite_activity}, {best_friend}
+Texte : "Aujourd'hui, partage quelque chose lié à {favorite_activity} que tu as 
+        avec {best_friend} ou quelqu'un."
+
+[SOC-04-FR] ORGANISE UNE ACTIVITÉ DE GROUPE
+Variables : {favorite_game}, {best_friend}
+Texte : "Aujourd'hui, organise une activité {favorite_game} avec {best_friend} 
+        et plusieurs amis."
+
+[SOC-10-FR] INVITE QUELQU'UN CHEZ TOI
+Variables : {best_friend}
+Texte : "Aujourd'hui, invite {best_friend} ou quelqu'un d'autre à venir chez 
+        toi (pour jouer, travailler, manger...)."
+
+═══════════════════════════════════════════════════════════════════════════════
+  SCREENS (7 défis)
+═══════════════════════════════════════════════════════════════════════════════
+
+[SCREEN-01-FR] PAS D'ÉCRANS 1H AVANT LE COUCHER
+Variables : {addiction_type}
+Texte : "Aujourd'hui, éteins {addiction_type} et TOUS les écrans 1 HEURE avant 
+        d'aller te coucher."
+
+[SCREEN-02-FR] PAS DE {addiction_detail} AUJOURD'HUI
+Variables : {addiction_detail}
+Texte : "Aujourd'hui, ne joue PAS DU TOUT à {addiction_detail}. Fais autre 
+        chose à la place !"
+
+[SCREEN-03-FR] MAXIMUM 2H D'ÉCRANS
+Variables : {addiction_type}
+Texte : "Aujourd'hui, limite {addiction_type} et ton temps d'écran TOTAL à 2 
+        HEURES maximum."
+
+[SCREEN-05-FR] SUPPRIME UNE APP
+Variables : {addiction_type}
+Texte : "Aujourd'hui, supprime (ou cache) UNE app de {addiction_type} qui te 
+        fait perdre du temps."
+
+[SCREEN-09-FR] PAS D'ÉCRANS LE MATIN
+Variables : {addiction_type}
+Texte : "Aujourd'hui, n'utilise PAS {addiction_type} ni d'écrans pendant la 
+        PREMIÈRE HEURE après le réveil."
+
+[SCREEN-14-FR] NOTIFICATIONS OFF
+Variables : {addiction_type}
+Texte : "Aujourd'hui, désactive TOUTES les notifications de {addiction_type} et 
+        autres apps non essentielles."
+
+[SCREEN-15-FR] JOURNÉE ÉCRAN-FREE
+Variables : {best_friend}, {favorite_activity}
+Texte : "Aujourd'hui, passe TOUTE UNE JOURNÉE sans écrans de divertissement. 
+        Vois {best_friend}, fais {favorite_activity}..."
+
+═══════════════════════════════════════════════════════════════════════════════
+  AUTRES THÈMES (5 défis)
+═══════════════════════════════════════════════════════════════════════════════
+
+[ORG-01-FR] PLANIFIE TA JOURNÉE (Organization)
+Variables : {favorite_game}, {best_friend}
+Texte : "Aujourd'hui, écris sur papier 3 CHOSES que tu veux faire. 
+        Ex: 1. Finir les devoirs 2. Jouer à {favorite_game} 3. Appeler 
+        {best_friend}."
+
+[AI-01-FR] POSE UNE QUESTION À L'IA (Digital AI)
+Variables : {main_challenge_1}
+Texte : "Aujourd'hui, utilise l'IA (ChatGPT, Google Bard, Siri...) pour poser 
+        une question sur {main_challenge_1} ou quelque chose que tu apprends."
+
+[AI-02-FR] CRÉE AVEC L'IA (Digital AI)
+Variables : {favorite_activity}
+Texte : "Aujourd'hui, utilise l'IA pour CRÉER quelque chose lié à 
+        {favorite_activity} (une histoire, une image, une idée de chanson...)."
+
+[PROB-02-FR] DEMANDE CONSEIL (Problem Solving)
+Variables : {main_challenge_1}, {best_friend}
+Texte : "Aujourd'hui, quand tu as un problème difficile lié à {main_challenge_1}, 
+        demande conseil à {best_friend} ou quelqu'un."
+
+[CONC-01-FR] PAS DE {addiction_type} PENDANT 1H (Concentration)
+Variables : {addiction_type}, {favorite_activity}
+Texte : "Aujourd'hui, éteins {addiction_type} pendant 1 HEURE COMPLÈTE. Fais 
+        {favorite_activity} à la place !"
+
+═══════════════════════════════════════════════════════════════════════════════
+  VALEURS PAR DÉFAUT (si questionnaire non rempli)
+═══════════════════════════════════════════════════════════════════════════════
+
+{best_friend}         → "ton ami"
+{favorite_activity}   → "ton activité préférée"
+{favorite_game}       → "ton jeu préféré"
+{addiction_type}      → "les écrans"
+{addiction_detail}    → "cette habitude"
+{main_strength}       → "ta force principale"
+{main_challenge_1}    → "ce défi"
+{parent_goal_1}       → "cet objectif"
+{sibling_name}        → "ton frère/ta sœur"
+
+═══════════════════════════════════════════════════════════════════════════════
+  RÉSUMÉ
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ 46 défis personnalisés
+✅ 9 variables différentes utilisées
+✅ Toutes les variables ont des valeurs par défaut
+✅ Fonctionnement garanti même sans questionnaire rempli
+
+Variables les plus utilisées :
+- {best_friend} : 17 fois
+- {main_challenge_1} : 8 fois
+- {favorite_activity} : 7 fois
+- {addiction_type} : 6 fois
+- {sibling_name} : 4 fois
+- {favorite_game} : 4 fois
+
+═══════════════════════════════════════════════════════════════════════════════
+

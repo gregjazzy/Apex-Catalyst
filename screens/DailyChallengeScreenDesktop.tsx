@@ -11,7 +11,7 @@ import { getTodayDailyChallenge, generateDailyChallenge, DailyChallenge } from '
 type DailyChallengeScreenProps = NativeStackScreenProps<any, 'DailyChallenge'>;
 
 const DailyChallengeScreen: React.FC<DailyChallengeScreenProps> = ({ navigation }) => {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
     const { user } = useAuth();
     const [challenge, setChallenge] = useState<DailyChallenge | null>(null);
     const [loading, setLoading] = useState(true);
@@ -30,7 +30,8 @@ const DailyChallengeScreen: React.FC<DailyChallengeScreenProps> = ({ navigation 
             
             // Si pas de défi, en générer un
             if (!todayChallenge) {
-                todayChallenge = await generateDailyChallenge(user.id);
+                const userLanguage = i18n.language === 'en' ? 'en' : 'fr';
+                todayChallenge = await generateDailyChallenge(user.id, userLanguage);
             }
             
             setChallenge(todayChallenge);

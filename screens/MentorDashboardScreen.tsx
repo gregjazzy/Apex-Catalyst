@@ -62,14 +62,14 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
     }
   };
 
-  const handleQuestionnaireComplete = () => {
+  const handleQuestionnaireComplete = async () => {
     setIsParentQuestionnaireVisible(false);
-    loadExplorers();
+    await loadExplorers();
   };
 
-  const handleQuestionnaireSkip = () => {
+  const handleQuestionnaireSkip = async () => {
     setIsParentQuestionnaireVisible(false);
-    loadExplorers();
+    await loadExplorers();
   };
 
   // Fonction pour charger la progression pour TOUS les explorateurs
@@ -248,6 +248,19 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
           </View>
         </View>
         <Text style={styles.explorerID}>{t('mentor.explorer_login_id') || "PIN"}: {item.pin_code}</Text>
+        
+        <TouchableOpacity 
+          style={styles.personalizeBadge}
+          onPress={() => {
+            setNewExplorerUuid(item.explorer_uuid);
+            setNewExplorerName(item.name);
+            setIsParentQuestionnaireVisible(true);
+          }}
+        >
+          <Text style={styles.personalizeBadgeText}>
+            {item.hasParentQuestionnaire ? t('personalization.badge_edit') : t('personalization.badge_new')}
+          </Text>
+        </TouchableOpacity>
         
         <Text style={styles.progressSectionTitle}>{t('mentor.recent_progress') || "Progrès récents"}</Text>
         
@@ -918,6 +931,21 @@ const styles = StyleSheet.create({
   categoryValue: {
     fontSize: 12,
     color: '#6B7280',
+  },
+  personalizeBadge: {
+    backgroundColor: '#EEF2FF',
+    borderRadius: 8,
+    paddingVertical: 10,
+    paddingHorizontal: 16,
+    marginTop: 12,
+    borderWidth: 1,
+    borderColor: '#C7D2FE',
+    alignItems: 'center',
+  },
+  personalizeBadgeText: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#4F46E5',
   },
 });
 

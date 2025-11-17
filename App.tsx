@@ -195,7 +195,7 @@ const AppContent: React.FC = () => {
             name="DailyChallenge" 
             component={DailyChallengeScreen as any}
             options={{ 
-              headerTitle: 'Défi Quotidien',
+              headerTitle: t('daily_challenge.title'),
               headerBackVisible: true,
               headerRight: () => <HeaderRightExplorer logout={logout} i18n={i18n} />,
               animation: 'slide_from_right',
@@ -205,7 +205,7 @@ const AppContent: React.FC = () => {
             name="DailyReport" 
             component={DailyReportScreen as any}
             options={{ 
-              headerTitle: 'Rapport',
+              headerTitle: t('daily_challenge.report_header'),
               headerBackVisible: true,
               headerRight: () => <HeaderRightExplorer logout={logout} i18n={i18n} />,
               animation: 'slide_from_right',
