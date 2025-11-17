@@ -100,7 +100,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
              const loggedInUser: UserProfile = { ...data.user, role: 'mentor' } as UserProfile;
              setSession(data.session);
              setUser(loggedInUser);
-             Alert.alert(i18n.t('global.welcome'), `Connexion Mentor réussie.`);
+             Alert.alert('✅ Connexion réussie', `Bienvenue, Mentor !`);
           }
       } else if (isExplorerSolo && password) {
           // NOUVEAU: Mode explorateur solo - Essayer connexion puis création

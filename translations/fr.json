@@ -1,6 +1,6 @@
 {
   "global": {
-    "welcome": "Bienvenue, Explorateur",
+    "welcome": "Bienvenue",
     "logout": "Déconnexion",
     "loading": "Chargement...",
     "continue": "Continuer l'Aventure",

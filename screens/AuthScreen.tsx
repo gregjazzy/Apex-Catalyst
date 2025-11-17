@@ -61,8 +61,8 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = () => {
     return (
       <SafeAreaView style={styles.safeArea}>
         <View style={styles.container}>
-          <Text style={styles.header}>APEX JUNIOR EXPLORER</Text>
-          <Text style={styles.subtitle}>{t('global.welcome')}</Text>
+          <Text style={styles.header}>APEX</Text>
+          <Text style={styles.subtitle}>Bienvenue !</Text>
 
           <View style={styles.roleChoiceContainer}>
             <Text style={styles.roleTitle}>Qui es-tu ?</Text>
