@@ -11,7 +11,7 @@ import { useAuth } from '../hooks/useAuth';
 import { DiscussionModal } from '../components/DiscussionModal';
 import { ExplorerCreationModal } from '../components/ExplorerCreationModal';
 import { MentorEvaluationModal } from '../components/MentorEvaluationModal';
-import ParentQuestionnaireModal from '../components/ParentQuestionnaireModal';
+import { DailyChallengeViewModal } from '../components/DailyChallengeViewModal';
 import { fetchMentorExplorers, ExplorerProfile, fetchExplorerProgress, ExplorerProgressItem, fetchAllExplorerSpeedDrillStats, SpeedDrillStats, hasParentCompletedQuestionnaire, fetchExplorerRecentChallenges, ExplorerDailyChallenge } from '../services/dataService';
 import PremiumTheme from '../config/premiumTheme';
 
@@ -35,11 +35,6 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
   const [loading, setLoading] = useState(true);
   const [isCreationModalVisible, setIsCreationModalVisible] = useState(false);
   
-  const [isParentQuestionnaireVisible, setIsParentQuestionnaireVisible] = useState(false);
-  const [newExplorerUuid, setNewExplorerUuid] = useState('');
-  const [newExplorerName, setNewExplorerName] = useState('');
-  
-  const [filterStatus, setFilterStatus] = useState<'ALL' | 'PENDING' | 'TRAINING'>('ALL');
   const [speedDrillStats, setSpeedDrillStats] = useState<Record<string, SpeedDrillStats>>({});
   
   // Nouvel état pour l'explorateur sélectionné (liste → détails sur mobile)
@@ -56,25 +51,12 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
   const [currentDefiTitle, setCurrentDefiTitle] = useState('');
   const [currentDefiContent, setCurrentDefiContent] = useState<any>(null);
 
-  const handleExplorerCreated = (explorerUuid?: string, explorerName?: string) => {
-    if (explorerUuid && explorerName) {
-      setNewExplorerUuid(explorerUuid);
-      setNewExplorerName(explorerName);
-      setIsCreationModalVisible(false);
-      setIsParentQuestionnaireVisible(true);
-    } else {
-      loadExplorers();
-    }
-  };
+  // États pour le Modal de Défi Quotidien
+  const [isDailyChallengeModalVisible, setIsDailyChallengeModalVisible] = useState(false);
+  const [selectedDailyChallenge, setSelectedDailyChallenge] = useState<ExplorerDailyChallenge | null>(null);
 
-  const handleQuestionnaireComplete = async () => {
-    setIsParentQuestionnaireVisible(false);
-    await loadExplorers();
-  };
-
-  const handleQuestionnaireSkip = async () => {
-    setIsParentQuestionnaireVisible(false);
-    await loadExplorers();
+  const handleExplorerCreated = () => {
+    loadExplorers();
   };
 
   // Fonction pour charger la progression pour TOUS les explorateurs
@@ -153,24 +135,6 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
   // Forcer le re-render quand la langue change
   useEffect(() => {
   }, [i18n.language]);
-
-  // Filtrer les explorateurs selon le statut sélectionné
-  const filteredExplorers = useMemo(() => {
-    if (filterStatus === 'ALL') {
-      return explorersWithProgress;
-    }
-    
-    // Mode "À Évaluer" : Filtrer les explorateurs qui ont au moins un défi en statut SOUMIS
-    return explorersWithProgress
-      .map(explorer => {
-        const pendingProgress = explorer.progress.filter(p => p.evaluationStatus === 'SOUMIS');
-        return {
-          ...explorer,
-          progress: pendingProgress,
-        };
-      })
-      .filter(explorer => explorer.progress.length > 0);
-  }, [explorersWithProgress, filterStatus]);
 
   // Calculer le nombre total de soumissions en attente
   const totalPendingCount = useMemo(() => {
@@ -283,36 +247,54 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
         {/* Header avec bouton retour */}
         <View style={styles.mobileDetailsHeader}>
           <TouchableOpacity onPress={handleBackToList} style={styles.mobileBackButton}>
-            <Text style={styles.mobileBackButtonText}>← Retour</Text>
+            <Text style={styles.mobileBackButtonText}>← {t('global.back')}</Text>
           </TouchableOpacity>
           <TouchableOpacity
-            style={styles.mobilePersonalizeButton}
+            style={styles.mobileAdvancedSettingsButton}
             onPress={() => {
-              setNewExplorerUuid(selectedExplorer.explorer_uuid);
-              setNewExplorerName(selectedExplorer.name);
-              setIsParentQuestionnaireVisible(true);
+              navigation.navigate('AdvancedSettings', {
+                explorerId: selectedExplorer.explorer_uuid,
+                explorerName: selectedExplorer.name,
+                hasQuestionnaire: selectedExplorer.hasParentQuestionnaire,
+              });
             }}
           >
-            <Text style={styles.mobilePersonalizeButtonText}>⚙️</Text>
+            <Text style={styles.mobileAdvancedSettingsButtonText}>✨ {t('mentor.customize')}</Text>
           </TouchableOpacity>
         </View>
 
-        {/* Carte En-tête */}
+        {/* Carte En-tête avec stats intégrées */}
         <View style={styles.mobileDetailCard}>
-          <Text style={styles.mobileDetailExplorerName}>{selectedExplorer.name}</Text>
-          <View style={styles.mobileDetailStats}>
-            <View style={styles.mobileDetailStatItem}>
-              <Text style={styles.mobileDetailStatLabel}>CODE PIN</Text>
-              <Text style={styles.mobileDetailStatValue}>{selectedExplorer.pin_code}</Text>
+          <View style={styles.mobileDetailHeader}>
+            <Text style={styles.mobileDetailExplorerName}>{selectedExplorer.name}</Text>
+            {pendingCount > 0 && (
+              <View style={styles.mobileDetailUrgentBadge}>
+                <Text style={styles.mobileDetailUrgentBadgeText}>⚠️ {pendingCount}</Text>
+              </View>
+            )}
+          </View>
+          
+          <View style={styles.mobileDetailQuickStats}>
+            <View style={styles.mobileDetailQuickStat}>
+              <Text style={styles.mobileDetailQuickStatLabel}>{t('mentor.pin_short')}</Text>
+              <Text style={styles.mobileDetailQuickStatValue}>{selectedExplorer.pin_code}</Text>
             </View>
-            <View style={styles.mobileDetailStatItem}>
-              <Text style={styles.mobileDetailStatLabel}>XP TOTAL</Text>
-              <Text style={styles.mobileDetailStatValue}>{selectedExplorer.xp_total}</Text>
+            <View style={styles.mobileDetailQuickStat}>
+              <Text style={styles.mobileDetailQuickStatLabel}>{t('mentor.xp_short')}</Text>
+              <Text style={[styles.mobileDetailQuickStatValue, { color: '#F59E0B' }]}>
+                {selectedExplorer.xp_total}
+              </Text>
             </View>
-            <View style={styles.mobileDetailStatItem}>
-              <Text style={styles.mobileDetailStatLabel}>STATUT</Text>
-              <Text style={[styles.mobileDetailStatValue, { color: pendingCount > 0 ? '#F59E0B' : '#10B981' }]}>
-                {pendingCount > 0 ? `${pendingCount} à évaluer` : '✓ À jour'}
+            <View style={styles.mobileDetailQuickStat}>
+              <Text style={styles.mobileDetailQuickStatLabel}>{t('mentor.completed_short')}</Text>
+              <Text style={[styles.mobileDetailQuickStatValue, { color: '#3B82F6' }]}>
+                {selectedExplorer.progress.length}
+              </Text>
+            </View>
+            <View style={styles.mobileDetailQuickStat}>
+              <Text style={styles.mobileDetailQuickStatLabel}>{t('mentor.validated_short')}</Text>
+              <Text style={[styles.mobileDetailQuickStatValue, { color: '#10B981' }]}>
+                {selectedExplorer.progress.filter(p => p.evaluationStatus === 'VALIDE' || p.evaluationStatus === 'COMPLETION_IMMEDIATE').length}
               </Text>
             </View>
           </View>
@@ -320,12 +302,21 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
 
         {/* Carte Défis Quotidiens */}
         <View style={styles.mobileDetailCard}>
-          <Text style={styles.mobileDetailCardTitle}>📅 Défis Quotidiens</Text>
+          <Text style={styles.mobileDetailCardTitle}>📅 {t('mentor.recent_challenges')}</Text>
           {selectedExplorer.loadingChallenges ? (
             <ActivityIndicator size="small" color="#F59E0B" style={{ marginVertical: 20 }} />
           ) : selectedExplorer.recentChallenges && selectedExplorer.recentChallenges.length > 0 ? (
             selectedExplorer.recentChallenges.map((challenge, index) => (
-              <View key={challenge.id} style={styles.mobileChallengeCard}>
+              <TouchableOpacity 
+                key={challenge.id} 
+                style={styles.mobileChallengeCard}
+                onPress={() => {
+                  console.log('🔍 Défi cliqué (Mobile):', challenge);
+                  setSelectedDailyChallenge(challenge);
+                  setIsDailyChallengeModalVisible(true);
+                }}
+                activeOpacity={0.7}
+              >
                 <View style={styles.mobileChallengeCardHeader}>
                   <Text style={styles.mobileChallengeCardTitle}>
                     {index === 0 ? '🔄 ' : '✅ '}
@@ -339,7 +330,7 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
                       styles.mobileChallengeCardBadgeText,
                       { color: challenge.status === 'completed' ? '#10B981' : '#F59E0B' }
                     ]}>
-                      {challenge.status === 'completed' ? 'Complété' : 'En cours'}
+                      {challenge.status === 'completed' ? t('mentor.status_completed') : t('mentor.status_in_progress')}
                     </Text>
                   </View>
                 </View>
@@ -354,7 +345,8 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
                     +{challenge.xp_earned} XP
                   </Text>
                 )}
-              </View>
+                <Text style={styles.mobileChallengeViewDetails}>👁️ {t('mentor.view_content')}</Text>
+              </TouchableOpacity>
             ))
           ) : (
             <Text style={styles.mobileDetailCardEmpty}>Aucun défi quotidien</Text>
@@ -363,20 +355,52 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
 
         {/* Carte Progrès Récents */}
         <View style={styles.mobileDetailCard}>
-          <Text style={styles.mobileDetailCardTitle}>📚 Progrès Récents</Text>
+          <Text style={styles.mobileDetailCardTitle}>📚 {t('mentor.recent_progress')}</Text>
           {selectedExplorer.loadingProgress ? (
             <ActivityIndicator size="small" color="#3B82F6" style={{ marginVertical: 20 }} />
           ) : selectedExplorer.progress.length > 0 ? (
-            selectedExplorer.progress.slice(0, 10).map((progress) => {
+            (() => {
+              // Filtrer : SOUMIS, RÉVISION et les 3 derniers VALIDÉS
+              const pending = selectedExplorer.progress.filter(p => 
+                p.evaluationStatus === 'SOUMIS' || p.evaluationStatus === 'REVISION_DEMANDEE'
+              );
+              const validated = selectedExplorer.progress.filter(p => 
+                p.evaluationStatus === 'VALIDE' || p.evaluationStatus === 'COMPLETION_IMMEDIATE'
+              ).slice(0, 3);
+              
+              // TRI : "À ÉVALUER" en premier (SOUMIS), puis RÉVISION, puis VALIDÉS
+              const sortedPending = pending.sort((a, b) => {
+                if (a.evaluationStatus === 'SOUMIS' && b.evaluationStatus !== 'SOUMIS') return -1;
+                if (a.evaluationStatus !== 'SOUMIS' && b.evaluationStatus === 'SOUMIS') return 1;
+                return new Date(a.completedAt).getTime() - new Date(b.completedAt).getTime(); // Plus ancien en premier
+              });
+              
+              const filteredProgress = [...sortedPending, ...validated];
+              
+              // Fonction pour calculer "il y a X jours"
+              const getDaysAgo = (date: string) => {
+                const days = Math.floor((Date.now() - new Date(date).getTime()) / (1000 * 60 * 60 * 24));
+                if (days === 0) return "Aujourd'hui";
+                if (days === 1) return "Il y a 1 jour";
+                return `Il y a ${days} jours`;
+              };
+              
+              return filteredProgress.map((progress) => {
               const statusColor =
                 progress.evaluationStatus === 'SOUMIS'
                   ? '#F59E0B'
-                  : progress.evaluationStatus === 'VALIDE'
+                  : (progress.evaluationStatus === 'VALIDE' || progress.evaluationStatus === 'COMPLETION_IMMEDIATE')
                   ? '#10B981'
                   : '#3B82F6';
 
               return (
-                <View key={progress.id} style={styles.mobileProgressCard}>
+                <View 
+                  key={progress.id} 
+                  style={[
+                    styles.mobileProgressCard,
+                    progress.evaluationStatus === 'SOUMIS' && styles.mobileProgressCardUrgent
+                  ]}
+                >
                   <View style={styles.mobileProgressCardHeader}>
                     <Text style={styles.mobileProgressCardTitle}>
                       {progress.moduleId.toUpperCase()}/{progress.defiId.toUpperCase().replace('DEFI', 'D')}
@@ -385,36 +409,49 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
                       <View style={[styles.mobileProgressCardBadge, { backgroundColor: statusColor }]}>
                         <Text style={styles.mobileProgressCardBadgeText}>
                           {progress.evaluationStatus === 'SOUMIS'
-                            ? 'SOUMIS'
+                            ? t('mentor.status_submitted')
                             : progress.evaluationStatus === 'VALIDE'
-                            ? 'VALIDÉ'
-                            : 'RÉVISION'}
+                            ? t('mentor.status_validated')
+                            : progress.evaluationStatus === 'COMPLETION_IMMEDIATE'
+                            ? t('mentor.status_validated')
+                            : progress.evaluationStatus === 'REVISION_DEMANDEE'
+                            ? t('mentor.status_revision')
+                            : t('mentor.status_unknown')}
                         </Text>
                       </View>
                     )}
                   </View>
-                  <Text style={styles.mobileProgressCardDate}>
-                    {new Date(progress.completedAt).toLocaleDateString('fr-FR')}
-                  </Text>
-                  {progress.responseText && (
-                    <TouchableOpacity
-                      style={[
-                        styles.mobileProgressCardButton,
-                        { backgroundColor: progress.evaluationStatus === 'SOUMIS' ? '#FEF3C7' : '#EBF5FF' }
-                      ]}
-                      onPress={() => handleOpenEvaluation(progress)}
-                    >
-                      <Text style={[
-                        styles.mobileProgressCardButtonText,
-                        { color: progress.evaluationStatus === 'SOUMIS' ? '#F59E0B' : '#3B82F6' }
-                      ]}>
-                        📝 Voir
+                  <View style={styles.mobileProgressCardDateRow}>
+                    <Text style={styles.mobileProgressCardDate}>
+                      {new Date(progress.completedAt).toLocaleDateString('fr-FR')}
+                    </Text>
+                    {(progress.evaluationStatus === 'SOUMIS' || progress.evaluationStatus === 'REVISION_DEMANDEE') && (
+                      <Text style={styles.mobileProgressCardDaysAgo}>
+                        {getDaysAgo(progress.completedAt)}
                       </Text>
-                    </TouchableOpacity>
-                  )}
+                    )}
+                  </View>
+                  <TouchableOpacity
+                    style={[
+                      styles.mobileProgressCardButton,
+                      { backgroundColor: progress.evaluationStatus === 'SOUMIS' ? '#FEF3C7' : progress.evaluationStatus === 'REVISION_DEMANDEE' ? '#FFF4E6' : '#EBF5FF' }
+                    ]}
+                    onPress={() => {
+                      console.log('📝 Bouton Évaluer cliqué (Mobile détails) pour:', progress.moduleId + '/' + progress.defiId);
+                      handleOpenEvaluation(progress);
+                    }}
+                  >
+                    <Text style={[
+                      styles.mobileProgressCardButtonText,
+                      { color: progress.evaluationStatus === 'SOUMIS' ? '#F59E0B' : progress.evaluationStatus === 'REVISION_DEMANDEE' ? '#F97316' : '#3B82F6' }
+                    ]}>
+                      📝 {progress.evaluationStatus === 'SOUMIS' ? t('mentor.evaluate_button') : progress.evaluationStatus === 'REVISION_DEMANDEE' ? t('mentor.view_revision_button') : t('mentor.view_response_button')}
+                    </Text>
+                  </TouchableOpacity>
                 </View>
               );
-            })
+            });
+          })()
           ) : (
             <Text style={styles.mobileDetailCardEmpty}>Aucun progrès récent</Text>
           )}
@@ -448,13 +485,15 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
         <TouchableOpacity 
           style={styles.personalizeBadge}
           onPress={() => {
-            setNewExplorerUuid(item.explorer_uuid);
-            setNewExplorerName(item.name);
-            setIsParentQuestionnaireVisible(true);
+            navigation.navigate('AdvancedSettings', {
+              explorerId: item.explorer_uuid,
+              explorerName: item.name,
+              hasQuestionnaire: item.hasParentQuestionnaire,
+            });
           }}
         >
           <Text style={styles.personalizeBadgeText}>
-            {item.hasParentQuestionnaire ? t('personalization.badge_edit') : t('personalization.badge_new')}
+            ✨ {t('mentor.customize')}
           </Text>
         </TouchableOpacity>
         
@@ -466,7 +505,16 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
         ) : item.recentChallenges && item.recentChallenges.length > 0 ? (
           <View style={styles.challengesContainer}>
             {item.recentChallenges.map((challenge, index) => (
-              <View key={challenge.id} style={styles.challengeItem}>
+              <TouchableOpacity 
+                key={challenge.id} 
+                style={styles.challengeItem}
+                onPress={() => {
+                  console.log('🔍 Défi cliqué:', challenge);
+                  setSelectedDailyChallenge(challenge);
+                  setIsDailyChallengeModalVisible(true);
+                }}
+                activeOpacity={0.7}
+              >
                 <View style={styles.challengeHeader}>
                   <Text style={styles.challengeTitle}>
                     {index === 0 ? '🔄 ' : '✅ '}
@@ -499,7 +547,8 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
                 <Text style={styles.challengeDescription} numberOfLines={2}>
                   {challenge.description}
                 </Text>
-              </View>
+                <Text style={styles.viewDetailsText}>👁️ {t('mentor.view_full_content')}</Text>
+              </TouchableOpacity>
             ))}
           </View>
         ) : (
@@ -512,7 +561,17 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
           <ActivityIndicator size="small" color="#3B82F6" style={{ marginTop: 10 }} />
         ) : (
           <FlatList
-            data={item.progress}
+            data={(() => {
+              // Filtrer : SOUMIS, RÉVISION et les 3 derniers VALIDÉS
+              const pending = item.progress.filter(p => 
+                p.evaluationStatus === 'SOUMIS' || p.evaluationStatus === 'REVISION_DEMANDEE'
+              );
+              const validated = item.progress.filter(p => 
+                p.evaluationStatus === 'VALIDE' || p.evaluationStatus === 'COMPLETION_IMMEDIATE'
+              ).slice(0, 3);
+              
+              return [...pending, ...validated];
+            })()}
             keyExtractor={(p) => p.id.toString()}
             renderItem={({ item: progress }) => {
               const discussionKey = `${progress.moduleId.toLowerCase()}_${progress.defiId}`;
@@ -521,7 +580,7 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
               // Déterminer la couleur selon le statut
               const statusColor = progress.evaluationStatus === 'SOUMIS' 
                 ? '#F59E0B' 
-                : progress.evaluationStatus === 'VALIDE' 
+                : (progress.evaluationStatus === 'VALIDE' || progress.evaluationStatus === 'COMPLETION_IMMEDIATE')
                 ? '#10B981' 
                 : '#3B82F6';
 
@@ -535,9 +594,11 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
                       {progress.evaluationStatus && (
                         <View style={[styles.statusPill, { backgroundColor: statusColor }]}>
                           <Text style={styles.statusPillText}>
-                            {progress.evaluationStatus === 'SOUMIS' ? 'SOUMIS' : 
-                             progress.evaluationStatus === 'VALIDE' ? 'VALIDÉ' : 
-                             progress.evaluationStatus === 'REVISION_DEMANDEE' ? 'RÉVISION' : ''}
+                            {progress.evaluationStatus === 'SOUMIS' ? t('mentor.status_submitted') : 
+                             progress.evaluationStatus === 'VALIDE' ? t('mentor.status_validated') : 
+                             progress.evaluationStatus === 'COMPLETION_IMMEDIATE' ? t('mentor.status_validated') :
+                             progress.evaluationStatus === 'REVISION_DEMANDEE' ? t('mentor.status_revision') : 
+                             progress.evaluationStatus ? progress.evaluationStatus : t('mentor.status_unknown')}
                           </Text>
                         </View>
                       )}
@@ -551,22 +612,20 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
                   </View>
                   
                   <View style={styles.buttonGroup}>
-                    {progress.responseText && (
-                      <Button
-                        title="📝 Réponse"
-                        onPress={() => handleOpenEvaluation(progress)}
-                        color={progress.evaluationStatus === 'SOUMIS' ? "#F59E0B" : "#3B82F6"}
-                      />
-                    )}
+                    <Button
+                      title={progress.evaluationStatus === 'SOUMIS' ? t('mentor.evaluate_button') : progress.evaluationStatus === 'REVISION_DEMANDEE' ? t('mentor.view_revision_button') : t('mentor.view_response_button')}
+                      onPress={() => {
+                        console.log('📝 Bouton Évaluer cliqué (Mobile) pour:', progress.moduleId + '/' + progress.defiId);
+                        handleOpenEvaluation(progress);
+                      }}
+                      color={progress.evaluationStatus === 'SOUMIS' ? "#F59E0B" : progress.evaluationStatus === 'REVISION_DEMANDEE' ? "#F97316" : "#3B82F6"}
+                    />
                     {hasDiscussionGuide && (
                       <Button
                         title={t('mentor.button_discussion')}
                         onPress={() => handleOpenDiscussion(progress)}
                         color="#10B981"
                       />
-                    )}
-                    {!progress.responseText && !hasDiscussionGuide && (
-                      <Text style={styles.noGuideText}>{t('mentor.no_guide_text')}</Text>
                     )}
                   </View>
                 </View>
@@ -595,7 +654,7 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
     <>
       {/* NOUVEAU : Section KPIs Premium pour parents */}
       <Animatable.View animation="fadeInDown" duration={600} style={styles.kpiSection}>
-        <Text style={styles.welcomeText}>👋 Bonjour, {mentorName}</Text>
+        <Text style={styles.welcomeText}>👋 {t('mentor.hello_mentor')}, {mentorName}</Text>
         
         <View style={styles.kpiGrid}>
           {/* KPI 1 : Explorateurs */}
@@ -607,7 +666,7 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
               style={styles.kpiGradient}
             >
               <Text style={styles.kpiValue}>{totalExplorers}</Text>
-              <Text style={styles.kpiLabel}>Explorateurs</Text>
+              <Text style={styles.kpiLabel}>{t('mentor.explorers')}</Text>
             </LinearGradient>
           </View>
           
@@ -620,7 +679,7 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
               style={styles.kpiGradient}
             >
               <Text style={styles.kpiValue}>{totalXP}</Text>
-              <Text style={styles.kpiLabel}>XP Total</Text>
+              <Text style={styles.kpiLabel}>{t('mentor.total_xp')}</Text>
             </LinearGradient>
           </View>
           
@@ -633,7 +692,7 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
               style={styles.kpiGradient}
             >
               <Text style={styles.kpiValue}>{completedChallenges}</Text>
-              <Text style={styles.kpiLabel}>Défis validés</Text>
+              <Text style={styles.kpiLabel}>{t('mentor.validated_challenges')}</Text>
             </LinearGradient>
           </View>
           
@@ -646,7 +705,7 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
               style={styles.kpiGradient}
             >
               <Text style={styles.kpiValue}>{avgAccuracy}%</Text>
-              <Text style={styles.kpiLabel}>Moy. Speed Drills</Text>
+              <Text style={styles.kpiLabel}>{t('mentor.avg_speed_drills')}</Text>
             </LinearGradient>
           </View>
         </View>
@@ -659,7 +718,7 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
               onPress={() => setFilterStatus('PENDING')}
             >
               <Text style={styles.pendingBadgeText}>
-                ⚠️ {totalPendingCount} réponse{totalPendingCount > 1 ? 's' : ''} à évaluer
+                ⚠️ {t('mentor.status_pending_review', { count: totalPendingCount, plural: totalPendingCount > 1 ? 's' : '' })}
               </Text>
             </TouchableOpacity>
           </Animatable.View>
@@ -670,7 +729,7 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
       <View style={styles.explorerManagement}>
         <View style={styles.managementHeader}>
           <Text style={styles.subtitle}>
-            Explorateurs
+            {t('mentor.explorers')}
           </Text>
           <TouchableOpacity 
             style={styles.addButton} 
@@ -682,41 +741,10 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
               end={PremiumTheme.gradients.primary.end}
               style={styles.addButtonGradient}
             >
-              <Text style={styles.addButtonText}>+ Ajouter</Text>
+              <Text style={styles.addButtonText}>{t('mentor.add_button')}</Text>
             </LinearGradient>
           </TouchableOpacity>
         </View>
-      </View>
-
-      {/* Onglets de filtrage premium */}
-      <View style={styles.tabsContainer}>
-        <TouchableOpacity
-          style={[styles.tab, filterStatus === 'ALL' && styles.activeTab]}
-          onPress={() => setFilterStatus('ALL')}
-        >
-          <Text style={[styles.tabText, filterStatus === 'ALL' && styles.activeTabText]}>
-            Tous
-          </Text>
-        </TouchableOpacity>
-        <TouchableOpacity
-          style={[styles.tab, filterStatus === 'PENDING' && styles.activeTab]}
-          onPress={() => setFilterStatus('PENDING')}
-        >
-          <Text style={[styles.tabText, filterStatus === 'PENDING' && styles.activeTabText]}>
-            À Évaluer
-            {totalPendingCount > 0 && (
-              <Text style={styles.badge}> ({totalPendingCount})</Text>
-            )}
-          </Text>
-        </TouchableOpacity>
-        <TouchableOpacity
-          style={[styles.tab, filterStatus === 'TRAINING' && styles.activeTab]}
-          onPress={() => setFilterStatus('TRAINING')}
-        >
-          <Text style={[styles.tabText, filterStatus === 'TRAINING' && styles.activeTabText]}>
-            📊 Stats
-          </Text>
-        </TouchableOpacity>
       </View>
     </>
   );
@@ -738,7 +766,7 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
               explorersWithProgress.map(explorer => renderExplorerListItemMobile(explorer))
             ) : (
               <Text style={styles.mobileExplorersListEmpty}>
-                Aucun explorateur
+                {t('mentor.no_explorers')}
               </Text>
             )}
           </View>
@@ -749,14 +777,6 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
         isVisible={isCreationModalVisible}
         onClose={() => setIsCreationModalVisible(false)}
         onProfileCreated={handleExplorerCreated}
-      />
-
-      <ParentQuestionnaireModal
-        visible={isParentQuestionnaireVisible}
-        explorerId={newExplorerUuid}
-        explorerName={newExplorerName}
-        onComplete={handleQuestionnaireComplete}
-        onSkip={handleQuestionnaireSkip}
       />
       
       <DiscussionModal
@@ -775,6 +795,15 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
           defiContent={currentDefiContent}
         />
       )}
+
+      <DailyChallengeViewModal
+        isVisible={isDailyChallengeModalVisible}
+        onClose={() => {
+          setIsDailyChallengeModalVisible(false);
+          setSelectedDailyChallenge(null);
+        }}
+        challenge={selectedDailyChallenge}
+      />
     </SafeAreaView>
   );
 };
@@ -982,42 +1011,6 @@ const styles = StyleSheet.create({
     minWidth: 100,
   },
 
-  // Onglets de filtrage premium
-  tabsContainer: {
-    flexDirection: 'row',
-    backgroundColor: PremiumTheme.colors.lightGray,
-    borderRadius: PremiumTheme.borderRadius.large,
-    padding: 4,
-    marginBottom: PremiumTheme.spacing.lg,
-    gap: 4,
-  },
-  tab: {
-    flex: 1,
-    paddingVertical: PremiumTheme.spacing.md,
-    paddingHorizontal: PremiumTheme.spacing.sm,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: PremiumTheme.borderRadius.medium,
-    minHeight: 44,
-  },
-  activeTab: {
-    backgroundColor: PremiumTheme.colors.primary,
-  },
-  tabText: {
-    fontSize: PremiumTheme.typography.fontSize.sm,
-    fontWeight: PremiumTheme.typography.fontWeight.semibold,
-    color: PremiumTheme.colors.gray,
-    textAlign: 'center',
-  },
-  activeTabText: {
-    color: PremiumTheme.colors.white,
-  },
-  badge: {
-    fontSize: PremiumTheme.typography.fontSize.sm,
-    fontWeight: PremiumTheme.typography.fontWeight.bold,
-    color: PremiumTheme.colors.red,
-  },
-
   // Nouveaux styles pour les badges et statuts
   headerRight: {
     alignItems: 'flex-end',
@@ -1048,6 +1041,13 @@ const styles = StyleSheet.create({
     color: '#F59E0B',
     fontWeight: '600',
     marginTop: 2,
+  },
+  clickHint: {
+    fontSize: 12,
+    color: '#4F46E5',
+    fontWeight: '600',
+    marginTop: 6,
+    fontStyle: 'italic',
   },
   buttonGroup: {
     flexDirection: 'column',
@@ -1199,6 +1199,13 @@ const styles = StyleSheet.create({
     lineHeight: 18,
     marginTop: 4,
   },
+  viewDetailsText: {
+    fontSize: 13,
+    color: '#4F46E5',
+    fontWeight: '600',
+    marginTop: 8,
+    textAlign: 'right',
+  },
   // Nouveaux styles Mobile pour le layout liste → détails
   mobileExplorersList: {
     marginTop: 20,
@@ -1268,18 +1275,18 @@ const styles = StyleSheet.create({
     color: '#4F46E5',
     fontWeight: '600',
   },
-  mobilePersonalizeButton: {
-    backgroundColor: '#EEF2FF',
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    justifyContent: 'center',
+  mobileAdvancedSettingsButton: {
+    backgroundColor: '#4F46E5',
+    paddingVertical: 8,
+    paddingHorizontal: 16,
+    borderRadius: 8,
+    flexDirection: 'row',
     alignItems: 'center',
-    borderWidth: 1,
-    borderColor: '#C7D2FE',
   },
-  mobilePersonalizeButtonText: {
-    fontSize: 20,
+  mobileAdvancedSettingsButtonText: {
+    fontSize: 14,
+    fontWeight: '700',
+    color: '#FFFFFF',
   },
   mobileDetailCard: {
     backgroundColor: '#FFFFFF',
@@ -1293,11 +1300,48 @@ const styles = StyleSheet.create({
     shadowRadius: 8,
     elevation: 3,
   },
+  mobileDetailHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 16,
+  },
   mobileDetailExplorerName: {
     fontSize: 24,
     fontWeight: '700',
     color: '#1F2937',
-    marginBottom: 16,
+  },
+  mobileDetailUrgentBadge: {
+    backgroundColor: '#FEF3C7',
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 20,
+    borderWidth: 2,
+    borderColor: '#F59E0B',
+  },
+  mobileDetailUrgentBadgeText: {
+    fontSize: 14,
+    fontWeight: '700',
+    color: '#F59E0B',
+  },
+  mobileDetailQuickStats: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+  mobileDetailQuickStat: {
+    alignItems: 'center',
+  },
+  mobileDetailQuickStatLabel: {
+    fontSize: 11,
+    color: '#6B7280',
+    textTransform: 'uppercase',
+    marginBottom: 4,
+    fontWeight: '600',
+  },
+  mobileDetailQuickStatValue: {
+    fontSize: 18,
+    fontWeight: '700',
+    color: '#1F2937',
   },
   mobileDetailStats: {
     flexDirection: 'row',
@@ -1371,6 +1415,13 @@ const styles = StyleSheet.create({
     color: '#10B981',
     fontWeight: '600',
   },
+  mobileChallengeViewDetails: {
+    fontSize: 12,
+    color: '#4F46E5',
+    fontWeight: '600',
+    marginTop: 8,
+    textAlign: 'right',
+  },
   // Cartes de progrès (mobile)
   mobileProgressCard: {
     backgroundColor: '#F9FAFB',
@@ -1379,6 +1430,10 @@ const styles = StyleSheet.create({
     marginBottom: 10,
     borderLeftWidth: 3,
     borderLeftColor: '#3B82F6',
+  },
+  mobileProgressCardUrgent: {
+    backgroundColor: '#FEF3C7',
+    borderLeftColor: '#F59E0B',
   },
   mobileProgressCardHeader: {
     flexDirection: 'row',
@@ -1406,6 +1461,25 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: '#6B7280',
     marginBottom: 8,
+  },
+  mobileProgressCardDateRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 8,
+  },
+  mobileProgressCardDaysAgo: {
+    fontSize: 11,
+    color: '#F59E0B',
+    fontWeight: '600',
+    fontStyle: 'italic',
+  },
+  mobileProgressClickHint: {
+    fontSize: 11,
+    color: '#4F46E5',
+    fontWeight: '600',
+    fontStyle: 'italic',
+    marginTop: 4,
   },
   mobileProgressCardButton: {
     paddingVertical: 8,

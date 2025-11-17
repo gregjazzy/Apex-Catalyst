@@ -85,6 +85,14 @@ export interface ExplorerDailyChallenge {
     challenge_date: string;
     completed_at: string | null;
     xp_earned: number;
+    lecon_strategique?: string;
+    conseil_continuite?: string;
+    impact_long_terme?: string[];
+    report_what_did?: string;
+    report_how_went?: string;
+    report_what_learned?: string;
+    self_rating?: number;
+    mentor_comment?: string;
 }
 
 // Interface de progression à afficher
@@ -2015,7 +2023,7 @@ export async function fetchExplorerRecentChallenges(explorerId: string): Promise
     try {
         const { data, error } = await supabase
             .from('daily_challenges')
-            .select('id, title, description, status, challenge_date, completed_at, xp_earned')
+            .select('id, title, description, status, challenge_date, completed_at, xp_earned, lecon_strategique, conseil_continuite, impact_long_terme, report_what_did, report_how_went, report_what_learned, self_rating, mentor_comment')
             .eq('explorer_id', explorerId)
             .order('challenge_date', { ascending: false })
             .limit(2);
@@ -2062,4 +2070,121 @@ export const getUnseenSpeedDrillCount = async (userId: string): Promise<number> 
         return 0;
     }
 };
+
+/**
+ * Interface pour créer un défi quotidien personnalisé
+ */
+export interface CustomDailyChallengeData {
+    explorerId: string;
+    title: string;
+    description: string;
+    theme: string; // Thème du défi (communication, autonomie, etc.)
+    leconStrategique?: string;
+    conseilContinuite?: string;
+    impactLongTerme?: string[];
+    challengeDate?: string; // Format YYYY-MM-DD
+}
+
+/**
+ * Créer un template personnalisé et un défi quotidien pour un explorateur
+ */
+export async function createCustomDailyChallenge(data: CustomDailyChallengeData): Promise<{ success: boolean; error?: string; challengeId?: string }> {
+    try {
+        // 1. Trouver la date du dernier défi de l'explorateur
+        const { data: lastChallenge, error: lastChallengeError } = await supabase
+            .from('daily_challenges')
+            .select('challenge_date')
+            .eq('explorer_id', data.explorerId)
+            .order('challenge_date', { ascending: false })
+            .limit(1)
+            .single();
+
+        let nextChallengeDate: string;
+        
+        if (lastChallengeError || !lastChallenge) {
+            // Pas de défi existant → créer pour aujourd'hui
+            nextChallengeDate = new Date().toISOString().split('T')[0];
+            console.log('📅 Aucun défi existant → Date du défi personnalisé:', nextChallengeDate);
+        } else {
+            // Calculer la date du prochain défi (dernier + 3 jours)
+            const lastDate = new Date(lastChallenge.challenge_date);
+            const nextDate = new Date(lastDate);
+            nextDate.setDate(nextDate.getDate() + 3);
+            nextChallengeDate = nextDate.toISOString().split('T')[0];
+            console.log('📅 Dernier défi:', lastChallenge.challenge_date, '→ Prochain défi:', nextChallengeDate);
+        }
+
+        // 2. Vérifier s'il existe déjà un défi à cette date
+        const { data: existingChallenge } = await supabase
+            .from('daily_challenges')
+            .select('id')
+            .eq('explorer_id', data.explorerId)
+            .eq('challenge_date', nextChallengeDate)
+            .single();
+
+        if (existingChallenge) {
+            console.log('⚠️ Un défi existe déjà à cette date, suppression...');
+            // Supprimer le défi existant pour le remplacer par le défi personnalisé
+            await supabase
+                .from('daily_challenges')
+                .delete()
+                .eq('id', existingChallenge.id);
+        }
+
+        // 3. Créer un template personnalisé avec un ID unique
+        const templateId = `custom_${data.explorerId}_${Date.now()}`;
+        
+        const { error: templateError } = await supabase
+            .from('daily_challenge_templates')
+            .insert({
+                id: templateId,
+                titre: data.title,
+                instruction: data.description,
+                theme: data.theme, // Utiliser le thème choisi par le parent
+                target_challenges: [],
+                target_goals: [],
+                xp: 30,
+                lecon_strategique: data.leconStrategique || '',
+                conseil_continuite: data.conseilContinuite || '',
+                impact_long_terme: data.impactLongTerme || [],
+                variables: [],
+                is_active: true,
+            });
+
+        if (templateError) {
+            console.error('❌ Erreur création template:', templateError);
+            return { success: false, error: templateError.message };
+        }
+
+        // 4. Créer le défi quotidien pour l'explorateur à la date calculée
+        const { data: challenge, error: challengeError } = await supabase
+            .from('daily_challenges')
+            .insert({
+                explorer_id: data.explorerId,
+                template_id: templateId,
+                challenge_date: nextChallengeDate,
+                title: data.title,
+                description: data.description,
+                goal: 'Gagner 30 XP',
+                tips: data.conseilContinuite ? [data.conseilContinuite] : [],
+                status: 'pending',
+                lecon_strategique: data.leconStrategique || '',
+                conseil_continuite: data.conseilContinuite || '',
+                impact_long_terme: data.impactLongTerme || [],
+            })
+            .select('id, challenge_date')
+            .single();
+
+        if (challengeError) {
+            console.error('❌ Erreur création défi:', challengeError);
+            return { success: false, error: challengeError.message };
+        }
+
+        console.log('✅ Défi personnalisé créé:', challenge.id, 'pour le', challenge.challenge_date);
+        return { success: true, challengeId: challenge.id };
+    } catch (error: any) {
+        console.error('❌ Erreur createCustomDailyChallenge:', error);
+        return { success: false, error: error.message };
+    }
+}
 

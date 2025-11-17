@@ -16,6 +16,9 @@ import LanguageSwitcher from './components/LanguageSwitcher';
 import AuthScreen from './screens/AuthScreen';
 import ExplorerDashboardScreen from './screens/ExplorerDashboardScreen';
 import MentorDashboardScreen from './screens/MentorDashboardScreen';
+import AdvancedSettingsScreen from './screens/AdvancedSettingsScreen';
+import CreateDailyChallengeScreen from './screens/CreateDailyChallengeScreen';
+import ParentQuestionnaireScreen from './screens/ParentQuestionnaireScreen';
 import DefiListScreen from './screens/DefiListScreen'; 
 import DefiScreen from './screens/DefiScreen';
 import SpeedDrillScreen from './screens/SpeedDrillScreen'; 
@@ -29,40 +32,58 @@ import DailyRewardScreen from './screens/DailyRewardScreen';
 const Stack = createNativeStackNavigator();
 
 // Header DISCRET pour les explorateurs (enfants)
-const HeaderRightExplorer: React.FC<{ logout: () => void; i18n: any }> = ({ logout, i18n }) => (
-  <View style={{ flexDirection: 'row', alignItems: 'center', marginRight: 10, gap: 8 }}>
-    <TouchableOpacity 
-      onPress={() => {
-        const currentLang = i18n.language.substring(0, 2);
-        const nextLang = currentLang === 'fr' ? 'en' : 'fr';
-        i18n.changeLanguage(nextLang);
-      }}
-      style={{ 
-        width: 36,
-        height: 36,
-        borderRadius: 18,
-        backgroundColor: 'rgba(0, 0, 0, 0.05)',
-        justifyContent: 'center',
-        alignItems: 'center',
-      }}
-    >
-      <Text style={{ fontSize: 16 }}>🌐</Text>
-    </TouchableOpacity>
-    <TouchableOpacity 
-      onPress={logout} 
-      style={{ 
-        width: 36,
-        height: 36,
-        borderRadius: 18,
-        backgroundColor: 'rgba(239, 68, 68, 0.1)',
-        justifyContent: 'center',
-        alignItems: 'center',
-      }}
-    >
-      <Text style={{ fontSize: 16 }}>🚪</Text>
-    </TouchableOpacity>
-  </View>
-);
+const HeaderRightExplorer: React.FC<{ logout: () => void; i18n: any }> = ({ logout, i18n }) => {
+  const toggleLanguage = async () => {
+    try {
+      const currentLang = i18n.language.substring(0, 2);
+      const nextLang = currentLang === 'fr' ? 'en' : 'fr';
+      
+      console.log('🌐 [Explorer] Changement de langue:', currentLang, '→', nextLang);
+      
+      // Sauvegarder la langue (supporte web et mobile)
+      const AsyncStorage = require('@react-native-async-storage/async-storage').default;
+      await AsyncStorage.setItem('user-language', nextLang);
+      console.log('💾 [Explorer] Langue sauvegardée:', nextLang);
+      
+      // Changer la langue
+      await i18n.changeLanguage(nextLang);
+      console.log('✅ [Explorer] Langue changée vers:', nextLang);
+    } catch (error) {
+      console.error("❌ [Explorer] Erreur changement de langue:", error);
+    }
+  };
+
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'center', marginRight: 10, gap: 8 }}>
+      <TouchableOpacity 
+        onPress={toggleLanguage}
+        style={{ 
+          width: 36,
+          height: 36,
+          borderRadius: 18,
+          backgroundColor: 'rgba(0, 0, 0, 0.05)',
+          justifyContent: 'center',
+          alignItems: 'center',
+        }}
+      >
+        <Text style={{ fontSize: 16 }}>🌐</Text>
+      </TouchableOpacity>
+      <TouchableOpacity 
+        onPress={logout} 
+        style={{ 
+          width: 36,
+          height: 36,
+          borderRadius: 18,
+          backgroundColor: 'rgba(239, 68, 68, 0.1)',
+          justifyContent: 'center',
+          alignItems: 'center',
+        }}
+      >
+        <Text style={{ fontSize: 16 }}>🚪</Text>
+      </TouchableOpacity>
+    </View>
+  );
+};
 
 // Header VISIBLE pour les mentors (adultes)
 const HeaderRightMentor: React.FC<{ logout: () => void; t: any }> = ({ logout, t }) => (
@@ -222,16 +243,47 @@ const AppContent: React.FC = () => {
           />
         </>
       ) : (
-        <Stack.Screen 
-          name="Mentor" 
-          component={MentorDashboardScreen} 
-          options={{ 
-            headerTitle: t('mentor.title'),
-            headerBackVisible: false,
-            headerRight: () => <HeaderRightMentor logout={logout} t={t} />,
-            animation: 'slide_from_bottom',
-          }}
-        />
+        <>
+          <Stack.Screen 
+            name="Mentor" 
+            component={MentorDashboardScreen} 
+            options={{ 
+              headerTitle: t('mentor.title'),
+              headerBackVisible: false,
+              headerRight: () => <HeaderRightMentor logout={logout} t={t} />,
+              animation: 'slide_from_bottom',
+            }}
+          />
+          <Stack.Screen 
+            name="AdvancedSettings" 
+            component={AdvancedSettingsScreen} 
+            options={{ 
+              headerTitle: t('mentor.advanced_settings'),
+              headerBackVisible: true,
+              headerRight: () => <HeaderRightMentor logout={logout} t={t} />,
+              animation: 'slide_from_right',
+            }}
+          />
+          <Stack.Screen 
+            name="CreateDailyChallenge" 
+            component={CreateDailyChallengeScreen} 
+            options={{ 
+              headerTitle: t('mentor.create_daily_challenge'),
+              headerBackVisible: true,
+              headerRight: () => <HeaderRightMentor logout={logout} t={t} />,
+              animation: 'slide_from_right',
+            }}
+          />
+          <Stack.Screen 
+            name="ParentQuestionnaire" 
+            component={ParentQuestionnaireScreen} 
+            options={{ 
+              headerShown: false,
+              animation: 'slide_from_bottom',
+              presentation: 'modal',
+            }}
+          />
+        </>
       )}
     </Stack.Navigator>
   );
