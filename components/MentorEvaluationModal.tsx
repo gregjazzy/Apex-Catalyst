@@ -13,6 +13,10 @@ const MAX_WIDTH = 650;
 interface DefiContentForMentor {
   mentorGoal?: string;
   evaluationCriteria?: string;
+  instruction?: string;
+  leconStrategique?: string;
+  applicationVieReelle?: string;
+  conseilMentor?: string;
 }
 
 interface EvaluationModalProps {
@@ -30,6 +34,9 @@ export const MentorEvaluationModal: React.FC<EvaluationModalProps> = ({ isVisibl
   
   // NOUVEL ÉTAT pour le Guide de Discussion
   const [isDiscussionModalVisible, setIsDiscussionModalVisible] = useState(false);
+  
+  // NOUVEL ÉTAT pour afficher/masquer le contenu du défi
+  const [showDefiContent, setShowDefiContent] = useState(false);
   
   const isPendingReview = progressItem.evaluationStatus === 'SOUMIS';
   const isRevisionRequested = progressItem.evaluationStatus === 'REVISION_DEMANDEE';
@@ -88,6 +95,52 @@ export const MentorEvaluationModal: React.FC<EvaluationModalProps> = ({ isVisibl
           </Text>
 
           <ScrollView style={styles.scrollView}>
+            {/* NOUVEAU : Bouton pour afficher/masquer le contenu du défi */}
+            {defiContent && (defiContent.instruction || defiContent.leconStrategique) && (
+              <View style={{ marginBottom: 20 }}>
+                <Button
+                  title={showDefiContent ? "📖 Masquer le contenu du défi" : "📖 Voir le contenu complet du défi"}
+                  onPress={() => setShowDefiContent(!showDefiContent)}
+                  color="#3B82F6"
+                />
+              </View>
+            )}
+
+            {/* Contenu du défi (affiché si showDefiContent est true) */}
+            {showDefiContent && defiContent && (
+              <View style={styles.defiContentBox}>
+                <Text style={styles.defiContentTitle}>📚 Contenu du Défi</Text>
+                
+                {defiContent.instruction && (
+                  <>
+                    <Text style={styles.defiContentSectionTitle}>📝 Instructions</Text>
+                    <Text style={styles.defiContentText}>{defiContent.instruction}</Text>
+                  </>
+                )}
+                
+                {defiContent.leconStrategique && (
+                  <>
+                    <Text style={styles.defiContentSectionTitle}>🎯 Leçon Stratégique</Text>
+                    <Text style={styles.defiContentText}>{defiContent.leconStrategique}</Text>
+                  </>
+                )}
+                
+                {defiContent.applicationVieReelle && (
+                  <>
+                    <Text style={styles.defiContentSectionTitle}>🌍 Application Vie Réelle</Text>
+                    <Text style={styles.defiContentText}>{defiContent.applicationVieReelle}</Text>
+                  </>
+                )}
+                
+                {defiContent.conseilMentor && (
+                  <>
+                    <Text style={styles.defiContentSectionTitle}>💡 Conseil Mentor</Text>
+                    <Text style={styles.defiContentText}>{defiContent.conseilMentor}</Text>
+                  </>
+                )}
+              </View>
+            )}
+
             {/* GUIDE PÉDAGOGIQUE ET CRITÈRES D'ÉVALUATION (POUR LE MENTOR) */}
             {defiContent && (defiContent.mentorGoal || defiContent.evaluationCriteria) && (
               <View style={styles.guideBox}>
@@ -307,6 +360,34 @@ const styles = StyleSheet.create({
     color: '#1F2937',
     lineHeight: 20,
     marginBottom: 5,
-  }
+  },
+  // Nouveaux styles pour le contenu du défi
+  defiContentBox: {
+    padding: 16,
+    backgroundColor: '#F0FDF4',
+    borderRadius: 8,
+    borderLeftWidth: 4,
+    borderLeftColor: '#10B981',
+    marginBottom: 20,
+  },
+  defiContentTitle: {
+    fontSize: 18,
+    fontWeight: '700',
+    color: '#10B981',
+    marginBottom: 12,
+  },
+  defiContentSectionTitle: {
+    fontSize: 15,
+    fontWeight: '600',
+    color: '#059669',
+    marginTop: 12,
+    marginBottom: 6,
+  },
+  defiContentText: {
+    fontSize: 14,
+    color: '#1F2937',
+    lineHeight: 20,
+    marginBottom: 8,
+  },
 });
 
