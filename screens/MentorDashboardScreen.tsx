@@ -12,7 +12,7 @@ import { DiscussionModal } from '../components/DiscussionModal';
 import { ExplorerCreationModal } from '../components/ExplorerCreationModal';
 import { MentorEvaluationModal } from '../components/MentorEvaluationModal';
 import ParentQuestionnaireModal from '../components/ParentQuestionnaireModal';
-import { fetchMentorExplorers, ExplorerProfile, fetchExplorerProgress, ExplorerProgressItem, fetchAllExplorerSpeedDrillStats, SpeedDrillStats, hasParentCompletedQuestionnaire } from '../services/dataService';
+import { fetchMentorExplorers, ExplorerProfile, fetchExplorerProgress, ExplorerProgressItem, fetchAllExplorerSpeedDrillStats, SpeedDrillStats, hasParentCompletedQuestionnaire, fetchExplorerRecentChallenges, ExplorerDailyChallenge } from '../services/dataService';
 import PremiumTheme from '../config/premiumTheme';
 
 const { width } = Dimensions.get('window');
@@ -24,6 +24,8 @@ interface ExplorerProfileWithProgress extends ExplorerProfile {
     progress: ExplorerProgressItem[];
     loadingProgress: boolean;
     hasParentQuestionnaire?: boolean;
+    recentChallenges?: ExplorerDailyChallenge[];
+    loadingChallenges?: boolean;
 }
 
 const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = ({ navigation }) => {
@@ -79,6 +81,8 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
       progress: [],
       loadingProgress: true,
       hasParentQuestionnaire: false,
+      recentChallenges: [],
+      loadingChallenges: true,
     }));
     setExplorersWithProgress(explorersWithLoading);
 
@@ -86,6 +90,7 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
       initialExplorers.map(async (explorer) => {
         const progress = await fetchExplorerProgress(explorer.explorer_uuid);
         const hasQuestionnaire = await hasParentCompletedQuestionnaire(explorer.explorer_uuid);
+        const recentChallenges = await fetchExplorerRecentChallenges(explorer.explorer_uuid);
         
         const xpTotal = progress.reduce((sum, item) => sum + item.xpEarned, 0);
 
@@ -95,6 +100,8 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
           xp_total: xpTotal,
           loadingProgress: false,
           hasParentQuestionnaire: hasQuestionnaire,
+          recentChallenges: recentChallenges,
+          loadingChallenges: false,
         };
       })
     );
@@ -261,6 +268,54 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
             {item.hasParentQuestionnaire ? t('personalization.badge_edit') : t('personalization.badge_new')}
           </Text>
         </TouchableOpacity>
+        
+        {/* Section Défis Quotidiens */}
+        <Text style={styles.progressSectionTitle}>📅 {t('mentor.recent_challenges') || "Défis quotidiens"}</Text>
+        
+        {item.loadingChallenges ? (
+          <ActivityIndicator size="small" color="#F59E0B" style={{ marginTop: 10 }} />
+        ) : item.recentChallenges && item.recentChallenges.length > 0 ? (
+          <View style={styles.challengesContainer}>
+            {item.recentChallenges.map((challenge, index) => (
+              <View key={challenge.id} style={styles.challengeItem}>
+                <View style={styles.challengeHeader}>
+                  <Text style={styles.challengeTitle}>
+                    {index === 0 ? '🔄 ' : '✅ '}
+                    {challenge.title}
+                  </Text>
+                  <View style={[
+                    styles.challengeStatusBadge, 
+                    { backgroundColor: challenge.status === 'completed' ? '#D1FAE5' : '#FEF3C7' }
+                  ]}>
+                    <Text style={[
+                      styles.challengeStatusText,
+                      { color: challenge.status === 'completed' ? '#10B981' : '#F59E0B' }
+                    ]}>
+                      {challenge.status === 'completed' ? t('mentor.challenge_completed') || 'Complété' : t('mentor.challenge_in_progress') || 'En cours'}
+                    </Text>
+                  </View>
+                </View>
+                <Text style={styles.challengeDate}>
+                  📅 {new Date(challenge.challenge_date).toLocaleDateString(i18n.language === 'en' ? 'en-US' : 'fr-FR', { 
+                    weekday: 'long', 
+                    day: 'numeric', 
+                    month: 'long' 
+                  })}
+                </Text>
+                {challenge.status === 'completed' && challenge.completed_at && (
+                  <Text style={styles.challengeCompletedAt}>
+                    ✨ {t('mentor.completed_on') || 'Complété le'} {new Date(challenge.completed_at).toLocaleDateString(i18n.language === 'en' ? 'en-US' : 'fr-FR')} | +{challenge.xp_earned} XP
+                  </Text>
+                )}
+                <Text style={styles.challengeDescription} numberOfLines={2}>
+                  {challenge.description}
+                </Text>
+              </View>
+            ))}
+          </View>
+        ) : (
+          <Text style={styles.emptyProgressText}>{t('mentor.no_challenges') || "Aucun défi quotidien"}</Text>
+        )}
         
         <Text style={styles.progressSectionTitle}>{t('mentor.recent_progress') || "Progrès récents"}</Text>
         
@@ -946,6 +1001,59 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '600',
     color: '#4F46E5',
+  },
+  // Styles pour les défis quotidiens
+  challengesContainer: {
+    marginTop: 10,
+    gap: 12,
+  },
+  challengeItem: {
+    backgroundColor: '#FFFBEB',
+    borderRadius: 8,
+    padding: 12,
+    borderLeftWidth: 4,
+    borderLeftColor: '#F59E0B',
+  },
+  challengeHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 6,
+    flexWrap: 'wrap',
+  },
+  challengeTitle: {
+    fontSize: 15,
+    fontWeight: '700',
+    color: '#1F2937',
+    flex: 1,
+    marginRight: 8,
+  },
+  challengeStatusBadge: {
+    paddingVertical: 4,
+    paddingHorizontal: 10,
+    borderRadius: 12,
+  },
+  challengeStatusText: {
+    fontSize: 11,
+    fontWeight: '700',
+    textTransform: 'uppercase',
+  },
+  challengeDate: {
+    fontSize: 13,
+    color: '#6B7280',
+    marginBottom: 4,
+  },
+  challengeCompletedAt: {
+    fontSize: 12,
+    color: '#10B981',
+    fontWeight: '600',
+    marginBottom: 6,
+  },
+  challengeDescription: {
+    fontSize: 13,
+    color: '#4B5563',
+    lineHeight: 18,
+    marginTop: 4,
   },
 });
 

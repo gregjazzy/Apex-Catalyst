@@ -76,6 +76,17 @@ export interface ExplorerProfile {
     pin_code: string;
 }
 
+// Interface pour les défis quotidiens d'un explorateur
+export interface ExplorerDailyChallenge {
+    id: string;
+    title: string;
+    description: string;
+    status: 'pending' | 'completed';
+    challenge_date: string;
+    completed_at: string | null;
+    xp_earned: number;
+}
+
 // Interface de progression à afficher
 export interface ExplorerProgressItem {
     id: number;
@@ -1996,6 +2007,28 @@ export async function hasParentCompletedQuestionnaire(explorerId: string): Promi
     } catch (error) {
         console.error('Erreur hasParentCompletedQuestionnaire:', error);
         return false;
+    }
+}
+
+// Récupérer les 2 derniers défis quotidiens d'un explorateur (en cours + dernier réalisé)
+export async function fetchExplorerRecentChallenges(explorerId: string): Promise<ExplorerDailyChallenge[]> {
+    try {
+        const { data, error } = await supabase
+            .from('daily_challenges')
+            .select('id, title, description, status, challenge_date, completed_at, xp_earned')
+            .eq('explorer_id', explorerId)
+            .order('challenge_date', { ascending: false })
+            .limit(2);
+
+        if (error) {
+            console.error('Erreur fetchExplorerRecentChallenges:', error);
+            return [];
+        }
+
+        return data || [];
+    } catch (error) {
+        console.error('Erreur fetchExplorerRecentChallenges:', error);
+        return [];
     }
 }
 
