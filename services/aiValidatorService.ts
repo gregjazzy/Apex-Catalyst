@@ -6,8 +6,11 @@ import { getChildProfile, ChildProfile } from './dataService';
 import i18n from '../config/i18n';
 
 // Configuration Gemini
-// ⚠️ IMPORTANT : Ne pas commit cette clé sur GitHub !
-const GEMINI_API_KEY = 'AIzaSyCWF53C9FkjxOOqflbi5ofDPx8kxeB03E4';
+// Utilise la variable d'environnement pour la clé API
+const GEMINI_API_KEY = process.env.EXPO_PUBLIC_GEMINI_API_KEY || '';
+if (!GEMINI_API_KEY) {
+  console.warn('⚠️ GEMINI_API_KEY non configurée. Les fonctionnalités IA seront désactivées.');
+}
 const genAI = new GoogleGenerativeAI(GEMINI_API_KEY);
 
 export interface AIFeedbackRequest {
