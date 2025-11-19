@@ -1,17 +1,20 @@
 // /services/aiValidatorService.ts
-// Service d'IA pour générer des feedbacks personnalisés avec Gemini 1.5 Flash
+// Service d'IA pour générer des feedbacks personnalisés avec Gemini via Netlify Function
 
-import { GoogleGenerativeAI } from '@google/generative-ai';
 import { getChildProfile, ChildProfile } from './dataService';
 import i18n from '../config/i18n';
 
-// Configuration Gemini
-// Utilise la variable d'environnement pour la clé API
-const GEMINI_API_KEY = process.env.EXPO_PUBLIC_GEMINI_API_KEY || '';
-if (!GEMINI_API_KEY) {
-  console.warn('⚠️ GEMINI_API_KEY non configurée. Les fonctionnalités IA seront désactivées.');
-}
-const genAI = new GoogleGenerativeAI(GEMINI_API_KEY);
+// URL de la Netlify Function (auto-détectée selon l'environnement)
+const getNetlifyFunctionUrl = () => {
+  // Production : utilise le domaine Netlify
+  if (typeof window !== 'undefined' && window.location.hostname !== 'localhost') {
+    return 'https://apex-explorer.netlify.app/.netlify/functions/ai-feedback-proxy';
+  }
+  // Local : utilise le serveur Netlify Dev si disponible, sinon fallback sur Gemini direct
+  return 'http://localhost:8888/.netlify/functions/ai-feedback-proxy';
+};
+
+const NETLIFY_FUNCTION_URL = getNetlifyFunctionUrl();
 
 export interface AIFeedbackRequest {
   explorerId: string;
@@ -36,7 +39,7 @@ export interface AIFeedbackResponse {
 }
 
 /**
- * Génère un feedback personnalisé avec Gemini 1.5 Flash
+ * Génère un feedback personnalisé avec Gemini via Netlify Function (sécurisé)
  */
 export async function generateAIFeedback(
   request: AIFeedbackRequest
@@ -50,11 +53,24 @@ export async function generateAIFeedback(
     // 2. Construire le prompt personnalisé
     const prompt = buildPersonalizedPrompt(request, profile);
 
-    // 3. Appeler Gemini 2.0 Flash (stable et performant)
-    const model = genAI.getGenerativeModel({ model: 'gemini-2.0-flash' });
-    const result = await model.generateContent(prompt);
-    const response = await result.response;
-    const text = response.text();
+    // 3. Appeler la Netlify Function (qui appelle Gemini de façon sécurisée)
+    const response = await fetch(NETLIFY_FUNCTION_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        prompt,
+        model: 'gemini-2.0-flash'
+      })
+    });
+
+    if (!response.ok) {
+      throw new Error(`Netlify Function error: ${response.status}`);
+    }
+
+    const data = await response.json();
+    const text = data.text;
 
     // 4. Parser la réponse de l'IA
     const parsedResponse = parseAIResponse(text);
@@ -487,11 +503,24 @@ FORMAT JSON OBLIGATOIRE :
 
 Génère maintenant le défi COMPLET basé sur : "${parentIdea}"`;
 
-    // 5. Appeler Gemini
-    const model = genAI.getGenerativeModel({ model: 'gemini-2.0-flash' });
-    const result = await model.generateContent(prompt);
-    const response = await result.response;
-    const text = response.text();
+    // 5. Appeler la Netlify Function (qui appelle Gemini de façon sécurisée)
+    const response = await fetch(NETLIFY_FUNCTION_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        prompt,
+        model: 'gemini-2.0-flash'
+      })
+    });
+
+    if (!response.ok) {
+      throw new Error(`Netlify Function error: ${response.status}`);
+    }
+
+    const data = await response.json();
+    const text = data.text;
 
     console.log('✅ Défi généré par l\'IA');
 
@@ -619,11 +648,24 @@ LANGUE : ${language === 'fr' ? 'Français' : 'English'}
 
 Génère UNIQUEMENT le commentaire (pas de JSON, pas d'introduction, juste le texte que le mentor enverra) :`;
 
-    // 4. Appeler Gemini
-    const model = genAI.getGenerativeModel({ model: 'gemini-2.0-flash' });
-    const result = await model.generateContent(prompt);
-    const response = await result.response;
-    const feedback = response.text().trim();
+    // 4. Appeler la Netlify Function (qui appelle Gemini de façon sécurisée)
+    const response = await fetch(NETLIFY_FUNCTION_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        prompt,
+        model: 'gemini-2.0-flash'
+      })
+    });
+
+    if (!response.ok) {
+      throw new Error(`Netlify Function error: ${response.status}`);
+    }
+
+    const data = await response.json();
+    const feedback = data.text.trim();
 
     console.log('✅ Feedback mentor généré par l\'IA');
     return feedback;

@@ -12,6 +12,11 @@
     # Désactiver le scan de secrets (clés API frontend visibles = normal)
     SECRETS_SCAN_SMART_DETECTION_ENABLED = "false"
 
+# Configuration des Netlify Functions
+[functions]
+  # Dossier contenant les fonctions
+  directory = "netlify/functions"
+
 # Redirections pour SPA (Single Page Application)
 [[redirects]]
   from = "/*"
