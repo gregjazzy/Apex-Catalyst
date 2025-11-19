@@ -1,4 +1,4 @@
-# 🖥️ Apex Junior Explorer - Version Desktop
+ok# 🖥️ Apex Junior Explorer - Version Desktop
 
 **Version Desktop Optimisée** créée le 15 novembre 2025
 
@@ -254,4 +254,6 @@ La version desktop d'Apex Junior Explorer offre une expérience **professionnell
 **Créé le** : 15 novembre 2025  
 **Version** : Desktop 1.0  
 **Compatible avec** : Apex Junior Explorer v3.1+
+
+
 

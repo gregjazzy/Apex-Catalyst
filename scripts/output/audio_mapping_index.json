@@ -1,0 +1,902 @@
+{
+  "m1_defi1_titre": {
+    "filename": "m1_defi1_titre_fr.mp3",
+    "text_length": 38
+  },
+  "m1_defi1_scenario": {
+    "filename": "m1_defi1_scenario_fr.mp3",
+    "text_length": 383
+  },
+  "m1_defi1_instruction": {
+    "filename": "m1_defi1_instruction_fr.mp3",
+    "text_length": 188
+  },
+  "m1_defi2_titre": {
+    "filename": "m1_defi2_titre_fr.mp3",
+    "text_length": 33
+  },
+  "m1_defi2_scenario": {
+    "filename": "m1_defi2_scenario_fr.mp3",
+    "text_length": 437
+  },
+  "m1_defi2_instruction": {
+    "filename": "m1_defi2_instruction_fr.mp3",
+    "text_length": 458
+  },
+  "m1_defi3_titre": {
+    "filename": "m1_defi3_titre_fr.mp3",
+    "text_length": 29
+  },
+  "m1_defi3_question": {
+    "filename": "m1_defi3_question_fr.mp3",
+    "text_length": 278
+  },
+  "m1_defi3_options": {
+    "filename": "m1_defi3_options_fr.mp3",
+    "text_length": 222
+  },
+  "m1_defi4_titre": {
+    "filename": "m1_defi4_titre_fr.mp3",
+    "text_length": 42
+  },
+  "m1_defi4_scenario": {
+    "filename": "m1_defi4_scenario_fr.mp3",
+    "text_length": 199
+  },
+  "m1_defi4_instruction": {
+    "filename": "m1_defi4_instruction_fr.mp3",
+    "text_length": 382
+  },
+  "m2_defi1_titre": {
+    "filename": "m2_defi1_titre_fr.mp3",
+    "text_length": 34
+  },
+  "m2_defi1_scenario": {
+    "filename": "m2_defi1_scenario_fr.mp3",
+    "text_length": 671
+  },
+  "m2_defi1_instruction": {
+    "filename": "m2_defi1_instruction_fr.mp3",
+    "text_length": 302
+  },
+  "m2_defi2_titre": {
+    "filename": "m2_defi2_titre_fr.mp3",
+    "text_length": 36
+  },
+  "m2_defi2_scenario": {
+    "filename": "m2_defi2_scenario_fr.mp3",
+    "text_length": 563
+  },
+  "m2_defi2_instruction": {
+    "filename": "m2_defi2_instruction_fr.mp3",
+    "text_length": 461
+  },
+  "m2_defi3_titre": {
+    "filename": "m2_defi3_titre_fr.mp3",
+    "text_length": 49
+  },
+  "m2_defi3_scenario": {
+    "filename": "m2_defi3_scenario_fr.mp3",
+    "text_length": 853
+  },
+  "m2_defi3_instruction": {
+    "filename": "m2_defi3_instruction_fr.mp3",
+    "text_length": 427
+  },
+  "m2_defi4_titre": {
+    "filename": "m2_defi4_titre_fr.mp3",
+    "text_length": 23
+  },
+  "m2_defi4_question": {
+    "filename": "m2_defi4_question_fr.mp3",
+    "text_length": 181
+  },
+  "m2_defi4_options": {
+    "filename": "m2_defi4_options_fr.mp3",
+    "text_length": 179
+  },
+  "m3_defi1_titre": {
+    "filename": "m3_defi1_titre_fr.mp3",
+    "text_length": 34
+  },
+  "m3_defi1_scenario": {
+    "filename": "m3_defi1_scenario_fr.mp3",
+    "text_length": 301
+  },
+  "m3_defi1_instruction": {
+    "filename": "m3_defi1_instruction_fr.mp3",
+    "text_length": 368
+  },
+  "m3_defi2_titre": {
+    "filename": "m3_defi2_titre_fr.mp3",
+    "text_length": 26
+  },
+  "m3_defi2_question": {
+    "filename": "m3_defi2_question_fr.mp3",
+    "text_length": 146
+  },
+  "m3_defi2_options": {
+    "filename": "m3_defi2_options_fr.mp3",
+    "text_length": 129
+  },
+  "m3_defi3_titre": {
+    "filename": "m3_defi3_titre_fr.mp3",
+    "text_length": 26
+  },
+  "m3_defi3_scenario": {
+    "filename": "m3_defi3_scenario_fr.mp3",
+    "text_length": 317
+  },
+  "m3_defi3_instruction": {
+    "filename": "m3_defi3_instruction_fr.mp3",
+    "text_length": 591
+  },
+  "m3_defi4_titre": {
+    "filename": "m3_defi4_titre_fr.mp3",
+    "text_length": 30
+  },
+  "m3_defi4_scenario": {
+    "filename": "m3_defi4_scenario_fr.mp3",
+    "text_length": 382
+  },
+  "m3_defi4_instruction": {
+    "filename": "m3_defi4_instruction_fr.mp3",
+    "text_length": 412
+  },
+  "m4_defi1_titre": {
+    "filename": "m4_defi1_titre_fr.mp3",
+    "text_length": 28
+  },
+  "m4_defi1_question": {
+    "filename": "m4_defi1_question_fr.mp3",
+    "text_length": 207
+  },
+  "m4_defi1_options": {
+    "filename": "m4_defi1_options_fr.mp3",
+    "text_length": 48
+  },
+  "m4_defi2_titre": {
+    "filename": "m4_defi2_titre_fr.mp3",
+    "text_length": 26
+  },
+  "m4_defi2_scenario": {
+    "filename": "m4_defi2_scenario_fr.mp3",
+    "text_length": 294
+  },
+  "m4_defi2_instruction": {
+    "filename": "m4_defi2_instruction_fr.mp3",
+    "text_length": 413
+  },
+  "m4_defi3_titre": {
+    "filename": "m4_defi3_titre_fr.mp3",
+    "text_length": 32
+  },
+  "m4_defi3_question": {
+    "filename": "m4_defi3_question_fr.mp3",
+    "text_length": 154
+  },
+  "m4_defi3_options": {
+    "filename": "m4_defi3_options_fr.mp3",
+    "text_length": 41
+  },
+  "m4_defi4_titre": {
+    "filename": "m4_defi4_titre_fr.mp3",
+    "text_length": 27
+  },
+  "m4_defi4_question": {
+    "filename": "m4_defi4_question_fr.mp3",
+    "text_length": 453
+  },
+  "m4_defi4_options": {
+    "filename": "m4_defi4_options_fr.mp3",
+    "text_length": 117
+  },
+  "m5_defi1_titre": {
+    "filename": "m5_defi1_titre_fr.mp3",
+    "text_length": 25
+  },
+  "m5_defi1_scenario": {
+    "filename": "m5_defi1_scenario_fr.mp3",
+    "text_length": 309
+  },
+  "m5_defi1_instruction": {
+    "filename": "m5_defi1_instruction_fr.mp3",
+    "text_length": 508
+  },
+  "m5_defi2_titre": {
+    "filename": "m5_defi2_titre_fr.mp3",
+    "text_length": 43
+  },
+  "m5_defi2_question": {
+    "filename": "m5_defi2_question_fr.mp3",
+    "text_length": 193
+  },
+  "m5_defi2_options": {
+    "filename": "m5_defi2_options_fr.mp3",
+    "text_length": 171
+  },
+  "m5_defi3_titre": {
+    "filename": "m5_defi3_titre_fr.mp3",
+    "text_length": 31
+  },
+  "m5_defi3_scenario": {
+    "filename": "m5_defi3_scenario_fr.mp3",
+    "text_length": 161
+  },
+  "m5_defi3_instruction": {
+    "filename": "m5_defi3_instruction_fr.mp3",
+    "text_length": 111
+  },
+  "m5_defi4_titre": {
+    "filename": "m5_defi4_titre_fr.mp3",
+    "text_length": 24
+  },
+  "m5_defi4_question": {
+    "filename": "m5_defi4_question_fr.mp3",
+    "text_length": 127
+  },
+  "m5_defi4_options": {
+    "filename": "m5_defi4_options_fr.mp3",
+    "text_length": 170
+  },
+  "m6_defi1_titre": {
+    "filename": "m6_defi1_titre_fr.mp3",
+    "text_length": 24
+  },
+  "m6_defi1_scenario": {
+    "filename": "m6_defi1_scenario_fr.mp3",
+    "text_length": 262
+  },
+  "m6_defi1_instruction": {
+    "filename": "m6_defi1_instruction_fr.mp3",
+    "text_length": 136
+  },
+  "m6_defi2_titre": {
+    "filename": "m6_defi2_titre_fr.mp3",
+    "text_length": 20
+  },
+  "m6_defi2_question": {
+    "filename": "m6_defi2_question_fr.mp3",
+    "text_length": 105
+  },
+  "m6_defi2_options": {
+    "filename": "m6_defi2_options_fr.mp3",
+    "text_length": 186
+  },
+  "m6_defi3_titre": {
+    "filename": "m6_defi3_titre_fr.mp3",
+    "text_length": 37
+  },
+  "m6_defi3_scenario": {
+    "filename": "m6_defi3_scenario_fr.mp3",
+    "text_length": 310
+  },
+  "m6_defi3_instruction": {
+    "filename": "m6_defi3_instruction_fr.mp3",
+    "text_length": 113
+  },
+  "m6_defi4_titre": {
+    "filename": "m6_defi4_titre_fr.mp3",
+    "text_length": 30
+  },
+  "m6_defi4_question": {
+    "filename": "m6_defi4_question_fr.mp3",
+    "text_length": 56
+  },
+  "m6_defi4_options": {
+    "filename": "m6_defi4_options_fr.mp3",
+    "text_length": 168
+  },
+  "m7_defi1_titre": {
+    "filename": "m7_defi1_titre_fr.mp3",
+    "text_length": 25
+  },
+  "m7_defi1_scenario": {
+    "filename": "m7_defi1_scenario_fr.mp3",
+    "text_length": 168
+  },
+  "m7_defi1_instruction": {
+    "filename": "m7_defi1_instruction_fr.mp3",
+    "text_length": 167
+  },
+  "m7_defi2_titre": {
+    "filename": "m7_defi2_titre_fr.mp3",
+    "text_length": 21
+  },
+  "m7_defi2_question": {
+    "filename": "m7_defi2_question_fr.mp3",
+    "text_length": 83
+  },
+  "m7_defi2_options": {
+    "filename": "m7_defi2_options_fr.mp3",
+    "text_length": 179
+  },
+  "m7_defi3_titre": {
+    "filename": "m7_defi3_titre_fr.mp3",
+    "text_length": 31
+  },
+  "m7_defi3_scenario": {
+    "filename": "m7_defi3_scenario_fr.mp3",
+    "text_length": 146
+  },
+  "m7_defi3_instruction": {
+    "filename": "m7_defi3_instruction_fr.mp3",
+    "text_length": 129
+  },
+  "m7_defi4_titre": {
+    "filename": "m7_defi4_titre_fr.mp3",
+    "text_length": 28
+  },
+  "m7_defi4_question": {
+    "filename": "m7_defi4_question_fr.mp3",
+    "text_length": 76
+  },
+  "m7_defi4_options": {
+    "filename": "m7_defi4_options_fr.mp3",
+    "text_length": 211
+  },
+  "m8_defi1_titre": {
+    "filename": "m8_defi1_titre_fr.mp3",
+    "text_length": 30
+  },
+  "m8_defi1_scenario": {
+    "filename": "m8_defi1_scenario_fr.mp3",
+    "text_length": 179
+  },
+  "m8_defi1_instruction": {
+    "filename": "m8_defi1_instruction_fr.mp3",
+    "text_length": 99
+  },
+  "m8_defi2_titre": {
+    "filename": "m8_defi2_titre_fr.mp3",
+    "text_length": 19
+  },
+  "m8_defi2_question": {
+    "filename": "m8_defi2_question_fr.mp3",
+    "text_length": 127
+  },
+  "m8_defi2_options": {
+    "filename": "m8_defi2_options_fr.mp3",
+    "text_length": 147
+  },
+  "m8_defi3_titre": {
+    "filename": "m8_defi3_titre_fr.mp3",
+    "text_length": 30
+  },
+  "m8_defi3_scenario": {
+    "filename": "m8_defi3_scenario_fr.mp3",
+    "text_length": 179
+  },
+  "m8_defi3_instruction": {
+    "filename": "m8_defi3_instruction_fr.mp3",
+    "text_length": 91
+  },
+  "m8_defi4_titre": {
+    "filename": "m8_defi4_titre_fr.mp3",
+    "text_length": 32
+  },
+  "m8_defi4_question": {
+    "filename": "m8_defi4_question_fr.mp3",
+    "text_length": 185
+  },
+  "m8_defi4_options": {
+    "filename": "m8_defi4_options_fr.mp3",
+    "text_length": 141
+  },
+  "m9_defi1_titre": {
+    "filename": "m9_defi1_titre_fr.mp3",
+    "text_length": 24
+  },
+  "m9_defi1_question": {
+    "filename": "m9_defi1_question_fr.mp3",
+    "text_length": 95
+  },
+  "m9_defi1_options": {
+    "filename": "m9_defi1_options_fr.mp3",
+    "text_length": 187
+  },
+  "m9_defi2_titre": {
+    "filename": "m9_defi2_titre_fr.mp3",
+    "text_length": 28
+  },
+  "m9_defi2_scenario": {
+    "filename": "m9_defi2_scenario_fr.mp3",
+    "text_length": 137
+  },
+  "m9_defi2_instruction": {
+    "filename": "m9_defi2_instruction_fr.mp3",
+    "text_length": 591
+  },
+  "m9_defi3_titre": {
+    "filename": "m9_defi3_titre_fr.mp3",
+    "text_length": 27
+  },
+  "m9_defi3_question": {
+    "filename": "m9_defi3_question_fr.mp3",
+    "text_length": 150
+  },
+  "m9_defi3_options": {
+    "filename": "m9_defi3_options_fr.mp3",
+    "text_length": 167
+  },
+  "m9_defi4_titre": {
+    "filename": "m9_defi4_titre_fr.mp3",
+    "text_length": 35
+  },
+  "m9_defi4_scenario": {
+    "filename": "m9_defi4_scenario_fr.mp3",
+    "text_length": 190
+  },
+  "m9_defi4_instruction": {
+    "filename": "m9_defi4_instruction_fr.mp3",
+    "text_length": 934
+  },
+  "m10_defi1_titre": {
+    "filename": "m10_defi1_titre_fr.mp3",
+    "text_length": 19
+  },
+  "m10_defi1_scenario": {
+    "filename": "m10_defi1_scenario_fr.mp3",
+    "text_length": 366
+  },
+  "m10_defi1_instruction": {
+    "filename": "m10_defi1_instruction_fr.mp3",
+    "text_length": 98
+  },
+  "m10_defi2_titre": {
+    "filename": "m10_defi2_titre_fr.mp3",
+    "text_length": 26
+  },
+  "m10_defi2_question": {
+    "filename": "m10_defi2_question_fr.mp3",
+    "text_length": 119
+  },
+  "m10_defi2_options": {
+    "filename": "m10_defi2_options_fr.mp3",
+    "text_length": 207
+  },
+  "m10_defi3_titre": {
+    "filename": "m10_defi3_titre_fr.mp3",
+    "text_length": 31
+  },
+  "m10_defi3_scenario": {
+    "filename": "m10_defi3_scenario_fr.mp3",
+    "text_length": 163
+  },
+  "m10_defi3_instruction": {
+    "filename": "m10_defi3_instruction_fr.mp3",
+    "text_length": 94
+  },
+  "m10_defi4_titre": {
+    "filename": "m10_defi4_titre_fr.mp3",
+    "text_length": 25
+  },
+  "m10_defi4_question": {
+    "filename": "m10_defi4_question_fr.mp3",
+    "text_length": 78
+  },
+  "m10_defi4_options": {
+    "filename": "m10_defi4_options_fr.mp3",
+    "text_length": 161
+  },
+  "m11_defi1_titre": {
+    "filename": "m11_defi1_titre_fr.mp3",
+    "text_length": 38
+  },
+  "m11_defi1_scenario": {
+    "filename": "m11_defi1_scenario_fr.mp3",
+    "text_length": 137
+  },
+  "m11_defi1_instruction": {
+    "filename": "m11_defi1_instruction_fr.mp3",
+    "text_length": 534
+  },
+  "m11_defi2_titre": {
+    "filename": "m11_defi2_titre_fr.mp3",
+    "text_length": 38
+  },
+  "m11_defi2_scenario": {
+    "filename": "m11_defi2_scenario_fr.mp3",
+    "text_length": 99
+  },
+  "m11_defi2_instruction": {
+    "filename": "m11_defi2_instruction_fr.mp3",
+    "text_length": 542
+  },
+  "m12_defi1_titre": {
+    "filename": "m12_defi1_titre_fr.mp3",
+    "text_length": 22
+  },
+  "m12_defi1_question": {
+    "filename": "m12_defi1_question_fr.mp3",
+    "text_length": 110
+  },
+  "m12_defi1_options": {
+    "filename": "m12_defi1_options_fr.mp3",
+    "text_length": 254
+  },
+  "m12_defi2_titre": {
+    "filename": "m12_defi2_titre_fr.mp3",
+    "text_length": 46
+  },
+  "m12_defi2_scenario": {
+    "filename": "m12_defi2_scenario_fr.mp3",
+    "text_length": 233
+  },
+  "m12_defi2_instruction": {
+    "filename": "m12_defi2_instruction_fr.mp3",
+    "text_length": 700
+  },
+  "m12_defi3_titre": {
+    "filename": "m12_defi3_titre_fr.mp3",
+    "text_length": 25
+  },
+  "m12_defi3_question": {
+    "filename": "m12_defi3_question_fr.mp3",
+    "text_length": 172
+  },
+  "m12_defi3_options": {
+    "filename": "m12_defi3_options_fr.mp3",
+    "text_length": 163
+  },
+  "m12_defi4_titre": {
+    "filename": "m12_defi4_titre_fr.mp3",
+    "text_length": 30
+  },
+  "m12_defi4_scenario": {
+    "filename": "m12_defi4_scenario_fr.mp3",
+    "text_length": 167
+  },
+  "m12_defi4_instruction": {
+    "filename": "m12_defi4_instruction_fr.mp3",
+    "text_length": 873
+  },
+  "m13_defi1_titre": {
+    "filename": "m13_defi1_titre_fr.mp3",
+    "text_length": 33
+  },
+  "m13_defi1_scenario": {
+    "filename": "m13_defi1_scenario_fr.mp3",
+    "text_length": 377
+  },
+  "m13_defi1_instruction": {
+    "filename": "m13_defi1_instruction_fr.mp3",
+    "text_length": 1434
+  },
+  "m13_defi2_titre": {
+    "filename": "m13_defi2_titre_fr.mp3",
+    "text_length": 36
+  },
+  "m13_defi2_scenario": {
+    "filename": "m13_defi2_scenario_fr.mp3",
+    "text_length": 222
+  },
+  "m13_defi2_instruction": {
+    "filename": "m13_defi2_instruction_fr.mp3",
+    "text_length": 1164
+  },
+  "m13_defi3_titre": {
+    "filename": "m13_defi3_titre_fr.mp3",
+    "text_length": 24
+  },
+  "m13_defi3_question": {
+    "filename": "m13_defi3_question_fr.mp3",
+    "text_length": 102
+  },
+  "m13_defi3_options": {
+    "filename": "m13_defi3_options_fr.mp3",
+    "text_length": 285
+  },
+  "m13_defi4_titre": {
+    "filename": "m13_defi4_titre_fr.mp3",
+    "text_length": 33
+  },
+  "m13_defi4_question": {
+    "filename": "m13_defi4_question_fr.mp3",
+    "text_length": 196
+  },
+  "m13_defi4_options": {
+    "filename": "m13_defi4_options_fr.mp3",
+    "text_length": 323
+  },
+  "m14_defi1_titre": {
+    "filename": "m14_defi1_titre_fr.mp3",
+    "text_length": 26
+  },
+  "m14_defi1_question": {
+    "filename": "m14_defi1_question_fr.mp3",
+    "text_length": 79
+  },
+  "m14_defi1_options": {
+    "filename": "m14_defi1_options_fr.mp3",
+    "text_length": 183
+  },
+  "m14_defi2_titre": {
+    "filename": "m14_defi2_titre_fr.mp3",
+    "text_length": 23
+  },
+  "m14_defi2_scenario": {
+    "filename": "m14_defi2_scenario_fr.mp3",
+    "text_length": 160
+  },
+  "m14_defi2_instruction": {
+    "filename": "m14_defi2_instruction_fr.mp3",
+    "text_length": 666
+  },
+  "m14_defi3_titre": {
+    "filename": "m14_defi3_titre_fr.mp3",
+    "text_length": 32
+  },
+  "m14_defi3_question": {
+    "filename": "m14_defi3_question_fr.mp3",
+    "text_length": 55
+  },
+  "m14_defi3_options": {
+    "filename": "m14_defi3_options_fr.mp3",
+    "text_length": 179
+  },
+  "m14_defi4_titre": {
+    "filename": "m14_defi4_titre_fr.mp3",
+    "text_length": 25
+  },
+  "m14_defi4_scenario": {
+    "filename": "m14_defi4_scenario_fr.mp3",
+    "text_length": 180
+  },
+  "m14_defi4_instruction": {
+    "filename": "m14_defi4_instruction_fr.mp3",
+    "text_length": 798
+  },
+  "m15_defi1_titre": {
+    "filename": "m15_defi1_titre_fr.mp3",
+    "text_length": 34
+  },
+  "m15_defi1_question": {
+    "filename": "m15_defi1_question_fr.mp3",
+    "text_length": 89
+  },
+  "m15_defi1_options": {
+    "filename": "m15_defi1_options_fr.mp3",
+    "text_length": 267
+  },
+  "m15_defi2_titre": {
+    "filename": "m15_defi2_titre_fr.mp3",
+    "text_length": 25
+  },
+  "m15_defi2_scenario": {
+    "filename": "m15_defi2_scenario_fr.mp3",
+    "text_length": 203
+  },
+  "m15_defi2_instruction": {
+    "filename": "m15_defi2_instruction_fr.mp3",
+    "text_length": 854
+  },
+  "m15_defi3_titre": {
+    "filename": "m15_defi3_titre_fr.mp3",
+    "text_length": 24
+  },
+  "m15_defi3_question": {
+    "filename": "m15_defi3_question_fr.mp3",
+    "text_length": 73
+  },
+  "m15_defi3_options": {
+    "filename": "m15_defi3_options_fr.mp3",
+    "text_length": 233
+  },
+  "m15_defi4_titre": {
+    "filename": "m15_defi4_titre_fr.mp3",
+    "text_length": 33
+  },
+  "m15_defi4_scenario": {
+    "filename": "m15_defi4_scenario_fr.mp3",
+    "text_length": 195
+  },
+  "m15_defi4_instruction": {
+    "filename": "m15_defi4_instruction_fr.mp3",
+    "text_length": 916
+  },
+  "m16_defi1_titre": {
+    "filename": "m16_defi1_titre_fr.mp3",
+    "text_length": 30
+  },
+  "m16_defi1_question": {
+    "filename": "m16_defi1_question_fr.mp3",
+    "text_length": 98
+  },
+  "m16_defi1_options": {
+    "filename": "m16_defi1_options_fr.mp3",
+    "text_length": 181
+  },
+  "m16_defi2_titre": {
+    "filename": "m16_defi2_titre_fr.mp3",
+    "text_length": 31
+  },
+  "m16_defi2_scenario": {
+    "filename": "m16_defi2_scenario_fr.mp3",
+    "text_length": 185
+  },
+  "m16_defi2_instruction": {
+    "filename": "m16_defi2_instruction_fr.mp3",
+    "text_length": 1190
+  },
+  "m16_defi3_titre": {
+    "filename": "m16_defi3_titre_fr.mp3",
+    "text_length": 21
+  },
+  "m16_defi3_question": {
+    "filename": "m16_defi3_question_fr.mp3",
+    "text_length": 187
+  },
+  "m16_defi3_options": {
+    "filename": "m16_defi3_options_fr.mp3",
+    "text_length": 133
+  },
+  "m16_defi4_titre": {
+    "filename": "m16_defi4_titre_fr.mp3",
+    "text_length": 35
+  },
+  "m16_defi4_scenario": {
+    "filename": "m16_defi4_scenario_fr.mp3",
+    "text_length": 203
+  },
+  "m16_defi4_instruction": {
+    "filename": "m16_defi4_instruction_fr.mp3",
+    "text_length": 923
+  },
+  "m17_defi1_titre": {
+    "filename": "m17_defi1_titre_fr.mp3",
+    "text_length": 21
+  },
+  "m17_defi1_question": {
+    "filename": "m17_defi1_question_fr.mp3",
+    "text_length": 351
+  },
+  "m17_defi1_options": {
+    "filename": "m17_defi1_options_fr.mp3",
+    "text_length": 232
+  },
+  "m17_defi2_titre": {
+    "filename": "m17_defi2_titre_fr.mp3",
+    "text_length": 37
+  },
+  "m17_defi2_scenario": {
+    "filename": "m17_defi2_scenario_fr.mp3",
+    "text_length": 246
+  },
+  "m17_defi2_instruction": {
+    "filename": "m17_defi2_instruction_fr.mp3",
+    "text_length": 881
+  },
+  "m17_defi3_titre": {
+    "filename": "m17_defi3_titre_fr.mp3",
+    "text_length": 40
+  },
+  "m17_defi3_question": {
+    "filename": "m17_defi3_question_fr.mp3",
+    "text_length": 162
+  },
+  "m17_defi3_options": {
+    "filename": "m17_defi3_options_fr.mp3",
+    "text_length": 262
+  },
+  "m17_defi4_titre": {
+    "filename": "m17_defi4_titre_fr.mp3",
+    "text_length": 34
+  },
+  "m17_defi4_scenario": {
+    "filename": "m17_defi4_scenario_fr.mp3",
+    "text_length": 259
+  },
+  "m17_defi4_instruction": {
+    "filename": "m17_defi4_instruction_fr.mp3",
+    "text_length": 1152
+  },
+  "m18_defi1_titre": {
+    "filename": "m18_defi1_titre_fr.mp3",
+    "text_length": 50
+  },
+  "m18_defi1_question": {
+    "filename": "m18_defi1_question_fr.mp3",
+    "text_length": 200
+  },
+  "m18_defi1_options": {
+    "filename": "m18_defi1_options_fr.mp3",
+    "text_length": 245
+  },
+  "m18_defi2_titre": {
+    "filename": "m18_defi2_titre_fr.mp3",
+    "text_length": 30
+  },
+  "m18_defi2_scenario": {
+    "filename": "m18_defi2_scenario_fr.mp3",
+    "text_length": 235
+  },
+  "m18_defi2_instruction": {
+    "filename": "m18_defi2_instruction_fr.mp3",
+    "text_length": 765
+  },
+  "m18_defi3_titre": {
+    "filename": "m18_defi3_titre_fr.mp3",
+    "text_length": 36
+  },
+  "m18_defi3_question": {
+    "filename": "m18_defi3_question_fr.mp3",
+    "text_length": 175
+  },
+  "m18_defi3_options": {
+    "filename": "m18_defi3_options_fr.mp3",
+    "text_length": 209
+  },
+  "m18_defi4_titre": {
+    "filename": "m18_defi4_titre_fr.mp3",
+    "text_length": 52
+  },
+  "m18_defi4_scenario": {
+    "filename": "m18_defi4_scenario_fr.mp3",
+    "text_length": 212
+  },
+  "m18_defi4_instruction": {
+    "filename": "m18_defi4_instruction_fr.mp3",
+    "text_length": 1262
+  },
+  "m19_defi1_titre": {
+    "filename": "m19_defi1_titre_fr.mp3",
+    "text_length": 24
+  },
+  "m19_defi1_question": {
+    "filename": "m19_defi1_question_fr.mp3",
+    "text_length": 103
+  },
+  "m19_defi1_options": {
+    "filename": "m19_defi1_options_fr.mp3",
+    "text_length": 268
+  },
+  "m19_defi2_titre": {
+    "filename": "m19_defi2_titre_fr.mp3",
+    "text_length": 30
+  },
+  "m19_defi2_scenario": {
+    "filename": "m19_defi2_scenario_fr.mp3",
+    "text_length": 220
+  },
+  "m19_defi2_instruction": {
+    "filename": "m19_defi2_instruction_fr.mp3",
+    "text_length": 815
+  },
+  "m19_defi3_titre": {
+    "filename": "m19_defi3_titre_fr.mp3",
+    "text_length": 43
+  },
+  "m19_defi3_question": {
+    "filename": "m19_defi3_question_fr.mp3",
+    "text_length": 129
+  },
+  "m19_defi3_options": {
+    "filename": "m19_defi3_options_fr.mp3",
+    "text_length": 213
+  },
+  "m19_defi4_titre": {
+    "filename": "m19_defi4_titre_fr.mp3",
+    "text_length": 26
+  },
+  "m19_defi4_scenario": {
+    "filename": "m19_defi4_scenario_fr.mp3",
+    "text_length": 172
+  },
+  "m19_defi4_instruction": {
+    "filename": "m19_defi4_instruction_fr.mp3",
+    "text_length": 609
+  },
+  "m19_defi5_titre": {
+    "filename": "m19_defi5_titre_fr.mp3",
+    "text_length": 28
+  },
+  "m19_defi5_scenario": {
+    "filename": "m19_defi5_scenario_fr.mp3",
+    "text_length": 255
+  },
+  "m19_defi5_instruction": {
+    "filename": "m19_defi5_instruction_fr.mp3",
+    "text_length": 1062
+  }
+}

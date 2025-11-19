@@ -1,0 +1,842 @@
+module_id,defi_id,content_type,tone_prompt,text,filename
+m1,defi1,titre,[Annonce avec excitation et enthousiasme] ,Mission: La Stratégie des 100 Cupcakes,m1_defi1_titre_fr.mp3
+m1,defi1,scenario,[Raconte comme si tu racontais à un ami] ,"Tu organises la fête surprise de ta grand-mère ! Tu as commandé 100 cupcakes délicieux pour les invités. Le pâtissier t'appelle : 'Je peux seulement les livrer dans des boîtes de 12 cupcakes.' Problème : Les cupcakes qui ne rentrent pas dans une boîte complète risquent d'être écrasés pendant le transport ! En tant que leader de cette organisation, tu dois garantir zéro gaspillage.",m1_defi1_scenario_fr.mp3
+m1,defi1,instruction,"[Explique de manière claire et sympa, comme à un ami] ","1. Combien de boîtes complètes auras-tu ?
+2. Combien de cupcakes constituent l'excédent (le 'reste') ?
+3. Propose 2 stratégies de réaffectation pour cet excédent afin d'éviter toute perte.",m1_defi1_instruction_fr.mp3
+m1,defi2,titre,[Annonce avec excitation et enthousiasme] ,Mission: Le Chef de l'Eau au Camp,m1_defi2_titre_fr.mp3
+m1,defi2,scenario,[Raconte comme si tu racontais à un ami] ,"Tu es responsable de l'eau dans un camp de vacances. Tu as 900 litres d'eau pour aujourd'hui. Cinq groupes en ont besoin :
+
+• Groupe A : Cuisine (prépare les repas pour tout le monde)
+• Groupe B : Douches (hygiène et santé)
+• Groupe C : Piscine (jeux et baignade)
+• Groupe D : Jardin (arrosage des légumes)
+• Groupe E : Réserve (au cas où il y a un problème)
+
+Problème : Tu ne peux pas donner 200 litres à chacun. Il n'y en a pas assez !",m1_defi2_scenario_fr.mp3
+m1,defi2,instruction,"[Explique de manière claire et sympa, comme à un ami] ","1. Si tu partageais équitablement, combien chaque groupe recevrait-il ? (Calcul : 900 ÷ 5)
+2. Maintenant, classe les groupes du PLUS au MOINS important. Pourquoi ?
+3. Propose ta répartition finale en litres pour chaque groupe.
+
+💡 Mot important : PRIORISATION = Choisir ce qui est le plus important quand tu ne peux pas tout faire.
+
+💡 Mot important : IMPACT = L'effet de ta décision sur tout le camp. Exemple : La cuisine nourrit TOUT LE MONDE = gros impact !",m1_defi2_instruction_fr.mp3
+m1,defi3,titre,[Annonce avec excitation et enthousiasme] ,Quiz: Le Business des Cookies,m1_defi3_titre_fr.mp3
+m1,defi3,question,[Pose une question de façon curieuse et intriguée] ,"Tu veux gagner de l'argent en vendant des cookies faits maison. Tu as calculé : fabriquer 1 cookie coûte 1€. Tu veux en vendre 50.
+
+Mais tu découvres une RÉDUCTION : si tu achètes les ingrédients pour 100 cookies d'un coup, le coût par cookie descend à 0,60€ !
+
+Que décides-tu ?",m1_defi3_question_fr.mp3
+m1,defi3,options,[Énumère les options de façon claire et posée] ,"Option A : Fabriquer seulement 50 cookies à 1€ chacun (coût : 50€, sans risque) Option B : Fabriquer 100 cookies à 0,60€ chacun (coût : 60€, mais je dois vendre le double) Option C : Abandonner l'idée, c'est trop compliqué",m1_defi3_options_fr.mp3
+m1,defi4,titre,[Annonce avec excitation et enthousiasme] ,Mission: Les Proportions du Chef Pâtissier,m1_defi4_titre_fr.mp3
+m1,defi4,scenario,[Raconte comme si tu racontais à un ami] ,"Tu veux faire un gâteau pour 8 personnes. La recette originale est pour 4 personnes et demande : 200g de farine, 3 œufs, 100g de sucre, 50g de beurre. Tu dois adapter les quantités pour 8 personnes !",m1_defi4_scenario_fr.mp3
+m1,defi4,instruction,"[Explique de manière claire et sympa, comme à un ami] ","1. Si la recette est pour 4 personnes et tu en veux pour 8, tu dois multiplier par combien ?
+2. Calcule les nouvelles quantités pour chaque ingrédient.
+3. Si tu as seulement 5 œufs à la maison, pour combien de personnes maximum peux-tu faire le gâteau ?
+
+💡 Mots importants : RATIO = Le rapport entre deux quantités. PROPORTIONNALITÉ = Garder le même ratio quand on change d'échelle.",m1_defi4_instruction_fr.mp3
+m2,defi1,titre,[Annonce avec excitation et enthousiasme] ,Mission: L'Arbitrage des Priorités,m2_defi1_titre_fr.mp3
+m2,defi1,scenario,[Raconte comme si tu racontais à un ami] ,"Ton agenda est plein ! Tu as quatre missions pour réussir ta journée. Ton rôle de leader : identifier la vraie valeur de chaque tâche.
+
+• Mission A : Nourrir le chien → Si tu ne le fais pas, il souffre et tes parents se fâchent. (Urgent ET Important)
+• Mission B : Finir un devoir → Ce n'est que pour la semaine prochaine, mais il te permet d'apprendre une compétence importante. (Non Urgent MAIS Important)
+• Mission C : Aider ta sœur avec son jeu → Elle a besoin de toi tout de suite, mais c'est juste pour s'amuser. (Urgent MAIS Non Important)
+• Mission D : Jouer à ton jeu vidéo → C'est amusant, mais ça n'a aucune conséquence sur ton avenir. (Ni Urgent Ni Important)",m2_defi1_scenario_fr.mp3
+m2,defi1,instruction,"[Explique de manière claire et sympa, comme à un ami] ","1. Classe les quatre missions dans l'ordre où tu devrais les faire (de 1 à 4).
+2. Explique pourquoi la mission que tu as mise en position 2 est plus importante que celle en position 3.
+
+💡 Mots importants :
+• URGENT = À faire tout de suite
+• IMPORTANT = A un impact sur ton avenir ou tes responsabilités",m2_defi1_instruction_fr.mp3
+m2,defi2,titre,[Annonce avec excitation et enthousiasme] ,Mission: La Planification de la Fête,m2_defi2_titre_fr.mp3
+m2,defi2,scenario,[Raconte comme si tu racontais à un ami] ,"Tu organises une fête d'anniversaire surprise pour ton meilleur ami samedi à 14h. Les invités arrivent à ce moment-là, tu DOIS être prêt !
+
+Tu as 3 jours (mercredi, jeudi, vendredi) pour tout préparer. Voici les 4 tâches à faire :
+
+• Tâche A : Acheter les décorations → Prend 1 jour (car tu dois aller en magasin avec tes parents)
+• Tâche B : Préparer les gâteaux → Prend 3 heures (cuisson incluse)
+• Tâche C : Installer les décorations → Prend 2 heures
+• Tâche D : Emballer les cadeaux → Prend 1 heure
+
+ATTENTION : Tu ne peux faire qu'une seule chose à la fois !",m2_defi2_scenario_fr.mp3
+m2,defi2,instruction,"[Explique de manière claire et sympa, comme à un ami] ","1. Dans quel ordre dois-tu faire ces 4 tâches pour être prêt samedi 14h ? (Écris l'ordre : A, puis..., puis..., puis...)
+2. Quel jour et à quelle heure dois-tu commencer la première tâche pour finir à temps ?
+3. Quelle tâche est la plus critique (si tu la rates, tout est raté) ? Pourquoi ?
+
+💡 Mot important : PLANIFIER À L'ENVERS = Commencer par la fin (le deadline) et remonter dans le temps pour savoir quand commencer. C'est comme si tu remontais le temps !",m2_defi2_instruction_fr.mp3
+m2,defi3,titre,[Annonce avec excitation et enthousiasme] ,Mission: Le Meilleur Résultat Avec Moins D'Effort,m2_defi3_titre_fr.mp3
+m2,defi3,scenario,[Raconte comme si tu racontais à un ami] ,"Ton école organise une kermesse et tu dois vendre le plus de tickets possible. Tu as identifié 4 stratégies pour y arriver :
+
+• Stratégie A : Parler à tes 5 meilleurs amis → Ils adorent les kermesses et vont sûrement acheter. Temps : 30 minutes | Ventes estimées : 5 tickets garantis
+
+• Stratégie B : Distribuer 50 flyers dans la rue → Tu donnes des flyers à des inconnus qui passent. Temps : 2 heures | Ventes estimées : 2-3 tickets peut-être
+
+• Stratégie C : Envoyer un message à tes 20 camarades de classe → Message rapide avec toutes les infos. Temps : 20 minutes | Ventes estimées : 8-10 tickets probables
+
+• Stratégie D : Faire une belle affiche pour la classe → Créer une affiche colorée à accrocher. Temps : 1 heure | Ventes estimées : 3-4 tickets peut-être
+
+PROBLÈME : Tu as seulement 1 heure disponible aujourd'hui. Tu ne peux pas tout faire !",m2_defi3_scenario_fr.mp3
+m2,defi3,instruction,"[Explique de manière claire et sympa, comme à un ami] ","1. Avec seulement 1 heure, quelles stratégies choisis-tu ? (Tu peux en combiner plusieurs si le temps le permet)
+2. Explique ton choix en parlant du RÉSULTAT (nombre de tickets) et de l'EFFORT (temps).
+3. Quelles stratégies as-tu décidé de NE PAS faire ? Pourquoi un leader dit 'NON' ?
+
+💡 Mot important : MEILLEUR RÉSULTAT AVEC MOINS D'EFFORT = Chercher les actions qui donnent beaucoup de résultats sans prendre trop de temps.",m2_defi3_instruction_fr.mp3
+m2,defi4,titre,[Annonce avec excitation et enthousiasme] ,Quiz: Le Coût du Retard,m2_defi4_titre_fr.mp3
+m2,defi4,question,[Pose une question de façon curieuse et intriguée] ,"Tu promets de finir un devoir important avant 16h pour aider ton ami qui en a besoin. À 15h30, tu n'as pas encore commencé car tu as joué. Quel est le PLUS GRAND coût de ce retard ?",m2_defi4_question_fr.mp3
+m2,defi4,options,[Énumère les options de façon claire et posée] ,Option A : Tu devras travailler vite et faire un travail de mauvaise qualité. Option B : Ton ami ne pourra plus compter sur toi. Option C : Tu devras t'excuser et perdre du temps.,m2_defi4_options_fr.mp3
+m3,defi1,titre,[Annonce avec excitation et enthousiasme] ,Mission: La Cabane Dans Les Arbres,m3_defi1_titre_fr.mp3
+m3,defi1,scenario,[Raconte comme si tu racontais à un ami] ,"Tu construis une cabane dans un arbre avec ton équipe. Tu as des planches légères et des planches très lourdes.
+
+Ton ami dit : 'Mettons les planches lourdes EN HAUT pour faire un toit solide !'
+
+Toi, tu penses : 'Non, les planches lourdes doivent aller EN BAS pour la base.'
+
+Qui a raison ? Pourquoi ?",m3_defi1_scenario_fr.mp3
+m3,defi1,instruction,"[Explique de manière claire et sympa, comme à un ami] ","1. Où dois-tu mettre les planches les plus lourdes : en haut ou en bas ?
+
+2. Explique ton raisonnement de leader : pourquoi la BASE de la cabane a besoin des planches lourdes (pense à la stabilité et à l'équilibre).
+
+3. Que se passerait-il si tu mettais tout le poids en haut ?
+
+💡 Mot important : STABILITÉ = capacité d'une structure à rester en équilibre sans tomber.",m3_defi1_instruction_fr.mp3
+m3,defi2,titre,[Annonce avec excitation et enthousiasme] ,Quiz: Le Vélo Dans La Côte,m3_defi2_titre_fr.mp3
+m3,defi2,question,[Pose une question de façon curieuse et intriguée] ,"Tu es à vélo en haut d'une grande descente. Tu te lances sans pédaler et tu vas de plus en plus vite.
+
+Quelle est la FORCE qui te fait accélérer ?",m3_defi2_question_fr.mp3
+m3,defi2,options,[Énumère les options de façon claire et posée] ,Option A : La force de tes jambes Option B : La gravité (la pente tire le vélo vers le bas) Option C : Le vent qui pousse le vélo,m3_defi2_options_fr.mp3
+m3,defi3,titre,[Annonce avec excitation et enthousiasme] ,Mission: Le Pont de Papier,m3_defi3_titre_fr.mp3
+m3,defi3,scenario,[Raconte comme si tu racontais à un ami] ,"Défi d'ingénieur ! Tu dois construire un pont avec UNE SEULE feuille de papier pour relier deux tables (espace de 20 cm). Le pont doit supporter un petit jouet (50g).
+
+Problème : Si tu laisses la feuille PLATE, elle tombe immédiatement.
+
+Ta mission : Trouver quelle FORME donner au papier pour le rendre assez solide.",m3_defi3_scenario_fr.mp3
+m3,defi3,instruction,"[Explique de manière claire et sympa, comme à un ami] ","1. Quelle forme donnerais-tu au papier pour le rendre plus solide ? (Pli en accordéon ? Roulé en tube ? Plié en V ?)
+
+2. Explique pourquoi cette forme est plus solide qu'une feuille plate (pense à la rigidité et à la répartition du poids).
+
+3. Si tu devais construire 10 ponts identiques rapidement, quelle forme serait la plus facile à répliquer ?
+
+4. Teste mentalement : qu'est-ce qui pourrait faire échouer ton pont ?
+
+💡 Mots importants :
+• RIGIDITÉ = résistance au pliage
+• FAIRE PAREIL À CHAQUE FOIS = reproduire la même chose plusieurs fois (c'est comme ça qu'on garantit la qualité !)",m3_defi3_instruction_fr.mp3
+m3,defi4,titre,[Annonce avec excitation et enthousiasme] ,Mission: La Valise Trop Lourde,m3_defi4_titre_fr.mp3
+m3,defi4,scenario,[Raconte comme si tu racontais à un ami] ,"Départ en vacances ! Ta valise pèse 20 kg et tu dois la monter au 3ème étage par les escaliers (pas d'ascenseur).
+
+Option 1 : La porter seul à bout de bras (très fatigant)
+Option 2 : Demander à quelqu'un de t'aider à la porter (diviser le poids)
+Option 3 : Faire plusieurs voyages en divisant le contenu en sacs plus légers
+
+Quelle est la solution la PLUS INTELLIGENTE et pourquoi ?",m3_defi4_scenario_fr.mp3
+m3,defi4,instruction,"[Explique de manière claire et sympa, comme à un ami] ","1. Quelle option choisis-tu ?
+
+2. Explique pourquoi c'est plus efficace que les autres options (pense à l'effort, à la coopération, au temps).
+
+3. Dans la vraie vie, comment les adultes transportent-ils des charges très lourdes dans les escaliers sans se fatiguer ?
+
+💡 Mots importants :
+• COOPÉRATION = travailler ensemble pour partager l'effort
+• EFFET DE LEVIER = truc astucieux qui rend le travail plus facile",m3_defi4_instruction_fr.mp3
+m4,defi1,titre,[Annonce avec excitation et enthousiasme] ,Quiz: Le Mystère des Voisins,m4_defi1_titre_fr.mp3
+m4,defi1,question,[Pose une question de façon curieuse et intriguée] ,"Alice, Ben et Claire ont des chats de couleurs différentes : rouge, bleu et vert.
+
+Indices :
+• Ben n'a pas le chat bleu
+• Alice n'a ni le chat rouge ni le chat bleu
+
+Quelle est la couleur du chat de Claire ?",m4_defi1_question_fr.mp3
+m4,defi1,options,[Énumère les options de façon claire et posée] ,Option A : Bleu Option B : Rouge Option C : Vert,m4_defi1_options_fr.mp3
+m4,defi2,titre,[Annonce avec excitation et enthousiasme] ,Mission: Le Meilleur Ordre,m4_defi2_titre_fr.mp3
+m4,defi2,scenario,[Raconte comme si tu racontais à un ami] ,"Tu gères la fabrication d'un jouet. Il y a 4 étapes obligatoires :
+
+A = Couper les pièces
+B = Peindre les pièces
+C = Assembler le jouet
+D = Sécher le jouet
+
+Problème : L'ordre actuel de l'usine est (C, D, A, B). C'est le chaos !
+
+Ta mission : Trouver le MEILLEUR ORDRE pour être ultra-efficace.",m4_defi2_scenario_fr.mp3
+m4,defi2,instruction,"[Explique de manière claire et sympa, comme à un ami] ","1. Écris l'ordre parfait des étapes (ex: A, B, C, D).
+
+2. Explique le plus gros problème de l'ordre actuel (C, D, A, B). Pourquoi cette erreur crée un BLOCAGE total ?
+
+3. Ton astuce : Pourquoi as-tu mis le Séchage (D) à la fin ?
+
+💡 Mots importants :
+• BLOCAGE = quand une étape ne peut pas se faire car l'étape d'avant n'est pas terminée
+• MEILLEUR ORDRE = la séquence parfaite où chaque étape prépare la suivante",m4_defi2_instruction_fr.mp3
+m4,defi3,titre,[Annonce avec excitation et enthousiasme] ,Quiz: Le Code Secret des Nombres,m4_defi3_titre_fr.mp3
+m4,defi3,question,[Pose une question de façon curieuse et intriguée] ,"Tu as trouvé un code secret ! Chaque nombre suit une règle mystérieuse :
+
+2 → 4
+3 → 9
+4 → 16
+5 → 25
+
+Question : Selon cette règle, que donne le nombre 7 ?",m4_defi3_question_fr.mp3
+m4,defi3,options,[Énumère les options de façon claire et posée] ,Option A : 35 Option B : 49 Option C : 14,m4_defi3_options_fr.mp3
+m4,defi4,titre,[Annonce avec excitation et enthousiasme] ,Quiz: Le Choix du Capitaine,m4_defi4_titre_fr.mp3
+m4,defi4,question,[Pose une question de façon curieuse et intriguée] ,"Tu es capitaine de ton équipe de foot ! Tu dois choisir qui va tirer le penalty décisif pour gagner le match.
+
+Tu as 3 joueurs disponibles :
+
+• Lucas : Très bon tireur, MAIS il est fatigué (a déjà beaucoup couru)
+• Emma : Bonne tireuse, elle est en pleine forme !
+• Noah : Excellent tireur, MAIS il a peur de rater devant tout le monde
+
+Contrainte : Le penalty est TRÈS important (match décisif).
+
+Question : Qui choisis-tu comme capitaine et pourquoi ?",m4_defi4_question_fr.mp3
+m4,defi4,options,[Énumère les options de façon claire et posée] ,Option A : Lucas (très bon mais fatigué) Option B : Emma (bonne et en forme) Option C : Noah (excellent mais stressé),m4_defi4_options_fr.mp3
+m5,defi1,titre,[Annonce avec excitation et enthousiasme] ,Mission: Le Message Clair,m5_defi1_titre_fr.mp3
+m5,defi1,scenario,[Raconte comme si tu racontais à un ami] ,"Tu as créé un jeu de société super amusant ! Tu veux convaincre tes camarades de classe d'y jouer avec toi à la récréation.
+
+Le problème : Tu n'as que 30 secondes pour leur expliquer ton jeu avant qu'ils partent jouer au foot.
+
+Ta mission : Expliquer ton jeu en 3 phrases courtes pour donner envie d'y jouer !",m5_defi1_scenario_fr.mp3
+m5,defi1,instruction,"[Explique de manière claire et sympa, comme à un ami] ","Écris 3 phrases pour convaincre tes camarades :
+
+1. PROBLÈME : Quel ennui ton jeu va résoudre ?
+   (Ex: 'Vous en avez marre de toujours jouer au même jeu ?')
+
+2. SOLUTION : C'est quoi ton jeu et comment ça marche en 1 phrase ?
+   (Ex: 'Mon jeu s'appelle ... et on doit ...')
+
+3. BÉNÉFICE : Pourquoi c'est génial pour eux ?
+   (Ex: 'C'est amusant parce que... et tout le monde peut gagner !')
+
+💡 Mot important : MESSAGE CLAIR = Expliquer simplement et rapidement pour que les autres comprennent tout de suite.",m5_defi1_instruction_fr.mp3
+m5,defi2,titre,[Annonce avec excitation et enthousiasme] ,Quiz: Bien Négocier (Tout Le Monde Content),m5_defi2_titre_fr.mp3
+m5,defi2,question,[Pose une question de façon curieuse et intriguée] ,"Tu veux acheter un jeu vidéo d'occasion à un copain. Il veut le vendre 20€, mais tu ne veux dépenser que 15€. Quelle est la meilleure façon de faire pour que vous soyez TOUS LES DEUX contents ?",m5_defi2_question_fr.mp3
+m5,defi2,options,[Énumère les options de façon claire et posée] ,Option A : Dire non et demander à un autre copain. Option B : Proposer 15€ + lui prêter ton jeu préféré pendant une semaine. Option C : Dire '15€ ou rien' pour être ferme.,m5_defi2_options_fr.mp3
+m5,defi3,titre,[Annonce avec excitation et enthousiasme] ,Mission: Le Miroir de l'Émotion,m5_defi3_titre_fr.mp3
+m5,defi3,scenario,[Raconte comme si tu racontais à un ami] ,"Ton ami est fâché parce que tu as cassé son jouet. Il crie 'Je te déteste !'. Au lieu de te défendre, que réponds-tu pour montrer que tu as compris son émotion ?",m5_defi3_scenario_fr.mp3
+m5,defi3,instruction,"[Explique de manière claire et sympa, comme à un ami] ",Écris une phrase qui VALIDE l'émotion de l'ami sans te justifier (Ex: 'Je comprends que tu sois en colère...').,m5_defi3_instruction_fr.mp3
+m5,defi4,titre,[Annonce avec excitation et enthousiasme] ,Quiz: Le Langage Positif,m5_defi4_titre_fr.mp3
+m5,defi4,question,[Pose une question de façon curieuse et intriguée] ,Tu fais un projet de groupe à l'école. Les autres élèves laissent traîner le matériel partout. Que dis-tu pour qu'ils rangent ?,m5_defi4_question_fr.mp3
+m5,defi4,options,[Énumère les options de façon claire et posée] ,"Option A : Arrêtez de laisser traîner le matériel ! Option B : Si vous rangez, je serai content. Option C : Ranger maintenant nous fera gagner du temps pour jouer après !",m5_defi4_options_fr.mp3
+m6,defi1,titre,[Annonce avec excitation et enthousiasme] ,Mission: L'Échec du Pont,m6_defi1_titre_fr.mp3
+m6,defi1,scenario,[Raconte comme si tu racontais à un ami] ,"Tu as construit un pont en LEGO pour faire passer une petite voiture. Mais quand tu poses la voiture dessus, le pont s'effondre! 💥
+
+Tu pourrais être frustré et abandonner... Mais un vrai leader fait différemment : il comprend ce qui n'a pas marché et recommence!",m6_defi1_scenario_fr.mp3
+m6,defi1,instruction,"[Explique de manière claire et sympa, comme à un ami] ","Réponds en 2-3 phrases courtes :
+1. Qu'as-tu APPRIS de cet échec?
+2. Quelle est la SEULE chose que tu changerais pour le prochain essai?",m6_defi1_instruction_fr.mp3
+m6,defi2,titre,[Annonce avec excitation et enthousiasme] ,Quiz: Oser Commencer,m6_defi2_titre_fr.mp3
+m6,defi2,question,[Pose une question de façon curieuse et intriguée] ,Tu dois commencer un grand projet qui te fait peur. Quelle est la meilleure approche pour oser démarrer ?,m6_defi2_question_fr.mp3
+m6,defi2,options,[Énumère les options de façon claire et posée] ,Option A : Attendre l'inspiration de dernière minute. Option B : Commencer par la plus petite tâche pour démarrer le mouvement. Option C : Demander à quelqu'un d'autre de faire le début.,m6_defi2_options_fr.mp3
+m6,defi3,titre,[Annonce avec excitation et enthousiasme] ,Mission: Mon Bouclier Anti-Méchanceté,m6_defi3_titre_fr.mp3
+m6,defi3,scenario,[Raconte comme si tu racontais à un ami] ,"Tu as passé 2 heures à faire une maquette du système solaire pour ton exposé de sciences. Tu es super fier ! 🌍🪐
+
+Mais ton ami Lucas regarde ta maquette et dit devant toute la classe : 'C'est nul ton truc ! Jupiter est même pas à la bonne taille !'
+
+Tu te sens triste et en colère. 😠💔
+
+Que vas-tu lui répondre ?",m6_defi3_scenario_fr.mp3
+m6,defi3,instruction,"[Explique de manière claire et sympa, comme à un ami] ","Écris UNE phrase CALME pour répondre à Lucas.
+
+💡 Truc magique : Avant d'écrire, fais 3 grandes respirations ! 😤😤😤",m6_defi3_instruction_fr.mp3
+m6,defi4,titre,[Annonce avec excitation et enthousiasme] ,Quiz: Apprendre de Ses Erreurs,m6_defi4_titre_fr.mp3
+m6,defi4,question,[Pose une question de façon curieuse et intriguée] ,"Après un échec, la chose la plus importante à faire est:",m6_defi4_question_fr.mp3
+m6,defi4,options,[Énumère les options de façon claire et posée] ,Option A : Blâmer la situation ou les autres. Option B : Demander de l'aide et analyser ce qui n'a pas marché. Option C : Passer rapidement à autre chose sans y penser.,m6_defi4_options_fr.mp3
+m7,defi1,titre,[Annonce avec excitation et enthousiasme] ,Mission: L'Idée en Chaîne,m7_defi1_titre_fr.mp3
+m7,defi1,scenario,[Raconte comme si tu racontais à un ami] ,"Tu dois inventer une solution pour réduire les déchets plastiques. Au lieu de trouver UNE idée parfaite, tu vas générer le MAXIMUM d'idées en 5 minutes, même farfelues!",m7_defi1_scenario_fr.mp3
+m7,defi1,instruction,"[Explique de manière claire et sympa, comme à un ami] ","Écris AU MOINS 5 idées (1-2-3-4-5...) en les laissant simples et sans jugement.
+
+💡 Règle d'or : QUANTITÉ avant QUALITÉ. Ne critique AUCUNE idée pendant que tu génères!",m7_defi1_instruction_fr.mp3
+m7,defi2,titre,[Annonce avec excitation et enthousiasme] ,Quiz: Pensée Latérale,m7_defi2_titre_fr.mp3
+m7,defi2,question,[Pose une question de façon curieuse et intriguée] ,"Tu veux accrocher un tableau au mur, mais tu n'as pas de marteau. Comment fais-tu ?",m7_defi2_question_fr.mp3
+m7,defi2,options,[Énumère les options de façon claire et posée] ,"Option A : J'attends d'acheter un marteau. Option B : J'utilise une chaussure, une pierre, ou le dos d'une cuillère lourde. Option C : J'essaie d'enfoncer le clou avec mes doigts.",m7_defi2_options_fr.mp3
+m7,defi3,titre,[Annonce avec excitation et enthousiasme] ,Mission: La Contrainte Créative,m7_defi3_titre_fr.mp3
+m7,defi3,scenario,[Raconte comme si tu racontais à un ami] ,"Tu dois construire une maison qui flotte, mais tu n'as le droit d'utiliser que des objets recyclés et du papier. Quels deux matériaux choisis-tu ?",m7_defi3_scenario_fr.mp3
+m7,defi3,instruction,"[Explique de manière claire et sympa, comme à un ami] ",Écris les deux matériaux choisis et EXPLIQUE pourquoi ils permettent de flotter ET respectent les contraintes (recyclé + papier).,m7_defi3_instruction_fr.mp3
+m7,defi4,titre,[Annonce avec excitation et enthousiasme] ,Quiz: La Diversité des Idées,m7_defi4_titre_fr.mp3
+m7,defi4,question,[Pose une question de façon curieuse et intriguée] ,"Pour résoudre un problème complexe, quelle est la meilleure source d'idées ?",m7_defi4_question_fr.mp3
+m7,defi4,options,[Énumère les options de façon claire et posée] ,Option A : Demander l'avis d'une seule personne experte. Option B : Demander l'avis de plusieurs personnes avec des expériences différentes. Option C : Chercher une solution dans un livre sans parler à personne.,m7_defi4_options_fr.mp3
+m8,defi1,titre,[Annonce avec excitation et enthousiasme] ,Mission: Mon Sac à Dos Parfait,m8_defi1_titre_fr.mp3
+m8,defi1,scenario,[Raconte comme si tu racontais à un ami] ,Tu dois partir en excursion d'une semaine et tu n'as le droit qu'à 5 objets essentiels dans ton sac. Quels 5 objets choisis-tu pour maximiser tes chances de réussir ton aventure ?,m8_defi1_scenario_fr.mp3
+m8,defi1,instruction,"[Explique de manière claire et sympa, comme à un ami] ",Écris la liste de tes 5 objets ET explique pourquoi tu as choisi ton objet n°1 (le plus important).,m8_defi1_instruction_fr.mp3
+m8,defi2,titre,[Annonce avec excitation et enthousiasme] ,Quiz: Le Prix Caché,m8_defi2_titre_fr.mp3
+m8,defi2,question,[Pose une question de façon curieuse et intriguée] ,"Tu as 10€ et tu peux acheter un livre pour apprendre ou un jeu vidéo pour jouer. Si tu achètes le jeu, quel est le prix caché ?",m8_defi2_question_fr.mp3
+m8,defi2,options,[Énumère les options de façon claire et posée] ,Option A : Le prix du jeu vidéo. Option B : La connaissance que tu aurais pu acquérir avec le livre. Option C : Le temps que tu vas passer à jouer.,m8_defi2_options_fr.mp3
+m8,defi3,titre,[Annonce avec excitation et enthousiasme] ,Mission: Le Budget du Festival,m8_defi3_titre_fr.mp3
+m8,defi3,scenario,[Raconte comme si tu racontais à un ami] ,Tu organises un festival de 3 jours qui attend 15 000 personnes. Le coût total par personne est estimé à 5€ par jour. Quel est le budget total minimum à prévoir pour les 3 jours ?,m8_defi3_scenario_fr.mp3
+m8,defi3,instruction,"[Explique de manière claire et sympa, comme à un ami] ",Écris le montant total en chiffres ET montre ton calcul (comment tu arrives à ce résultat).,m8_defi3_instruction_fr.mp3
+m8,defi4,titre,[Annonce avec excitation et enthousiasme] ,Quiz: Le Principe de Polyvalence,m8_defi4_titre_fr.mp3
+m8,defi4,question,[Pose une question de façon curieuse et intriguée] ,"Tu peux prendre un outil qui fait une seule chose parfaitement, ou un outil qui fait 3 choses bien. Quand tes ressources sont limitées (ton sac à dos est petit), quel outil choisis-tu ?",m8_defi4_question_fr.mp3
+m8,defi4,options,[Énumère les options de façon claire et posée] ,Option A : L'outil qui fait une seule chose parfaitement. Option B : L'outil qui fait 3 choses bien. Option C : L'ordre n'a pas d'importance.,m8_defi4_options_fr.mp3
+m9,defi1,titre,[Annonce avec excitation et enthousiasme] ,Quiz: Pourquoi On Paie ?,m9_defi1_titre_fr.mp3
+m9,defi1,question,[Pose une question de façon curieuse et intriguée] ,Tu vas au magasin et tu veux un jouet à 10€. Pourquoi tu dois donner de l'argent pour l'avoir ?,m9_defi1_question_fr.mp3
+m9,defi1,options,[Énumère les options de façon claire et posée] ,Option A : Parce que c'est la loi Option B : Parce que quelqu'un a travaillé pour fabriquer ce jouet et mérite d'être payé Option C : Parce que le magasin est méchant et veut notre argent,m9_defi1_options_fr.mp3
+m9,defi2,titre,[Annonce avec excitation et enthousiasme] ,Mission: Mon Premier Échange,m9_defi2_titre_fr.mp3
+m9,defi2,scenario,[Raconte comme si tu racontais à un ami] ,"Un échange, c'est quand tu donnes quelque chose à quelqu'un et que tu reçois quelque chose en retour. Les DEUX personnes sont contentes !",m9_defi2_scenario_fr.mp3
+m9,defi2,instruction,"[Explique de manière claire et sympa, comme à un ami] ","**Invente un échange que tu pourrais faire :**
+
+1. **Ce que je donne :**
+Exemple : 2 cartes Pokémon, un jouet, un dessin que j'ai fait, mon goûter...
+⚠️ **N'utilise PAS cet exemple ! Invente TON échange à toi.**
+
+2. **Ce que je reçois :**
+Exemple : 2 autres cartes, un autre jouet, un livre, un autre goûter...
+
+3. **Pourquoi je suis content de cet échange ?**
+Exemple : Parce que j'adore ce que je reçois et je n'aimais pas ce que j'avais
+
+4. **Pourquoi l'autre personne est contente ?**
+Exemple : Parce qu'elle adore ce que je lui donne
+
+💡 Si les DEUX sont contents, c'est un BON échange !",m9_defi2_instruction_fr.mp3
+m9,defi3,titre,[Annonce avec excitation et enthousiasme] ,Quiz: Pourquoi C'est Cher ?,m9_defi3_titre_fr.mp3
+m9,defi3,question,[Pose une question de façon curieuse et intriguée] ,Il y a 2 magasins dans ta ville. Le Magasin A vend des bonbons à 1€. Le Magasin B vend les MÊMES bonbons à 2€. Pourquoi quelqu'un irait au Magasin B ?,m9_defi3_question_fr.mp3
+m9,defi3,options,[Énumère les options de façon claire et posée] ,Option A : Parce que les gens sont bêtes Option B : Parce que le Magasin B est plus proche de chez eux (ça économise du temps) Option C : Personne n'irait au Magasin B,m9_defi3_options_fr.mp3
+m9,defi4,titre,[Annonce avec excitation et enthousiasme] ,Mission: Vendre Plus Que Le Produit,m9_defi4_titre_fr.mp3
+m9,defi4,scenario,[Raconte comme si tu racontais à un ami] ,Tu vends de la limonade à 1€ le verre. Un client achète 1 verre. Tu gagnes 1€. MAIS les entreprises intelligentes ne vendent pas QUE le produit principal. Elles vendent PLUS au même client !,m9_defi4_scenario_fr.mp3
+m9,defi4,instruction,"[Explique de manière claire et sympa, comme à un ami] ","**Découvre le secret des grandes entreprises :**
+
+**Exemple 1 : PlayStation**
+- Produit principal : Console (300€)
+- Ils gagnent AUSSI sur : Jeux (50€ chacun), abonnement en ligne (5€/mois)
+- **Le client dépense 300€ + 600€ de jeux sur 2 ans = 900€ !**
+
+**Exemple 2 : Stand de limonade**
+- Produit principal : Limonade (1€)
+- Tu peux AUSSI vendre : Cookies (0,50€), grand format (1,50€), carte de fidélité
+- **Le client dépense 1€ + 0,50€ = 1,50€ au lieu de 1€ !**
+
+**TA MISSION :**
+
+Choisis un produit que tu pourrais vendre (limonade, dessins, aide aux devoirs, lavage de voitures...).
+
+**Trouve 3 façons de gagner PLUS avec le même client :**
+
+1. **Un produit complémentaire** : Qu'est-ce que tu peux vendre EN PLUS ?
+2. **Une option premium** : Une version plus chère mais meilleure ?
+3. **Fidéliser le client** : Comment le faire revenir ?
+
+💡 Les entreprises qui réussissent gagnent sur TOUT, pas juste sur le produit principal !",m9_defi4_instruction_fr.mp3
+m10,defi1,titre,[Annonce avec excitation et enthousiasme] ,Défi: Ma Règle d'Or,m10_defi1_titre_fr.mp3
+m10,defi1,scenario,[Raconte comme si tu racontais à un ami] ,"Choisis UNE chose que tu vas faire TOUS LES JOURS pendant 1 mois pour devenir quelqu'un de bien.
+
+Exemples :
+• Dire merci à au moins une personne chaque jour
+• Aider quelqu'un sans qu'on te le demande
+• Dire la vérité même quand c'est difficile
+• Partager quelque chose avec quelqu'un
+• Défendre un copain qu'on embête
+• Ranger quelque chose sans qu'on te le demande",m10_defi1_scenario_fr.mp3
+m10,defi1,instruction,"[Explique de manière claire et sympa, comme à un ami] ",Écris ta règle d'or (ce que tu vas faire chaque jour) et comment tu vas t'assurer de la respecter.,m10_defi1_instruction_fr.mp3
+m10,defi2,titre,[Annonce avec excitation et enthousiasme] ,Quiz: Le Premier Petit Pas,m10_defi2_titre_fr.mp3
+m10,defi2,question,[Pose une question de façon curieuse et intriguée] ,Ton grand objectif est d'apprendre à coder un jeu. Quel est le premier petit pas le plus efficace à faire AUJOURD'HUI ?,m10_defi2_question_fr.mp3
+m10,defi2,options,[Énumère les options de façon claire et posée] ,Option A : Acheter un livre de codage avancé de 500 pages. Option B : Regarder une vidéo d'introduction de 5 minutes sur 'Qu'est-ce que le codage'. Option C : Attendre d'avoir 5 heures libres pour commencer.,m10_defi2_options_fr.mp3
+m10,defi3,titre,[Annonce avec excitation et enthousiasme] ,Défi: La Règle des Conséquences,m10_defi3_titre_fr.mp3
+m10,defi3,scenario,[Raconte comme si tu racontais à un ami] ,Tu dois choisir entre tricher pour gagner un jeu (victoire immédiate) ou perdre avec honnêteté (intégrité). Quel choix a les meilleures conséquences à long terme ?,m10_defi3_scenario_fr.mp3
+m10,defi3,instruction,"[Explique de manière claire et sympa, comme à un ami] ",Écris ton choix et la conséquence principale sur ta réputation (comment les autres te voient).,m10_defi3_instruction_fr.mp3
+m10,defi4,titre,[Annonce avec excitation et enthousiasme] ,Quiz: L'Exemple Personnel,m10_defi4_titre_fr.mp3
+m10,defi4,question,[Pose une question de façon curieuse et intriguée] ,Le meilleur moyen d'enseigner une valeur à tes copains (ex: la patience) est :,m10_defi4_question_fr.mp3
+m10,defi4,options,[Énumère les options de façon claire et posée] ,Option A : De leur dire d'être patients. Option B : De leur lire une histoire sur la patience. Option C : D'être toi-même patient en faisant une tâche difficile.,m10_defi4_options_fr.mp3
+m11,defi1,titre,[Annonce avec excitation et enthousiasme] ,Mission: Mon Projet de Mini-Entreprise,m11_defi1_titre_fr.mp3
+m11,defi1,scenario,[Raconte comme si tu racontais à un ami] ,Tu vas créer ta PREMIÈRE mini-entreprise ! Tu vas vendre quelque chose (ou offrir un service) pour gagner de l'argent. C'est TON projet !,m11_defi1_scenario_fr.mp3
+m11,defi1,instruction,"[Explique de manière claire et sympa, comme à un ami] ","**Créé ton projet en 5 étapes :**
+
+**1. QU'EST-CE QUE TU VENDS ?**
+Exemples : Limonade, dessins, aide aux devoirs, tonte de pelouse, lavage de voitures
+
+**2. À QUI TU VENDS ?**
+Exemples : Voisins, famille, copains, gens du quartier
+
+**3. COMBIEN TU VENDS ?**
+Exemple : Limonade 1€ le verre
+
+**4. DE QUOI TU AS BESOIN POUR COMMENCER ?**
+Exemples : Citrons (2€), sucre (1€), verres (gratuit à la maison) = 3€ de départ
+
+**5. COMBIEN TU PEUX GAGNER ?**
+Exemple : Si je vends 20 verres à 1€ = 20€. Moins 3€ de dépenses = 17€ de bénéfice !",m11_defi1_instruction_fr.mp3
+m11,defi2,titre,[Annonce avec excitation et enthousiasme] ,Mission: Mon Premier Jour d'Entreprise,m11_defi2_titre_fr.mp3
+m11,defi2,scenario,[Raconte comme si tu racontais à un ami] ,"Tu as fait ton projet ! Maintenant, raconte : est-ce que ça a marché ? Qu'est-ce que tu as appris ?",m11_defi2_scenario_fr.mp3
+m11,defi2,instruction,"[Explique de manière claire et sympa, comme à un ami] ","**Raconte ton projet (3 choses) :**
+
+1. **Est-ce que ça a marché ?**
+Exemple : 'J'ai vendu 10 verres de limonade !' OU 'Personne n'a voulu acheter...'
+
+2. **Qu'est-ce que tu as appris ?**
+Exemple : 'Les gens aiment la limonade fraîche' OU 'Il faisait trop froid pour vendre de la limonade'
+
+3. **Si tu recommences, tu fais quoi différemment ?**
+Exemple : 'Je mets plus de sucre' OU 'Je vends des cookies au lieu de limonade'
+
+💡 **Important :** Même si tu n'as rien vendu, ce n'est PAS GRAVE ! Tu as appris quelque chose, c'est ça qui compte !",m11_defi2_instruction_fr.mp3
+m12,defi1,titre,[Annonce avec excitation et enthousiasme] ,Quiz: Le Miroir Social,m12_defi1_titre_fr.mp3
+m12,defi1,question,[Pose une question de façon curieuse et intriguée] ,C'est la récréation à l'école. Tu observes trois personnes différentes. Avec qui préfères-tu passer du temps ?,m12_defi1_question_fr.mp3
+m12,defi1,options,[Énumère les options de façon claire et posée] ,"Option A : Alex : Silencieux, ne parle jamais, regarde toujours son téléphone Option B : Béa : Parle tout le temps d'elle, ne pose jamais de questions aux autres Option C : Camille : Joyeuse, te demande comment tu vas, écoute tes histoires avec attention",m12_defi1_options_fr.mp3
+m12,defi2,titre,[Annonce avec excitation et enthousiasme] ,Mission: Les 3 Règles d'Or de la Communication,m12_defi2_titre_fr.mp3
+m12,defi2,scenario,[Raconte comme si tu racontais à un ami] ,"Tu veux devenir quelqu'un avec qui tout le monde VEUT être ? Il existe 3 règles d'or que tous les grands communicateurs utilisent. Elles sont simples, mais PUISSANTES. Si tu les appliques pendant une semaine, tu verras la différence.",m12_defi2_scenario_fr.mp3
+m12,defi2,instruction,"[Explique de manière claire et sympa, comme à un ami] ","Voici les 3 Règles d'Or :
+
+**RÈGLE 1 : Pose des questions sur L'AUTRE** (pas juste toi)
+Au lieu de dire : ""Moi j'ai fait ça...""
+Dis : ""Et toi, comment ça s'est passé pour toi ?""
+
+**RÈGLE 2 : Écoute VRAIMENT** (regarde dans les yeux, pas ton écran)
+Quand quelqu'un parle, regarde-le, hoche la tête, ne coupe pas la parole.
+
+**RÈGLE 3 : Partage de l'ÉNERGIE positive** (souris, encourage)
+Dis des choses comme : ""Cool !"" ""C'est intéressant !"" ""Bravo !""
+
+TA MISSION :
+1. Choisis UNE personne (ami, famille, voisin)
+2. Applique ces 3 règles pendant 5 minutes dans une conversation
+3. Observe ce qui se passe : la personne sourit ? Parle plus ? Se sent bien ?
+4. Écris ton expérience : qu'as-tu remarqué ?",m12_defi2_instruction_fr.mp3
+m12,defi3,titre,[Annonce avec excitation et enthousiasme] ,Quiz: Le Langage du Corps,m12_defi3_titre_fr.mp3
+m12,defi3,question,[Pose une question de façon curieuse et intriguée] ,"Ton ami te raconte une histoire super importante pour lui. Toi, tu es assis, bras croisés, tu regardes par la fenêtre. Soudain, ton ami arrête de parler et part. Pourquoi ?",m12_defi3_question_fr.mp3
+m12,defi3,options,[Énumère les options de façon claire et posée] ,Option A : Il a oublié ce qu'il voulait dire Option B : Ton CORPS lui a dit 'Je ne suis pas intéressé' même si tu écoutais Option C : Il devait aller aux toilettes,m12_defi3_options_fr.mp3
+m12,defi4,titre,[Annonce avec excitation et enthousiasme] ,Mission: Le Test de l'Empathie,m12_defi4_titre_fr.mp3
+m12,defi4,scenario,[Raconte comme si tu racontais à un ami] ,"Ton petit frère (ou sœur, ou cousin) casse ton jouet préféré PAR ACCIDENT. Il/Elle commence à pleurer. Tu es en colère car ton jouet est cassé. Qu'est-ce que tu fais ?",m12_defi4_scenario_fr.mp3
+m12,defi4,instruction,"[Explique de manière claire et sympa, comme à un ami] ","Tu as 3 options. Lis-les et choisis celle que tu ferais VRAIMENT :
+
+**Option A : Réaction immédiate**
+""TU CASSES TOUJOURS TOUT ! JE TE DÉTESTE !""
+→ Tu cries, tu le pousses, tu vas voir tes parents pour te plaindre.
+
+**Option B : Fuite**
+Tu ne dis rien, tu prends ton jouet cassé, tu vas dans ta chambre et tu boudes.
+→ Tu ignores ton frère/sœur qui pleure.
+
+**Option C : La Pause de 3 Secondes + Empathie**
+Tu respires 3 secondes. Tu regardes ton frère/sœur qui pleure.
+Tu dis : ""Je vois que tu es triste aussi. C'était un accident. On peut le réparer ensemble ?""
+
+Maintenant, EXPLIQUE :
+1. Quelle option choisirais-tu VRAIMENT dans cette situation ?
+2. Pourquoi l'Option C est la meilleure pour un futur leader ?
+3. Décris une situation réelle où quelqu'un t'a énervé : comment as-tu réagi ? Qu'aurais-tu pu faire différemment avec la technique de la Pause de 3 Secondes ?",m12_defi4_instruction_fr.mp3
+m13,defi1,titre,[Annonce avec excitation et enthousiasme] ,Mission: Budget d'Argent de Poche,m13_defi1_titre_fr.mp3
+m13,defi1,scenario,[Raconte comme si tu racontais à un ami] ,Imaginons que tu reçoives 50€ d'argent de poche chaque mois (adapte à ton cas à toi !). La plupart des enfants dépensent tout immédiatement et n'ont JAMAIS assez pour leurs vrais rêves. Ceux qui réussissent ont un secret : ils sont le BOSS de leur argent. Ils gardent 80% pour le FUTUR. Résultat ? Ils peuvent FAIRE des choses INCROYABLES que les autres ne peuvent qu'imaginer.,m13_defi1_scenario_fr.mp3
+m13,defi1,instruction,"[Explique de manière claire et sympa, comme à un ami] ","La Méthode des 3 Pots (Court, Moyen, Long Terme) :
+
+**Exemple avec 50€/mois** (adapte selon TON argent de poche) :
+
+**POT 1 : PLAISIR CE MOIS** = 20% (10€)
+C'est tout ce que tu peux dépenser ce mois-ci. C'est le prix de la discipline. Tu devras CHOISIR ce qui compte vraiment pour toi.
+
+**POT 2 : OBJECTIF DANS 6-12 MOIS** = 30% (15€)
+En 12 mois = 180€ ! Tu peux réaliser un beau projet, t'inscrire à une activité, partir en week-end.
+
+**POT 3 : GRAND RÊVE (1-2 ans)** = 50% (25€)
+En 12 mois = 300€. En 2 ans = 600€ ! Voyage extraordinaire, équipement de sport, nouvel instrument de musique, construire quelque chose... Des choses que tes amis ne peuvent pas faire parce qu'ils dépensent tout.
+
+💡 Ceux qui réussissent pensent toujours à DEMAIN et APRÈS-DEMAIN, pas juste AUJOURD'HUI.
+
+💡 Avec cette méthode et 50€/mois, au bout d'1 an tu auras :
+- Dépensé : 120€ en petits plaisirs
+- Économisé : 180€ (Pot 2) + 300€ (Pot 3) = 480€ pour réaliser tes rêves !
+
+TA MISSION :
+1. Calcule les 3 pots avec l'exemple de 50€/mois.
+2. Maintenant calcule avec TON argent de poche réel (20€, 100€, 200€... ?).
+3. Regarde ton Pot 1 : qu'est-ce que tu peux t'offrir chaque mois ?
+4. Choisis ton OBJECTIF MOYEN TERME (Pot 2, 6-12 mois) : que pourrais-tu faire ?
+5. Choisis ton GRAND RÊVE (Pot 3, 1-2 ans) : que pourrais-tu faire ?
+6. Explique : est-ce que ça vaut le coup de limiter tes dépenses mensuelles si ça te permet de réaliser ton grand rêve ?",m13_defi1_instruction_fr.mp3
+m13,defi2,titre,[Annonce avec excitation et enthousiasme] ,Mission: Économiser Pour Un Objectif,m13_defi2_titre_fr.mp3
+m13,defi2,scenario,[Raconte comme si tu racontais à un ami] ,Imaginons que tu veuilles t'acheter quelque chose à 150€. Tu reçois 50€ d'argent de poche par mois (exemple) et tu mets 30% dans ton Pot 2 (Objectif Moyen Terme). Mais tu es IMPATIENT ! Tu le veux MAINTENANT. Que fais-tu ?,m13_defi2_scenario_fr.mp3
+m13,defi2,instruction,"[Explique de manière claire et sympa, comme à un ami] ","**Situation de départ (exemple avec 50€/mois) :**
+- Objectif : Quelque chose à 150€
+- Argent de poche : 50€/mois
+- Économies (Pot 2) : 15€/mois (30%)
+- Temps nécessaire : 150€ ÷ 15€ = 10 mois !
+
+**Le problème : C'est TROP LONG !**
+
+Tu as 3 options :
+
+**Option A : Emprunter l'argent à tes parents**
+""Papa/Maman, prête-moi 150€, je te rembourserai plus tard.""
+→ Tu l'as MAINTENANT, mais tu dois rembourser.
+
+**Option B : Utiliser TOUT ton argent de poche (100%)**
+Au lieu de 15€/mois, tu mets les 50€ entiers dans Pot 2.
+→ Tu l'as en 3 mois, mais tu ne peux rien dépenser pendant 3 mois.
+
+**Option C : Trouver des REVENUS SUPPLÉMENTAIRES**
+Proposer des missions en plus à tes parents ou voisins :
+- Ranger ta chambre parfaitement (5€)
+- Laver la voiture avec papa/maman (8€)
+- Ranger le garage/cave (10€)
+- Arroser les plantes toute la semaine (3€)
+- Aider à préparer les repas (5€)
+→ Tu gardes tes 15€/mois ET tu gagnes plus !
+
+TA MISSION :
+1. Quelle option choisirais-tu ? Pourquoi ?
+2. Calcule : Si tu gagnes 25€/mois en plus avec des missions, combien de temps pour atteindre 150€ ?
+3. Explique : Quelle est la MEILLEURE option pour quelqu'un qui veut réussir ?",m13_defi2_instruction_fr.mp3
+m13,defi3,titre,[Annonce avec excitation et enthousiasme] ,Quiz: Gagner de l'Argent,m13_defi3_titre_fr.mp3
+m13,defi3,question,[Pose une question de façon curieuse et intriguée] ,Tu as 8 ans. Tu veux gagner de l'argent pour t'acheter des choses. Quelle est la MEILLEURE stratégie ?,m13_defi3_question_fr.mp3
+m13,defi3,options,[Énumère les options de façon claire et posée] ,"Option A : Demander plus d'argent de poche à tes parents sans rien faire en plus Option B : Attendre ton anniversaire pour recevoir de l'argent en cadeau Option C : Proposer de faire des tâches supplémentaires (laver la voiture, ranger le garage, aider les voisins) et négocier un prix",m13_defi3_options_fr.mp3
+m13,defi4,titre,[Annonce avec excitation et enthousiasme] ,Quiz: Investir en Soi vs Dépenser,m13_defi4_titre_fr.mp3
+m13,defi4,question,[Pose une question de façon curieuse et intriguée] ,C'est ton anniversaire ! Tu reçois 100€. Tu peux acheter 2 choses différentes. Laquelle est un INVESTISSEMENT (te rapporte de l'argent/compétences) et laquelle est une DÉPENSE (plaisir immédiat) ?,m13_defi4_question_fr.mp3
+m13,defi4,options,[Énumère les options de façon claire et posée] ,Option A : Option A : Acheter un vélo pour s'amuser = INVESTISSEMENT / Option B : Acheter des livres pour apprendre à coder = DÉPENSE Option B : Option A : Acheter un vélo pour s'amuser = DÉPENSE / Option B : Acheter des livres pour apprendre à coder = INVESTISSEMENT Option C : Les deux sont des DÉPENSES car tu perds 100€,m13_defi4_options_fr.mp3
+m14,defi1,titre,[Annonce avec excitation et enthousiasme] ,Quiz: Qu'est-ce que l'IA ?,m14_defi1_titre_fr.mp3
+m14,defi1,question,[Pose une question de façon curieuse et intriguée] ,"Ton copain dit : ""ChatGPT, c'est magique ! Il sait tout !"" Que lui réponds-tu ?",m14_defi1_question_fr.mp3
+m14,defi1,options,[Énumère les options de façon claire et posée] ,"Option A : Oui, c'est de la magie pure ! Option B : Non, c'est un super-ordinateur qui a appris en lisant des millions de textes Option C : C'est un vrai humain caché derrière l'écran",m14_defi1_options_fr.mp3
+m14,defi2,titre,[Annonce avec excitation et enthousiasme] ,Mission: Test IA vs Toi,m14_defi2_titre_fr.mp3
+m14,defi2,scenario,[Raconte comme si tu racontais à un ami] ,"Aujourd'hui, tu vas faire une expérience pour comprendre la DIFFÉRENCE entre l'IA et TOI. Tu vas créer une histoire drôle, et l'IA aussi. Puis tu vas comparer !",m14_defi2_scenario_fr.mp3
+m14,defi2,instruction,"[Explique de manière claire et sympa, comme à un ami] ","**Étape 1 : TOI d'abord**
+Invente une histoire drôle sur ""Un dinosaure qui va à l'école"".
+Écris-la (3-5 phrases). Utilise des détails de TA vie, TON école, TES amis.
+
+**Étape 2 : L'IA ensuite**
+Demande à ChatGPT (ou un adulte avec ChatGPT) :
+""Raconte-moi une histoire drôle sur un dinosaure qui va à l'école""
+
+**Étape 3 : Compare**
+Réponds à ces questions :
+1. Quelle histoire est plus drôle ? Pourquoi ?
+2. Quelle histoire a des détails de TA vie ?
+3. Est-ce que l'IA a compris ce qui te fait rire TOI ?
+4. Peux-tu deviner que l'histoire de l'IA vient d'une machine ?
+
+**Étape 4 : Conclusion**
+Explique : Qu'est-ce que TOI tu peux faire que l'IA ne peut pas faire ?",m14_defi2_instruction_fr.mp3
+m14,defi3,titre,[Annonce avec excitation et enthousiasme] ,Quiz: Les Super-Pouvoirs de l'IA,m14_defi3_titre_fr.mp3
+m14,defi3,question,[Pose une question de façon curieuse et intriguée] ,Dans quelle situation l'IA est-elle MEILLEURE que toi ?,m14_defi3_question_fr.mp3
+m14,defi3,options,[Énumère les options de façon claire et posée] ,"Option A : Calculer 8 754 × 6 321 en 0,001 seconde Option B : Comprendre que ton ami est triste juste en le regardant Option C : Inventer un nouveau jeu que personne n'a jamais vu",m14_defi3_options_fr.mp3
+m14,defi4,titre,[Annonce avec excitation et enthousiasme] ,Mission: L'IA Dans Ma Vie,m14_defi4_titre_fr.mp3
+m14,defi4,scenario,[Raconte comme si tu racontais à un ami] ,"L'IA est PARTOUT dans ta vie, mais tu ne la vois pas toujours. Pendant 3 jours, tu vas devenir un 'détective IA' et noter TOUS les moments où tu croises l'IA. Tu vas être surpris !",m14_defi4_scenario_fr.mp3
+m14,defi4,instruction,"[Explique de manière claire et sympa, comme à un ami] ","**Ta mission de détective (3 jours) :**
+
+Note CHAQUE fois que tu utilises quelque chose qui a de l'IA :
+
+📱 **YouTube** : Les vidéos recommandées (comment YouTube sait ce que tu aimes ?)
+📺 **Netflix** : Les suggestions de films
+🎮 **Jeux vidéo** : Les adversaires automatiques, les personnages non-joueurs
+🗣️ **Assistants vocaux** : Siri, Alexa, Google Assistant
+📸 **Photos** : Ton téléphone qui reconnaît les visages
+🚗 **Voiture** : GPS qui calcule le meilleur chemin
+🛒 **Internet** : Publicités qui te suivent
+
+**Après 3 jours, réponds :**
+1. Combien de fois par jour tu interagis avec l'IA ? (Compte !)
+2. Est-ce que ça t'aide ou est-ce que ça décide pour toi ?
+3. Pourrais-tu vivre sans IA pendant une semaine ?
+4. Y a-t-il des moments où tu préfères décider TOI plutôt que laisser l'IA choisir ?",m14_defi4_instruction_fr.mp3
+m15,defi1,titre,[Annonce avec excitation et enthousiasme] ,Quiz: Utiliser l'IA Intelligemment,m15_defi1_titre_fr.mp3
+m15,defi1,question,[Pose une question de façon curieuse et intriguée] ,Tu as un exposé à faire sur les dauphins. Quelle est la MEILLEURE façon d'utiliser l'IA ?,m15_defi1_question_fr.mp3
+m15,defi1,options,[Énumère les options de façon claire et posée] ,"Option A : Demander à ChatGPT : 'Fais-moi un exposé sur les dauphins' et copier-coller Option B : Réfléchir à 5 questions précises, demander à l'IA de t'aider à y répondre, puis écrire l'exposé avec tes mots Option C : Ne pas utiliser l'IA du tout, c'est de la triche",m15_defi1_options_fr.mp3
+m15,defi2,titre,[Annonce avec excitation et enthousiasme] ,Mission: La Méthode 5-2-1,m15_defi2_titre_fr.mp3
+m15,defi2,scenario,[Raconte comme si tu racontais à un ami] ,"Aujourd'hui, tu vas apprendre la méthode 5-2-1 : 5 minutes de réflexion, 2 questions précises à l'IA, 1 création personnelle. C'est LA méthode des pros pour collaborer avec l'IA sans perdre son cerveau !",m15_defi2_scenario_fr.mp3
+m15,defi2,instruction,"[Explique de manière claire et sympa, comme à un ami] ","**Ton défi : Créer un quiz de 5 questions sur un sujet que tu ADORES**
+
+**ÉTAPE 1 : 5 minutes de réflexion (SANS IA)**
+- Choisis un sujet que tu adores (dinosaures, football, espace, Minecraft, etc.)
+- Note 10 choses que TU sais déjà sur ce sujet
+- Invente 2-3 questions de quiz (sans chercher les réponses)
+
+**ÉTAPE 2 : 2 questions précises à l'IA**
+Maintenant demande à ChatGPT :
+1. ""Donne-moi 5 faits surprenants sur [ton sujet] que peu de gens connaissent""
+2. ""Quelle est l'information la plus récente (2024-2025) sur [ton sujet] ?""
+
+**ÉTAPE 3 : 1 création personnelle**
+Crée ton quiz de 5 questions en mélangeant :
+- Tes connaissances (étape 1)
+- Les infos de l'IA (étape 2)
+- TON style, TON humour, TES blagues
+
+**Partage ton quiz final + explique :**
+Qu'est-ce que l'IA t'a apporté ? Qu'est-ce que TOI tu as apporté que l'IA ne pouvait pas faire ?",m15_defi2_instruction_fr.mp3
+m15,defi3,titre,[Annonce avec excitation et enthousiasme] ,Quiz: Les Pièges de l'IA,m15_defi3_titre_fr.mp3
+m15,defi3,question,[Pose une question de façon curieuse et intriguée] ,ChatGPT te donne une réponse sur un sujet d'histoire. Que dois-tu faire ?,m15_defi3_question_fr.mp3
+m15,defi3,options,[Énumère les options de façon claire et posée] ,"Option A : Copier-coller directement, ChatGPT ne se trompe jamais Option B : Vérifier l'info sur 2-3 sources (Wikipédia, livre, site éducatif) avant de l'utiliser Option C : Ne pas utiliser ChatGPT pour l'histoire, il ne connaît rien",m15_defi3_options_fr.mp3
+m15,defi4,titre,[Annonce avec excitation et enthousiasme] ,"Mission: IA = Outil, Pas Béquille",m15_defi4_titre_fr.mp3
+m15,defi4,scenario,[Raconte comme si tu racontais à un ami] ,"Pendant 1 semaine, tu vas faire un test : utiliser l'IA INTELLIGEMMENT pour un vrai projet. Tu vas voir la différence entre 'IA-béquille' (qui t'affaiblit) et 'IA-turbo' (qui te rend plus fort) !",m15_defi4_scenario_fr.mp3
+m15,defi4,instruction,"[Explique de manière claire et sympa, comme à un ami] ","**Ton projet de la semaine : Créer quelque chose de cool**
+Choisis 1 projet parmi :
+- 📖 Écrire une histoire de 3 pages
+- 🎨 Créer un tutoriel pour apprendre quelque chose (origami, dessin, jeu vidéo)
+- 🎭 Inventer un sketch de théâtre de 5 minutes
+- 🎮 Dessiner les plans d'un jeu vidéo (personnages, règles, niveaux)
+
+**Règle : Utilise l'IA comme TURBO, pas comme BÉQUILLE**
+
+✅ **IA-TURBO (autorisé) :**
+- ""Donne-moi 3 idées de titres pour mon histoire""
+- ""Quel mot pourrait remplacer 'gentil' pour décrire mon héros ?""
+- ""Explique-moi comment fonctionne la perspective en dessin""
+
+❌ **IA-BÉQUILLE (interdit) :**
+- ""Écris-moi l'histoire complète""
+- ""Fais tout le travail à ma place""
+- ""Donne-moi la réponse sans que je réfléchisse""
+
+**Après 1 semaine, partage :**
+1. Ton projet final
+2. Comment l'IA t'a aidé (sois précis)
+3. Ce que TOI tu as créé que l'IA ne pouvait pas faire
+4. Es-tu fier de ton projet ? Pourquoi ?",m15_defi4_instruction_fr.mp3
+m16,defi1,titre,[Annonce avec excitation et enthousiasme] ,Quiz: Les Compétences IA-Proof,m16_defi1_titre_fr.mp3
+m16,defi1,question,[Pose une question de façon curieuse et intriguée] ,"En 2035, l'IA sera 1000x plus puissante qu'aujourd'hui. Quelle compétence sera la PLUS PRÉCIEUSE ?",m16_defi1_question_fr.mp3
+m16,defi1,options,[Énumère les options de façon claire et posée] ,Option A : Savoir calculer de tête rapidement Option B : Comprendre les émotions des gens et créer des liens authentiques Option C : Connaître toutes les capitales du monde par cœur,m16_defi1_options_fr.mp3
+m16,defi2,titre,[Annonce avec excitation et enthousiasme] ,Mission: Ton Portfolio IA-Proof,m16_defi2_titre_fr.mp3
+m16,defi2,scenario,[Raconte comme si tu racontais à un ami] ,"Aujourd'hui, tu vas créer ton 'Portfolio IA-Proof' : une liste de TES super-pouvoirs HUMAINS que l'IA ne pourra JAMAIS copier. C'est ton bouclier contre l'obsolescence professionnelle !",m16_defi2_scenario_fr.mp3
+m16,defi2,instruction,"[Explique de manière claire et sympa, comme à un ami] ","**Étape 1 : Identifie TES super-pouvoirs humains**
+
+Réponds à ces questions :
+
+1. **Empathie** : Donne un exemple où tu as compris ce que quelqu'un ressentait sans qu'il le dise.
+2. **Créativité originale** : Quelle est la chose la plus originale que tu aies créée (dessin, histoire, jeu, invention) ?
+3. **Connexion humaine** : Qui est ton meilleur ami ? Pourquoi ? Qu'est-ce qui rend votre amitié unique ?
+4. **Réflexion éthique** : Raconte une fois où tu as dû choisir entre ce qui était FACILE et ce qui était JUSTE.
+5. **Apprentissage par l'échec** : Quelle est la plus grosse erreur que tu aies faite ? Qu'as-tu appris ?
+
+**Étape 2 : Ton plan d'entraînement**
+
+Pour CHAQUE super-pouvoir, écris 1 action concrète pour le développer cette semaine :
+- Empathie : ""Je vais demander à maman comment s'est passée sa journée et écouter vraiment""
+- Créativité : ""Je vais inventer un nouveau jeu avec mes amis""
+- Connexion : ""Je vais écrire une lettre à mon ami pour lui dire ce que j'aime chez lui""
+- Éthique : ""Si je vois quelqu'un seul à la récré, je vais aller lui parler""
+- Apprentissage : ""Je vais réessayer quelque chose que j'avais raté""
+
+**Étape 3 : Partage ton portfolio + ton plan**",m16_defi2_instruction_fr.mp3
+m16,defi3,titre,[Annonce avec excitation et enthousiasme] ,Quiz: Le Test de 2035,m16_defi3_titre_fr.mp3
+m16,defi3,question,[Pose une question de façon curieuse et intriguée] ,"Imagine 2035. Deux candidats postulent pour le même job. Candidat A : expert en IA, zéro compétences humaines. Candidat B : bon en IA + excellent en relations humaines. Qui est embauché ?",m16_defi3_question_fr.mp3
+m16,defi3,options,[Énumère les options de façon claire et posée] ,"Option A : Candidat A (l'expert technique) Option B : Candidat B (technique + humain) Option C : Aucun des deux, l'IA a pris leur job",m16_defi3_options_fr.mp3
+m16,defi4,titre,[Annonce avec excitation et enthousiasme] ,Mission: Ma Lettre de Super-Pouvoir,m16_defi4_titre_fr.mp3
+m16,defi4,scenario,[Raconte comme si tu racontais à un ami] ,Dernière mission : écrire TA 'Lettre de Super-Pouvoir'. C'est une lettre où tu expliques au futur (en 2035) ce que TOI tu peux faire que l'IA ne pourra JAMAIS faire. C'est ta déclaration d'indépendance !,m16_defi4_scenario_fr.mp3
+m16,defi4,instruction,"[Explique de manière claire et sympa, comme à un ami] ","**Écris ta Lettre de Super-Pouvoir (10-15 lignes)**
+
+Inclus OBLIGATOIREMENT :
+
+1. **Ton nom** : 'Je suis [ton nom], et voici ce que l'IA ne pourra jamais être à ma place...'
+
+2. **3 choses que TU fais mieux que l'IA** :
+   - Exemple : 'Je peux rendre mon ami heureux juste en étant là'
+   - Exemple : 'Je peux inventer une blague que PERSONNE n'a jamais faite'
+   - Exemple : 'Je peux choisir de faire ce qui est JUSTE même si c'est dur'
+
+3. **Comment tu vas utiliser l'IA SANS perdre ton humanité** :
+   - Exemple : 'J'utiliserai l'IA pour aller plus vite, mais je penserai toujours SEUL d'abord'
+   - Exemple : 'L'IA sera mon assistant, jamais mon remplaçant'
+
+4. **Ta promesse pour 2035** :
+   - Exemple : 'En 2035, je serai un leader qui comprend l'IA ET les humains'
+   - Exemple : 'Je serai quelqu'un que l'IA ne peut pas remplacer'
+
+**Ta lettre doit sonner comme une DÉCLARATION** forte ! Sois FIER de ton humanité !",m16_defi4_instruction_fr.mp3
+m17,defi1,titre,[Annonce avec excitation et enthousiasme] ,Quiz: Le Nœud Magique,m17_defi1_titre_fr.mp3
+m17,defi1,question,[Pose une question de façon curieuse et intriguée] ,"**LE DÉFI DE LA CORDE**
+
+Imagine : tu tiens une corde par les deux bouts (un bout dans chaque main).
+
+〰️〰️〰️〰️〰️〰️〰️〰️
+
+**Ton défi :** Fais un nœud dans cette corde SANS JAMAIS lâcher les deux bouts.
+
+Tu ne peux PAS lâcher les bouts. Normalement, pour faire un nœud, il faut lâcher un bout pour le passer dans la boucle...
+
+**Y a-t-il une solution ?**",m17_defi1_question_fr.mp3
+m17,defi1,options,[Énumère les options de façon claire et posée] ,"Option A : C'est impossible, il faut forcément lâcher un bout Option B : Tu croises tes BRAS d'abord, tu prends la corde avec tes bras croisés, puis tu les décroises : un nœud apparaît ! Option C : Tu demandes à quelqu'un de t'aider",m17_defi1_options_fr.mp3
+m17,defi2,titre,[Annonce avec excitation et enthousiasme] ,Mission: Les 10 Solutions Impossibles,m17_defi2_titre_fr.mp3
+m17,defi2,scenario,[Raconte comme si tu racontais à un ami] ,"Aujourd'hui, tu vas entraîner ton cerveau à trouver des solutions que PERSONNE n'aurait imaginées. L'objectif : résoudre un problème simple de 10 façons DIFFÉRENTES, dont au moins 5 'absurdes'. C'est comme ça qu'on trouve les vraies innovations !",m17_defi2_scenario_fr.mp3
+m17,defi2,instruction,"[Explique de manière claire et sympa, comme à un ami] ","**Ton problème : Comment se rendre à l'école ?**
+
+**Étape 1 : Les 3 solutions NORMALES (tout le monde les connaît)**
+Exemple :
+1. À pied
+2. En voiture avec les parents
+3. En bus scolaire
+
+**Étape 2 : Les 4 solutions ORIGINALES (mais réalistes)**
+Exemple :
+4. En vélo électrique
+5. En trottinette avec un copain
+6. En rollers
+7. En covoiturage avec 3 familles du quartier
+
+**Étape 3 : Les 3 solutions ABSURDES (mais créatives !)**
+Exemple :
+8. Avec un jetpack (comme Iron Man)
+9. Par un tunnel secret sous la ville
+10. Téléportation quantique
+
+💡 **Ces exemples sont là pour t'inspirer, mais trouve TES propres idées !**
+
+**Après avoir trouvé tes 10 solutions, réponds :**
+- Quelle solution 'absurde' pourrait devenir réelle dans 20 ans ?
+- Quelle solution 'originale' tu pourrais tester la semaine prochaine ?
+- Pourquoi la plupart des gens ne pensent qu'aux 3 premières solutions ?",m17_defi2_instruction_fr.mp3
+m17,defi3,titre,[Annonce avec excitation et enthousiasme] ,Quiz: L'Innovation Qui a Changé le Monde,m17_defi3_titre_fr.mp3
+m17,defi3,question,[Pose une question de façon curieuse et intriguée] ,"En 2007, Steve Jobs présente l'iPhone. TOUT LE MONDE se moque : 'Qui voudrait un téléphone sans clavier physique ?' Qu'est-ce qui a permis à l'iPhone de réussir ?",m17_defi3_question_fr.mp3
+m17,defi3,options,[Énumère les options de façon claire et posée] ,"Option A : Steve Jobs avait raison, les autres avaient tort, c'est juste de la chance Option B : Steve Jobs a vu une possibilité que personne ne voyait : un écran TACTILE qui remplace tout Option C : Apple a forcé les gens à acheter l'iPhone avec de la publicité",m17_defi3_options_fr.mp3
+m17,defi4,titre,[Annonce avec excitation et enthousiasme] ,Mission: Ton Innovation Impossible,m17_defi4_titre_fr.mp3
+m17,defi4,scenario,[Raconte comme si tu racontais à un ami] ,"Dernière mission : tu vas inventer une solution 'impossible' à un VRAI problème. Ensuite, tu vas défendre ton idée comme si tu étais Steve Jobs présentant l'iPhone. Prépare-toi, on va te dire que c'est impossible. C'est le test ultime de la pensée innovante !",m17_defi4_scenario_fr.mp3
+m17,defi4,instruction,"[Explique de manière claire et sympa, comme à un ami] ","**Étape 1 : Choisis un VRAI problème**
+Exemples :
+- Les devoirs sont ennuyeux
+- Les enfants ne bougent pas assez (santé)
+- Trop de déchets plastiques
+- Les gens passent trop de temps sur leurs écrans
+- L'école ne prépare pas au futur
+
+**Étape 2 : Invente une solution 'IMPOSSIBLE'**
+Règles :
+- Elle doit sembler folle/irréaliste
+- Mais elle doit résoudre le problème
+- Ignore les contraintes 'normales' (argent, technologie, lois)
+
+Exemple :
+Problème : Les devoirs sont ennuyeux
+Solution IMPOSSIBLE : Un jeu vidéo qui adapte les exercices à TES passions. Tu aimes Minecraft ? Les maths deviennent des défis de construction. Tu aimes le foot ? Les fractions deviennent des stratégies d'équipe.
+
+**Étape 3 : Défends ton idée**
+Réponds à ces objections :
+1. 'C'est impossible techniquement' → Pourquoi ça le sera peut-être dans 10 ans ?
+2. 'Ça coûte trop cher' → Pourquoi ça pourrait devenir rentable ?
+3. 'Personne ne voudra' → Pourquoi les gens ADORERAIENT en fait ?
+
+**Étape 4 : Présente ton pitch**
+Écris ton pitch comme Steve Jobs : 'Aujourd'hui, je vais résoudre [problème]. Voici [ta solution]. Voici pourquoi ça va changer le monde : [3 raisons].'",m17_defi4_instruction_fr.mp3
+m18,defi1,titre,[Annonce avec excitation et enthousiasme] ,Quiz: L'Expérience de Asch (La Pression du Groupe),m18_defi1_titre_fr.mp3
+m18,defi1,question,[Pose une question de façon curieuse et intriguée] ,Imagine : Tu es dans une classe. Le prof montre 2 lignes. La ligne A est CLAIREMENT plus longue que la ligne B. Mais 9 élèves (complices) disent 'La ligne B est plus longue'. À ton tour. Que fais-tu ?,m18_defi1_question_fr.mp3
+m18,defi1,options,[Énumère les options de façon claire et posée] ,Option A : Je dis 'La ligne A est plus longue' même si tout le monde dit le contraire (je fais confiance à mes yeux) Option B : Je dis 'La ligne B est plus longue' pour ne pas être le seul bizarre Option C : Je ne dis rien pour éviter le conflit,m18_defi1_options_fr.mp3
+m18,defi2,titre,[Annonce avec excitation et enthousiasme] ,Mission: Les 3 Règles Stupides,m18_defi2_titre_fr.mp3
+m18,defi2,scenario,[Raconte comme si tu racontais à un ami] ,"Autour de toi, il y a plein de 'règles' que tout le monde suit sans réfléchir. Certaines sont utiles. D'autres sont STUPIDES, mais personne n'ose les remettre en question. Aujourd'hui, tu vas devenir un 'détective de règles stupides' !",m18_defi2_scenario_fr.mp3
+m18,defi2,instruction,"[Explique de manière claire et sympa, comme à un ami] ","**Ta mission : Identifier 3 règles stupides que tout le monde suit**
+
+**Exemples de règles à analyser (pour comprendre le concept) :**
+- À l'école : 'On doit lever la main pour parler' (Pourquoi ? Et si on avait une autre méthode ?)
+- À la maison : 'On mange à table' (Pourquoi pas un pique-nique dans le salon parfois ?)
+
+⚠️ **IMPORTANT : N'utilise PAS ces exemples ! Trouve 3 règles stupides dans TA vie à toi (école, maison, sport, amis, etc.)**
+
+**Pour CHAQUE règle que tu identifies, réponds :**
+1. Quelle est la règle ?
+2. Pourquoi tout le monde la suit sans réfléchir ?
+3. Pourquoi cette règle est stupide (ou au moins discutable) ?
+4. Quelle serait une meilleure règle ?
+
+**Attention : Ce n'est PAS 'désobéir pour désobéir'. C'est RÉFLÉCHIR avant d'obéir.**",m18_defi2_instruction_fr.mp3
+m18,defi3,titre,[Annonce avec excitation et enthousiasme] ,Quiz: Quand Désobéir Change le Monde,m18_defi3_titre_fr.mp3
+m18,defi3,question,[Pose une question de façon curieuse et intriguée] ,"En 1955, Rosa Parks (États-Unis) refuse de céder sa place dans le bus à un Blanc. C'était ILLÉGAL. Elle risquait la prison. Pourquoi son acte est-il considéré comme héroïque ?",m18_defi3_question_fr.mp3
+m18,defi3,options,[Énumère les options de façon claire et posée] ,"Option A : Parce qu'elle a désobéi, et désobéir c'est toujours bien Option B : Parce qu'elle a désobéi à une LOI INJUSTE, au nom d'une valeur supérieure (l'égalité) Option C : Parce qu'elle est devenue célèbre",m18_defi3_options_fr.mp3
+m18,defi4,titre,[Annonce avec excitation et enthousiasme] ,Mission: Ton Manifeste de Désobéissance Intelligente,m18_defi4_titre_fr.mp3
+m18,defi4,scenario,[Raconte comme si tu racontais à un ami] ,Dernière mission : écrire TON code personnel de 'Désobéissance Intelligente'. Quand vas-tu suivre ? Quand vas-tu désobéir ? Quelles sont TES lignes rouges ? C'est ta boussole morale pour les 10 prochaines années.,m18_defi4_scenario_fr.mp3
+m18,defi4,instruction,"[Explique de manière claire et sympa, comme à un ami] ","**Écris ton Manifeste de Désobéissance Intelligente**
+
+**Partie 1 : Mes Valeurs Non-Négociables (3 valeurs)**
+Exemples :
+- Honnêteté : Je ne mentirai jamais, même si tout le monde le fait
+- Égalité : Je ne laisserai jamais quelqu'un être exclu ou moqué
+- Curiosité : Je poserai toujours des questions, même si on me dit 'Tais-toi'
+
+**Partie 2 : Quand Je Vais OBÉIR (même si je n'aime pas)**
+Exemples :
+- Quand la règle protège quelqu'un (sécurité, respect, santé)
+- Quand désobéir ne changerait rien de important
+- Quand je ne comprends pas encore pourquoi la règle existe
+
+**Partie 3 : Quand Je Vais DÉSOBÉIR (avec courage)**
+Exemples :
+- Quand une règle est injuste envers quelqu'un
+- Quand tout le monde suit une idée stupide et que je peux proposer mieux
+- Quand on me demande de faire quelque chose qui viole mes valeurs (Partie 1)
+
+**Partie 4 : Comment Je Vais Désobéir (intelligemment, pas bêtement)**
+Exemples :
+- En expliquant POURQUOI je désobéis
+- En proposant une MEILLEURE solution
+- En acceptant les conséquences de mon choix
+- Sans violence, avec respect
+
+**Partie 5 : Ma Promesse**
+Exemple : 'Je promets de réfléchir AVANT d'obéir. Je promets d'avoir le courage de dire Non quand c'est juste. Je promets de ne jamais suivre la foule aveuglément.'",m18_defi4_instruction_fr.mp3
+m19,defi1,titre,[Annonce avec excitation et enthousiasme] ,Quiz: Qui Contrôle Qui ?,m19_defi1_titre_fr.mp3
+m19,defi1,question,[Pose une question de façon curieuse et intriguée] ,"Tu dis 'Je vais juste regarder une vidéo YouTube', et 2 heures plus tard tu scrolles encore. Pourquoi ?",m19_defi1_question_fr.mp3
+m19,defi1,options,[Énumère les options de façon claire et posée] ,Option A : Parce que je n'ai pas de volonté Option B : Parce que YouTube est CONÇU pour te garder le plus longtemps possible (avec des algorithmes = des programmes qui choisissent les vidéos pour te rendre accro) Option C : Parce que les vidéos sont trop intéressantes,m19_defi1_options_fr.mp3
+m19,defi2,titre,[Annonce avec excitation et enthousiasme] ,Mission: Le Test des 24 Heures,m19_defi2_titre_fr.mp3
+m19,defi2,scenario,[Raconte comme si tu racontais à un ami] ,"Tu vas faire l'expérience la plus difficile de ta vie : vivre 24 heures SANS écrans de loisir (YouTube, TikTok, jeux vidéo, Netflix). Attention : c'est BEAUCOUP plus dur que tu ne penses. C'est le test ultime de liberté.",m19_defi2_scenario_fr.mp3
+m19,defi2,instruction,"[Explique de manière claire et sympa, comme à un ami] ","**Les règles du défi 24h sans écrans :**
+
+✅ **AUTORISÉ :**
+- Écrans pour l'école/devoirs (obligatoire)
+- Téléphone pour appeler/messages importants
+- Lire des livres, jouer dehors, dessiner, construire, créer
+
+❌ **INTERDIT :**
+- YouTube, TikTok, Instagram, Snapchat
+- Jeux vidéo (console, téléphone, tablette)
+- Netflix, séries, films
+- Scroll sur les réseaux sociaux
+
+**Pendant ces 24h, note sur papier :**
+1. Combien de fois tu as eu envie de prendre ton téléphone/tablette (compte !)
+2. À quels moments c'était le plus dur (après l'école ? avant de dormir ?)
+3. Qu'est-ce que tu as fait à la place ?
+4. Comment tu t'es senti ? (ennui, stress, liberté, créativité ?)
+
+**Après les 24h, réponds :**
+- Est-ce que c'était plus dur ou plus facile que prévu ?
+- Qu'as-tu découvert sur toi ?
+- Es-tu dépendant ou libre ?",m19_defi2_instruction_fr.mp3
+m19,defi3,titre,[Annonce avec excitation et enthousiasme] ,Quiz: Le Piège de la Récompense Instantanée,m19_defi3_titre_fr.mp3
+m19,defi3,question,[Pose une question de façon curieuse et intriguée] ,"Tu finis tes devoirs. Ton cerveau dit 'Récompense ! YouTube 5 minutes !'. 2h plus tard, tu y es encore. Pourquoi c'est un piège ?",m19_defi3_question_fr.mp3
+m19,defi3,options,[Énumère les options de façon claire et posée] ,"Option A : Parce que 5 minutes de YouTube méritent 5 minutes, pas 2h Option B : Parce que ton cerveau devient ACCRO à la récompense instantanée et ne sait plus attendre Option C : Parce que YouTube c'est trop bien",m19_defi3_options_fr.mp3
+m19,defi4,titre,[Annonce avec excitation et enthousiasme] ,Mission: Actif ou Passif ?,m19_defi4_titre_fr.mp3
+m19,defi4,scenario,[Raconte comme si tu racontais à un ami] ,"Quand tu regardes YouTube, tu es comme assis dans un fauteuil : tu reçois. Quand tu construis une cabane ou tu dessines, tu es debout : tu crées. Lequel te rend plus fort ?",m19_defi4_scenario_fr.mp3
+m19,defi4,instruction,"[Explique de manière claire et sympa, comme à un ami] ","**Sur YouTube, il y a 2 rôles :**
+
+🎬 **CELUI QUI FAIT LES VIDÉOS**
+✅ ACTIF : il crée, décide, apprend
+
+👀 **CELUI QUI REGARDE**
+❌ PASSIF : il reçoit, subit, perd son temps
+
+**Tes 3 questions :**
+
+1. **Note 3 choses où tu es ACTIF** (tu crées, construis, inventes)
+   Ex : dessiner, jouer dehors, construire...
+
+2. **Note 3 choses où tu es PASSIF** (tu regardes, consommes)
+   Ex : YouTube, Netflix, TikTok...
+
+3. **Cette semaine, quelle activité ACTIVE tu vas faire au lieu d'être passif ?**
+
+💡 Regarder une vidéo de temps en temps, c'est OK ! Mais si tu passes TROP de temps passif, tu ne deviens jamais fort.",m19_defi4_instruction_fr.mp3
+m19,defi5,titre,[Annonce avec excitation et enthousiasme] ,Mission: Ton Code de Liberté,m19_defi5_titre_fr.mp3
+m19,defi5,scenario,[Raconte comme si tu racontais à un ami] ,"Dernière mission : créer TON 'Code de Liberté' personnel. Ce sont TES règles pour ne PAS être contrôlé par les écrans, les algorithmes (= les programmes qui choisissent ce que tu vois), ou les dépendances. C'est ton bouclier pour les 10 prochaines années.",m19_defi5_scenario_fr.mp3
+m19,defi5,instruction,"[Explique de manière claire et sympa, comme à un ami] ","**Écris ton Code de Liberté (5 parties)**
+
+**Partie 1 : Mes Limites Non-Négociables**
+Exemple (pour comprendre le concept) :
+- Pas d'écrans 1h avant de dormir
+
+⚠️ **N'utilise PAS cet exemple ! Trouve TES propres limites selon TA vie.**
+
+**Partie 2 : Mes Signaux d'Alerte (Comment je sais que je perds le contrôle)**
+Exemple :
+- Quand je dis 'juste 5 minutes' et que je ne peux pas m'arrêter
+
+⚠️ **Trouve TES propres signaux ! Observe-toi cette semaine.**
+
+**Partie 3 : Mes Alternatives (Que faire au lieu de prendre l'écran)**
+Exemples :
+- Lire un livre
+- Jouer dehors
+
+⚠️ **Trouve ce qui MARCHE pour TOI ! Pas ce que les autres font.**
+
+**Partie 4 : Mon Système de Check (Comment je vérifie que je suis libre)**
+Exemple :
+- Chaque semaine, je teste : 'Puis-je passer 24h sans écrans de loisir ?'
+- Si oui → Je suis libre
+- Si non → Je reprends le contrôle
+
+**Partie 5 : Ma Promesse**
+Exemple : 'Je promets de ne jamais laisser un algorithme contrôler ma vie. Je promets de rester LIBRE.'
+
+⚠️ **Écris une promesse qui vient de TON cœur, pas une phrase copiée !**",m19_defi5_instruction_fr.mp3

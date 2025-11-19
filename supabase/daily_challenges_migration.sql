@@ -341,3 +341,4 @@ ON CONFLICT (id) DO NOTHING;
 --    SELECT generate_daily_challenge_for_explorer('uuid-de-explorateur');
 
 
+

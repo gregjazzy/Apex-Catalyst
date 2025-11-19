@@ -1,0 +1,289 @@
+[
+  {
+    "module_id": "m1",
+    "defi_id": "defi1",
+    "content_type": "scenario",
+    "text": "You are organizing a surprise party for your grandmother! You ordered 100 delicious cupcakes for the guests. The baker calls you: 'I can only deliver them in boxes of 12 cupcakes.' Problem: Cupcakes that don't fit in a complete box risk being crushed during transport! As the leader of this event, you must ensure zero waste.",
+    "filename": "m1_defi1_scenario_en.mp3"
+  },
+  {
+    "module_id": "m1",
+    "defi_id": "defi2",
+    "content_type": "scenario",
+    "text": "You are responsible for water management at a summer camp. You have 900 liters of water for today. Five groups need it:\n\n• Group A: Kitchen (prepares meals for everyone)\n• Group B: Showers (hygiene and health)\n• Group C: Pool (games and swimming)\n• Group D: Garden (watering vegetables)\n• Group E: Reserve (in case there's a problem)\n\nProblem: You can't give 200 liters to each group. There isn't enough!",
+    "filename": "m1_defi2_scenario_en.mp3"
+  },
+  {
+    "module_id": "m1",
+    "defi_id": "defi4",
+    "content_type": "scenario",
+    "text": "You want to make a cake for 8 people. The original recipe is for 4 people and requires: 200g flour, 3 eggs, 100g sugar, 50g butter. You must adapt the quantities for 8 people!",
+    "filename": "m1_defi4_scenario_en.mp3"
+  },
+  {
+    "module_id": "m2",
+    "defi_id": "defi1",
+    "content_type": "scenario",
+    "text": "Your schedule is full! You have four missions to succeed in your day. Your leader role: identify the true value of each task.\n\n• Mission A: Feed the dog → If you don't do it, he suffers and your parents get angry. (Urgent AND Important)\n• Mission B: Finish homework → It's only for next week, but it helps you learn an important skill. (Not Urgent BUT Important)\n• Mission C: Help your sister with her game → She needs you right now, but it's just for fun. (Urgent BUT Not Important)\n• Mission D: Play your video game → It's fun, but it has no consequence on your future. (Neither Urgent Nor Important)",
+    "filename": "m2_defi1_scenario_en.mp3"
+  },
+  {
+    "module_id": "m2",
+    "defi_id": "defi2",
+    "content_type": "scenario",
+    "text": "You're organizing a surprise birthday party for your best friend on Saturday at 2pm. Guests arrive at that time, you MUST be ready!\n\nYou have 3 days (Wednesday, Thursday, Friday) to prepare everything. Here are the 4 tasks to do:\n\n• Task A: Buy decorations → Takes 1 day (because you must go to the store with your parents)\n• Task B: Prepare cakes → Takes 3 hours (baking included)\n• Task C: Install decorations → Takes 2 hours\n• Task D: Wrap gifts → Takes 1 hour\n\nWARNING: You can only do one thing at a time!",
+    "filename": "m2_defi2_scenario_en.mp3"
+  },
+  {
+    "module_id": "m2",
+    "defi_id": "defi3",
+    "content_type": "scenario",
+    "text": "Your school is organizing a fair and you need to sell as many tickets as possible. You have identified 4 strategies to achieve this:\n\n• Strategy A: Talk to your 5 best friends → They love fairs and will surely buy. Time: 30 minutes | Estimated sales: 5 guaranteed tickets\n\n• Strategy B: Distribute 50 flyers on the street → You give flyers to passing strangers. Time: 2 hours | Estimated sales: 2-3 tickets maybe\n\n• Strategy C: Send a message to your 20 classmates → Quick message with all the info. Time: 20 minutes | Estimated sales: 8-10 probable tickets\n\n• Strategy D: Make a nice poster for the classroom → Create a colorful poster to hang up. Time: 1 hour | Estimated sales: 3-4 tickets maybe\n\nPROBLEM: You only have 1 hour available today. You can't do everything!",
+    "filename": "m2_defi3_scenario_en.mp3"
+  },
+  {
+    "module_id": "m3",
+    "defi_id": "defi1",
+    "content_type": "scenario",
+    "text": "You're building a treehouse with your team. You have light planks and very heavy planks.\n\nYour friend says: 'Let's put the heavy planks UP TOP to make a strong roof!'\n\nYou think: 'No, the heavy planks should go DOWN for the base.'\n\nWho's right? Why?",
+    "filename": "m3_defi1_scenario_en.mp3"
+  },
+  {
+    "module_id": "m3",
+    "defi_id": "defi3",
+    "content_type": "scenario",
+    "text": "Engineer challenge! You must build a bridge with a SINGLE sheet of paper to connect two tables (20 cm gap). The bridge must support a small toy (50g).\n\nProblem: If you leave the sheet FLAT, it falls immediately.\n\nYour mission: Find what SHAPE to give the paper to make it strong enough.",
+    "filename": "m3_defi3_scenario_en.mp3"
+  },
+  {
+    "module_id": "m3",
+    "defi_id": "defi4",
+    "content_type": "scenario",
+    "text": "Vacation time! Your suitcase weighs 20 kg and you must carry it up to the 3rd floor via the stairs (no elevator).\n\nOption 1: Carry it alone in your arms (very tiring)\nOption 2: Ask someone to help you carry it (divide the weight)\nOption 3: Make several trips by dividing the contents into lighter bags\n\nWhat is the SMARTEST solution and why?",
+    "filename": "m3_defi4_scenario_en.mp3"
+  },
+  {
+    "module_id": "m4",
+    "defi_id": "defi2",
+    "content_type": "scenario",
+    "text": "You're managing the manufacturing of a toy. There are 4 mandatory steps:\n\nA = Cut the pieces\nB = Paint the pieces\nC = Assemble the toy\nD = Dry the toy\n\nProblem: The factory's current order is (C, D, A, B). It's chaos!\n\nYour mission: Find the BEST ORDER to be super efficient.",
+    "filename": "m4_defi2_scenario_en.mp3"
+  },
+  {
+    "module_id": "m5",
+    "defi_id": "defi1",
+    "content_type": "scenario",
+    "text": "You created a super fun board game! You want to convince your classmates to play it with you at recess.\n\nThe problem: You only have 30 seconds to explain your game before they go play soccer.\n\nYour mission: Explain your game in 3 short sentences to make them want to play!",
+    "filename": "m5_defi1_scenario_en.mp3"
+  },
+  {
+    "module_id": "m5",
+    "defi_id": "defi3",
+    "content_type": "scenario",
+    "text": "Your friend is angry because you broke their toy. They shout 'I hate you!'. Instead of defending yourself, what do you say to show you understand their emotion?",
+    "filename": "m5_defi3_scenario_en.mp3"
+  },
+  {
+    "module_id": "m6",
+    "defi_id": "defi1",
+    "content_type": "scenario",
+    "text": "You built a LEGO bridge to let a small car pass. But when you place the car on it, the bridge collapses! 💥\n\nYou could be frustrated and give up... But a true leader does differently: they understand what didn't work and try again!",
+    "filename": "m6_defi1_scenario_en.mp3"
+  },
+  {
+    "module_id": "m6",
+    "defi_id": "defi3",
+    "content_type": "scenario",
+    "text": "You spent 2 hours making a solar system model for your science presentation. You're super proud! 🌍🪐\n\nBut your friend Lucas looks at your model and says in front of the whole class: 'Your thing is terrible! Jupiter isn't even the right size!'\n\nYou feel sad and angry. 😠💔\n\nWhat will you say to him?",
+    "filename": "m6_defi3_scenario_en.mp3"
+  },
+  {
+    "module_id": "m7",
+    "defi_id": "defi1",
+    "content_type": "scenario",
+    "text": "You need to invent a solution to reduce plastic waste. Instead of finding ONE perfect idea, generate the MAXIMUM number of ideas in 5 minutes, even crazy ones!",
+    "filename": "m7_defi1_scenario_en.mp3"
+  },
+  {
+    "module_id": "m7",
+    "defi_id": "defi3",
+    "content_type": "scenario",
+    "text": "You must build a house that floats, but you are only allowed to use recycled objects and paper. Which two materials do you choose?",
+    "filename": "m7_defi3_scenario_en.mp3"
+  },
+  {
+    "module_id": "m8",
+    "defi_id": "defi1",
+    "content_type": "scenario",
+    "text": "You have to go on a week-long excursion and are only allowed 5 essential items in your bag. Which 5 items do you choose to maximize your chances of success on your adventure?",
+    "filename": "m8_defi1_scenario_en.mp3"
+  },
+  {
+    "module_id": "m8",
+    "defi_id": "defi3",
+    "content_type": "scenario",
+    "text": "You are organizing a 3-day festival expecting 15,000 people. The total cost per person is estimated at 5€ per day. What is the minimum total budget to plan for the 3 days?",
+    "filename": "m8_defi3_scenario_en.mp3"
+  },
+  {
+    "module_id": "m9",
+    "defi_id": "defi2",
+    "content_type": "scenario",
+    "text": "An exchange is when you give something to someone and receive something back. BOTH people are happy!",
+    "filename": "m9_defi2_scenario_en.mp3"
+  },
+  {
+    "module_id": "m9",
+    "defi_id": "defi4",
+    "content_type": "scenario",
+    "text": "You sell lemonade at 1€ per glass. A customer buys 1 glass. You earn 1€. BUT smart businesses don't sell ONLY the main product. They sell MORE to the same customer!",
+    "filename": "m9_defi4_scenario_en.mp3"
+  },
+  {
+    "module_id": "m10",
+    "defi_id": "defi1",
+    "content_type": "scenario",
+    "text": "Choose ONE thing you will do EVERY DAY for 1 month to become a good person.\n\nExamples:\n• Say thank you to at least one person each day\n• Help someone without being asked\n• Tell the truth even when it's hard\n• Share something with someone\n• Defend a friend who's being picked on\n• Clean something up without being asked",
+    "filename": "m10_defi1_scenario_en.mp3"
+  },
+  {
+    "module_id": "m10",
+    "defi_id": "defi3",
+    "content_type": "scenario",
+    "text": "You must choose between cheating to win a game (immediate victory) or losing honestly (integrity). Which choice has the best long-term consequences?",
+    "filename": "m10_defi3_scenario_en.mp3"
+  },
+  {
+    "module_id": "m11",
+    "defi_id": "defi1",
+    "content_type": "scenario",
+    "text": "You're going to create your FIRST mini-business! You'll sell something (or offer a service) to earn money. It's YOUR project!",
+    "filename": "m11_defi1_scenario_en.mp3"
+  },
+  {
+    "module_id": "m11",
+    "defi_id": "defi2",
+    "content_type": "scenario",
+    "text": "You did your project! Now, tell us: did it work? What did you learn?",
+    "filename": "m11_defi2_scenario_en.mp3"
+  },
+  {
+    "module_id": "m12",
+    "defi_id": "defi2",
+    "content_type": "scenario",
+    "text": "You want to become someone everyone WANTS to be with? There are 3 golden rules that all great communicators use. They're simple, but POWERFUL. If you apply them for a week, you'll see the difference.",
+    "filename": "m12_defi2_scenario_en.mp3"
+  },
+  {
+    "module_id": "m12",
+    "defi_id": "defi4",
+    "content_type": "scenario",
+    "text": "Your little brother (or sister, or cousin) breaks your favorite toy BY ACCIDENT. They start crying. You're angry because your toy is broken. What do you do?",
+    "filename": "m12_defi4_scenario_en.mp3"
+  },
+  {
+    "module_id": "m13",
+    "defi_id": "defi1",
+    "content_type": "scenario",
+    "text": "Imagine you receive €50 of pocket money each month (adapt to your case!). Most kids spend everything immediately and NEVER have enough for their real dreams. Those who succeed have a secret: they are the BOSS of their money. They keep 80% for the FUTURE. Result? They can DO INCREDIBLE things that others can only imagine.",
+    "filename": "m13_defi1_scenario_en.mp3"
+  },
+  {
+    "module_id": "m13",
+    "defi_id": "defi2",
+    "content_type": "scenario",
+    "text": "Imagine you want to buy something for €150. You receive €50 pocket money per month (example) and you put 30% in your Jar 2 (Medium Term Goal). But you're IMPATIENT! You want it NOW. What do you do?",
+    "filename": "m13_defi2_scenario_en.mp3"
+  },
+  {
+    "module_id": "m14",
+    "defi_id": "defi2",
+    "content_type": "scenario",
+    "text": "Today, you'll conduct an experiment to understand the DIFFERENCE between AI and YOU. You'll create a funny story, and AI will too. Then you'll compare!",
+    "filename": "m14_defi2_scenario_en.mp3"
+  },
+  {
+    "module_id": "m14",
+    "defi_id": "defi4",
+    "content_type": "scenario",
+    "text": "AI is EVERYWHERE in your life, but you don't always see it. For 3 days, you'll become an 'AI detective' and note ALL the times you encounter AI. You'll be surprised!",
+    "filename": "m14_defi4_scenario_en.mp3"
+  },
+  {
+    "module_id": "m15",
+    "defi_id": "defi2",
+    "content_type": "scenario",
+    "text": "Today, you'll learn the 5-2-1 method: 5 minutes of reflection, 2 specific questions to AI, 1 personal creation. It's THE pro method for collaborating with AI without losing your brain!",
+    "filename": "m15_defi2_scenario_en.mp3"
+  },
+  {
+    "module_id": "m15",
+    "defi_id": "defi4",
+    "content_type": "scenario",
+    "text": "For 1 week, you'll do a test: use AI INTELLIGENTLY for a real project. You'll see the difference between 'AI-crutch' (weakens you) and 'AI-turbo' (makes you stronger)!",
+    "filename": "m15_defi4_scenario_en.mp3"
+  },
+  {
+    "module_id": "m16",
+    "defi_id": "defi2",
+    "content_type": "scenario",
+    "text": "Today, you'll create your 'AI-Proof Notebook': a collection of YOUR HUMAN superpowers that AI will NEVER be able to copy. It's your shield against professional obsolescence!",
+    "filename": "m16_defi2_scenario_en.mp3"
+  },
+  {
+    "module_id": "m16",
+    "defi_id": "defi4",
+    "content_type": "scenario",
+    "text": "Final mission: write YOUR 'Superpower Letter'. It's a letter where you explain to the future (in 2035) what YOU can do that AI will NEVER be able to do. It's your declaration of independence!",
+    "filename": "m16_defi4_scenario_en.mp3"
+  },
+  {
+    "module_id": "m17",
+    "defi_id": "defi2",
+    "content_type": "scenario",
+    "text": "Today, you'll train your brain to find solutions NOBODY would have imagined. The goal: solve a simple problem in 10 DIFFERENT ways, including at least 5 'absurd' ones. This is how we find real innovations!",
+    "filename": "m17_defi2_scenario_en.mp3"
+  },
+  {
+    "module_id": "m17",
+    "defi_id": "defi4",
+    "content_type": "scenario",
+    "text": "Final mission: you'll invent an 'impossible' solution to a REAL problem. Then, you'll defend your idea as if you were Steve Jobs presenting the iPhone. Get ready, you'll be told it's impossible. It's the ultimate test of innovative thinking!",
+    "filename": "m17_defi4_scenario_en.mp3"
+  },
+  {
+    "module_id": "m18",
+    "defi_id": "defi2",
+    "content_type": "scenario",
+    "text": "Around you, there are plenty of 'rules' everyone follows without thinking. Some are useful. Others are STUPID, but nobody dares question them. Today, you'll become a 'stupid rules detective'!",
+    "filename": "m18_defi2_scenario_en.mp3"
+  },
+  {
+    "module_id": "m18",
+    "defi_id": "defi4",
+    "content_type": "scenario",
+    "text": "Final mission: write YOUR personal code of 'Intelligent Disobedience'. When will you follow? When will you disobey? What are YOUR red lines? It's your moral compass for the next 10 years.",
+    "filename": "m18_defi4_scenario_en.mp3"
+  },
+  {
+    "module_id": "m19",
+    "defi_id": "defi2",
+    "content_type": "scenario",
+    "text": "You'll do the most difficult experience of your life: live 24 hours WITHOUT leisure screens (YouTube, TikTok, video games, Netflix). Warning: it's MUCH harder than you think. It's the ultimate freedom test.",
+    "filename": "m19_defi2_scenario_en.mp3"
+  },
+  {
+    "module_id": "m19",
+    "defi_id": "defi4",
+    "content_type": "scenario",
+    "text": "When you watch YouTube, you're like sitting in a chair: you receive. When you build a fort or draw, you're standing: you create. Which one makes you stronger?",
+    "filename": "m19_defi4_scenario_en.mp3"
+  },
+  {
+    "module_id": "m19",
+    "defi_id": "defi5",
+    "content_type": "scenario",
+    "text": "Final mission: create YOUR personal 'Freedom Code'. These are YOUR rules to NOT be controlled by screens, algorithms (= programs that choose what you see), or dependencies. It's your shield for the next 10 years.",
+    "filename": "m19_defi5_scenario_en.mp3"
+  }
+]

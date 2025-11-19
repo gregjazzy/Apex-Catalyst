@@ -27,12 +27,15 @@ import BadgesScreen from './screens/BadgesScreen';
 import HallOfFameScreen from './screens/HallOfFameScreen';
 import DailyChallengeScreen from './screens/DailyChallengeScreen';
 import DailyReportScreen from './screens/DailyReportScreen';
+import DailyFeedbackScreen from './screens/DailyFeedbackScreen';
 import DailyRewardScreen from './screens/DailyRewardScreen'; 
 
 const Stack = createNativeStackNavigator();
 
 // Header DISCRET pour les explorateurs (enfants)
 const HeaderRightExplorer: React.FC<{ logout: () => void; i18n: any }> = ({ logout, i18n }) => {
+  const { user } = useAuth(); // Pour avoir l'ID de l'explorateur
+  
   const toggleLanguage = async () => {
     try {
       const currentLang = i18n.language.substring(0, 2);
@@ -44,6 +47,16 @@ const HeaderRightExplorer: React.FC<{ logout: () => void; i18n: any }> = ({ logo
       const AsyncStorage = require('@react-native-async-storage/async-storage').default;
       await AsyncStorage.setItem('user-language', nextLang);
       console.log('💾 [Explorer] Langue sauvegardée:', nextLang);
+      
+      // NOUVEAU : Sauvegarder aussi dans la base de données pour l'IA
+      if (user?.id) {
+        const { supabase } = require('./config/supabase');
+        await supabase
+          .from('explorers')
+          .update({ preferred_language: nextLang })
+          .eq('explorer_uuid', user.id);
+        console.log('💾 [Explorer] Langue mise à jour en base:', nextLang);
+      }
       
       // Changer la langue
       await i18n.changeLanguage(nextLang);
@@ -230,6 +243,17 @@ const AppContent: React.FC = () => {
               headerBackVisible: true,
               headerRight: () => <HeaderRightExplorer logout={logout} i18n={i18n} />,
               animation: 'slide_from_right',
+            }}
+          />
+          <Stack.Screen 
+            name="DailyFeedback" 
+            component={DailyFeedbackScreen as any}
+            options={{ 
+              headerTitle: t('daily_challenge.ai_feedback'),
+              headerBackVisible: false,
+              headerRight: () => <HeaderRightExplorer logout={logout} i18n={i18n} />,
+              animation: 'slide_from_bottom',
+              presentation: 'modal',
             }}
           />
           <Stack.Screen 

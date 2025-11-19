@@ -1,0 +1,1212 @@
+[
+  {
+    "module_id": "M1",
+    "defi_id": "defi1",
+    "step_number": 1,
+    "step_key": "step_1",
+    "type_etape": "texte_guide",
+    "content_type": "ftg_instruction",
+    "text": "Un problème d'allocation de ressources commence toujours par un calcul précis. Ici : 100 cupcakes ÷ 12 par boîte = ?",
+    "filename": "M1_defi1_ftg_step_1_fr.mp3"
+  },
+  {
+    "module_id": "M1",
+    "defi_id": "defi1",
+    "step_number": 2,
+    "step_key": "step_2",
+    "type_etape": "validation_case",
+    "content_type": "ftg_instruction",
+    "text": "J'ai compris : 100 ÷ 12 me donne un QUOTIENT (nombre de boîtes complètes) et un RESTE (excédent à gérer).",
+    "filename": "M1_defi1_ftg_step_2_fr.mp3"
+  },
+  {
+    "module_id": "M1",
+    "defi_id": "defi1",
+    "step_number": 3,
+    "step_key": "step_3",
+    "type_etape": "texte_guide",
+    "content_type": "ftg_instruction",
+    "text": "Le vrai travail du leader n'est pas de compter, mais de décider quoi faire de l'excédent. 'Réaffectation' = trouver un nouvel usage intelligent pour ce qui reste.",
+    "filename": "M1_defi1_ftg_step_3_fr.mp3"
+  },
+  {
+    "module_id": "M1",
+    "defi_id": "defi1",
+    "step_number": 4,
+    "step_key": "step_4",
+    "type_etape": "champ_texte",
+    "content_type": "ftg_instruction",
+    "text": "Que peux-tu faire avec ces 4 cupcakes pour éviter qu'ils soient gâchés ? Trouve 2 solutions différentes.",
+    "filename": "M1_defi1_ftg_step_4_fr.mp3"
+  },
+  {
+    "module_id": "M1",
+    "defi_id": "defi2",
+    "step_number": 1,
+    "step_key": "step_1",
+    "type_etape": "validation_case",
+    "content_type": "ftg_instruction",
+    "text": "J'ai calculé : 900 ÷ 5 = 180 litres par groupe. Mais donner pareil à tous n'est pas toujours la meilleure solution !",
+    "filename": "M1_defi2_ftg_step_1_fr.mp3"
+  },
+  {
+    "module_id": "M1",
+    "defi_id": "defi2",
+    "step_number": 2,
+    "step_key": "step_2",
+    "type_etape": "texte_guide",
+    "content_type": "ftg_instruction",
+    "text": "Pose-toi cette question pour chaque groupe : 'Si ce groupe n'a pas assez d'eau, c'est grave pour combien de personnes ?' Cuisine → Tout le monde a faim = 100 personnes touchées. Piscine → Pas de baignade = Dommage, mais on peut jouer ailleurs. Plus il y a de personnes touchées, plus l'IMPACT est grand.",
+    "filename": "M1_defi2_ftg_step_2_fr.mp3"
+  },
+  {
+    "module_id": "M1",
+    "defi_id": "defi2",
+    "step_number": 3,
+    "step_key": "step_3",
+    "type_etape": "champ_texte",
+    "content_type": "ftg_instruction",
+    "text": "Répartis les 900 litres entre les 5 groupes. Explique pourquoi tu donnes plus à certains qu'à d'autres.",
+    "filename": "M1_defi2_ftg_step_3_fr.mp3"
+  },
+  {
+    "module_id": "M1",
+    "defi_id": "defi4",
+    "step_number": 1,
+    "step_key": "step_1",
+    "type_etape": "validation_case",
+    "content_type": "ftg_instruction",
+    "text": "J'ai compris : 8 personnes ÷ 4 personnes = 2. Je dois donc MULTIPLIER toutes les quantités par 2. C'est le nombre par lequel je transforme la recette.",
+    "filename": "M1_defi4_ftg_step_1_fr.mp3"
+  },
+  {
+    "module_id": "M1",
+    "defi_id": "defi4",
+    "step_number": 2,
+    "step_key": "step_2",
+    "type_etape": "texte_guide",
+    "content_type": "ftg_instruction",
+    "text": "Chaque ingrédient doit être multiplié par le même ratio (×2) pour garder les PROPORTIONS. Farine : 200g × 2 = 400g. Œufs : 3 × 2 = 6. Sucre : 100g × 2 = 200g. Beurre : 50g × 2 = 100g. Si tu changes un seul ingrédient, le gâteau est raté ! En business, c'est pareil : tous les éléments doivent suivre le même ratio de croissance.",
+    "filename": "M1_defi4_ftg_step_2_fr.mp3"
+  },
+  {
+    "module_id": "M1",
+    "defi_id": "defi4",
+    "step_number": 3,
+    "step_key": "step_3",
+    "type_etape": "champ_texte",
+    "content_type": "ftg_instruction",
+    "text": "Si tu n'as que 5 œufs au lieu de 6, tu dois RÉDUIRE la recette pour garder les proportions. Avec 5 œufs, tu peux faire combien de personnes ? (Indice : 3 œufs = 4 personnes, donc 5 œufs = ?)",
+    "filename": "M1_defi4_ftg_step_3_fr.mp3"
+  },
+  {
+    "module_id": "M2",
+    "defi_id": "defi1",
+    "step_number": 1,
+    "step_key": "step_1",
+    "type_etape": "texte_guide",
+    "content_type": "ftg_instruction",
+    "text": "Il y a 4 types de missions : (1) URGENT + IMPORTANT = À faire en premier (ex: nourrir le chien). (2) NON URGENT + IMPORTANT = La vraie priorité du leader (ex: devoir). (3) URGENT + NON IMPORTANT = À faire vite ou déléguer (ex: aider sœur). (4) NI URGENT NI IMPORTANT = À éviter ou faire en dernier (ex: jeu vidéo).",
+    "filename": "M2_defi1_ftg_step_1_fr.mp3"
+  },
+  {
+    "module_id": "M2",
+    "defi_id": "defi1",
+    "step_number": 2,
+    "step_key": "step_2",
+    "type_etape": "validation_case",
+    "content_type": "ftg_instruction",
+    "text": "J'ai compris : Le devoir (Mission B) n'est pas urgent, mais c'est le plus IMPORTANT pour mon avenir. C'est ma vraie priorité de leader !",
+    "filename": "M2_defi1_ftg_step_2_fr.mp3"
+  },
+  {
+    "module_id": "M2",
+    "defi_id": "defi1",
+    "step_number": 3,
+    "step_key": "step_3",
+    "type_etape": "champ_texte",
+    "content_type": "ftg_instruction",
+    "text": "Explique pourquoi tu as classé les missions dans cet ordre. Quelle mission as-tu mise en 2ème position et pourquoi ?",
+    "filename": "M2_defi1_ftg_step_3_fr.mp3"
+  },
+  {
+    "module_id": "M2",
+    "defi_id": "defi2",
+    "step_number": 1,
+    "step_key": "step_1",
+    "type_etape": "texte_guide",
+    "content_type": "ftg_instruction",
+    "text": "La fête commence samedi 14h. C'est ton DEADLINE (date limite). Tu dois avoir TOUT fini avant cette heure. Commence ta planification par cette heure, puis remonte dans le temps.",
+    "filename": "M2_defi2_ftg_step_1_fr.mp3"
+  },
+  {
+    "module_id": "M2",
+    "defi_id": "defi2",
+    "step_number": 2,
+    "step_key": "step_2",
+    "type_etape": "validation_case",
+    "content_type": "ftg_instruction",
+    "text": "J'ai compris : Certaines tâches DÉPENDENT d'autres. Je ne peux pas installer les décorations (C) si je ne les ai pas encore achetées (A) ! L'ordre n'est pas libre.",
+    "filename": "M2_defi2_ftg_step_2_fr.mp3"
+  },
+  {
+    "module_id": "M2",
+    "defi_id": "defi2",
+    "step_number": 3,
+    "step_key": "step_3",
+    "type_etape": "champ_texte",
+    "content_type": "ftg_instruction",
+    "text": "Écris ton plan : Quel jour et à quelle heure tu fais chaque tâche, en partant du samedi 14h et en remontant le temps.",
+    "filename": "M2_defi2_ftg_step_3_fr.mp3"
+  },
+  {
+    "module_id": "M2",
+    "defi_id": "defi3",
+    "step_number": 1,
+    "step_key": "step_1",
+    "type_etape": "texte_guide",
+    "content_type": "ftg_instruction",
+    "text": "Pour chaque stratégie, compare : Combien de tickets pour combien de temps ? Stratégie A : 5 tickets en 30 min = Bon ! Stratégie C : 10 tickets en 20 min = Super ! Cherche ce qui marche le mieux pour le moins de temps.",
+    "filename": "M2_defi3_ftg_step_1_fr.mp3"
+  },
+  {
+    "module_id": "M2",
+    "defi_id": "defi3",
+    "step_number": 2,
+    "step_key": "step_2",
+    "type_etape": "validation_case",
+    "content_type": "ftg_instruction",
+    "text": "J'ai compris : Les stratégies A et C demandent peu de temps (50 min total) mais donnent beaucoup de ventes (15 tickets). C'est le secret : concentrer mon énergie sur ce qui marche le mieux !",
+    "filename": "M2_defi3_ftg_step_2_fr.mp3"
+  },
+  {
+    "module_id": "M2",
+    "defi_id": "defi3",
+    "step_number": 3,
+    "step_key": "step_3",
+    "type_etape": "champ_texte",
+    "content_type": "ftg_instruction",
+    "text": "Explique quelles stratégies tu choisis et pourquoi tu dis NON aux autres. Utilise les mots RÉSULTAT et EFFORT.",
+    "filename": "M2_defi3_ftg_step_3_fr.mp3"
+  },
+  {
+    "module_id": "M3",
+    "defi_id": "defi1",
+    "step_number": 1,
+    "step_key": "step_1",
+    "type_etape": "validation_case",
+    "content_type": "ftg_instruction",
+    "text": "J'ai compris : si le poids est en haut, la structure est dangereuse et peut basculer. Une pyramide inversée ne tient pas. Le poids doit être EN BAS.",
+    "filename": "M3_defi1_ftg_step_1_fr.mp3"
+  },
+  {
+    "module_id": "M3",
+    "defi_id": "defi1",
+    "step_number": 2,
+    "step_key": "step_2",
+    "type_etape": "texte_guide",
+    "content_type": "ftg_instruction",
+    "text": "Imagine que tu portes un sac à dos très lourd (10 kg). Si le poids est en HAUT du sac (près de tes épaules), tu es déséquilibré et tu risques de tomber en arrière. Si le poids est en BAS du sac (près de ta taille), tu es stable et en équilibre. C'est pareil pour TOUTES les structures : cabanes, immeubles, tours !",
+    "filename": "M3_defi1_ftg_step_2_fr.mp3"
+  },
+  {
+    "module_id": "M3",
+    "defi_id": "defi1",
+    "step_number": 3,
+    "step_key": "step_3",
+    "type_etape": "champ_texte",
+    "content_type": "ftg_instruction",
+    "text": "Explique la RÈGLE DE LA BASE FORTE avec tes propres mots. Utilise l'exemple de la pyramide, du sac à dos, ou d'une tour.",
+    "filename": "M3_defi1_ftg_step_3_fr.mp3"
+  },
+  {
+    "module_id": "M3",
+    "defi_id": "defi3",
+    "step_number": 1,
+    "step_key": "step_1",
+    "type_etape": "validation_case",
+    "content_type": "ftg_instruction",
+    "text": "J'ai compris : une feuille plate plie facilement. Mais si je la plie en accordéon, en tube, ou en V, elle devient beaucoup plus RIGIDE car les plis créent de la hauteur et de l'épaisseur !",
+    "filename": "M3_defi3_ftg_step_1_fr.mp3"
+  },
+  {
+    "module_id": "M3",
+    "defi_id": "defi3",
+    "step_number": 2,
+    "step_key": "step_2",
+    "type_etape": "texte_guide",
+    "content_type": "ftg_instruction",
+    "text": "Les ingénieurs utilisent souvent des formes en 'I', 'V' ou tubes car ces formes répartissent le poids sur les côtés au lieu de tout concentrer au centre. C'est comme comparer une règle plate (qui plie) et un tube en carton (qui ne plie presque pas). Ce principe est utilisé dans les ponts, les gratte-ciels, et même les avions !",
+    "filename": "M3_defi3_ftg_step_2_fr.mp3"
+  },
+  {
+    "module_id": "M3",
+    "defi_id": "defi3",
+    "step_number": 3,
+    "step_key": "step_3",
+    "type_etape": "champ_texte",
+    "content_type": "ftg_instruction",
+    "text": "Explique quelle forme tu choisis et pourquoi elle est solide. Ajoute aussi : est-elle facile à répliquer 10 fois ?",
+    "filename": "M3_defi3_ftg_step_3_fr.mp3"
+  },
+  {
+    "module_id": "M3",
+    "defi_id": "defi4",
+    "step_number": 1,
+    "step_key": "step_1",
+    "type_etape": "validation_case",
+    "content_type": "ftg_instruction",
+    "text": "J'ai compris : Option 1 (seul) = épuisant. Option 2 (avec aide) = divise le poids par 2. Option 3 (plusieurs voyages) = moins lourd mais plus long. Je cherche le meilleur ratio effort/temps.",
+    "filename": "M3_defi4_ftg_step_1_fr.mp3"
+  },
+  {
+    "module_id": "M3",
+    "defi_id": "defi4",
+    "step_number": 2,
+    "step_key": "step_2",
+    "type_etape": "texte_guide",
+    "content_type": "ftg_instruction",
+    "text": "Quand il n'y a pas d'outils disponibles (pas d'ascenseur, pas de chariot), la meilleure solution est la COOPÉRATION = demander de l'aide !\n\nPourquoi c'est génial ?\n• 1 personne porte 20 kg = très dur 😰\n• 2 personnes portent 10 kg chacune = beaucoup plus facile ! 😊\n\nL'effort est DIVISÉ, pas DOUBLÉ. C'est ça le principe du travail d'équipe : ensemble, on est plus forts !\n\n💡 C'est comme en sport : quand tu es en équipe, chacun fait sa part et c'est plus facile pour tout le monde !",
+    "filename": "M3_defi4_ftg_step_2_fr.mp3"
+  },
+  {
+    "module_id": "M3",
+    "defi_id": "defi4",
+    "step_number": 3,
+    "step_key": "step_3",
+    "type_etape": "champ_texte",
+    "content_type": "ftg_instruction",
+    "text": "Explique quelle option tu choisis et pourquoi c'est 'travailler intelligemment'. Utilise les mots COOPÉRATION ou STRATÉGIE.",
+    "filename": "M3_defi4_ftg_step_3_fr.mp3"
+  },
+  {
+    "module_id": "M4",
+    "defi_id": "defi2",
+    "step_number": 1,
+    "step_key": "step_1",
+    "type_etape": "validation_case",
+    "content_type": "ftg_instruction",
+    "text": "J'ai compris le problème du BLOCAGE : On ne peut pas faire une étape si l'étape d'avant n'est pas terminée. Exemple : On ne peut pas assembler (C) des pièces qui n'ont pas encore été coupées (A). C'est bloqué !",
+    "filename": "M4_defi2_ftg_step_1_fr.mp3"
+  },
+  {
+    "module_id": "M4",
+    "defi_id": "defi2",
+    "step_number": 2,
+    "step_key": "step_2",
+    "type_etape": "texte_guide",
+    "content_type": "ftg_instruction",
+    "text": "Dans l'ordre actuel (C, D, A, B), la première erreur est énorme : on essaie d'assembler (C) des pièces qui n'ont pas encore été coupées (A). Impossible ! Ensuite, on essaie de sécher (D) quelque chose qui n'a pas été peint (B). Encore impossible ! Le meilleur ordre commence toujours par la PRÉPARATION : couper les pièces en premier.",
+    "filename": "M4_defi2_ftg_step_2_fr.mp3"
+  },
+  {
+    "module_id": "M4",
+    "defi_id": "defi2",
+    "step_number": 3,
+    "step_key": "step_3",
+    "type_etape": "champ_texte",
+    "content_type": "ftg_instruction",
+    "text": "Écris ton ordre parfait et explique pourquoi c'est le bon. Utilise le mot BLOCAGE dans ton explication.",
+    "filename": "M4_defi2_ftg_step_3_fr.mp3"
+  },
+  {
+    "module_id": "M5",
+    "defi_id": "defi1",
+    "step_number": 1,
+    "step_key": "step_1",
+    "type_etape": "texte_guide",
+    "content_type": "ftg_instruction",
+    "text": "Avant de convaincre, pose-toi la question : 'Quel problème mon idée va résoudre ?'\n\nExemple pour un jeu :\n• Problème : 'On s'ennuie à la récré'\n• Problème : 'Les jeux actuels sont trop compliqués'\n• Problème : 'On veut jouer tous ensemble'\n\nChoisis UN problème clair !",
+    "filename": "M5_defi1_ftg_step_1_fr.mp3"
+  },
+  {
+    "module_id": "M5",
+    "defi_id": "defi1",
+    "step_number": 2,
+    "step_key": "step_2",
+    "type_etape": "validation_case",
+    "content_type": "ftg_instruction",
+    "text": "J'ai compris la structure :\n1. PROBLÈME (l'ennui que je résous)\n2. SOLUTION (mon idée en 1 phrase)\n3. BÉNÉFICE (ce qu'ils y gagnent)\n\nCette structure fonctionne pour tout : convaincre tes parents, tes amis, ou ton équipe !",
+    "filename": "M5_defi1_ftg_step_2_fr.mp3"
+  },
+  {
+    "module_id": "M5",
+    "defi_id": "defi1",
+    "step_number": 3,
+    "step_key": "step_3",
+    "type_etape": "champ_texte",
+    "content_type": "ftg_instruction",
+    "text": "Écris ton message en 3 phrases en utilisant la structure P-S-B.",
+    "filename": "M5_defi1_ftg_step_3_fr.mp3"
+  },
+  {
+    "module_id": "M5",
+    "defi_id": "defi3",
+    "step_number": 1,
+    "step_key": "step_1",
+    "type_etape": "validation_case",
+    "content_type": "ftg_instruction",
+    "text": "J'ai compris quelle émotion mon ami ressent (colère, tristesse, déception, peur). Je ne réponds pas aux mots qu'il dit, je réponds à ce qu'il ressent.",
+    "filename": "M5_defi3_ftg_step_1_fr.mp3"
+  },
+  {
+    "module_id": "M5",
+    "defi_id": "defi3",
+    "step_number": 2,
+    "step_key": "step_2",
+    "type_etape": "texte_guide",
+    "content_type": "ftg_instruction",
+    "text": "Utilise cette phrase : 'Je vois que tu es [Émotion] à cause de [Ce que j'ai fait].' (Ex: 'Je vois que tu es très en colère à cause de ce que j'ai fait.')\n\nCette phrase montre que tu as vraiment écouté et que tu comprends. Ça aide ton ami à se calmer.",
+    "filename": "M5_defi3_ftg_step_2_fr.mp3"
+  },
+  {
+    "module_id": "M5",
+    "defi_id": "defi3",
+    "step_number": 3,
+    "step_key": "step_3",
+    "type_etape": "champ_texte",
+    "content_type": "ftg_instruction",
+    "text": "Maintenant, écris ta phrase pour montrer à ton ami que tu comprends.\n\nRappel de la situation : Ton ami est fâché parce que tu as cassé son jouet. Il crie 'Je te déteste !'.\n\n✅ Bonne phrase : 'Je vois que tu es très en colère à cause de ce que j'ai fait avec ton jouet.'\n\n❌ À éviter :\n• 'Oui mais c'était un accident' (tu te défends au lieu d'écouter)\n• 'Calme-toi' (tu ne montres pas que tu comprends)\n• 'Je vais te le racheter' (tu proposes une solution trop vite)\n\nD'abord MONTRE que tu comprends son émotion, ensuite tu pourras proposer une solution.",
+    "filename": "M5_defi3_ftg_step_3_fr.mp3"
+  },
+  {
+    "module_id": "M6",
+    "defi_id": "defi1",
+    "step_number": 1,
+    "step_key": "step_1",
+    "type_etape": "validation_case",
+    "content_type": "ftg_instruction",
+    "text": "J'ai compris : Un échec n'est PAS une punition, c'est une LEÇON qui m'apprend quelque chose. La bonne question est 'Qu'est-ce qui n'a pas marché?' et non 'Pourquoi je suis nul?'.",
+    "filename": "M6_defi1_ftg_step_1_fr.mp3"
+  },
+  {
+    "module_id": "M6",
+    "defi_id": "defi1",
+    "step_number": 2,
+    "step_key": "step_2",
+    "type_etape": "texte_guide",
+    "content_type": "ftg_instruction",
+    "text": "Avant de réfléchir, prends 3 grandes respirations. 😤\n\nL'échec crée de la FRUSTRATION. C'est normal! Mais au lieu de te mettre en colère, essaie de comprendre.\n\nLa bonne question : 'Qu'est-ce qui n'a pas fonctionné?'\n\nCauses possibles pour ton pont :\n• Le pont n'était pas assez SOLIDE\n• Le pont ne pouvait pas supporter le POIDS de la voiture\n• Le pont n'avait pas assez de SUPPORT\n\n💡 Un échec te montre ce qu'il faut améliorer !",
+    "filename": "M6_defi1_ftg_step_2_fr.mp3"
+  },
+  {
+    "module_id": "M6",
+    "defi_id": "defi1",
+    "step_number": 3,
+    "step_key": "step_3",
+    "type_etape": "champ_texte",
+    "content_type": "ftg_instruction",
+    "text": "Maintenant, réponds aux 2 questions :\n\n1. Qu'as-tu APPRIS de cet échec?\n(Ex: 'Mon pont n'était pas assez solide')\n\n2. Quelle est la SEULE chose que tu vas changer?\n(Ex: 'Je vais ajouter un pilier au milieu')\n\n⚠️ Pourquoi UNE SEULE chose? Si tu changes 3 choses en même temps et que ça marche, tu ne sauras pas laquelle a aidé !",
+    "filename": "M6_defi1_ftg_step_3_fr.mp3"
+  },
+  {
+    "module_id": "M6",
+    "defi_id": "defi3",
+    "step_number": 1,
+    "step_key": "step_1",
+    "type_etape": "validation_case",
+    "content_type": "ftg_instruction",
+    "text": "J'ai compris : Quand quelqu'un critique mon travail ou se moque de moi, mon cœur bat vite et je veux me défendre fort. C'est une réaction NORMALE de mon corps ! Mais je peux choisir de rester calme.",
+    "filename": "M6_defi3_ftg_step_1_fr.mp3"
+  },
+  {
+    "module_id": "M6",
+    "defi_id": "defi3",
+    "step_number": 2,
+    "step_key": "step_2",
+    "type_etape": "texte_guide",
+    "content_type": "ftg_instruction",
+    "text": "AVANT de répondre à Lucas, fais cette technique magique :\n\n😤 Respire lentement par le nez (compte jusqu'à 3)\n😤 Respire encore (compte jusqu'à 3)\n😤 Respire une dernière fois (compte jusqu'à 3)\n\n✨ Pourquoi c'est magique ?\nPendant ces 9 secondes, ton cœur ralentit et ton cerveau peut mieux réfléchir. Au lieu de crier, tu peux choisir une phrase CALME.\n\n💡 C'est comme appuyer sur le bouton PAUSE de ton cerveau !",
+    "filename": "M6_defi3_ftg_step_2_fr.mp3"
+  },
+  {
+    "module_id": "M6",
+    "defi_id": "defi3",
+    "step_number": 3,
+    "step_key": "step_3",
+    "type_etape": "champ_texte",
+    "content_type": "ftg_instruction",
+    "text": "Maintenant, écris ta phrase CALME pour répondre à Lucas.\n\nRappel : Lucas dit que ta maquette est nulle et que Jupiter n'est pas à la bonne taille.\n\nStructure simple : 'J'ai [ce que tu as fait]. Si [problème], je peux [action].'\n\nExemples :\n✅ 'J'ai passé 2 heures dessus. Si Jupiter n'est pas parfait, je peux le refaire !'\n✅ 'Je comprends que tu n'aimes pas. Peux-tu me dire comment l'améliorer ?'\n\n❌ Ne dis PAS : 'T'es méchant !' ou 'Ta maquette serait nulle aussi !'\n\n💪 Rappelle-toi : Respire 3 fois AVANT d'écrire !",
+    "filename": "M6_defi3_ftg_step_3_fr.mp3"
+  },
+  {
+    "module_id": "M7",
+    "defi_id": "defi1",
+    "step_number": 1,
+    "step_key": "step_1",
+    "type_etape": "texte_guide",
+    "content_type": "ftg_instruction",
+    "text": "Pendant que tu génères tes idées, ton cerveau va vouloir dire : 'Cette idée est nulle!'\n\nMais tu dois IGNORER cette voix!\n\nPourquoi? Parce que la critique TUE la créativité. Si tu juges chaque idée, tu vas t'arrêter après 2-3 idées.\n\nLa règle : NOTE TOUTES les idées qui te viennent, même les plus folles. Tu trieras APRÈS.\n\n💡 Les meilleures innovations (Post-it, Velcro, micro-ondes) étaient des 'accidents' ou des idées 'stupides' au départ!",
+    "filename": "M7_defi1_ftg_step_1_fr.mp3"
+  },
+  {
+    "module_id": "M7",
+    "defi_id": "defi1",
+    "step_number": 2,
+    "step_key": "step_2",
+    "type_etape": "texte_guide",
+    "content_type": "ftg_instruction",
+    "text": "Pour générer plus d'idées, utilise la TECHNIQUE DU REBOND :\n\n1. Note ta première idée\n2. Demande-toi : 'Et si je faisais l'INVERSE?'\n3. Demande-toi : 'Et si je COMBINAIS avec autre chose?'\n4. Demande-toi : 'Et si je le rendais 10X plus GRAND ou plus PETIT?'\n\nExemple : Réduire le plastique\n• Idée 1 : Recycler le plastique\n• Inverse : Arrêter de PRODUIRE du plastique\n• Combiner : Utiliser du plastique qui se mange (comestible)\n• 10X plus petit : Remplacer par du papier super fin\n\nChaque idée en crée une nouvelle!",
+    "filename": "M7_defi1_ftg_step_2_fr.mp3"
+  },
+  {
+    "module_id": "M7",
+    "defi_id": "defi1",
+    "step_number": 3,
+    "step_key": "step_3",
+    "type_etape": "champ_texte",
+    "content_type": "ftg_instruction",
+    "text": "Maintenant, c'est à toi! Génère AU MOINS 5 idées pour réduire les déchets plastiques.\n\nUtilise la technique du rebond:\n\n1. [Ta première idée]\n2. [Inverse ou variation]\n3. [Combinaison]\n4. [Plus grand/plus petit]\n5. [Idée folle bienvenue!]\n\n⚠️ RAPPEL : Ne critique AUCUNE idée maintenant! Même si elle te semble bizarre, note-la!\n\n💡 Exemples de démarreurs:\n• Remplacer le plastique par...\n• Inventer un plastique qui...\n• Transformer les déchets en...\n• Et si on interdisait...",
+    "filename": "M7_defi1_ftg_step_3_fr.mp3"
+  },
+  {
+    "module_id": "M7",
+    "defi_id": "defi3",
+    "step_number": 1,
+    "step_key": "step_1",
+    "type_etape": "validation_case",
+    "content_type": "ftg_instruction",
+    "text": "J'ai compris : Les contraintes ne bloquent pas la créativité, elles la STIMULENT. Je dois trouver des matériaux qui sont à la fois RECYCLÉS (ou papier) ET qui FLOTTENT.",
+    "filename": "M7_defi3_ftg_step_1_fr.mp3"
+  },
+  {
+    "module_id": "M7",
+    "defi_id": "defi3",
+    "step_number": 2,
+    "step_key": "step_2",
+    "type_etape": "texte_guide",
+    "content_type": "ftg_instruction",
+    "text": "Pour que ta maison flotte, il faut que les matériaux soient :\n• LÉGERS (pas trop lourds)\n• IMPERMÉABLES (ne se remplissent pas d'eau)\n• OU avec de l'AIR À L'INTÉRIEUR (comme une bouée)\n\nExemples d'objets recyclés qui flottent :\n• Bouteilles en plastique vides (air à l'intérieur)\n• Bouchons en liège (légers et imperméables)\n• Morceaux de polystyrène (légers)\n• Cartons plastifiés/imperméabilisés\n\nLe papier peut-il flotter? OUI, si tu le rends imperméable (cire, plastique) ou si tu en fais une structure creuse (origami)!\n\n💡 Astuce : Combine 2 matériaux pour compenser leurs faiblesses!",
+    "filename": "M7_defi3_ftg_step_2_fr.mp3"
+  },
+  {
+    "module_id": "M7",
+    "defi_id": "defi3",
+    "step_number": 3,
+    "step_key": "step_3",
+    "type_etape": "champ_texte",
+    "content_type": "ftg_instruction",
+    "text": "Choisis tes 2 matériaux en expliquant :\n1. POURQUOI ils flottent\n2. COMMENT tu les utilises ensemble\n\nExemple de bonne réponse :\n'Je choisis des BOUTEILLES EN PLASTIQUE vides (pour flotter grâce à l'air) et du PAPIER IMPERMÉABILISÉ avec de la cire (pour faire les murs). Les bouteilles forment une base flottante, le papier fait les murs.'\n\nÀ toi!",
+    "filename": "M7_defi3_ftg_step_3_fr.mp3"
+  },
+  {
+    "module_id": "M8",
+    "defi_id": "defi1",
+    "step_number": 1,
+    "step_key": "step_1",
+    "type_etape": "validation_case",
+    "content_type": "ftg_instruction",
+    "text": "J'ai compris : Quand j'ai des limites, je dois PRIORISER selon ce qui est le plus IMPORTANT. D'abord ce dont j'ai besoin pour survivre, ensuite le confort.",
+    "filename": "M8_defi1_ftg_step_1_fr.mp3"
+  },
+  {
+    "module_id": "M8",
+    "defi_id": "defi1",
+    "step_number": 2,
+    "step_key": "step_2",
+    "type_etape": "texte_guide",
+    "content_type": "ftg_instruction",
+    "text": "Classe tes besoins en 2 niveaux :\n\n🔴 NIVEAU 1 - SURVIE (obligatoire) :\nEau, nourriture, chaleur, protection\nExemples : gourde, couverture, couteau\n\n🟢 NIVEAU 2 - CONFORT (bonus) :\nLumière, divertissement\nExemples : lampe, livre\n\n💡 Choisis d'ABORD le Niveau 1 !\n\n✨ Astuce : Les objets multi-fonctions sont les meilleurs !",
+    "filename": "M8_defi1_ftg_step_2_fr.mp3"
+  },
+  {
+    "module_id": "M8",
+    "defi_id": "defi1",
+    "step_number": 3,
+    "step_key": "step_3",
+    "type_etape": "champ_texte",
+    "content_type": "ftg_instruction",
+    "text": "Maintenant, fais ta liste :\n\n1. Liste tes 5 objets\n2. Classe-les par IMPORTANCE (1 = le plus vital)\n3. Pour ton objet n°1, explique POURQUOI c'est le plus important\n\nExemple :\n'1. Couteau suisse\n2. Gourde avec filtre\n3. Couverture de survie\n4. Allumettes\n5. Trousse premiers soins\n\nMon objet n°1 est le couteau suisse car il a plein de fonctions : couper du bois, ouvrir des conserves, réparer. C'est l'outil le plus utile !'\n\nÀ toi !",
+    "filename": "M8_defi1_ftg_step_3_fr.mp3"
+  },
+  {
+    "module_id": "M8",
+    "defi_id": "defi3",
+    "step_number": 1,
+    "step_key": "step_1",
+    "type_etape": "validation_case",
+    "content_type": "ftg_instruction",
+    "text": "J'ai compris : Pour calculer un grand budget, je dois trouver combien coûte 1 personne, puis MULTIPLIER par le nombre de personnes et de jours.",
+    "filename": "M8_defi3_ftg_step_1_fr.mp3"
+  },
+  {
+    "module_id": "M8",
+    "defi_id": "defi3",
+    "step_number": 2,
+    "step_key": "step_2",
+    "type_etape": "texte_guide",
+    "content_type": "ftg_instruction",
+    "text": "Identifie les 3 nombres :\n\n💰 Coût par personne par jour = 5€\n📅 Nombre de jours = 3 jours\n👥 Nombre de personnes = 15 000\n\nMaintenant, MULTIPLIE tout :\n5€ × 3 jours × 15 000 personnes = ?\n\n💡 Astuce : Calcule d'abord pour 1 personne !\n• 1 personne pour 3 jours = 5€ × 3 = 15€\n• Puis 15 000 personnes = 15€ × 15 000 = ?",
+    "filename": "M8_defi3_ftg_step_2_fr.mp3"
+  },
+  {
+    "module_id": "M8",
+    "defi_id": "defi3",
+    "step_number": 3,
+    "step_key": "step_3",
+    "type_etape": "champ_texte",
+    "content_type": "ftg_instruction",
+    "text": "Fais ton calcul :\n\n1. Combien coûte 1 personne pour 3 jours ?\n2. Combien pour 15 000 personnes ?\n3. Résultat final ?\n\nExemple :\n'1 personne : 5€ × 3 jours = 15€\n15 000 personnes : 15€ × 15 000 = 225 000€\nRésultat : 225 000€'\n\nÀ toi !",
+    "filename": "M8_defi3_ftg_step_3_fr.mp3"
+  },
+  {
+    "module_id": "M9",
+    "defi_id": "defi2",
+    "step_number": 1,
+    "step_key": "step_1",
+    "type_etape": "texte_guide",
+    "content_type": "ftg_instruction",
+    "text": "Tu échanges parce que tu préfères ce que l'autre a à ce que tu as. Lui aussi préfère ce que TU as. Les deux gagnent !",
+    "filename": "M9_defi2_ftg_step_1_fr.mp3"
+  },
+  {
+    "module_id": "M9",
+    "defi_id": "defi2",
+    "step_number": 2,
+    "step_key": "step_2",
+    "type_etape": "champ_texte",
+    "content_type": "ftg_instruction",
+    "text": "Invente TON échange (n'utilise pas l'exemple des cartes !) :\n• Ce que je donne\n• Ce que je reçois\n• Pourquoi je suis content\n• Pourquoi l'autre est content",
+    "filename": "M9_defi2_ftg_step_2_fr.mp3"
+  },
+  {
+    "module_id": "M9",
+    "defi_id": "defi4",
+    "step_number": 1,
+    "step_key": "step_1",
+    "type_etape": "texte_guide",
+    "content_type": "ftg_instruction",
+    "text": "Les entreprises intelligentes ne gagnent pas sur le produit principal, elles gagnent sur TOUT LE RESTE. Console → Jeux. Imprimante → Encre. Limonade → Cookies. C'est ça, le vrai business !",
+    "filename": "M9_defi4_ftg_step_1_fr.mp3"
+  },
+  {
+    "module_id": "M9",
+    "defi_id": "defi4",
+    "step_number": 2,
+    "step_key": "step_2",
+    "type_etape": "champ_texte",
+    "content_type": "ftg_instruction",
+    "text": "Choisis un produit/service que tu pourrais vendre.\n\nTrouve 3 façons de gagner PLUS :\n1. Produit complémentaire\n2. Option premium\n3. Fidélisation",
+    "filename": "M9_defi4_ftg_step_2_fr.mp3"
+  },
+  {
+    "module_id": "M9",
+    "defi_id": "defi4",
+    "step_number": 3,
+    "step_key": "step_3",
+    "type_etape": "champ_texte",
+    "content_type": "ftg_instruction",
+    "text": "Calcule : Si 10 clients achètent ton produit (1€) + le complément (0,50€), combien tu gagnes en PLUS par rapport à vendre juste le produit principal ?\n\nRéponse : 10 clients × 0,50€ = 5€ de PLUS !",
+    "filename": "M9_defi4_ftg_step_3_fr.mp3"
+  },
+  {
+    "module_id": "M10",
+    "defi_id": "defi1",
+    "step_number": 1,
+    "step_key": "step_1",
+    "type_etape": "texte_guide",
+    "content_type": "ftg_instruction",
+    "text": "Écris exactement ce que tu vas faire chaque jour. Fais une phrase courte et claire.\n\nExemple : 'Je vais dire merci à au moins une personne chaque jour' ou 'Je vais aider quelqu'un sans qu'on me le demande chaque jour'.",
+    "filename": "M10_defi1_ftg_step_1_fr.mp3"
+  },
+  {
+    "module_id": "M10",
+    "defi_id": "defi1",
+    "step_number": 2,
+    "step_key": "step_2",
+    "type_etape": "texte_guide",
+    "content_type": "ftg_instruction",
+    "text": "Comment tu vas te rappeler de faire ta règle d'or chaque jour ?\n\nIdées :\n• Cocher sur un calendrier chaque soir\n• Demander à papa/maman de te rappeler\n• Mettre une alarme sur ton téléphone\n• Faire une croix dans un carnet\n\nÉcris ton système.",
+    "filename": "M10_defi1_ftg_step_2_fr.mp3"
+  },
+  {
+    "module_id": "M10",
+    "defi_id": "defi1",
+    "step_number": 3,
+    "step_key": "step_3",
+    "type_etape": "validation_case",
+    "content_type": "ftg_instruction",
+    "text": "J'ai réfléchi à pourquoi cette règle va me rendre meilleur. Je sais que faire ce qui est bien CHAQUE JOUR construit mon caractère.",
+    "filename": "M10_defi1_ftg_step_3_fr.mp3"
+  },
+  {
+    "module_id": "M10",
+    "defi_id": "defi3",
+    "step_number": 1,
+    "step_key": "step_1",
+    "type_etape": "validation_case",
+    "content_type": "ftg_instruction",
+    "text": "J'ai cessé de penser à la minute suivante. Je pense à la conséquence sur un an. L'intégrité est une stratégie à long terme.",
+    "filename": "M10_defi3_ftg_step_1_fr.mp3"
+  },
+  {
+    "module_id": "M11",
+    "defi_id": "defi1",
+    "step_number": 1,
+    "step_key": "step_1",
+    "type_etape": "texte_guide",
+    "content_type": "ftg_instruction",
+    "text": "Choisis quelque chose de SIMPLE que tu peux faire en 1 journée ou 1 weekend. Pas besoin d'une grande idée, juste quelque chose que les gens veulent.",
+    "filename": "M11_defi1_ftg_step_1_fr.mp3"
+  },
+  {
+    "module_id": "M11",
+    "defi_id": "defi1",
+    "step_number": 2,
+    "step_key": "step_2",
+    "type_etape": "champ_texte",
+    "content_type": "ftg_instruction",
+    "text": "Écris ton plan avec les 5 étapes :\n1. Ce que je vends\n2. À qui\n3. Mon prix\n4. Ce dont j'ai besoin (et combien ça coûte)\n5. Combien je peux gagner",
+    "filename": "M11_defi1_ftg_step_2_fr.mp3"
+  },
+  {
+    "module_id": "M11",
+    "defi_id": "defi1",
+    "step_number": 3,
+    "step_key": "step_3",
+    "type_etape": "validation_case",
+    "content_type": "ftg_instruction",
+    "text": "J'ai compris : Je vais VRAIMENT faire ce projet (avec l'aide d'un adulte si besoin). C'est pas juste une idée, c'est une ACTION !",
+    "filename": "M11_defi1_ftg_step_3_fr.mp3"
+  },
+  {
+    "module_id": "M11",
+    "defi_id": "defi2",
+    "step_number": 1,
+    "step_key": "step_1",
+    "type_etape": "texte_guide",
+    "content_type": "ftg_instruction",
+    "text": "Si ton projet n'a pas marché, ce n'est PAS grave ! Tu as appris quelque chose. C'est ça qui compte. Même les pros ratent leurs premiers projets.",
+    "filename": "M11_defi2_ftg_step_1_fr.mp3"
+  },
+  {
+    "module_id": "M11",
+    "defi_id": "defi2",
+    "step_number": 2,
+    "step_key": "step_2",
+    "type_etape": "champ_texte",
+    "content_type": "ftg_instruction",
+    "text": "Raconte ton projet en 3 points :\n1. Ça a marché ?\n2. Qu'as-tu appris ?\n3. Tu changerais quoi ?",
+    "filename": "M11_defi2_ftg_step_2_fr.mp3"
+  },
+  {
+    "module_id": "M12",
+    "defi_id": "defi2",
+    "step_number": 1,
+    "step_key": "step_1",
+    "type_etape": "texte_guide",
+    "content_type": "ftg_instruction",
+    "text": "Les gens ADORENT parler d'eux. Si tu leur poses des questions et les écoutes vraiment, ils vont t'ADORER en retour ! C'est mathématique : tu donnes de l'attention → tu reçois de l'affection.",
+    "filename": "M12_defi2_ftg_step_1_fr.mp3"
+  },
+  {
+    "module_id": "M12",
+    "defi_id": "defi2",
+    "step_number": 2,
+    "step_key": "step_2",
+    "type_etape": "validation_case",
+    "content_type": "ftg_instruction",
+    "text": "J'ai compris : NE PAS écouter juste pour attendre mon tour de parler. Écouter VRAIMENT signifie être curieux de l'autre.",
+    "filename": "M12_defi2_ftg_step_2_fr.mp3"
+  },
+  {
+    "module_id": "M12",
+    "defi_id": "defi2",
+    "step_number": 3,
+    "step_key": "step_3",
+    "type_etape": "champ_texte",
+    "content_type": "ftg_instruction",
+    "text": "Après avoir appliqué les 3 règles avec quelqu'un, décris :\n- Qui était la personne ?\n- Qu'as-tu remarqué de différent ?\n- Comment la personne a réagi ?",
+    "filename": "M12_defi2_ftg_step_3_fr.mp3"
+  },
+  {
+    "module_id": "M12",
+    "defi_id": "defi4",
+    "step_number": 1,
+    "step_key": "step_1",
+    "type_etape": "texte_guide",
+    "content_type": "ftg_instruction",
+    "text": "Quand tu réagis IMMÉDIATEMENT sous le coup de l'émotion, tu perds le contrôle. Tu dis/fais des choses que tu regrettes après. Les leaders stratégiques prennent toujours 3 secondes pour PENSER avant d'AGIR.",
+    "filename": "M12_defi4_ftg_step_1_fr.mp3"
+  },
+  {
+    "module_id": "M12",
+    "defi_id": "defi4",
+    "step_number": 2,
+    "step_key": "step_2",
+    "type_etape": "validation_case",
+    "content_type": "ftg_instruction",
+    "text": "J'ai compris : Avant de réagir, je NOMME l'émotion de l'autre : 'Je vois que tu es triste/effrayé/désolé.' Ça calme la situation instantanément.",
+    "filename": "M12_defi4_ftg_step_2_fr.mp3"
+  },
+  {
+    "module_id": "M12",
+    "defi_id": "defi4",
+    "step_number": 3,
+    "step_key": "step_3",
+    "type_etape": "champ_texte",
+    "content_type": "ftg_instruction",
+    "text": "Raconte une VRAIE situation où quelqu'un t'a énervé :\n- Qu'a fait la personne ?\n- Comment as-tu réagi sur le moment ?\n- Si tu avais pris 3 secondes et utilisé l'empathie, qu'aurais-tu dit/fait différemment ?",
+    "filename": "M12_defi4_ftg_step_3_fr.mp3"
+  },
+  {
+    "module_id": "M13",
+    "defi_id": "defi1",
+    "step_number": 1,
+    "step_key": "step_1",
+    "type_etape": "validation_case",
+    "content_type": "ftg_instruction",
+    "text": "J'ai compris : 50€ × 20% = 10€ (Plaisir Ce Mois), 50€ × 30% = 15€ (Objectif 6-12 Mois), 50€ × 50% = 25€ (Grand Rêve 1-2 Ans).",
+    "filename": "M13_defi1_ftg_step_1_fr.mp3"
+  },
+  {
+    "module_id": "M13",
+    "defi_id": "defi1",
+    "step_number": 2,
+    "step_key": "step_2",
+    "type_etape": "texte_guide",
+    "content_type": "ftg_instruction",
+    "text": "La plupart des gens dépensent 100% de ce qu'ils gagnent immédiatement. Résultat ? Ils ne peuvent JAMAIS réaliser leurs grands rêves.\n\nCeux qui réussissent font l'inverse : ils gardent 80% pour le futur (30% + 50%). C'est la différence entre être ESCLAVE de l'argent (jamais assez) ou être le BOSS de ton argent (tu choisis ce que tu fais).\n\nC'est une discipline de ne dépenser que 10€/mois (dans l'exemple 50€) ? OUI ! Mais en 1 an, tu auras 480€ d'économies pendant que tes amis auront dépensé les 600€ sans rien réaliser d'extraordinaire.",
+    "filename": "M13_defi1_ftg_step_2_fr.mp3"
+  },
+  {
+    "module_id": "M13",
+    "defi_id": "defi1",
+    "step_number": 3,
+    "step_key": "step_3",
+    "type_etape": "champ_texte",
+    "content_type": "ftg_instruction",
+    "text": "**OBJECTIF MOYEN TERME (Pot 2 - 6-12 mois) :**\nAvec l'exemple 50€/mois : en 12 mois = 180€\nExemple : cours de sport (tennis, équitation...), week-end avec ta famille, équipement cool (trottinette, skateboard...), instrument de musique.\n\n**GRAND RÊVE (Pot 3 - 1-2 ans) :**\nAvec l'exemple 50€/mois : en 12 mois = 300€, en 24 mois = 600€\nExemple : voyage dans un pays que tu rêves de voir, tablette/ordinateur, vélo électrique, stage super (foot, dessin, musique...), construire quelque chose d'incroyable.\n\n📝 Maintenant calcule avec TON argent de poche réel et adapte tes objectifs !",
+    "filename": "M13_defi1_ftg_step_3_fr.mp3"
+  },
+  {
+    "module_id": "M13",
+    "defi_id": "defi1",
+    "step_number": 4,
+    "step_key": "step_4",
+    "type_etape": "champ_texte",
+    "content_type": "ftg_instruction",
+    "text": "Les champions olympiques s'entraînent pendant 10 ans avant de gagner. Les entrepreneurs construisent leur entreprise pendant 5 ans avant de réussir. Le Pot 3 (50%) t'apprend la PATIENCE et la DISCIPLINE.\n\nC'est la différence entre :\n- Les enfants qui mangent le bonbon immédiatement\n- Les enfants qui attendent et reçoivent 10 bonbons (Expérience scientifique : Marshmallow Test)\n\nCeux qui savent ATTENDRE deviennent les LEADERS de demain.\n\nExplique : Est-ce que ça vaut le coup de patienter pour réaliser ton grand rêve ? Pourquoi ?",
+    "filename": "M13_defi1_ftg_step_4_fr.mp3"
+  },
+  {
+    "module_id": "M13",
+    "defi_id": "defi2",
+    "step_number": 1,
+    "step_key": "step_1",
+    "type_etape": "texte_guide",
+    "content_type": "ftg_instruction",
+    "text": "Option A (Emprunter) = Tu deviens DÉPENDANT. Option B (Tout économiser) = Tu te PRIVES. Option C (Créer des revenus) = Tu deviens ACTIF. Les leaders choisissent toujours l'Option C.",
+    "filename": "M13_defi2_ftg_step_1_fr.mp3"
+  },
+  {
+    "module_id": "M13",
+    "defi_id": "defi2",
+    "step_number": 2,
+    "step_key": "step_2",
+    "type_etape": "validation_case",
+    "content_type": "ftg_instruction",
+    "text": "J'ai compris : 4€/semaine (économies normales) + 15€/mois (tâches extra) = 4€×4 + 15€ = 31€/mois. Donc 60€ en 2 mois au lieu de 4 !",
+    "filename": "M13_defi2_ftg_step_2_fr.mp3"
+  },
+  {
+    "module_id": "M13",
+    "defi_id": "defi2",
+    "step_number": 3,
+    "step_key": "step_3",
+    "type_etape": "champ_texte",
+    "content_type": "ftg_instruction",
+    "text": "Explique quelle option tu choisirais et POURQUOI. Si tu choisis Option C, liste 3 tâches que tu pourrais proposer à tes parents ou voisins pour gagner de l'argent supplémentaire.",
+    "filename": "M13_defi2_ftg_step_3_fr.mp3"
+  },
+  {
+    "module_id": "M14",
+    "defi_id": "defi2",
+    "step_number": 1,
+    "step_key": "step_1",
+    "type_etape": "texte_guide",
+    "content_type": "ftg_instruction",
+    "text": "Si tu demandes à l'IA AVANT de réfléchir toi-même, tu perds ta capacité à créer. TOUJOURS penser SEUL d'abord, puis utiliser l'IA comme assistant, jamais comme remplaçant.",
+    "filename": "M14_defi2_ftg_step_1_fr.mp3"
+  },
+  {
+    "module_id": "M14",
+    "defi_id": "defi2",
+    "step_number": 2,
+    "step_key": "step_2",
+    "type_etape": "validation_case",
+    "content_type": "ftg_instruction",
+    "text": "J'ai compris : L'IA ne connaît pas mon école, mes amis, ce qui me fait rire MOI. Elle génère une histoire 'générique' qui pourrait convenir à n'importe qui.",
+    "filename": "M14_defi2_ftg_step_2_fr.mp3"
+  },
+  {
+    "module_id": "M14",
+    "defi_id": "defi2",
+    "step_number": 3,
+    "step_key": "step_3",
+    "type_etape": "champ_texte",
+    "content_type": "ftg_instruction",
+    "text": "Écris :\n- Ton histoire (TOI)\n- L'histoire de l'IA\n- Ta comparaison : quelle est la différence principale ?",
+    "filename": "M14_defi2_ftg_step_3_fr.mp3"
+  },
+  {
+    "module_id": "M14",
+    "defi_id": "defi4",
+    "step_number": 1,
+    "step_key": "step_1",
+    "type_etape": "texte_guide",
+    "content_type": "ftg_instruction",
+    "text": "La plupart des gens utilisent l'IA 50 fois par jour sans le savoir. YouTube recommande, Netflix suggère, ton téléphone prédit tes mots. C'est partout ! Savoir la repérer te donne du contrôle.",
+    "filename": "M14_defi4_ftg_step_1_fr.mp3"
+  },
+  {
+    "module_id": "M14",
+    "defi_id": "defi4",
+    "step_number": 2,
+    "step_key": "step_2",
+    "type_etape": "validation_case",
+    "content_type": "ftg_instruction",
+    "text": "J'ai compris : Pendant 3 jours, je note CHAQUE interaction IA. Je vais probablement découvrir que c'est beaucoup plus que ce que je pensais !",
+    "filename": "M14_defi4_ftg_step_2_fr.mp3"
+  },
+  {
+    "module_id": "M14",
+    "defi_id": "defi4",
+    "step_number": 3,
+    "step_key": "step_3",
+    "type_etape": "champ_texte",
+    "content_type": "ftg_instruction",
+    "text": "Après 3 jours, écris ton rapport de détective :\n- Liste de TOUTES les IA que tu as croisées\n- Nombre d'interactions par jour (estime)\n- Ta réflexion : est-ce que ça t'aide ou ça te contrôle ?",
+    "filename": "M14_defi4_ftg_step_3_fr.mp3"
+  },
+  {
+    "module_id": "M15",
+    "defi_id": "defi2",
+    "step_number": 1,
+    "step_key": "step_1",
+    "type_etape": "texte_guide",
+    "content_type": "ftg_instruction",
+    "text": "Si tu vas voir l'IA directement, ton cerveau reste passif. En réfléchissant 5 minutes AVANT, tu actives tes neurones. L'IA complète ta pensée, elle ne la remplace pas. C'est la différence entre être ACTIF et PASSIF.",
+    "filename": "M15_defi2_ftg_step_1_fr.mp3"
+  },
+  {
+    "module_id": "M15",
+    "defi_id": "defi2",
+    "step_number": 2,
+    "step_key": "step_2",
+    "type_etape": "validation_case",
+    "content_type": "ftg_instruction",
+    "text": "J'ai compris : Si je demande 'Parle-moi des dinosaures', l'IA me donne des infos génériques. Si je demande 'Quel dinosaure avait le plus grand cerveau par rapport à son corps ?', j'obtiens des infos précises et surprenantes !",
+    "filename": "M15_defi2_ftg_step_2_fr.mp3"
+  },
+  {
+    "module_id": "M15",
+    "defi_id": "defi2",
+    "step_number": 3,
+    "step_key": "step_3",
+    "type_etape": "champ_texte",
+    "content_type": "ftg_instruction",
+    "text": "Partage :\n- Ton sujet\n- Tes 5 questions de quiz (avec réponses)\n- Ce que l'IA t'a apporté vs ce que TOI tu as créé",
+    "filename": "M15_defi2_ftg_step_3_fr.mp3"
+  },
+  {
+    "module_id": "M15",
+    "defi_id": "defi4",
+    "step_number": 1,
+    "step_key": "step_1",
+    "type_etape": "texte_guide",
+    "content_type": "ftg_instruction",
+    "text": "Imagine deux élèves :\n- Élève A demande à l'IA : 'Fais mon exposé'. Il copie-colle. Note : 15/20. Mais il n'a rien appris.\n- Élève B réfléchit, crée, puis demande à l'IA : 'Comment améliorer cette phrase ?'. Note : 17/20. Et il a développé ses compétences.\n\nDans 5 ans, qui sera le plus fort ? Élève B, évidemment. L'IA-turbo te rend meilleur. L'IA-béquille te rend dépendant.",
+    "filename": "M15_defi4_ftg_step_1_fr.mp3"
+  },
+  {
+    "module_id": "M15",
+    "defi_id": "defi4",
+    "step_number": 2,
+    "step_key": "step_2",
+    "type_etape": "validation_case",
+    "content_type": "ftg_instruction",
+    "text": "J'ai compris : Je vais créer quelque chose de cool en PILOTANT l'IA. Elle m'assiste, je ne lui délègue pas tout. Je veux être FIER de mon projet !",
+    "filename": "M15_defi4_ftg_step_2_fr.mp3"
+  },
+  {
+    "module_id": "M15",
+    "defi_id": "defi4",
+    "step_number": 3,
+    "step_key": "step_3",
+    "type_etape": "champ_texte",
+    "content_type": "ftg_instruction",
+    "text": "Après 1 semaine, partage :\n- Ton projet (ou un résumé)\n- 3 exemples précis où l'IA t'a aidé (IA-turbo)\n- Ce que TOI tu as créé que l'IA ne pouvait pas faire\n- Ta fierté : es-tu fier de ton projet ? Pourquoi ?",
+    "filename": "M15_defi4_ftg_step_3_fr.mp3"
+  },
+  {
+    "module_id": "M16",
+    "defi_id": "defi2",
+    "step_number": 1,
+    "step_key": "step_1",
+    "type_etape": "texte_guide",
+    "content_type": "ftg_instruction",
+    "text": "IA-Proof = à l'épreuve de l'IA. Ce sont les compétences que l'IA ne pourra JAMAIS copier. Même en 2050, avec une IA 1 million de fois plus puissante, elle ne pourra pas ressentir de vraies émotions, avoir de vraie créativité originale, ou comprendre ce qu'est l'amitié. TOI oui. C'est ton avantage compétitif.",
+    "filename": "M16_defi2_ftg_step_1_fr.mp3"
+  },
+  {
+    "module_id": "M16",
+    "defi_id": "defi2",
+    "step_number": 2,
+    "step_key": "step_2",
+    "type_etape": "validation_case",
+    "content_type": "ftg_instruction",
+    "text": "J'ai compris : Je vais identifier MES super-pouvoirs humains en donnant des exemples concrets de ma vie. Ensuite, je vais créer un plan pour les développer encore plus !",
+    "filename": "M16_defi2_ftg_step_2_fr.mp3"
+  },
+  {
+    "module_id": "M16",
+    "defi_id": "defi2",
+    "step_number": 3,
+    "step_key": "step_3",
+    "type_etape": "champ_texte",
+    "content_type": "ftg_instruction",
+    "text": "Partage :\n- Tes 5 super-pouvoirs avec exemples concrets\n- Ton plan d'entraînement pour la semaine (1 action par super-pouvoir)",
+    "filename": "M16_defi2_ftg_step_3_fr.mp3"
+  },
+  {
+    "module_id": "M16",
+    "defi_id": "defi4",
+    "step_number": 1,
+    "step_key": "step_1",
+    "type_etape": "texte_guide",
+    "content_type": "ftg_instruction",
+    "text": "C'est une lettre que TU écris pour TOI dans le futur. Tu expliques ce qui te rend UNIQUE et que l'IA ne pourra jamais copier. C'est comme écrire ta propre 'recette secrète' : ce qui fait que TOI, c'est TOI !\n\n💡 Dans le monde des adultes, on appelle ça un 'manifeste'. Des gens célèbres comme Martin Luther King ('I have a dream') ou la Déclaration d'Indépendance ('Tous les hommes naissent libres') ont écrit des manifestes pour changer le monde ! Toi aussi, tu peux en écrire un.",
+    "filename": "M16_defi4_ftg_step_1_fr.mp3"
+  },
+  {
+    "module_id": "M16",
+    "defi_id": "defi4",
+    "step_number": 2,
+    "step_key": "step_2",
+    "type_etape": "champ_texte",
+    "content_type": "ftg_instruction",
+    "text": "Écris ta Lettre de Super-Pouvoir (10-15 lignes). Inclus :\n- Ton nom\n- 3 choses que TU fais mieux que l'IA\n- Comment tu utiliseras l'IA sans perdre ton humanité\n- Ta promesse pour 2035\n\nFais-la sonner PUISSANTE !",
+    "filename": "M16_defi4_ftg_step_2_fr.mp3"
+  },
+  {
+    "module_id": "M16",
+    "defi_id": "defi4",
+    "step_number": 3,
+    "step_key": "step_3",
+    "type_etape": "validation_case",
+    "content_type": "ftg_instruction",
+    "text": "Je comprends : Cette lettre n'est pas un simple exercice, c'est MA déclaration d'indépendance. C'est ce qui me rendra irremplaçable dans un monde d'IA. Je vais la garder et la relire régulièrement.",
+    "filename": "M16_defi4_ftg_step_3_fr.mp3"
+  },
+  {
+    "module_id": "M17",
+    "defi_id": "defi2",
+    "step_number": 1,
+    "step_key": "step_1",
+    "type_etape": "texte_guide",
+    "content_type": "ftg_instruction",
+    "text": "Les 3 premières solutions sont FACILES (tout le monde les trouve). Les solutions 4-7 demandent de réfléchir un peu. Les solutions 8-10 demandent de l'audace créative. C'est LÀ que se cache l'innovation. Si tu t'arrêtes à 3, tu penses comme tout le monde.",
+    "filename": "M17_defi2_ftg_step_1_fr.mp3"
+  },
+  {
+    "module_id": "M17",
+    "defi_id": "defi2",
+    "step_number": 2,
+    "step_key": "step_2",
+    "type_etape": "validation_case",
+    "content_type": "ftg_instruction",
+    "text": "J'ai compris : En 1900, 'voler dans les airs' était absurde. En 1990, 'avoir toute la connaissance du monde dans sa poche' était absurde. Mes idées 'folles' d'aujourd'hui pourraient être normales en 2045 !",
+    "filename": "M17_defi2_ftg_step_2_fr.mp3"
+  },
+  {
+    "module_id": "M17",
+    "defi_id": "defi2",
+    "step_number": 3,
+    "step_key": "step_3",
+    "type_etape": "champ_texte",
+    "content_type": "ftg_instruction",
+    "text": "Liste tes 10 façons d'aller à l'école :\n- 3 normales\n- 4 originales\n- 3 absurdes\n\nPuis réponds aux 3 questions de réflexion.",
+    "filename": "M17_defi2_ftg_step_3_fr.mp3"
+  },
+  {
+    "module_id": "M17",
+    "defi_id": "defi4",
+    "step_number": 1,
+    "step_key": "step_1",
+    "type_etape": "texte_guide",
+    "content_type": "ftg_instruction",
+    "text": "Si ta solution est 'facile' et 'évidente', elle existe déjà ou quelqu'un d'autre la fera avant toi. Les vraies innovations sont celles qui semblent impossibles aujourd'hui. Tu n'es pas limité par la technologie actuelle. Tu imagines le FUTUR.",
+    "filename": "M17_defi4_ftg_step_1_fr.mp3"
+  },
+  {
+    "module_id": "M17",
+    "defi_id": "defi4",
+    "step_number": 2,
+    "step_key": "step_2",
+    "type_etape": "validation_case",
+    "content_type": "ftg_instruction",
+    "text": "J'ai compris : Pour cette mission, je ne dois PAS me demander 'est-ce réaliste aujourd'hui ?' Je dois me demander 'est-ce que ça résoudrait vraiment le problème si on pouvait le faire ?'",
+    "filename": "M17_defi4_ftg_step_2_fr.mp3"
+  },
+  {
+    "module_id": "M17",
+    "defi_id": "defi4",
+    "step_number": 3,
+    "step_key": "step_3",
+    "type_etape": "champ_texte",
+    "content_type": "ftg_instruction",
+    "text": "Présente :\n- Le problème que tu veux résoudre\n- Ta solution 'impossible'\n- Tes réponses aux 3 objections\n- Ton pitch final (style Steve Jobs)",
+    "filename": "M17_defi4_ftg_step_3_fr.mp3"
+  },
+  {
+    "module_id": "M18",
+    "defi_id": "defi2",
+    "step_number": 1,
+    "step_key": "step_1",
+    "type_etape": "texte_guide",
+    "content_type": "ftg_instruction",
+    "text": "Une VRAIE règle a une raison (ex: 'On s'arrête au feu rouge' → sécurité). Une HABITUDE est suivie 'parce que c'est comme ça' (ex: 'On ne porte pas de chapeau en classe' → pourquoi ?). Les habitudes méritent d'être questionnées.",
+    "filename": "M18_defi2_ftg_step_1_fr.mp3"
+  },
+  {
+    "module_id": "M18",
+    "defi_id": "defi2",
+    "step_number": 2,
+    "step_key": "step_2",
+    "type_etape": "validation_case",
+    "content_type": "ftg_instruction",
+    "text": "J'ai compris : Questionner une règle stupide, c'est INTELLIGENT. Désobéir juste pour embêter, c'est immature. Je vais chercher les règles qui n'ont plus de sens, pas désobéir aveuglément.",
+    "filename": "M18_defi2_ftg_step_2_fr.mp3"
+  },
+  {
+    "module_id": "M18",
+    "defi_id": "defi2",
+    "step_number": 3,
+    "step_key": "step_3",
+    "type_etape": "champ_texte",
+    "content_type": "ftg_instruction",
+    "text": "Pour chacune des 3 règles :\n1. Quelle est la règle ?\n2. Pourquoi elle est suivie sans réfléchir ?\n3. Pourquoi elle est stupide/discutable ?\n4. Ta meilleure alternative ?",
+    "filename": "M18_defi2_ftg_step_3_fr.mp3"
+  },
+  {
+    "module_id": "M18",
+    "defi_id": "defi4",
+    "step_number": 1,
+    "step_key": "step_1",
+    "type_etape": "texte_guide",
+    "content_type": "ftg_instruction",
+    "text": "Un manifeste, c'est ta déclaration de QUI TU ES. Quand tu seras face à une décision difficile ('Tout le monde triche, je triche aussi ?'), tu reliras ce document et tu sauras quoi faire. C'est ton armure contre la pression du groupe.",
+    "filename": "M18_defi4_ftg_step_1_fr.mp3"
+  },
+  {
+    "module_id": "M18",
+    "defi_id": "defi4",
+    "step_number": 2,
+    "step_key": "step_2",
+    "type_etape": "validation_case",
+    "content_type": "ftg_instruction",
+    "text": "J'ai compris : Ce manifeste n'est PAS 'Comment être un rebelle cool'. C'est 'Comment penser par moi-même et avoir le courage de mes convictions'. La désobéissance intelligente n'est pas un jeu, c'est une responsabilité.",
+    "filename": "M18_defi4_ftg_step_2_fr.mp3"
+  },
+  {
+    "module_id": "M18",
+    "defi_id": "defi4",
+    "step_number": 3,
+    "step_key": "step_3",
+    "type_etape": "champ_texte",
+    "content_type": "ftg_instruction",
+    "text": "Écris ton manifeste avec les 5 parties :\n1. Mes 3 valeurs non-négociables\n2. Quand j'obéis\n3. Quand je désobéis\n4. Comment je désobéis (méthode)\n5. Ma promesse",
+    "filename": "M18_defi4_ftg_step_3_fr.mp3"
+  },
+  {
+    "module_id": "M19",
+    "defi_id": "defi2",
+    "step_number": 1,
+    "step_key": "step_1",
+    "type_etape": "texte_guide",
+    "content_type": "ftg_instruction",
+    "text": "24h, c'est suffisamment long pour ressentir le manque si tu es dépendant, mais suffisamment court pour être faisable. Si tu ne peux pas tenir 24h, tu as une dépendance. Point. Ce test est brutal mais honnête.",
+    "filename": "M19_defi2_ftg_step_1_fr.mp3"
+  },
+  {
+    "module_id": "M19",
+    "defi_id": "defi2",
+    "step_number": 2,
+    "step_key": "step_2",
+    "type_etape": "validation_case",
+    "content_type": "ftg_instruction",
+    "text": "J'ai compris : Ce sera difficile. J'aurai des envies. C'est NORMAL. L'important n'est pas de ne jamais avoir envie, c'est de RÉSISTER à l'envie. Je vais noter tout ce que je ressens.",
+    "filename": "M19_defi2_ftg_step_2_fr.mp3"
+  },
+  {
+    "module_id": "M19",
+    "defi_id": "defi2",
+    "step_number": 3,
+    "step_key": "step_3",
+    "type_etape": "champ_texte",
+    "content_type": "ftg_instruction",
+    "text": "Après les 24h, écris :\n- Nombre de fois où tu as eu envie de craquer\n- Moments les plus durs\n- Ce que tu as fait à la place\n- Comment tu t'es senti\n- Ta conclusion : dépendant ou libre ?",
+    "filename": "M19_defi2_ftg_step_3_fr.mp3"
+  },
+  {
+    "module_id": "M19",
+    "defi_id": "defi4",
+    "step_number": 1,
+    "step_key": "step_1",
+    "type_etape": "texte_guide",
+    "content_type": "ftg_instruction",
+    "text": "ACTIF = tu fais quelque chose (créer, jouer, construire). PASSIF = tu reçois quelque chose (regarder, écouter). Quand tu es actif, tu grandis. Quand tu es trop passif, tu stagnes.",
+    "filename": "M19_defi4_ftg_step_1_fr.mp3"
+  },
+  {
+    "module_id": "M19",
+    "defi_id": "defi4",
+    "step_number": 2,
+    "step_key": "step_2",
+    "type_etape": "champ_texte",
+    "content_type": "ftg_instruction",
+    "text": "Liste 3 choses que tu FAIS (pas que tu regardes). Exemples : dessiner, jouer au foot, construire, inventer...",
+    "filename": "M19_defi4_ftg_step_2_fr.mp3"
+  },
+  {
+    "module_id": "M19",
+    "defi_id": "defi4",
+    "step_number": 3,
+    "step_key": "step_3",
+    "type_etape": "champ_texte",
+    "content_type": "ftg_instruction",
+    "text": "Au lieu de 30 minutes de YouTube, tu fais quoi ? Écris ton idée !",
+    "filename": "M19_defi4_ftg_step_3_fr.mp3"
+  },
+  {
+    "module_id": "M19",
+    "defi_id": "defi5",
+    "step_number": 1,
+    "step_key": "step_1",
+    "type_etape": "texte_guide",
+    "content_type": "ftg_instruction",
+    "text": "Sans règles claires, tu PERDRAS face aux algorithmes (= les programmes qui décident ce que tu vois pour te garder le plus longtemps possible). Ils sont trop puissants. Ils ont trop de données sur toi. Mais si tu as un Code personnel, tu SAIS quand tu dérapes. C'est ton système d'alerte précoce.",
+    "filename": "M19_defi5_ftg_step_1_fr.mp3"
+  },
+  {
+    "module_id": "M19",
+    "defi_id": "defi5",
+    "step_number": 2,
+    "step_key": "step_2",
+    "type_etape": "validation_case",
+    "content_type": "ftg_instruction",
+    "text": "J'ai compris : Ce Code n'est pas pour être parfait 100% du temps. C'est pour SAVOIR quand je dérape et me remettre sur les rails. L'important est d'être CONSCIENT, pas parfait.",
+    "filename": "M19_defi5_ftg_step_2_fr.mp3"
+  },
+  {
+    "module_id": "M19",
+    "defi_id": "defi5",
+    "step_number": 3,
+    "step_key": "step_3",
+    "type_etape": "champ_texte",
+    "content_type": "ftg_instruction",
+    "text": "Écris ton Code de Liberté avec les 5 parties :\n1. Mes limites non-négociables\n2. Mes signaux d'alerte\n3. Mes alternatives\n4. Mon système de check\n5. Ma promesse",
+    "filename": "M19_defi5_ftg_step_3_fr.mp3"
+  }
+]

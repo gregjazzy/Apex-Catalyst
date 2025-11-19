@@ -1,0 +1,3 @@
+file '/Users/gregorymittelette/Documents/Apex-Desktop/scripts/temp_qcm_combined_en/temp_q_m9_defi3.mp3'
+file '/Users/gregorymittelette/Documents/Apex-Desktop/scripts/temp_qcm_combined_en/silence_1s.mp3'
+file '/Users/gregorymittelette/Documents/Apex-Desktop/scripts/temp_qcm_combined_en/temp_o_m9_defi3.mp3'

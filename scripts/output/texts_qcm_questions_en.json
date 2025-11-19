@@ -1,0 +1,240 @@
+[
+  {
+    "module_id": "m1",
+    "defi_id": "defi3",
+    "content_type": "question",
+    "text": "You want to make money selling homemade cookies. You calculated: making 1 cookie costs €1. You want to sell 50.\n\nBut you discover a DISCOUNT: if you buy ingredients for 100 cookies at once, the cost per cookie drops to €0.60!\n\nWhat do you decide?",
+    "filename": "m1_defi3_question_en.mp3"
+  },
+  {
+    "module_id": "m2",
+    "defi_id": "defi4",
+    "content_type": "question",
+    "text": "You promise to finish an important assignment before 4 PM to help your friend who needs it. At 3:30 PM, you haven't started yet because you were playing. What is the BIGGEST cost of this delay?",
+    "filename": "m2_defi4_question_en.mp3"
+  },
+  {
+    "module_id": "m3",
+    "defi_id": "defi2",
+    "content_type": "question",
+    "text": "You're on your bike at the top of a big downhill. You launch yourself without pedaling and you go faster and faster.\n\nWhat FORCE makes you accelerate?",
+    "filename": "m3_defi2_question_en.mp3"
+  },
+  {
+    "module_id": "m4",
+    "defi_id": "defi1",
+    "content_type": "question",
+    "text": "Alice, Ben, and Claire have cats of different colors: red, blue, and green.\n\nClues:\n• Ben doesn't have the blue cat\n• Alice has neither the red nor the blue cat\n\nWhat color is Claire's cat?",
+    "filename": "m4_defi1_question_en.mp3"
+  },
+  {
+    "module_id": "m4",
+    "defi_id": "defi3",
+    "content_type": "question",
+    "text": "You found a secret code! Each number follows a mysterious rule:\n\n2 → 4\n3 → 9\n4 → 16\n5 → 25\n\nQuestion: According to this rule, what does the number 7 give?",
+    "filename": "m4_defi3_question_en.mp3"
+  },
+  {
+    "module_id": "m4",
+    "defi_id": "defi4",
+    "content_type": "question",
+    "text": "You're the captain of your soccer team! You must choose who will take the decisive penalty kick to win the match.\n\nYou have 3 available players:\n\n• Lucas: Very good kicker, BUT he's tired (ran a lot already)\n• Emma: Good kicker, she's in great shape!\n• Noah: Excellent kicker, BUT he's afraid of missing in front of everyone\n\nConstraint: The penalty is VERY important (deciding match).\n\nQuestion: Who do you choose as captain and why?",
+    "filename": "m4_defi4_question_en.mp3"
+  },
+  {
+    "module_id": "m5",
+    "defi_id": "defi2",
+    "content_type": "question",
+    "text": "You want to buy a used video game from a friend. They want to sell it for 20€, but you only want to spend 15€. What is the best way to make BOTH of you happy?",
+    "filename": "m5_defi2_question_en.mp3"
+  },
+  {
+    "module_id": "m5",
+    "defi_id": "defi4",
+    "content_type": "question",
+    "text": "You're doing a group project at school. The other students are leaving materials everywhere. What do you say to get them to tidy up?",
+    "filename": "m5_defi4_question_en.mp3"
+  },
+  {
+    "module_id": "m6",
+    "defi_id": "defi2",
+    "content_type": "question",
+    "text": "You need to start a large project that scares you. What is the best approach to dare to begin?",
+    "filename": "m6_defi2_question_en.mp3"
+  },
+  {
+    "module_id": "m6",
+    "defi_id": "defi4",
+    "content_type": "question",
+    "text": "After a failure, the most important thing to do is:",
+    "filename": "m6_defi4_question_en.mp3"
+  },
+  {
+    "module_id": "m7",
+    "defi_id": "defi2",
+    "content_type": "question",
+    "text": "You want to hang a picture on the wall, but you don't have a hammer. What do you do?",
+    "filename": "m7_defi2_question_en.mp3"
+  },
+  {
+    "module_id": "m7",
+    "defi_id": "defi4",
+    "content_type": "question",
+    "text": "To solve a complex problem, what is the best source of ideas?",
+    "filename": "m7_defi4_question_en.mp3"
+  },
+  {
+    "module_id": "m8",
+    "defi_id": "defi2",
+    "content_type": "question",
+    "text": "You have 10€ and can buy a book to learn or a video game to play. If you buy the game, what is the hidden price?",
+    "filename": "m8_defi2_question_en.mp3"
+  },
+  {
+    "module_id": "m8",
+    "defi_id": "defi4",
+    "content_type": "question",
+    "text": "You can take a tool that does one thing perfectly, or a tool that does 3 things well. When your resources are limited (your backpack is small), which tool do you choose?",
+    "filename": "m8_defi4_question_en.mp3"
+  },
+  {
+    "module_id": "m9",
+    "defi_id": "defi1",
+    "content_type": "question",
+    "text": "You go to the store and want a toy for 10€. Why do you have to give money to get it?",
+    "filename": "m9_defi1_question_en.mp3"
+  },
+  {
+    "module_id": "m9",
+    "defi_id": "defi3",
+    "content_type": "question",
+    "text": "There are 2 stores in your town. Store A sells candy for 1€. Store B sells the SAME candy for 2€. Why would someone go to Store B?",
+    "filename": "m9_defi3_question_en.mp3"
+  },
+  {
+    "module_id": "m10",
+    "defi_id": "defi2",
+    "content_type": "question",
+    "text": "Your big goal is to learn to code a game. What is the most effective first small step to take TODAY?",
+    "filename": "m10_defi2_question_en.mp3"
+  },
+  {
+    "module_id": "m10",
+    "defi_id": "defi4",
+    "content_type": "question",
+    "text": "The best way to teach a value to your friends (e.g., patience) is:",
+    "filename": "m10_defi4_question_en.mp3"
+  },
+  {
+    "module_id": "m12",
+    "defi_id": "defi1",
+    "content_type": "question",
+    "text": "It's recess at school. You observe three different people. Who would you prefer to spend time with?",
+    "filename": "m12_defi1_question_en.mp3"
+  },
+  {
+    "module_id": "m12",
+    "defi_id": "defi3",
+    "content_type": "question",
+    "text": "Your friend is telling you a super important story. You are sitting, arms crossed, looking out the window. Suddenly, your friend stops talking and leaves. Why?",
+    "filename": "m12_defi3_question_en.mp3"
+  },
+  {
+    "module_id": "m13",
+    "defi_id": "defi3",
+    "content_type": "question",
+    "text": "You're 8 years old. You want to earn money to buy things. What's the BEST strategy?",
+    "filename": "m13_defi3_question_en.mp3"
+  },
+  {
+    "module_id": "m13",
+    "defi_id": "defi4",
+    "content_type": "question",
+    "text": "It's your birthday! You receive €100. You can buy 2 different things. Which one is an INVESTMENT (brings you money/skills) and which is an EXPENSE (immediate pleasure)?",
+    "filename": "m13_defi4_question_en.mp3"
+  },
+  {
+    "module_id": "m14",
+    "defi_id": "defi1",
+    "content_type": "question",
+    "text": "Your friend says: 'ChatGPT is magic! It knows everything!' What do you reply?",
+    "filename": "m14_defi1_question_en.mp3"
+  },
+  {
+    "module_id": "m14",
+    "defi_id": "defi3",
+    "content_type": "question",
+    "text": "In which situation is AI BETTER than you?",
+    "filename": "m14_defi3_question_en.mp3"
+  },
+  {
+    "module_id": "m15",
+    "defi_id": "defi1",
+    "content_type": "question",
+    "text": "You have a presentation to make on dolphins. What's the BEST way to use AI?",
+    "filename": "m15_defi1_question_en.mp3"
+  },
+  {
+    "module_id": "m15",
+    "defi_id": "defi3",
+    "content_type": "question",
+    "text": "ChatGPT gives you an answer on a history subject. What should you do?",
+    "filename": "m15_defi3_question_en.mp3"
+  },
+  {
+    "module_id": "m16",
+    "defi_id": "defi1",
+    "content_type": "question",
+    "text": "In 2035, AI will be 1000x more powerful than today. Which skill will be MOST VALUABLE?",
+    "filename": "m16_defi1_question_en.mp3"
+  },
+  {
+    "module_id": "m16",
+    "defi_id": "defi3",
+    "content_type": "question",
+    "text": "Imagine 2035. Two candidates apply for the same job. Candidate A: AI expert, zero human skills. Candidate B: good at AI + excellent at human relations. Who gets hired?",
+    "filename": "m16_defi3_question_en.mp3"
+  },
+  {
+    "module_id": "m17",
+    "defi_id": "defi1",
+    "content_type": "question",
+    "text": "**THE ROPE CHALLENGE**\n\nImagine: you're holding a rope by both ends (one end in each hand).\n\n〰️〰️〰️〰️〰️〰️〰️〰️\n\n**Your challenge:** Tie a knot in this rope WITHOUT EVER letting go of the two ends.\n\nYou CAN'T let go of the ends. Normally, to make a knot, you need to let go of one end to pass it through the loop...\n\n**Is there a solution?**",
+    "filename": "m17_defi1_question_en.mp3"
+  },
+  {
+    "module_id": "m17",
+    "defi_id": "defi3",
+    "content_type": "question",
+    "text": "In 2007, Steve Jobs presents the iPhone. EVERYONE mocks: 'Who would want a phone without a physical keyboard?' What allowed the iPhone to succeed?",
+    "filename": "m17_defi3_question_en.mp3"
+  },
+  {
+    "module_id": "m18",
+    "defi_id": "defi1",
+    "content_type": "question",
+    "text": "Imagine: You're in a class. The teacher shows 2 lines. Line A is CLEARLY longer than line B. But 9 students (accomplices) say 'Line B is longer'. Your turn. What do you do?",
+    "filename": "m18_defi1_question_en.mp3"
+  },
+  {
+    "module_id": "m18",
+    "defi_id": "defi3",
+    "content_type": "question",
+    "text": "In 1955, Rosa Parks (USA) refuses to give up her bus seat to a White person. It was ILLEGAL. She risked prison. Why is her act considered heroic?",
+    "filename": "m18_defi3_question_en.mp3"
+  },
+  {
+    "module_id": "m19",
+    "defi_id": "defi1",
+    "content_type": "question",
+    "text": "You say 'I'll just watch one YouTube video', and 2 hours later you're still scrolling. Why?",
+    "filename": "m19_defi1_question_en.mp3"
+  },
+  {
+    "module_id": "m19",
+    "defi_id": "defi3",
+    "content_type": "question",
+    "text": "You finish your homework. Your brain says 'Reward! YouTube 5 minutes!'. 2h later, you're still there. Why is it a trap?",
+    "filename": "m19_defi3_question_en.mp3"
+  }
+]

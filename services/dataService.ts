@@ -454,6 +454,7 @@ export const fetchModulesWithProgress = async (userId: string): Promise<Module[]
 
 /**
  * Sauvegarde la progression d'un défi spécifique pour l'utilisateur.
+ * NOUVEAU : Intègre l'AI Validator pour feedback automatique
  */
 export const saveDefiProgress = async (
     userId: string, 
@@ -462,10 +463,16 @@ export const saveDefiProgress = async (
     responseText: string = '',
     evaluationStatus: 'VALIDE' | 'SOUMIS' | 'COMPLETION_IMMEDIATE' = 'SOUMIS',
     xpValue: number = 100
-) => {
+): Promise<{
+    success: boolean;
+    aiValidated?: boolean;
+    aiFeedback?: string;
+    aiScore?: number;
+    finalStatus?: string;
+}> => {
     if (!userId || userId === 'sim_explorer' || userId.startsWith('sim-')) {
         console.warn("Tentative de sauvegarde sans ID utilisateur réel.");
-        return;
+        return { success: false };
     }
     
     // Déterminer si c'est une nouvelle soumission ou une re-soumission
@@ -479,26 +486,125 @@ export const saveDefiProgress = async (
     
     const attemptCount = existing ? (existing.attempt_count || 1) + 1 : 1;
     
-    // Déterminer le statut et les XP
-    const status = (evaluationStatus === 'VALIDE' || evaluationStatus === 'COMPLETION_IMMEDIATE') 
+    // 🤖 NOUVEAU : Vérifier si l'AI est activée pour cet explorateur
+    let finalEvaluationStatus = evaluationStatus;
+    let finalStatus = (evaluationStatus === 'VALIDE' || evaluationStatus === 'COMPLETION_IMMEDIATE') 
         ? 'completed' 
         : 'submitted';
-    const xpEarned = (evaluationStatus === 'VALIDE' || evaluationStatus === 'COMPLETION_IMMEDIATE') 
+    let finalXpEarned = (evaluationStatus === 'VALIDE' || evaluationStatus === 'COMPLETION_IMMEDIATE') 
         ? xpValue 
         : 0;
+    let aiFeedback: string | null = null;
+    let feedbackSource = 'manual';
+    let aiScore: number | undefined = undefined; // Capturer le score IA
+    
+    // Vérifier si c'est un défi texte (pas un quiz) et appeler l'IA
+    // Seuil: minimum 3 caractères pour éviter les réponses vides
+    const isTextDefi = responseText && responseText.trim().length >= 3;
+    
+    console.log(`🔍 [saveDefiProgress] Défi ${moduleId}/${defiId}`);
+    console.log(`   - evaluationStatus: ${evaluationStatus}`);
+    console.log(`   - isTextDefi: ${isTextDefi} (longueur: ${responseText?.length || 0})`);
+    
+    // IMPORTANT : L'IA doit analyser TOUS les défis texte, même en mode autonome (COMPLETION_IMMEDIATE)
+    if (isTextDefi && (evaluationStatus === 'SOUMIS' || evaluationStatus === 'COMPLETION_IMMEDIATE')) {
+        console.log(`🤖 [saveDefiProgress] Tentative d'appel à l'IA...`);
+        try {
+            // Charger dynamiquement le service AI (pour éviter erreur si module manquant)
+            const { isAIValidationEnabled, generateAIFeedback } = await import('./aiValidatorService');
+            
+            const aiEnabled = await isAIValidationEnabled(userId);
+            
+            console.log(`   - AI enabled: ${aiEnabled}`);
+            
+            if (aiEnabled) {
+                console.log('🤖 AI validation activée, génération du feedback...');
+                
+                // Récupérer le profil explorateur pour le nom
+                const { data: explorerData } = await supabase
+                    .from('explorers')
+                    .select('name')
+                    .eq('explorer_uuid', userId)
+                    .single();
+                
+                // IMPORTANT : Utiliser la langue ACTUELLE de l'interface
+                const currentLanguage = i18n.language.startsWith('fr') ? 'fr' : 'en';
+                
+                // Récupérer les informations du défi depuis i18n
+                const defiTitle = i18n.t(`${moduleId}.${defiId}.titre`) || `Défi ${defiId}`;
+                const defiDescription = i18n.t(`${moduleId}.${defiId}.defi`) || '';
+                
+                // Appeler l'AI pour générer un feedback
+                const aiResponse = await generateAIFeedback({
+                    explorerId: userId,
+                    moduleId,
+                    defiId,
+                    defiTitle,
+                    defiDescription,
+                    explorerResponse: responseText,
+                    explorerName: explorerData?.name || 'Explorateur',
+                    language: currentLanguage, // Langue de l'interface
+                });
+                
+                // Décision de validation basée sur l'analyse de l'IA
+                console.log(`📊 Score IA: ${aiResponse.score}/5, Confiance: ${aiResponse.confidence}%`);
+                
+                if (aiResponse.shouldValidate && aiResponse.score >= 4 && aiResponse.confidence >= 70) {
+                    // L'AI valide : réponse de qualité suffisante
+                    finalEvaluationStatus = 'VALIDE';
+                    finalStatus = 'completed';
+                    finalXpEarned = xpValue;
+                    aiFeedback = aiResponse.feedback;
+                    aiScore = aiResponse.score; // Capturer le score
+                    feedbackSource = 'ai';
+                    
+                    console.log(`✅ AI a validé le défi (score: ${aiResponse.score}/5, confiance: ${aiResponse.confidence}%)`);
+                } else if (!aiResponse.shouldValidate || aiResponse.score < 4) {
+                    // L'AI refuse : réponse insuffisante → demander révision
+                    finalEvaluationStatus = 'REVISION_DEMANDEE';
+                    finalStatus = 'submitted';
+                    finalXpEarned = 0;
+                    aiFeedback = aiResponse.feedback;
+                    aiScore = aiResponse.score; // Capturer le score
+                    feedbackSource = 'ai';
+                    
+                    console.log(`❌ AI refuse la validation (score: ${aiResponse.score}/5) - Révision demandée`);
+                } else {
+                    // L'AI n'est pas assez confiante → laisser au mentor
+                    aiFeedback = aiResponse.feedback;
+                    aiScore = aiResponse.score; // Capturer le score
+                    feedbackSource = 'ai';
+                    console.log(`⚠️ AI pas assez confiante (${aiResponse.confidence}%), laisse au mentor`);
+                }
+            } else {
+                console.log('👤 AI désactivée, validation manuelle par le mentor');
+            }
+        } catch (error) {
+            console.error('❌ Erreur AI validation:', error);
+            // En cas d'erreur AI, continuer SILENCIEUSEMENT avec validation manuelle
+            // L'utilisateur ne voit rien, le système bascule en mode manuel
+            console.log('🔄 Basculement en mode manuel suite à erreur IA');
+        }
+    } else {
+        console.log(`⏭️ [saveDefiProgress] Pas d'appel IA (isTextDefi: ${isTextDefi}, status: ${evaluationStatus})`);
+    }
+    
+    console.log(`💾 [saveDefiProgress] Sauvegarde avec statut final: ${finalStatus}, XP: ${finalXpEarned}, eval: ${finalEvaluationStatus}`);
     
     // 1. Déterminer les données à insérer ou mettre à jour
     const progressData = {
         user_id: userId,
         module_id: moduleId,
         defi_id: defiId,
-        status: status,
-        xp_earned: xpEarned,
+        status: finalStatus,
+        xp_earned: finalXpEarned,
         completed_at: new Date().toISOString(),
         response_text: responseText,
-        evaluation_status: evaluationStatus,
+        evaluation_status: finalEvaluationStatus,
         attempt_count: attemptCount,
-        mentor_comment: null, // Réinitialiser le commentaire mentor lors de la resoumission
+        mentor_comment: aiFeedback, // Stocke le feedback AI comme commentaire initial
+        ai_feedback: aiFeedback, // Stocke aussi dans la colonne dédiée
+        feedback_source: feedbackSource,
     };
     
     // 2. Utiliser upsert pour insérer ou mettre à jour si l'entrée existe déjà
@@ -510,10 +616,19 @@ export const saveDefiProgress = async (
 
     if (error) {
         console.error("Erreur Supabase lors de la sauvegarde:", error);
-        throw new Error("Impossible de sauvegarder la progression.");
+        return { success: false };
     }
     
-    console.log(`Progression enregistrée pour ${moduleId}/${defiId} avec statut ${status}.`);
+    console.log(`Progression enregistrée pour ${moduleId}/${defiId} avec statut ${finalStatus} (${feedbackSource}).`);
+    
+    // Retourner les infos pour que l'UI puisse réagir
+    return {
+        success: true,
+        aiValidated: finalStatus === 'completed',
+        aiFeedback: aiFeedback || undefined,
+        aiScore: aiScore, // Retourner le score capturé
+        finalStatus,
+    };
 };
 
 // --- Fonctions de Gestion des Explorateurs ---

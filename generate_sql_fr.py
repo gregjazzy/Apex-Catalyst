@@ -144,3 +144,4 @@ if __name__ == '__main__':
     generate_sql(defis, '/Users/gregorymittelette/Documents/Apex-Desktop/DAILY_CHALLENGES_140_FR_PROPRE.sql')
     print("✅ Fichier DAILY_CHALLENGES_140_FR_PROPRE.sql créé!")
 
+

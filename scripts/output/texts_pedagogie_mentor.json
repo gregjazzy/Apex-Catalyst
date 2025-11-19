@@ -1,0 +1,3172 @@
+[
+  {
+    "module_id": "m1",
+    "defi_id": "defi1",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "Un bon leader maximise l'utilité de chaque ressource. Les 'restes' ne sont pas un problème, mais une opportunité de créativité stratégique. Dans les entreprises, les meilleurs dirigeants transforment les exceptions en valeur ajoutée.",
+    "filename": "m1_defi1_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m1",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_title",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "1. Comprendre Le Type De Problème",
+    "filename": "m1_defi1_briefing_etape1_titre_fr.mp3"
+  },
+  {
+    "module_id": "m1",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Un problème d'allocation de ressources commence toujours par un calcul précis. Ici : 100 cupcakes ÷ 12 par boîte = ?",
+    "filename": "m1_defi1_briefing_etape1_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m1",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_title",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "2. Calculer Les Boîtes Et Le Reste",
+    "filename": "m1_defi1_briefing_etape2_titre_fr.mp3"
+  },
+  {
+    "module_id": "m1",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "J'ai compris : 100 ÷ 12 me donne un QUOTIENT (nombre de boîtes complètes) et un RESTE (excédent à gérer).",
+    "filename": "m1_defi1_briefing_etape2_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m1",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_title",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "3. Le Défi Du Leader",
+    "filename": "m1_defi1_briefing_etape3_titre_fr.mp3"
+  },
+  {
+    "module_id": "m1",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Le vrai travail du leader n'est pas de compter, mais de décider quoi faire de l'excédent. 'Réaffectation' = trouver un nouvel usage intelligent pour ce qui reste.",
+    "filename": "m1_defi1_briefing_etape3_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m1",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_title",
+    "step_key": "etape4",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "4. Ma Stratégie",
+    "filename": "m1_defi1_briefing_etape4_titre_fr.mp3"
+  },
+  {
+    "module_id": "m1",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape4",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Que peux-tu faire avec ces 4 cupcakes pour éviter qu'ils soient gâchés ? Trouve 2 solutions différentes.",
+    "filename": "m1_defi1_briefing_etape4_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m1",
+    "defi_id": "defi2",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "Un bon leader sait prioriser. Tu dois donner plus aux choses qui ont le plus d'IMPACT. Ce que tu apprends avec l'eau marche aussi avec le temps et l'argent : la méthode est la même !",
+    "filename": "m1_defi2_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m1",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_title",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "1. Le Partage Égal",
+    "filename": "m1_defi2_briefing_etape1_titre_fr.mp3"
+  },
+  {
+    "module_id": "m1",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "J'ai calculé : 900 ÷ 5 = 180 litres par groupe. Mais donner pareil à tous n'est pas toujours la meilleure solution !",
+    "filename": "m1_defi2_briefing_etape1_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m1",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_title",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "2. Mesurer L'Impact",
+    "filename": "m1_defi2_briefing_etape2_titre_fr.mp3"
+  },
+  {
+    "module_id": "m1",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Pose-toi cette question pour chaque groupe : 'Si ce groupe n'a pas assez d'eau, c'est grave pour combien de personnes ?' Cuisine → Tout le monde a faim = 100 personnes touchées. Piscine → Pas de baignade = Dommage, mais on peut jouer ailleurs. Plus il y a de personnes touchées, plus l'IMPACT est grand.",
+    "filename": "m1_defi2_briefing_etape2_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m1",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_title",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "3. Ma Décision",
+    "filename": "m1_defi2_briefing_etape3_titre_fr.mp3"
+  },
+  {
+    "module_id": "m1",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Répartis les 900 litres entre les 5 groupes. Explique pourquoi tu donnes plus à certains qu'à d'autres.",
+    "filename": "m1_defi2_briefing_etape3_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m1",
+    "defi_id": "defi3",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "Les leaders pensent en ÉCONOMIE D'ÉCHELLE : acheter en gros, produire plus, pour réduire les coûts. C'est le secret pour passer de 'petit business' à 'grande entreprise'. Amazon, McDonald's, Apple : tous utilisent ce principe !",
+    "filename": "m1_defi3_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m1",
+    "defi_id": "defi4",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "Les proportions et les ratios sont partout : recettes, construction, business. Savoir adapter les quantités est une compétence essentielle. Dans les entreprises, on utilise les ratios pour tout mesurer : coûts par client, temps par projet, revenus par employé. Un bon leader maîtrise ses ratios !",
+    "filename": "m1_defi4_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m1",
+    "defi_id": "defi4",
+    "content_type": "briefing_step_title",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "1. Trouver Le Nombre Par Lequel Multiplier",
+    "filename": "m1_defi4_briefing_etape1_titre_fr.mp3"
+  },
+  {
+    "module_id": "m1",
+    "defi_id": "defi4",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "J'ai compris : 8 personnes ÷ 4 personnes = 2. Je dois donc MULTIPLIER toutes les quantités par 2. C'est le nombre par lequel je transforme la recette.",
+    "filename": "m1_defi4_briefing_etape1_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m1",
+    "defi_id": "defi4",
+    "content_type": "briefing_step_title",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "2. Appliquer La Proportionnalité",
+    "filename": "m1_defi4_briefing_etape2_titre_fr.mp3"
+  },
+  {
+    "module_id": "m1",
+    "defi_id": "defi4",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Chaque ingrédient doit être multiplié par le même ratio (×2) pour garder les PROPORTIONS. Farine : 200g × 2 = 400g. Œufs : 3 × 2 = 6. Sucre : 100g × 2 = 200g. Beurre : 50g × 2 = 100g. Si tu changes un seul ingrédient, le gâteau est raté ! En business, c'est pareil : tous les éléments doivent suivre le même ratio de croissance.",
+    "filename": "m1_defi4_briefing_etape2_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m1",
+    "defi_id": "defi4",
+    "content_type": "briefing_step_title",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "3. Gérer La Contrainte",
+    "filename": "m1_defi4_briefing_etape3_titre_fr.mp3"
+  },
+  {
+    "module_id": "m1",
+    "defi_id": "defi4",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Si tu n'as que 5 œufs au lieu de 6, tu dois RÉDUIRE la recette pour garder les proportions. Avec 5 œufs, tu peux faire combien de personnes ? (Indice : 3 œufs = 4 personnes, donc 5 œufs = ?)",
+    "filename": "m1_defi4_briefing_etape3_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m2",
+    "defi_id": "defi1",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "Les leaders savent que l'URGENT n'est pas toujours l'IMPORTANT. La vraie priorité ? Les tâches importantes non urgentes (comme apprendre, se préparer, réfléchir). C'est ce qui différencie un leader qui construit son avenir d'une personne qui ne fait que réagir aux urgences !",
+    "filename": "m2_defi1_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m2",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_title",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "1. Les 4 Types De Missions",
+    "filename": "m2_defi1_briefing_etape1_titre_fr.mp3"
+  },
+  {
+    "module_id": "m2",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Il y a 4 types de missions : (1) URGENT + IMPORTANT = À faire en premier (ex: nourrir le chien). (2) NON URGENT + IMPORTANT = La vraie priorité du leader (ex: devoir). (3) URGENT + NON IMPORTANT = À faire vite ou déléguer (ex: aider sœur). (4) NI URGENT NI IMPORTANT = À éviter ou faire en dernier (ex: jeu vidéo).",
+    "filename": "m2_defi1_briefing_etape1_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m2",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_title",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "2. Placer Les Missions",
+    "filename": "m2_defi1_briefing_etape2_titre_fr.mp3"
+  },
+  {
+    "module_id": "m2",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "J'ai compris : Le devoir (Mission B) n'est pas urgent, mais c'est le plus IMPORTANT pour mon avenir. C'est ma vraie priorité de leader !",
+    "filename": "m2_defi1_briefing_etape2_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m2",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_title",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "3. Mon Arbitrage",
+    "filename": "m2_defi1_briefing_etape3_titre_fr.mp3"
+  },
+  {
+    "module_id": "m2",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Explique pourquoi tu as classé les missions dans cet ordre. Quelle mission as-tu mise en 2ème position et pourquoi ?",
+    "filename": "m2_defi1_briefing_etape3_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m2",
+    "defi_id": "defi2",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "Les leaders ne commencent jamais par faire la première chose qui leur passe par la tête. Ils regardent d'abord la date limite (deadline), puis ils remontent le temps pour planifier chaque étape. C'est planifier à l'envers : partir de l'objectif pour construire le chemin.\n\nDans les affaires : Les professionnels appellent ça la 'rétro-planification'. C'est une compétence essentielle pour tous les projets !",
+    "filename": "m2_defi2_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m2",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_title",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "1. Le Deadline",
+    "filename": "m2_defi2_briefing_etape1_titre_fr.mp3"
+  },
+  {
+    "module_id": "m2",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "La fête commence samedi 14h. C'est ton DEADLINE (date limite). Tu dois avoir TOUT fini avant cette heure. Commence ta planification par cette heure, puis remonte dans le temps.",
+    "filename": "m2_defi2_briefing_etape1_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m2",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_title",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "2. L'Ordre Logique",
+    "filename": "m2_defi2_briefing_etape2_titre_fr.mp3"
+  },
+  {
+    "module_id": "m2",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "J'ai compris : Certaines tâches DÉPENDENT d'autres. Je ne peux pas installer les décorations (C) si je ne les ai pas encore achetées (A) ! L'ordre n'est pas libre.",
+    "filename": "m2_defi2_briefing_etape2_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m2",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_title",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "3. Ma Planification",
+    "filename": "m2_defi2_briefing_etape3_titre_fr.mp3"
+  },
+  {
+    "module_id": "m2",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Écris ton plan : Quel jour et à quelle heure tu fais chaque tâche, en partant du samedi 14h et en remontant le temps.",
+    "filename": "m2_defi2_briefing_etape3_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m2",
+    "defi_id": "defi3",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "Les leaders ne font pas tout. Ils cherchent les actions qui donnent le MEILLEUR RÉSULTAT avec le MOINS D'EFFORT. Savoir dire 'NON' aux tâches qui prennent beaucoup de temps pour un faible résultat est le secret de l'efficacité.\n\nDans les affaires : Les professionnels appellent ça le 'Principe 80/20' : 20% des efforts produisent 80% des résultats. Un leader intelligent identifie ces 20% et se concentre dessus !",
+    "filename": "m2_defi3_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m2",
+    "defi_id": "defi3",
+    "content_type": "briefing_step_title",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "1. Comparer Résultat Et Effort",
+    "filename": "m2_defi3_briefing_etape1_titre_fr.mp3"
+  },
+  {
+    "module_id": "m2",
+    "defi_id": "defi3",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Pour chaque stratégie, compare : Combien de tickets pour combien de temps ? Stratégie A : 5 tickets en 30 min = Bon ! Stratégie C : 10 tickets en 20 min = Super ! Cherche ce qui marche le mieux pour le moins de temps.",
+    "filename": "m2_defi3_briefing_etape1_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m2",
+    "defi_id": "defi3",
+    "content_type": "briefing_step_title",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "2. Le Secret De L'Efficacité",
+    "filename": "m2_defi3_briefing_etape2_titre_fr.mp3"
+  },
+  {
+    "module_id": "m2",
+    "defi_id": "defi3",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "J'ai compris : Les stratégies A et C demandent peu de temps (50 min total) mais donnent beaucoup de ventes (15 tickets). C'est le secret : concentrer mon énergie sur ce qui marche le mieux !",
+    "filename": "m2_defi3_briefing_etape2_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m2",
+    "defi_id": "defi3",
+    "content_type": "briefing_step_title",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "3. Mon Choix De Leader",
+    "filename": "m2_defi3_briefing_etape3_titre_fr.mp3"
+  },
+  {
+    "module_id": "m2",
+    "defi_id": "defi3",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Explique quelles stratégies tu choisis et pourquoi tu dis NON aux autres. Utilise les mots RÉSULTAT et EFFORT.",
+    "filename": "m2_defi3_briefing_etape3_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m2",
+    "defi_id": "defi4",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "Le retard a un COÛT INVISIBLE : ce qu'on perd sans le voir (confiance, réputation). La fiabilité est la base de toute collaboration. Un leader ne gère pas son temps seulement pour lui, mais pour honorer ses engagements envers les autres.\n\nDans les affaires : Les professionnels parlent de 'coût intangible' (invisible). Respecter un délai, c'est respecter les personnes qui comptent sur toi.",
+    "filename": "m2_defi4_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m3",
+    "defi_id": "defi1",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "Un système ou une structure efficace nécessite une BASE solide. Le poids (les ressources les plus importantes) doit toujours être en bas pour garantir la stabilité et l'équilibre.\n\nQue ce soit une cabane, un projet ou une équipe : tout commence par des fondations fortes. C'est la règle de la BASE FORTE.",
+    "filename": "m3_defi1_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m3",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_title",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "1. Le Concept de Stabilité",
+    "filename": "m3_defi1_briefing_etape1_titre_fr.mp3"
+  },
+  {
+    "module_id": "m3",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "J'ai compris : si le poids est en haut, la structure est dangereuse et peut basculer. Une pyramide inversée ne tient pas. Le poids doit être EN BAS.",
+    "filename": "m3_defi1_briefing_etape1_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m3",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_title",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "2. L'Analogie du Sac À Dos",
+    "filename": "m3_defi1_briefing_etape2_titre_fr.mp3"
+  },
+  {
+    "module_id": "m3",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Imagine que tu portes un sac à dos très lourd (10 kg). Si le poids est en HAUT du sac (près de tes épaules), tu es déséquilibré et tu risques de tomber en arrière. Si le poids est en BAS du sac (près de ta taille), tu es stable et en équilibre. C'est pareil pour TOUTES les structures : cabanes, immeubles, tours !",
+    "filename": "m3_defi1_briefing_etape2_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m3",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_title",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "3. Mon Explication de Leader",
+    "filename": "m3_defi1_briefing_etape3_titre_fr.mp3"
+  },
+  {
+    "module_id": "m3",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Explique la RÈGLE DE LA BASE FORTE avec tes propres mots. Utilise l'exemple de la pyramide, du sac à dos, ou d'une tour.",
+    "filename": "m3_defi1_briefing_etape3_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m3",
+    "defi_id": "defi2",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "Dans un système efficace, il existe toujours des FORCES DOMINANTES qui peuvent t'aider ou te ralentir.\n\nLa gravité dans le vélo, c'est comme :\n• La RÉPUTATION dans les affaires (te donne de l'élan)\n• L'ÉNERGIE D'UNE ÉQUIPE dans un projet (accélère le travail)\n• L'ÉLAN INITIAL d'une idée (crée le mouvement)\n\nUn leader comprend ces forces invisibles pour les utiliser intelligemment : accélérer quand c'est utile, freiner quand c'est nécessaire.",
+    "filename": "m3_defi2_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m3",
+    "defi_id": "defi3",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "La FORME change tout ! Un matériau faible (papier) peut devenir fort avec la bonne STRUCTURE.\n\nCe n'est pas la TAILLE de la ressource qui compte (argent, matériel, équipe), c'est l'ORGANISATION qui garantit la solidité du système.\n\nDans les entreprises : Une petite équipe bien organisée (structure en V) bat souvent une grande équipe désorganisée (feuille plate). Les professionnels appellent ça la 'standardisation' : faire pareil à chaque fois pour garantir la qualité.",
+    "filename": "m3_defi3_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m3",
+    "defi_id": "defi3",
+    "content_type": "briefing_step_title",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "1. La Force De La Forme",
+    "filename": "m3_defi3_briefing_etape1_titre_fr.mp3"
+  },
+  {
+    "module_id": "m3",
+    "defi_id": "defi3",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "J'ai compris : une feuille plate plie facilement. Mais si je la plie en accordéon, en tube, ou en V, elle devient beaucoup plus RIGIDE car les plis créent de la hauteur et de l'épaisseur !",
+    "filename": "m3_defi3_briefing_etape1_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m3",
+    "defi_id": "defi3",
+    "content_type": "briefing_step_title",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "2. Le Secret Des Ingénieurs",
+    "filename": "m3_defi3_briefing_etape2_titre_fr.mp3"
+  },
+  {
+    "module_id": "m3",
+    "defi_id": "defi3",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Les ingénieurs utilisent souvent des formes en 'I', 'V' ou tubes car ces formes répartissent le poids sur les côtés au lieu de tout concentrer au centre. C'est comme comparer une règle plate (qui plie) et un tube en carton (qui ne plie presque pas). Ce principe est utilisé dans les ponts, les gratte-ciels, et même les avions !",
+    "filename": "m3_defi3_briefing_etape2_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m3",
+    "defi_id": "defi3",
+    "content_type": "briefing_step_title",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "3. Ma Solution D'Ingénieur",
+    "filename": "m3_defi3_briefing_etape3_titre_fr.mp3"
+  },
+  {
+    "module_id": "m3",
+    "defi_id": "defi3",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Explique quelle forme tu choisis et pourquoi elle est solide. Ajoute aussi : est-elle facile à répliquer 10 fois ?",
+    "filename": "m3_defi3_briefing_etape3_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m3",
+    "defi_id": "defi4",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "📚 Aujourd'hui tu apprends un concept important : l'EFFET DE LEVIER !\n\n🔑 EFFET DE LEVIER = un truc astucieux qui rend le travail PLUS FACILE sans forcer.\n\nLes 3 leviers pour porter quelque chose de lourd :\n1. 🛠️ Utiliser des OUTILS (machines, chariots, ascenseurs)\n2. 🤝 Utiliser la COOPÉRATION (demander de l'aide, partager le poids)\n3. 🧠 Utiliser la STRATÉGIE (diviser en plusieurs fois)\n\nDans ce cas : pas d'outil disponible (escaliers) → la COOPÉRATION est le meilleur levier !\n\nDemander de l'aide = diviser l'effort par 2. C'est ça l'effet de levier : tu utilises l'aide de quelqu'un pour rendre ton travail plus facile.\n\n💡 Principe : Travailler INTELLIGEMMENT (avec un truc astucieux) plutôt que Travailler DUR (tout seul en forçant).",
+    "filename": "m3_defi4_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m3",
+    "defi_id": "defi4",
+    "content_type": "briefing_step_title",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "1. Analyser Les Options",
+    "filename": "m3_defi4_briefing_etape1_titre_fr.mp3"
+  },
+  {
+    "module_id": "m3",
+    "defi_id": "defi4",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "J'ai compris : Option 1 (seul) = épuisant. Option 2 (avec aide) = divise le poids par 2. Option 3 (plusieurs voyages) = moins lourd mais plus long. Je cherche le meilleur ratio effort/temps.",
+    "filename": "m3_defi4_briefing_etape1_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m3",
+    "defi_id": "defi4",
+    "content_type": "briefing_step_title",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "2. Le Principe De Coopération",
+    "filename": "m3_defi4_briefing_etape2_titre_fr.mp3"
+  },
+  {
+    "module_id": "m3",
+    "defi_id": "defi4",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Quand il n'y a pas d'outils disponibles (pas d'ascenseur, pas de chariot), la meilleure solution est la COOPÉRATION = demander de l'aide !\n\nPourquoi c'est génial ?\n• 1 personne porte 20 kg = très dur 😰\n• 2 personnes portent 10 kg chacune = beaucoup plus facile ! 😊\n\nL'effort est DIVISÉ, pas DOUBLÉ. C'est ça le principe du travail d'équipe : ensemble, on est plus forts !\n\n💡 C'est comme en sport : quand tu es en équipe, chacun fait sa part et c'est plus facile pour tout le monde !",
+    "filename": "m3_defi4_briefing_etape2_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m3",
+    "defi_id": "defi4",
+    "content_type": "briefing_step_title",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "3. Mon Choix Intelligent",
+    "filename": "m3_defi4_briefing_etape3_titre_fr.mp3"
+  },
+  {
+    "module_id": "m3",
+    "defi_id": "defi4",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Explique quelle option tu choisis et pourquoi c'est 'travailler intelligemment'. Utilise les mots COOPÉRATION ou STRATÉGIE.",
+    "filename": "m3_defi4_briefing_etape3_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m4",
+    "defi_id": "defi1",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "La DÉDUCTION LOGIQUE fonctionne par élimination. Chaque contrainte (information) élimine des possibilités jusqu'à ce que la solution apparaisse.\n\nDans les affaires, c'est pareil : un leader analyse les contraintes du marché (budgets, délais, ressources) pour éliminer les mauvaises options et trouver la meilleure stratégie.\n\nPrincipe : Les contraintes ne sont pas des obstacles, ce sont des GUIDES vers la solution.",
+    "filename": "m4_defi1_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m4",
+    "defi_id": "defi2",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "L'analyse logique sert à trouver le MEILLEUR ORDRE pour toutes tes tâches. Il y a des BLOCAGES qui t'empêchent d'avancer si tu fais les choses dans le mauvais ordre.\n\nLe leader efficace pense à l'avance pour éliminer les blocages et s'assurer que l'étape 1 prépare toujours l'étape 2.\n\nDans les affaires : Les professionnels appellent ça le CHEMIN CRITIQUE. C'est l'ordre des étapes d'un projet qui permet de livrer à temps. Si une étape importante est en retard, tout le projet est en retard.\n\nPrincipe : L'efficacité vient de l'ORDRE, pas juste de la vitesse.",
+    "filename": "m4_defi2_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m4",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_title",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "1. Le Problème Du Blocage",
+    "filename": "m4_defi2_briefing_etape1_titre_fr.mp3"
+  },
+  {
+    "module_id": "m4",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "J'ai compris le problème du BLOCAGE : On ne peut pas faire une étape si l'étape d'avant n'est pas terminée. Exemple : On ne peut pas assembler (C) des pièces qui n'ont pas encore été coupées (A). C'est bloqué !",
+    "filename": "m4_defi2_briefing_etape1_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m4",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_title",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "2. Trouver Les Erreurs",
+    "filename": "m4_defi2_briefing_etape2_titre_fr.mp3"
+  },
+  {
+    "module_id": "m4",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Dans l'ordre actuel (C, D, A, B), la première erreur est énorme : on essaie d'assembler (C) des pièces qui n'ont pas encore été coupées (A). Impossible ! Ensuite, on essaie de sécher (D) quelque chose qui n'a pas été peint (B). Encore impossible ! Le meilleur ordre commence toujours par la PRÉPARATION : couper les pièces en premier.",
+    "filename": "m4_defi2_briefing_etape2_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m4",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_title",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "3. Mon Meilleur Ordre",
+    "filename": "m4_defi2_briefing_etape3_titre_fr.mp3"
+  },
+  {
+    "module_id": "m4",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Écris ton ordre parfait et explique pourquoi c'est le bon. Utilise le mot BLOCAGE dans ton explication.",
+    "filename": "m4_defi2_briefing_etape3_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m4",
+    "defi_id": "defi3",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "Trouver la RÈGLE CACHÉE (le pattern) d'un système est une compétence essentielle pour un leader. Parfois, la règle n'est pas évidente au premier coup d'œil ! 🔍\n\nComment casser un code :\n1. 📊 OBSERVE plusieurs exemples\n2. 🤔 CHERCHE le lien entre l'entrée et la sortie\n3. ✅ TESTE ta règle sur un autre exemple\n4. 🎯 PRÉDIS le résultat suivant\n\nDans la vie réelle :\n• Comprendre comment fonctionne un jeu → trouver la meilleure stratégie\n• Observer les ventes d'un produit → prédire les ventes futures\n• Analyser des résultats → trouver ce qui marche\n\nUn leader qui identifie ces règles peut ANTICIPER l'avenir et prendre de meilleures décisions !",
+    "filename": "m4_defi3_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m4",
+    "defi_id": "defi4",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "Un leader doit faire des ARBITRAGES : choisir entre plusieurs options en pesant les avantages ET les risques.\n\nLa meilleure décision n'est pas toujours de choisir 'le meilleur', mais de choisir 'le plus stable' en situation de pression.\n\nDans la vie réelle :\n• Choisir un partenaire pour un projet : Pas le plus brillant mais stressé, mais le plus fiable\n• Investir son argent : Pas l'option la plus rentable mais risquée, mais l'option stable\n• Recruter dans son équipe : Pas le CV le plus impressionnant, mais la personne la plus équilibrée\n\nDans les affaires : Les leaders éliminent d'abord les options à RISQUES ÉLEVÉS, puis choisissent parmi les options STABLES. C'est la gestion du risque !",
+    "filename": "m4_defi4_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m5",
+    "defi_id": "defi1",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "La CLARTÉ est le MOTEUR de l'INFLUENCE. Si tu ne peux pas expliquer ton idée simplement, les autres ne seront pas mobilisés.\n\nLes 3 règles du message clair :\n1. PROBLÈME d'abord (pourquoi les gens ont besoin de toi)\n2. SOLUTION ensuite (ce que tu proposes)\n3. BÉNÉFICE à la fin (ce qu'ils y gagnent)\n\nDans la vie réelle :\n• Convaincre tes parents de t'acheter quelque chose\n• Proposer une activité à tes amis\n• Expliquer une idée en classe\n\nDans les affaires : C'est la méthode de persuasion rapide (l'« elevator pitch »). Un message clair permet de mobiliser ton équipe ou de convaincre un partenaire. Un message clair = une idée retenue !",
+    "filename": "m5_defi1_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m5",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_title",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "1. Identifier Le Problème",
+    "filename": "m5_defi1_briefing_etape1_titre_fr.mp3"
+  },
+  {
+    "module_id": "m5",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Avant de convaincre, pose-toi la question : 'Quel problème mon idée va résoudre ?'\n\nExemple pour un jeu :\n• Problème : 'On s'ennuie à la récré'\n• Problème : 'Les jeux actuels sont trop compliqués'\n• Problème : 'On veut jouer tous ensemble'\n\nChoisis UN problème clair !",
+    "filename": "m5_defi1_briefing_etape1_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m5",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_title",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "2. La Structure P-S-B",
+    "filename": "m5_defi1_briefing_etape2_titre_fr.mp3"
+  },
+  {
+    "module_id": "m5",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "J'ai compris la structure :\n1. PROBLÈME (l'ennui que je résous)\n2. SOLUTION (mon idée en 1 phrase)\n3. BÉNÉFICE (ce qu'ils y gagnent)\n\nCette structure fonctionne pour tout : convaincre tes parents, tes amis, ou ton équipe !",
+    "filename": "m5_defi1_briefing_etape2_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m5",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_title",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "3. Mon Message Clair",
+    "filename": "m5_defi1_briefing_etape3_titre_fr.mp3"
+  },
+  {
+    "module_id": "m5",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Écris ton message en 3 phrases en utilisant la structure P-S-B.",
+    "filename": "m5_defi1_briefing_etape3_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m5",
+    "defi_id": "defi2",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "Bien NÉGOCIER, c'est trouver une solution où TOUT LE MONDE EST CONTENT. Quand tout le monde est content, tu gardes tes amis et tu crées de la confiance.\n\nLes 3 règles pour bien négocier :\n1. Écoute ce que l'autre veut vraiment\n2. Cherche un COMPROMIS où chacun donne et reçoit\n3. Ajoute quelque chose en plus (prêter, aider)\n\nExemples dans ta vie :\n• Avec tes parents : 'Je range ma chambre si je peux jouer 30 min de plus'\n• Avec un ami : 'Je te prête mon jeu si tu me montres ton tour de magie'\n\nCeux qui réussissent gardent leurs amis contents. Un ami content = plein d'autres belles opportunités !",
+    "filename": "m5_defi2_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m5",
+    "defi_id": "defi3",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "Quand quelqu'un est fâché, la meilleure chose à faire est de MONTRER que tu comprends. Si tu te défends tout de suite ('Mais c'est pas ma faute !'), la dispute devient encore plus grosse.\n\nLa règle magique : ÉCOUTE d'abord, PARLE après.\n\nQuand tu dis 'Je vois que tu es en colère', tu montres du respect. L'autre personne se calme parce qu'elle sent que tu l'as vraiment écoutée. Ensuite, vous pouvez trouver une solution ensemble.\n\nC'est comme ça qu'on évite les grosses disputes !",
+    "filename": "m5_defi3_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m5",
+    "defi_id": "defi3",
+    "content_type": "briefing_step_title",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "1. Reconnaître l'Émotion",
+    "filename": "m5_defi3_briefing_etape1_titre_fr.mp3"
+  },
+  {
+    "module_id": "m5",
+    "defi_id": "defi3",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "J'ai compris quelle émotion mon ami ressent (colère, tristesse, déception, peur). Je ne réponds pas aux mots qu'il dit, je réponds à ce qu'il ressent.",
+    "filename": "m5_defi3_briefing_etape1_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m5",
+    "defi_id": "defi3",
+    "content_type": "briefing_step_title",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "2. La Phrase Magique",
+    "filename": "m5_defi3_briefing_etape2_titre_fr.mp3"
+  },
+  {
+    "module_id": "m5",
+    "defi_id": "defi3",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Utilise cette phrase : 'Je vois que tu es [Émotion] à cause de [Ce que j'ai fait].' (Ex: 'Je vois que tu es très en colère à cause de ce que j'ai fait.')\n\nCette phrase montre que tu as vraiment écouté et que tu comprends. Ça aide ton ami à se calmer.",
+    "filename": "m5_defi3_briefing_etape2_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m5",
+    "defi_id": "defi3",
+    "content_type": "briefing_step_title",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "3. Ma Phrase Pour Montrer Que Je Comprends",
+    "filename": "m5_defi3_briefing_etape3_titre_fr.mp3"
+  },
+  {
+    "module_id": "m5",
+    "defi_id": "defi3",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Maintenant, écris ta phrase pour montrer à ton ami que tu comprends.\n\nRappel de la situation : Ton ami est fâché parce que tu as cassé son jouet. Il crie 'Je te déteste !'.\n\n✅ Bonne phrase : 'Je vois que tu es très en colère à cause de ce que j'ai fait avec ton jouet.'\n\n❌ À éviter :\n• 'Oui mais c'était un accident' (tu te défends au lieu d'écouter)\n• 'Calme-toi' (tu ne montres pas que tu comprends)\n• 'Je vais te le racheter' (tu proposes une solution trop vite)\n\nD'abord MONTRE que tu comprends son émotion, ensuite tu pourras proposer une solution.",
+    "filename": "m5_defi3_briefing_etape3_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m5",
+    "defi_id": "defi4",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "Le LANGAGE POSITIF est un outil de LEADERSHIP PUISSANT. Un leader efficace ne dit pas 'Ne fais pas X', mais 'Fais Y pour obtenir Z'.\n\nLes 3 règles du langage positif :\n1. ÉVITER le négatif ('Arrête', 'Ne fais pas')\n2. EXPLIQUER le bénéfice ('Cela permet de...')\n3. PENSER à l'équipe, pas à soi\n\nDans la vie réelle :\n• ❌ 'Arrête de crier' → ✅ 'Parle calmement pour que je comprenne mieux'\n• ❌ 'Ne sois pas en retard' → ✅ 'Arrive à l'heure pour ne rien manquer'\n• ❌ 'Ne gaspille pas' → ✅ 'Économise pour avoir plus demain'\n\nDans les affaires : Les meilleurs managers motivent en montrant les BÉNÉFICES, pas en donnant des ordres. Une équipe motivée = une équipe performante !",
+    "filename": "m5_defi4_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m6",
+    "defi_id": "defi1",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "Un échec, c'est comme un professeur qui te montre ce qui ne marche pas. C'est NORMAL d'échouer quand on essaie quelque chose de nouveau ! 💪\n\nLes 3 étapes pour transformer l'échec :\n1. 🤔 COMPRENDRE : Qu'est-ce qui n'a pas marché?\n2. 🎯 TROUVER LA CAUSE : Pourquoi ça a cassé?\n3. 🔧 CHANGER UNE CHOSE : Essayer autrement et retester\n\nExemples :\n• ❌ Ton gâteau rate → ✅ 'Trop de lait, j'en mets moins la prochaine fois'\n• ❌ Tu perds un match → ✅ 'Je vais m'entraîner à mieux défendre'\n• ❌ Ton pont LEGO casse → ✅ 'Je vais ajouter un pilier au milieu'\n\n💡 Un leader ne dit pas 'J'ai échoué', il dit 'J'ai appris quelque chose' !",
+    "filename": "m6_defi1_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m6",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_title",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "1. L'Échec, C'est Pas Grave !",
+    "filename": "m6_defi1_briefing_etape1_titre_fr.mp3"
+  },
+  {
+    "module_id": "m6",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "J'ai compris : Un échec n'est PAS une punition, c'est une LEÇON qui m'apprend quelque chose. La bonne question est 'Qu'est-ce qui n'a pas marché?' et non 'Pourquoi je suis nul?'.",
+    "filename": "m6_defi1_briefing_etape1_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m6",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_title",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "2. Comprendre Ce Qui N'a Pas Marché",
+    "filename": "m6_defi1_briefing_etape2_titre_fr.mp3"
+  },
+  {
+    "module_id": "m6",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Avant de réfléchir, prends 3 grandes respirations. 😤\n\nL'échec crée de la FRUSTRATION. C'est normal! Mais au lieu de te mettre en colère, essaie de comprendre.\n\nLa bonne question : 'Qu'est-ce qui n'a pas fonctionné?'\n\nCauses possibles pour ton pont :\n• Le pont n'était pas assez SOLIDE\n• Le pont ne pouvait pas supporter le POIDS de la voiture\n• Le pont n'avait pas assez de SUPPORT\n\n💡 Un échec te montre ce qu'il faut améliorer !",
+    "filename": "m6_defi1_briefing_etape2_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m6",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_title",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "3. Ma Leçon et Mon Action",
+    "filename": "m6_defi1_briefing_etape3_titre_fr.mp3"
+  },
+  {
+    "module_id": "m6",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Maintenant, réponds aux 2 questions :\n\n1. Qu'as-tu APPRIS de cet échec?\n(Ex: 'Mon pont n'était pas assez solide')\n\n2. Quelle est la SEULE chose que tu vas changer?\n(Ex: 'Je vais ajouter un pilier au milieu')\n\n⚠️ Pourquoi UNE SEULE chose? Si tu changes 3 choses en même temps et que ça marche, tu ne sauras pas laquelle a aidé !",
+    "filename": "m6_defi1_briefing_etape3_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m6",
+    "defi_id": "defi2",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "Quand un projet te fait peur, ton cerveau veut éviter. C'est NORMAL ! Mais attendre ne fait que rendre la peur plus grande. 😰\n\nLe secret ? La RÈGLE DES 2 MINUTES : commence par quelque chose de SI PETIT que c'est facile !\n\nLes 2 techniques pour oser commencer :\n1. 🏃 LE PREMIER PAS : Choisis la plus petite tâche (moins de 2 minutes)\n2. ✂️ DÉCOUPE : Coupe le gros projet en mini-missions\n\nExemples :\n• ❌ 'Je dois ranger toute ma chambre' (trop gros !) → ✅ 'Je ramasse 3 objets' (facile !)\n• ❌ 'Je dois faire mon exposé' (ça fait peur) → ✅ 'J'écris juste le titre' (je démarre !)\n\n💡 Une fois que tu commences, ton cerveau veut continuer. Le plus dur, c'est le PREMIER PAS !",
+    "filename": "m6_defi2_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m6",
+    "defi_id": "defi3",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "Quand quelqu'un est méchant avec toi, ton cœur bat vite et tu veux crier ou pleurer. C'est NORMAL ! ❤️\n\nMais les vrais leaders ont un BOUCLIER MAGIQUE pour rester calmes :\n\n🛡️ Les 3 Étapes du Bouclier\n1. 😤 RESPIRE 3 FOIS (ça calme ton cœur qui bat vite)\n2. 🗣️ DIS LES FAITS (pas 'Tu es méchant !' mais 'J'ai fait de mon mieux')\n3. 🤝 PROPOSE DE PARLER (calmement, plus tard)\n\nExemples de phrases CALMES :\n✅ 'J'ai fait de mon mieux. Si tu as une meilleure idée, je veux bien l'entendre !'\n✅ 'Peux-tu me dire ce qui ne va pas exactement ?'\n\n❌ 'T'es bête !' → Ça, c'est attaquer\n❌ Partir sans rien dire → Ça ne règle rien\n\n💪 Un vrai leader reste calme même quand c'est difficile !",
+    "filename": "m6_defi3_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m6",
+    "defi_id": "defi3",
+    "content_type": "briefing_step_title",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "1. Comprendre Pourquoi Ça Fait Mal",
+    "filename": "m6_defi3_briefing_etape1_titre_fr.mp3"
+  },
+  {
+    "module_id": "m6",
+    "defi_id": "defi3",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "J'ai compris : Quand quelqu'un critique mon travail ou se moque de moi, mon cœur bat vite et je veux me défendre fort. C'est une réaction NORMALE de mon corps ! Mais je peux choisir de rester calme.",
+    "filename": "m6_defi3_briefing_etape1_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m6",
+    "defi_id": "defi3",
+    "content_type": "briefing_step_title",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "2. Le Truc des 3 Respirations Magiques",
+    "filename": "m6_defi3_briefing_etape2_titre_fr.mp3"
+  },
+  {
+    "module_id": "m6",
+    "defi_id": "defi3",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "AVANT de répondre à Lucas, fais cette technique magique :\n\n😤 Respire lentement par le nez (compte jusqu'à 3)\n😤 Respire encore (compte jusqu'à 3)\n😤 Respire une dernière fois (compte jusqu'à 3)\n\n✨ Pourquoi c'est magique ?\nPendant ces 9 secondes, ton cœur ralentit et ton cerveau peut mieux réfléchir. Au lieu de crier, tu peux choisir une phrase CALME.\n\n💡 C'est comme appuyer sur le bouton PAUSE de ton cerveau !",
+    "filename": "m6_defi3_briefing_etape2_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m6",
+    "defi_id": "defi3",
+    "content_type": "briefing_step_title",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "3. Ma Phrase Calme à Lucas",
+    "filename": "m6_defi3_briefing_etape3_titre_fr.mp3"
+  },
+  {
+    "module_id": "m6",
+    "defi_id": "defi3",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Maintenant, écris ta phrase CALME pour répondre à Lucas.\n\nRappel : Lucas dit que ta maquette est nulle et que Jupiter n'est pas à la bonne taille.\n\nStructure simple : 'J'ai [ce que tu as fait]. Si [problème], je peux [action].'\n\nExemples :\n✅ 'J'ai passé 2 heures dessus. Si Jupiter n'est pas parfait, je peux le refaire !'\n✅ 'Je comprends que tu n'aimes pas. Peux-tu me dire comment l'améliorer ?'\n\n❌ Ne dis PAS : 'T'es méchant !' ou 'Ta maquette serait nulle aussi !'\n\n💪 Rappelle-toi : Respire 3 fois AVANT d'écrire !",
+    "filename": "m6_defi3_briefing_etape3_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m6",
+    "defi_id": "defi4",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "L'échec n'est pas ton ennemi, c'est ton PROFESSEUR ! Les leaders qui réussissent ne sont pas ceux qui n'échouent jamais, ce sont ceux qui APPRENNENT de chaque échec. 💪\n\nLes 3 réflexes après un échec :\n1. 🤔 COMPRENDRE LES FAITS : Qu'est-ce qui n'a pas marché exactement ?\n2. 🙋 DEMANDER DE L'AIDE : Un adulte ou ami voit ce que tu ne vois pas\n3. 🔧 CHANGER UNE CHOSE : Essaie autrement et recommence\n\nExemples :\n• ❌ 'C'est la faute du prof' → ✅ 'Je vais demander au prof où j'ai fait l'erreur'\n• ❌ 'Tant pis, j'oublie' → ✅ 'Je vais revoir mes notes pour comprendre'\n• ❌ 'Je suis nul' → ✅ 'Cette méthode ne marche pas, j'en essaie une autre'\n\n✨ Savais-tu que J.K. Rowling (l'auteure d'Harry Potter) a été REFUSÉE 12 fois avant qu'un éditeur accepte son livre ? Aujourd'hui, Harry Potter est connu dans le monde entier ! Elle a appris de chaque refus.\n\n💡 Ceux qui réussissent échouent souvent au début, mais ils apprennent à chaque fois !",
+    "filename": "m6_defi4_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m7",
+    "defi_id": "defi1",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "La CRÉATIVITÉ commence par la QUANTITÉ, pas la qualité. C'est la méthode du BRAINSTORMING : générer un maximum d'idées sans jugement, puis choisir les meilleures après.\n\nLes 3 règles :\n1. PAS DE CRITIQUE : Toutes les idées sont bonnes à cette étape\n2. QUANTITÉ > QUALITÉ : Plus tu génères, plus tu as de chances de trouver LA bonne\n3. IDÉES FOLLES BIENVENUES : Les meilleures innovations viennent d'idées 'impossibles'\n\nDans la vraie vie :\n• ❌ Chercher l'idée parfaite du premier coup → ✅ Générer 10 idées, puis choisir\n• ❌ 'Cette idée est nulle' → ✅ 'Je la note quand même'\n\nCeux qui réussissent génèrent d'abord, jugent ensuite.",
+    "filename": "m7_defi1_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m7",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_title",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "1. Pas de Critique (La Règle d'Or)",
+    "filename": "m7_defi1_briefing_etape1_titre_fr.mp3"
+  },
+  {
+    "module_id": "m7",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Pendant que tu génères tes idées, ton cerveau va vouloir dire : 'Cette idée est nulle!'\n\nMais tu dois IGNORER cette voix!\n\nPourquoi? Parce que la critique TUE la créativité. Si tu juges chaque idée, tu vas t'arrêter après 2-3 idées.\n\nLa règle : NOTE TOUTES les idées qui te viennent, même les plus folles. Tu trieras APRÈS.\n\n💡 Les meilleures innovations (Post-it, Velcro, micro-ondes) étaient des 'accidents' ou des idées 'stupides' au départ!",
+    "filename": "m7_defi1_briefing_etape1_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m7",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_title",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "2. La Technique du Rebond",
+    "filename": "m7_defi1_briefing_etape2_titre_fr.mp3"
+  },
+  {
+    "module_id": "m7",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Pour générer plus d'idées, utilise la TECHNIQUE DU REBOND :\n\n1. Note ta première idée\n2. Demande-toi : 'Et si je faisais l'INVERSE?'\n3. Demande-toi : 'Et si je COMBINAIS avec autre chose?'\n4. Demande-toi : 'Et si je le rendais 10X plus GRAND ou plus PETIT?'\n\nExemple : Réduire le plastique\n• Idée 1 : Recycler le plastique\n• Inverse : Arrêter de PRODUIRE du plastique\n• Combiner : Utiliser du plastique qui se mange (comestible)\n• 10X plus petit : Remplacer par du papier super fin\n\nChaque idée en crée une nouvelle!",
+    "filename": "m7_defi1_briefing_etape2_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m7",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_title",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "3. Mon Brainstorming Sauvage",
+    "filename": "m7_defi1_briefing_etape3_titre_fr.mp3"
+  },
+  {
+    "module_id": "m7",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Maintenant, c'est à toi! Génère AU MOINS 5 idées pour réduire les déchets plastiques.\n\nUtilise la technique du rebond:\n\n1. [Ta première idée]\n2. [Inverse ou variation]\n3. [Combinaison]\n4. [Plus grand/plus petit]\n5. [Idée folle bienvenue!]\n\n⚠️ RAPPEL : Ne critique AUCUNE idée maintenant! Même si elle te semble bizarre, note-la!\n\n💡 Exemples de démarreurs:\n• Remplacer le plastique par...\n• Inventer un plastique qui...\n• Transformer les déchets en...\n• Et si on interdisait...",
+    "filename": "m7_defi1_briefing_etape3_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m7",
+    "defi_id": "defi2",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "La PENSÉE LATÉRALE résout les problèmes en comprenant la FONCTION, pas l'outil. Au lieu de chercher 'le bon outil', tu cherches 'ce qui fait la même chose'.\n\nLes 3 techniques :\n1. FONCTION AU LIEU D'OUTIL : Demande-toi 'De quoi ai-je VRAIMENT besoin?' (taper, couper, mesurer...)\n2. REGARDER AUTOUR DE TOI : Qu'est-ce qui peut faire la même chose?\n3. PENSER AUTREMENT : L'outil parfait n'existe pas toujours, l'astuce oui!\n\nDans ta vie :\n• ❌ 'Je n'ai pas de règle' → ✅ 'J'utilise un bord de livre'\n• ❌ 'Je n'ai pas de panier' → ✅ 'Je transporte dans mon t-shirt'\n\nCeux qui réussissent trouvent des solutions avec ce qu'ils ont.",
+    "filename": "m7_defi2_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m7",
+    "defi_id": "defi3",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "Les CONTRAINTES stimulent la créativité. Moins tu as de ressources, plus tu dois innover.\n\nLes 3 étapes :\n1. ACCEPTER : La contrainte est un défi créatif, pas un problème\n2. ANALYSER : Quelles propriétés je dois respecter?\n3. COMBINER : Trouve des matériaux qui ont PLUSIEURS propriétés\n\nDans ta vie :\n• ❌ 'Je n'ai pas assez d'argent pour un cadeau' → ✅ 'Je fabrique un cadeau fait-main'\n• ❌ 'Il ne reste que 3 ingrédients' → ✅ 'J'invente une nouvelle recette'\n\nCeux qui réussissent disent : 'J'ai TOUT CE QU'IL ME FAUT avec ce que j'ai'.",
+    "filename": "m7_defi3_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m7",
+    "defi_id": "defi3",
+    "content_type": "briefing_step_title",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "1. Comprendre la Contrainte",
+    "filename": "m7_defi3_briefing_etape1_titre_fr.mp3"
+  },
+  {
+    "module_id": "m7",
+    "defi_id": "defi3",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "J'ai compris : Les contraintes ne bloquent pas la créativité, elles la STIMULENT. Je dois trouver des matériaux qui sont à la fois RECYCLÉS (ou papier) ET qui FLOTTENT.",
+    "filename": "m7_defi3_briefing_etape1_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m7",
+    "defi_id": "defi3",
+    "content_type": "briefing_step_title",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "2. Identifier les Propriétés Critiques",
+    "filename": "m7_defi3_briefing_etape2_titre_fr.mp3"
+  },
+  {
+    "module_id": "m7",
+    "defi_id": "defi3",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Pour que ta maison flotte, il faut que les matériaux soient :\n• LÉGERS (pas trop lourds)\n• IMPERMÉABLES (ne se remplissent pas d'eau)\n• OU avec de l'AIR À L'INTÉRIEUR (comme une bouée)\n\nExemples d'objets recyclés qui flottent :\n• Bouteilles en plastique vides (air à l'intérieur)\n• Bouchons en liège (légers et imperméables)\n• Morceaux de polystyrène (légers)\n• Cartons plastifiés/imperméabilisés\n\nLe papier peut-il flotter? OUI, si tu le rends imperméable (cire, plastique) ou si tu en fais une structure creuse (origami)!\n\n💡 Astuce : Combine 2 matériaux pour compenser leurs faiblesses!",
+    "filename": "m7_defi3_briefing_etape2_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m7",
+    "defi_id": "defi3",
+    "content_type": "briefing_step_title",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "3. Ma Solution Créative",
+    "filename": "m7_defi3_briefing_etape3_titre_fr.mp3"
+  },
+  {
+    "module_id": "m7",
+    "defi_id": "defi3",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Choisis tes 2 matériaux en expliquant :\n1. POURQUOI ils flottent\n2. COMMENT tu les utilises ensemble\n\nExemple de bonne réponse :\n'Je choisis des BOUTEILLES EN PLASTIQUE vides (pour flotter grâce à l'air) et du PAPIER IMPERMÉABILISÉ avec de la cire (pour faire les murs). Les bouteilles forment une base flottante, le papier fait les murs.'\n\nÀ toi!",
+    "filename": "m7_defi3_briefing_etape3_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m7",
+    "defi_id": "defi4",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "Pourquoi demander à des gens DIFFÉRENTS donne de meilleures idées ? Parce que chaque personne voit les choses À SA MANIÈRE ! 🌈\n\nLes 3 raisons :\n1. 👀 POINTS DE VUE DIFFÉRENTS : Chacun voit des choses que les autres ne voient pas\n2. 🎨 IDÉES VARIÉES : Plus de personnes = plus d'idées à mélanger\n3. ✨ MÉLANGE MAGIQUE : Les meilleures solutions viennent du MIX d'idées différentes\n\nDans ta vie :\n• ❌ 'Je demande à mon meilleur ami (qui pense comme moi)' → ✅ 'Je demande à des amis différents'\n• ❌ 'Je fais tout seul' → ✅ 'Je demande des avis, le groupe a plus d'idées !'\n\n💡 Astuce : Quand tu as un problème, demande à des gens qui sont DIFFÉRENTS de toi. Tu auras des idées surprenantes !\n\nCeux qui réussissent s'entourent de gens qui pensent différemment !",
+    "filename": "m7_defi4_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m8",
+    "defi_id": "defi1",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "Quand tu as des limites (temps, argent, espace), tu dois faire des CHOIX INTELLIGENTS. La clé ? Choisir ce qui a le PLUS de valeur ! 💡\n\nLes 3 questions pour bien choisir :\n1. 🤔 DE QUOI AI-JE VRAIMENT BESOIN ? (pas juste envie)\n2. ⭐ QUEL OBJET M'AIDE LE PLUS ?\n3. 🎯 QU'EST-CE QUI EST PRIORITAIRE ? (survie d'abord, confort après)\n\nExemples :\n• ❌ 'Je prends tout ce qui me plaît' → ✅ 'Je prends ce dont j'ai VRAIMENT besoin'\n• ❌ '5 jeux pour m'amuser' → ✅ '1 couteau suisse qui fait 10 fonctions'\n\n💡 Astuce : Choisis des objets qui peuvent faire PLUSIEURS choses (multi-fonctions) !\n\nQuand tu as moins, tu choisis mieux !",
+    "filename": "m8_defi1_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m8",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_title",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "1. Comprendre les Priorités",
+    "filename": "m8_defi1_briefing_etape1_titre_fr.mp3"
+  },
+  {
+    "module_id": "m8",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "J'ai compris : Quand j'ai des limites, je dois PRIORISER selon ce qui est le plus IMPORTANT. D'abord ce dont j'ai besoin pour survivre, ensuite le confort.",
+    "filename": "m8_defi1_briefing_etape1_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m8",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_title",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "2. Les 2 Niveaux d'Importance",
+    "filename": "m8_defi1_briefing_etape2_titre_fr.mp3"
+  },
+  {
+    "module_id": "m8",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Classe tes besoins en 2 niveaux :\n\n🔴 NIVEAU 1 - SURVIE (obligatoire) :\nEau, nourriture, chaleur, protection\nExemples : gourde, couverture, couteau\n\n🟢 NIVEAU 2 - CONFORT (bonus) :\nLumière, divertissement\nExemples : lampe, livre\n\n💡 Choisis d'ABORD le Niveau 1 !\n\n✨ Astuce : Les objets multi-fonctions sont les meilleurs !",
+    "filename": "m8_defi1_briefing_etape2_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m8",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_title",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "3. Ma Liste de 5 Objets",
+    "filename": "m8_defi1_briefing_etape3_titre_fr.mp3"
+  },
+  {
+    "module_id": "m8",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Maintenant, fais ta liste :\n\n1. Liste tes 5 objets\n2. Classe-les par IMPORTANCE (1 = le plus vital)\n3. Pour ton objet n°1, explique POURQUOI c'est le plus important\n\nExemple :\n'1. Couteau suisse\n2. Gourde avec filtre\n3. Couverture de survie\n4. Allumettes\n5. Trousse premiers soins\n\nMon objet n°1 est le couteau suisse car il a plein de fonctions : couper du bois, ouvrir des conserves, réparer. C'est l'outil le plus utile !'\n\nÀ toi !",
+    "filename": "m8_defi1_briefing_etape3_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m8",
+    "defi_id": "defi2",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "Chaque fois que tu choisis quelque chose, il y a un PRIX CACHÉ : c'est ce que tu aurais pu avoir avec l'autre choix. 💰\n\nLes 3 questions avant de choisir :\n1. 🤔 Qu'est-ce que j'obtiens avec le choix A ?\n2. 🤔 Qu'est-ce que j'obtiens avec le choix B ?\n3. 💡 À quoi je renonce si je choisis A ?\n\nExemples :\n• ❌ 'J'achète ce jouet à 50€' → ✅ 'Si j'achète ce jouet, je ne peux plus faire 5 sorties au cinéma. Ça vaut le coup ?'\n• ❌ 'Je passe 3h sur ma tablette' → ✅ 'Ces 3h, je pourrais apprendre la guitare ou faire du sport'\n\n✨ Elon Musk a investi son argent dans SpaceX (les fusées). Le prix caché ? Il aurait pu garder son argent en sécurité ! Mais il a choisi de prendre un risque pour aller dans l'espace. Il a pensé au prix caché et a quand même choisi !\n\n💡 Les meilleurs choix = quand tu connais le prix caché ET que tu choisis quand même !",
+    "filename": "m8_defi2_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m8",
+    "defi_id": "defi3",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "Pour calculer un grand budget, tu dois DÉCOMPOSER le problème en petites parties ! 🧮\n\nLa méthode en 3 étapes :\n1. 💰 Combien coûte 1 personne pour 1 jour ?\n2. 📅 Combien de jours ?\n3. 👥 Combien de personnes ?\n\nPuis tu MULTIPLIES tout ensemble !\n\nExemple :\n• ❌ 'Aucune idée, on verra' → ✅ '5€ × 3 jours × 15 000 personnes = 225 000€'\n• ❌ 'C'est trop compliqué' → ✅ 'Je décompose : d'abord 1 personne, puis tout le monde'\n\n💡 Astuce : Calcule d'abord pour 1 personne, puis multiplie par le nombre total. C'est plus facile !\n\nQuand tu calcules AVANT, tu évites les mauvaises surprises !",
+    "filename": "m8_defi3_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m8",
+    "defi_id": "defi3",
+    "content_type": "briefing_step_title",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "1. Comprendre la Méthode",
+    "filename": "m8_defi3_briefing_etape1_titre_fr.mp3"
+  },
+  {
+    "module_id": "m8",
+    "defi_id": "defi3",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "J'ai compris : Pour calculer un grand budget, je dois trouver combien coûte 1 personne, puis MULTIPLIER par le nombre de personnes et de jours.",
+    "filename": "m8_defi3_briefing_etape1_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m8",
+    "defi_id": "defi3",
+    "content_type": "briefing_step_title",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "2. Les 3 Nombres Importants",
+    "filename": "m8_defi3_briefing_etape2_titre_fr.mp3"
+  },
+  {
+    "module_id": "m8",
+    "defi_id": "defi3",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Identifie les 3 nombres :\n\n💰 Coût par personne par jour = 5€\n📅 Nombre de jours = 3 jours\n👥 Nombre de personnes = 15 000\n\nMaintenant, MULTIPLIE tout :\n5€ × 3 jours × 15 000 personnes = ?\n\n💡 Astuce : Calcule d'abord pour 1 personne !\n• 1 personne pour 3 jours = 5€ × 3 = 15€\n• Puis 15 000 personnes = 15€ × 15 000 = ?",
+    "filename": "m8_defi3_briefing_etape2_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m8",
+    "defi_id": "defi3",
+    "content_type": "briefing_step_title",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "3. Mon Calcul",
+    "filename": "m8_defi3_briefing_etape3_titre_fr.mp3"
+  },
+  {
+    "module_id": "m8",
+    "defi_id": "defi3",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Fais ton calcul :\n\n1. Combien coûte 1 personne pour 3 jours ?\n2. Combien pour 15 000 personnes ?\n3. Résultat final ?\n\nExemple :\n'1 personne : 5€ × 3 jours = 15€\n15 000 personnes : 15€ × 15 000 = 225 000€\nRésultat : 225 000€'\n\nÀ toi !",
+    "filename": "m8_defi3_briefing_etape3_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m8",
+    "defi_id": "defi4",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "Aujourd'hui tu apprends un nouveau mot important : la POLYVALENCE ! 📚\n\n🔑 POLYVALENCE = pouvoir faire PLUSIEURS choses différentes.\n\nPourquoi c'est important ?\n• Quand tu as peu de place → choisis polyvalent\n• Quand tu as peu d'argent → choisis polyvalent\n• Quand tu dois être efficace → choisis polyvalent\n\nExemples dans la vie :\n• ❌ 3 outils différents (couteau, ouvre-bouteille, tournevis) → 3 objets\n• ✅ 1 couteau suisse (fait les 3) → 1 objet = POLYVALENT !\n\n• ❌ Apprendre seulement 1 chose\n• ✅ Apprendre plusieurs choses (sport, musique, sciences) = TU es polyvalent !\n\n💡 Plus tu es polyvalent, plus tu peux t'adapter à différentes situations !",
+    "filename": "m8_defi4_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m9",
+    "defi_id": "defi1",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "L'économie, c'est simple : les gens travaillent pour créer des choses. D'autres paient pour avoir ces choses. L'argent est juste l'outil qui permet l'échange. Pas de magie, juste du travail échangé contre de l'argent.",
+    "filename": "m9_defi1_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m9",
+    "defi_id": "defi2",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "Un échange, c'est quand deux personnes donnent quelque chose et reçoivent quelque chose. Si les DEUX sont contents, c'est un bon échange ! C'est ça, l'économie : créer des échanges où tout le monde gagne.",
+    "filename": "m9_defi2_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m9",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_title",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "1. Pourquoi Échanger ?",
+    "filename": "m9_defi2_briefing_etape1_titre_fr.mp3"
+  },
+  {
+    "module_id": "m9",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Tu échanges parce que tu préfères ce que l'autre a à ce que tu as. Lui aussi préfère ce que TU as. Les deux gagnent !",
+    "filename": "m9_defi2_briefing_etape1_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m9",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_title",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "2. Mon Échange Imaginé",
+    "filename": "m9_defi2_briefing_etape2_titre_fr.mp3"
+  },
+  {
+    "module_id": "m9",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Invente TON échange (n'utilise pas l'exemple des cartes !) :\n• Ce que je donne\n• Ce que je reçois\n• Pourquoi je suis content\n• Pourquoi l'autre est content",
+    "filename": "m9_defi2_briefing_etape2_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m9",
+    "defi_id": "defi3",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "Les gens ne choisissent pas toujours le moins cher. Ils choisissent ce qui a le plus de VALEUR pour eux : prix + temps + confort. Comprendre ça, c'est comprendre pourquoi certaines choses coûtent plus cher.",
+    "filename": "m9_defi3_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m9",
+    "defi_id": "defi4",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "Le vrai business ne s'arrête pas au produit principal. PlayStation gagne plus sur les JEUX que sur la console. McDonald's gagne plus sur les FRITES et les BOISSONS que sur le burger. Apple gagne plus sur les APPS que sur l'iPhone.\n\nQuand tu crées une entreprise, pense TOUJOURS : 'Qu'est-ce que je peux vendre EN PLUS au même client ?' C'est ça qui fait la différence entre un petit business et un GRAND business !",
+    "filename": "m9_defi4_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m9",
+    "defi_id": "defi4",
+    "content_type": "briefing_step_title",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "1. Le Secret des Grandes Entreprises",
+    "filename": "m9_defi4_briefing_etape1_titre_fr.mp3"
+  },
+  {
+    "module_id": "m9",
+    "defi_id": "defi4",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Les entreprises intelligentes ne gagnent pas sur le produit principal, elles gagnent sur TOUT LE RESTE. Console → Jeux. Imprimante → Encre. Limonade → Cookies. C'est ça, le vrai business !",
+    "filename": "m9_defi4_briefing_etape1_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m9",
+    "defi_id": "defi4",
+    "content_type": "briefing_step_title",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "2. Mon Produit + 3 Façons de Gagner Plus",
+    "filename": "m9_defi4_briefing_etape2_titre_fr.mp3"
+  },
+  {
+    "module_id": "m9",
+    "defi_id": "defi4",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Choisis un produit/service que tu pourrais vendre.\n\nTrouve 3 façons de gagner PLUS :\n1. Produit complémentaire\n2. Option premium\n3. Fidélisation",
+    "filename": "m9_defi4_briefing_etape2_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m9",
+    "defi_id": "defi4",
+    "content_type": "briefing_step_title",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "3. Mon Calcul",
+    "filename": "m9_defi4_briefing_etape3_titre_fr.mp3"
+  },
+  {
+    "module_id": "m9",
+    "defi_id": "defi4",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Calcule : Si 10 clients achètent ton produit (1€) + le complément (0,50€), combien tu gagnes en PLUS par rapport à vendre juste le produit principal ?\n\nRéponse : 10 clients × 0,50€ = 5€ de PLUS !",
+    "filename": "m9_defi4_briefing_etape3_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m10",
+    "defi_id": "defi1",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "Ceux qui réussissent ne font pas de grandes choses de temps en temps. Ils font de PETITES CHOSES BIEN tous les jours. C'est comme ça qu'on devient quelqu'un de bien : une action à la fois, chaque jour.\n\nLa vraie force, ce n'est pas faire ce qui est bien quand c'est facile. C'est le faire MÊME QUAND :\n• Personne ne te regarde\n• C'est difficile\n• Tes copains ne le font pas\n\nTon caractère se construit jour après jour, comme un muscle.",
+    "filename": "m10_defi1_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m10",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_title",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "1. Ma Règle d'Or (Claire et Simple)",
+    "filename": "m10_defi1_briefing_etape1_titre_fr.mp3"
+  },
+  {
+    "module_id": "m10",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Écris exactement ce que tu vas faire chaque jour. Fais une phrase courte et claire.\n\nExemple : 'Je vais dire merci à au moins une personne chaque jour' ou 'Je vais aider quelqu'un sans qu'on me le demande chaque jour'.",
+    "filename": "m10_defi1_briefing_etape1_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m10",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_title",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "2. Mon Système de Suivi",
+    "filename": "m10_defi1_briefing_etape2_titre_fr.mp3"
+  },
+  {
+    "module_id": "m10",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Comment tu vas te rappeler de faire ta règle d'or chaque jour ?\n\nIdées :\n• Cocher sur un calendrier chaque soir\n• Demander à papa/maman de te rappeler\n• Mettre une alarme sur ton téléphone\n• Faire une croix dans un carnet\n\nÉcris ton système.",
+    "filename": "m10_defi1_briefing_etape2_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m10",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_title",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "3. Pourquoi C'est Important Pour Moi",
+    "filename": "m10_defi1_briefing_etape3_titre_fr.mp3"
+  },
+  {
+    "module_id": "m10",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "J'ai réfléchi à pourquoi cette règle va me rendre meilleur. Je sais que faire ce qui est bien CHAQUE JOUR construit mon caractère.",
+    "filename": "m10_defi1_briefing_etape3_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m10",
+    "defi_id": "defi2",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "Ceux qui réussissent décomposent les gros problèmes en petites actions simples. Le plus grand projet commence toujours par le plus petit pas.",
+    "filename": "m10_defi2_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m10",
+    "defi_id": "defi3",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "Ta réputation est ton plus grand trésor. Une victoire rapide ne vaut jamais la perte de la confiance des autres.",
+    "filename": "m10_defi3_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m10",
+    "defi_id": "defi3",
+    "content_type": "briefing_step_title",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "1. L'Échelle de Temps",
+    "filename": "m10_defi3_briefing_etape1_titre_fr.mp3"
+  },
+  {
+    "module_id": "m10",
+    "defi_id": "defi3",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "J'ai cessé de penser à la minute suivante. Je pense à la conséquence sur un an. L'intégrité est une stratégie à long terme.",
+    "filename": "m10_defi3_briefing_etape1_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m10",
+    "defi_id": "defi4",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "Ceux qui inspirent sont un miroir. Les autres imitent ce qu'ils voient, pas ce qu'ils entendent.",
+    "filename": "m10_defi4_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m11",
+    "defi_id": "defi1",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "Créer une mini-entreprise, c'est appliquer TOUT ce que tu as appris : travail = valeur, échange, choix, budget. C'est comme ça qu'on apprend l'économie : en FAISANT !",
+    "filename": "m11_defi1_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m11",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_title",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "1. Mon Idée de Mini-Entreprise",
+    "filename": "m11_defi1_briefing_etape1_titre_fr.mp3"
+  },
+  {
+    "module_id": "m11",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Choisis quelque chose de SIMPLE que tu peux faire en 1 journée ou 1 weekend. Pas besoin d'une grande idée, juste quelque chose que les gens veulent.",
+    "filename": "m11_defi1_briefing_etape1_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m11",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_title",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "2. Mon Plan Complet",
+    "filename": "m11_defi1_briefing_etape2_titre_fr.mp3"
+  },
+  {
+    "module_id": "m11",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Écris ton plan avec les 5 étapes :\n1. Ce que je vends\n2. À qui\n3. Mon prix\n4. Ce dont j'ai besoin (et combien ça coûte)\n5. Combien je peux gagner",
+    "filename": "m11_defi1_briefing_etape2_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m11",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_title",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "3. Mon Engagement",
+    "filename": "m11_defi1_briefing_etape3_titre_fr.mp3"
+  },
+  {
+    "module_id": "m11",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "J'ai compris : Je vais VRAIMENT faire ce projet (avec l'aide d'un adulte si besoin). C'est pas juste une idée, c'est une ACTION !",
+    "filename": "m11_defi1_briefing_etape3_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m11",
+    "defi_id": "defi2",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "L'échec n'existe pas. Soit tu réussis, soit tu apprends. Chaque essai te rend plus intelligent. Les plus grands entrepreneurs ont échoué 10 fois avant de réussir !",
+    "filename": "m11_defi2_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m11",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_title",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "1. L'Échec N'Est Pas Grave",
+    "filename": "m11_defi2_briefing_etape1_titre_fr.mp3"
+  },
+  {
+    "module_id": "m11",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Si ton projet n'a pas marché, ce n'est PAS grave ! Tu as appris quelque chose. C'est ça qui compte. Même les pros ratent leurs premiers projets.",
+    "filename": "m11_defi2_briefing_etape1_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m11",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_title",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "2. Mon Histoire",
+    "filename": "m11_defi2_briefing_etape2_titre_fr.mp3"
+  },
+  {
+    "module_id": "m11",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Raconte ton projet en 3 points :\n1. Ça a marché ?\n2. Qu'as-tu appris ?\n3. Tu changerais quoi ?",
+    "filename": "m11_defi2_briefing_etape2_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m12",
+    "defi_id": "defi1",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "Les meilleurs communicateurs (PDG, leaders, entrepreneurs) ont tous ce point commun : ils ÉCOUTENT plus qu'ils ne parlent. Ils posent des questions. Ils s'intéressent VRAIMENT aux autres. Ce n'est pas de la manipulation, c'est de l'empathie authentique. Et ça crée des connexions puissantes.",
+    "filename": "m12_defi1_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m12",
+    "defi_id": "defi2",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "Les leaders du 22ème siècle ne sont pas ceux qui parlent le plus fort, mais ceux qui CONNECTENT le mieux. Ces 3 règles créent de la confiance, de l'influence, des opportunités. Les meilleurs négociateurs, entrepreneurs, politiciens les utilisent tous les jours.",
+    "filename": "m12_defi2_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m12",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_title",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "1. Pourquoi Ça Marche ?",
+    "filename": "m12_defi2_briefing_etape1_titre_fr.mp3"
+  },
+  {
+    "module_id": "m12",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Les gens ADORENT parler d'eux. Si tu leur poses des questions et les écoutes vraiment, ils vont t'ADORER en retour ! C'est mathématique : tu donnes de l'attention → tu reçois de l'affection.",
+    "filename": "m12_defi2_briefing_etape1_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m12",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_title",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "2. Le Piège À Éviter",
+    "filename": "m12_defi2_briefing_etape2_titre_fr.mp3"
+  },
+  {
+    "module_id": "m12",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "J'ai compris : NE PAS écouter juste pour attendre mon tour de parler. Écouter VRAIMENT signifie être curieux de l'autre.",
+    "filename": "m12_defi2_briefing_etape2_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m12",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_title",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "3. Ton Expérience",
+    "filename": "m12_defi2_briefing_etape3_titre_fr.mp3"
+  },
+  {
+    "module_id": "m12",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Après avoir appliqué les 3 règles avec quelqu'un, décris :\n- Qui était la personne ?\n- Qu'as-tu remarqué de différent ?\n- Comment la personne a réagi ?",
+    "filename": "m12_defi2_briefing_etape3_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m12",
+    "defi_id": "defi3",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "Les meilleurs leaders maîtrisent le langage du corps. Steve Jobs, Oprah Winfrey, Barack Obama : ils savent que 70% de la communication est NON-VERBALE. Apprendre à contrôler ton corps = multiplier ton influence par 10.",
+    "filename": "m12_defi3_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m12",
+    "defi_id": "defi4",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "L'EMPATHIE n'est pas de la faiblesse. C'est le super-pouvoir des leaders les plus puissants. Comprendre les émotions de l'autre AVANT de réagir te donne un avantage stratégique : tu contrôles la situation au lieu d'exploser. La Pause de 3 Secondes = technique utilisée par les négociateurs FBI, les PDG sous pression, les diplomates en crise.",
+    "filename": "m12_defi4_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m12",
+    "defi_id": "defi4",
+    "content_type": "briefing_step_title",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "1. Pourquoi La Colère Immédiate Est Dangereuse",
+    "filename": "m12_defi4_briefing_etape1_titre_fr.mp3"
+  },
+  {
+    "module_id": "m12",
+    "defi_id": "defi4",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Quand tu réagis IMMÉDIATEMENT sous le coup de l'émotion, tu perds le contrôle. Tu dis/fais des choses que tu regrettes après. Les leaders stratégiques prennent toujours 3 secondes pour PENSER avant d'AGIR.",
+    "filename": "m12_defi4_briefing_etape1_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m12",
+    "defi_id": "defi4",
+    "content_type": "briefing_step_title",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "2. La Technique Du Miroir Émotionnel",
+    "filename": "m12_defi4_briefing_etape2_titre_fr.mp3"
+  },
+  {
+    "module_id": "m12",
+    "defi_id": "defi4",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "J'ai compris : Avant de réagir, je NOMME l'émotion de l'autre : 'Je vois que tu es triste/effrayé/désolé.' Ça calme la situation instantanément.",
+    "filename": "m12_defi4_briefing_etape2_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m12",
+    "defi_id": "defi4",
+    "content_type": "briefing_step_title",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "3. Ton Auto-Analyse",
+    "filename": "m12_defi4_briefing_etape3_titre_fr.mp3"
+  },
+  {
+    "module_id": "m12",
+    "defi_id": "defi4",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Raconte une VRAIE situation où quelqu'un t'a énervé :\n- Qu'a fait la personne ?\n- Comment as-tu réagi sur le moment ?\n- Si tu avais pris 3 secondes et utilisé l'empathie, qu'aurais-tu dit/fait différemment ?",
+    "filename": "m12_defi4_briefing_etape3_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m13",
+    "defi_id": "defi1",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "Warren Buffett garde 90% de ses revenus pour investir. Elon Musk réinvestit presque tout dans ses projets. Ceux qui réussissent dépensent 10-30% et investissent 70-90%.\n\nRègle d'or : Plus tu gardes pour le futur, plus tu peux FAIRE ce que tu veux VRAIMENT.\n\nAvec 20% de dépenses immédiates, tu apprends la DISCIPLINE. Les champions olympiques s'entraînent pendant 10 ans. Les entrepreneurs construisent leur entreprise pendant 5 ans. La patience et la discipline sont la base de TOUTES les grandes réussites.\n\nTu l'apprends à 8-9 ans, tu seras le BOSS de ton argent toute ta vie.",
+    "filename": "m13_defi1_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m13",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_title",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "1. Le Calcul des 3 Pots",
+    "filename": "m13_defi1_briefing_etape1_titre_fr.mp3"
+  },
+  {
+    "module_id": "m13",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "J'ai compris : 50€ × 20% = 10€ (Plaisir Ce Mois), 50€ × 30% = 15€ (Objectif 6-12 Mois), 50€ × 50% = 25€ (Grand Rêve 1-2 Ans).",
+    "filename": "m13_defi1_briefing_etape1_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m13",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_title",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "2. Pourquoi Garder 80% Pour Le Futur ?",
+    "filename": "m13_defi1_briefing_etape2_titre_fr.mp3"
+  },
+  {
+    "module_id": "m13",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "La plupart des gens dépensent 100% de ce qu'ils gagnent immédiatement. Résultat ? Ils ne peuvent JAMAIS réaliser leurs grands rêves.\n\nCeux qui réussissent font l'inverse : ils gardent 80% pour le futur (30% + 50%). C'est la différence entre être ESCLAVE de l'argent (jamais assez) ou être le BOSS de ton argent (tu choisis ce que tu fais).\n\nC'est une discipline de ne dépenser que 10€/mois (dans l'exemple 50€) ? OUI ! Mais en 1 an, tu auras 480€ d'économies pendant que tes amis auront dépensé les 600€ sans rien réaliser d'extraordinaire.",
+    "filename": "m13_defi1_briefing_etape2_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m13",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_title",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "3. Tes 2 Objectifs (Court + Long Terme)",
+    "filename": "m13_defi1_briefing_etape3_titre_fr.mp3"
+  },
+  {
+    "module_id": "m13",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "**OBJECTIF MOYEN TERME (Pot 2 - 6-12 mois) :**\nAvec l'exemple 50€/mois : en 12 mois = 180€\nExemple : cours de sport (tennis, équitation...), week-end avec ta famille, équipement cool (trottinette, skateboard...), instrument de musique.\n\n**GRAND RÊVE (Pot 3 - 1-2 ans) :**\nAvec l'exemple 50€/mois : en 12 mois = 300€, en 24 mois = 600€\nExemple : voyage dans un pays que tu rêves de voir, tablette/ordinateur, vélo électrique, stage super (foot, dessin, musique...), construire quelque chose d'incroyable.\n\n📝 Maintenant calcule avec TON argent de poche réel et adapte tes objectifs !",
+    "filename": "m13_defi1_briefing_etape3_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m13",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_title",
+    "step_key": "etape4",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "4. Le Pouvoir du Long Terme",
+    "filename": "m13_defi1_briefing_etape4_titre_fr.mp3"
+  },
+  {
+    "module_id": "m13",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape4",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Les champions olympiques s'entraînent pendant 10 ans avant de gagner. Les entrepreneurs construisent leur entreprise pendant 5 ans avant de réussir. Le Pot 3 (50%) t'apprend la PATIENCE et la DISCIPLINE.\n\nC'est la différence entre :\n- Les enfants qui mangent le bonbon immédiatement\n- Les enfants qui attendent et reçoivent 10 bonbons (Expérience scientifique : Marshmallow Test)\n\nCeux qui savent ATTENDRE deviennent les LEADERS de demain.\n\nExplique : Est-ce que ça vaut le coup de patienter pour réaliser ton grand rêve ? Pourquoi ?",
+    "filename": "m13_defi1_briefing_etape4_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m13",
+    "defi_id": "defi2",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "Les entrepreneurs ne DEMANDENT pas d'argent, ils le CRÉENT. L'Option C (revenus supplémentaires) est la mentalité de ceux qui réussissent : augmenter ses revenus au lieu de rogner sur ses dépenses ou s'endetter. Elon Musk, Jeff Bezos, Mark Zuckerberg : ils ont tous commencé par créer de la valeur pour gagner de l'argent.",
+    "filename": "m13_defi2_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m13",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_title",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "1. Comparaison des 3 Options",
+    "filename": "m13_defi2_briefing_etape1_titre_fr.mp3"
+  },
+  {
+    "module_id": "m13",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Option A (Emprunter) = Tu deviens DÉPENDANT. Option B (Tout économiser) = Tu te PRIVES. Option C (Créer des revenus) = Tu deviens ACTIF. Les leaders choisissent toujours l'Option C.",
+    "filename": "m13_defi2_briefing_etape1_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m13",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_title",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "2. Le Calcul Option C",
+    "filename": "m13_defi2_briefing_etape2_titre_fr.mp3"
+  },
+  {
+    "module_id": "m13",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "J'ai compris : 4€/semaine (économies normales) + 15€/mois (tâches extra) = 4€×4 + 15€ = 31€/mois. Donc 60€ en 2 mois au lieu de 4 !",
+    "filename": "m13_defi2_briefing_etape2_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m13",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_title",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "3. Ton Choix & Justification",
+    "filename": "m13_defi2_briefing_etape3_titre_fr.mp3"
+  },
+  {
+    "module_id": "m13",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Explique quelle option tu choisirais et POURQUOI. Si tu choisis Option C, liste 3 tâches que tu pourrais proposer à tes parents ou voisins pour gagner de l'argent supplémentaire.",
+    "filename": "m13_defi2_briefing_etape3_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m13",
+    "defi_id": "defi3",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "Warren Buffett vendait des chewing-gums à 6 ans. Elon Musk codait des jeux vidéo à 12 ans. Mark Zuckerberg créait des sites web à 10 ans. Tous ceux qui réussissent ont un point commun : ils ont commencé JEUNES à créer de la valeur et gagner de l'argent. Pas en mendiant, mais en CRÉANT.",
+    "filename": "m13_defi3_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m13",
+    "defi_id": "defi4",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "Ceux qui réussissent investissent massivement dans leur ÉDUCATION et leurs COMPÉTENCES avant d'acheter des choses. Bill Gates lisait 50 livres/an dès l'enfance. Elon Musk apprenait seul la physique et la programmation. Warren Buffett investissait dans des livres et des cours. La règle : INVESTIR EN SOI = meilleur retour sur investissement possible.",
+    "filename": "m13_defi4_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m14",
+    "defi_id": "defi1",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "Comprendre comment l'IA fonctionne te donne du POUVOIR. Si tu crois que c'est magique, tu la subis. Si tu comprends qu'elle apprend des exemples, tu sais comment l'utiliser et quelles sont ses limites. Les leaders du 22ème siècle maîtriseront l'IA, ils ne seront pas dominés par elle.",
+    "filename": "m14_defi1_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m14",
+    "defi_id": "defi2",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "L'IA peut générer du texte rapidement. Mais elle ne connaît pas TA vie, TES émotions, TON humour unique. Elle copie des styles d'histoires qu'elle a vus, mais elle ne crée pas quelque chose de vraiment ORIGINAL avec ton vécu. Ta créativité HUMAINE est irremplaçable.",
+    "filename": "m14_defi2_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m14",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_title",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "1. Pourquoi TOI d'Abord ?",
+    "filename": "m14_defi2_briefing_etape1_titre_fr.mp3"
+  },
+  {
+    "module_id": "m14",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Si tu demandes à l'IA AVANT de réfléchir toi-même, tu perds ta capacité à créer. TOUJOURS penser SEUL d'abord, puis utiliser l'IA comme assistant, jamais comme remplaçant.",
+    "filename": "m14_defi2_briefing_etape1_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m14",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_title",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "2. Ce Que l'IA Ne Sait Pas",
+    "filename": "m14_defi2_briefing_etape2_titre_fr.mp3"
+  },
+  {
+    "module_id": "m14",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "J'ai compris : L'IA ne connaît pas mon école, mes amis, ce qui me fait rire MOI. Elle génère une histoire 'générique' qui pourrait convenir à n'importe qui.",
+    "filename": "m14_defi2_briefing_etape2_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m14",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_title",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "3. Ton Expérience",
+    "filename": "m14_defi2_briefing_etape3_titre_fr.mp3"
+  },
+  {
+    "module_id": "m14",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Écris :\n- Ton histoire (TOI)\n- L'histoire de l'IA\n- Ta comparaison : quelle est la différence principale ?",
+    "filename": "m14_defi2_briefing_etape3_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m14",
+    "defi_id": "defi3",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "Savoir ce que l'IA fait mieux que toi ET ce que TOI tu fais mieux que l'IA te permet de collaborer avec elle intelligemment. Ne la vois pas comme une menace, mais comme un outil qui te rend 10x plus fort sur certaines tâches, pendant que tu gardes ta supériorité sur les tâches humaines.",
+    "filename": "m14_defi3_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m14",
+    "defi_id": "defi4",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "L'IA est déjà partout en 2025. Dans 10 ans, elle sera 100x plus présente. Ceux qui comprennent comment elle fonctionne auront du POUVOIR sur leur vie. Ceux qui ne comprennent pas seront CONTRÔLÉS par elle sans le savoir. Tu es en train de devenir celui qui comprend. C'est un énorme avantage.",
+    "filename": "m14_defi4_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m14",
+    "defi_id": "defi4",
+    "content_type": "briefing_step_title",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "1. L'IA Invisible",
+    "filename": "m14_defi4_briefing_etape1_titre_fr.mp3"
+  },
+  {
+    "module_id": "m14",
+    "defi_id": "defi4",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "La plupart des gens utilisent l'IA 50 fois par jour sans le savoir. YouTube recommande, Netflix suggère, ton téléphone prédit tes mots. C'est partout ! Savoir la repérer te donne du contrôle.",
+    "filename": "m14_defi4_briefing_etape1_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m14",
+    "defi_id": "defi4",
+    "content_type": "briefing_step_title",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "2. Guide du Détective",
+    "filename": "m14_defi4_briefing_etape2_titre_fr.mp3"
+  },
+  {
+    "module_id": "m14",
+    "defi_id": "defi4",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "J'ai compris : Pendant 3 jours, je note CHAQUE interaction IA. Je vais probablement découvrir que c'est beaucoup plus que ce que je pensais !",
+    "filename": "m14_defi4_briefing_etape2_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m14",
+    "defi_id": "defi4",
+    "content_type": "briefing_step_title",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "3. Ton Rapport",
+    "filename": "m14_defi4_briefing_etape3_titre_fr.mp3"
+  },
+  {
+    "module_id": "m14",
+    "defi_id": "defi4",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Après 3 jours, écris ton rapport de détective :\n- Liste de TOUTES les IA que tu as croisées\n- Nombre d'interactions par jour (estime)\n- Ta réflexion : est-ce que ça t'aide ou ça te contrôle ?",
+    "filename": "m14_defi4_briefing_etape3_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m15",
+    "defi_id": "defi1",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "L'IA n'est ni ton ennemi ni ton sauveur. C'est un AMPLIFICATEUR. Si tu penses mal, l'IA amplifie ta médiocrité. Si tu penses bien, l'IA te rend 10x plus fort. Les leaders du futur sauront piloter l'IA comme les pilotes professionnels pilotent l'autopilote : ils restent aux commandes.",
+    "filename": "m15_defi1_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m15",
+    "defi_id": "defi2",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "La méthode 5-2-1 t'empêche de devenir dépendant de l'IA. En réfléchissant d'ABORD, tu ancres ta pensée. En posant des questions PRÉCISES, tu guides l'IA (au lieu qu'elle te guide). En créant TOI-MÊME le résultat final, tu gardes ton originalité. Cette méthode fonctionne pour TOUT : exposés, projets, créations artistiques.",
+    "filename": "m15_defi2_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m15",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_title",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "1. Pourquoi Réfléchir AVANT ?",
+    "filename": "m15_defi2_briefing_etape1_titre_fr.mp3"
+  },
+  {
+    "module_id": "m15",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Si tu vas voir l'IA directement, ton cerveau reste passif. En réfléchissant 5 minutes AVANT, tu actives tes neurones. L'IA complète ta pensée, elle ne la remplace pas. C'est la différence entre être ACTIF et PASSIF.",
+    "filename": "m15_defi2_briefing_etape1_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m15",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_title",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "2. Questions Précises = Réponses Utiles",
+    "filename": "m15_defi2_briefing_etape2_titre_fr.mp3"
+  },
+  {
+    "module_id": "m15",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "J'ai compris : Si je demande 'Parle-moi des dinosaures', l'IA me donne des infos génériques. Si je demande 'Quel dinosaure avait le plus grand cerveau par rapport à son corps ?', j'obtiens des infos précises et surprenantes !",
+    "filename": "m15_defi2_briefing_etape2_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m15",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_title",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "3. Ton Quiz 5-2-1",
+    "filename": "m15_defi2_briefing_etape3_titre_fr.mp3"
+  },
+  {
+    "module_id": "m15",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Partage :\n- Ton sujet\n- Tes 5 questions de quiz (avec réponses)\n- Ce que l'IA t'a apporté vs ce que TOI tu as créé",
+    "filename": "m15_defi2_briefing_etape3_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m15",
+    "defi_id": "defi3",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "La pensée critique est TON super-pouvoir. L'IA génère vite, mais elle ne vérifie pas. TOI tu dois vérifier. Les leaders du futur ne seront pas ceux qui utilisent l'IA le plus, mais ceux qui savent QUAND la croire et QUAND la remettre en question. Cette compétence vaut de l'OR.",
+    "filename": "m15_defi3_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m15",
+    "defi_id": "defi4",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "L'IA-béquille te rend FAIBLE (tu perds tes compétences). L'IA-turbo te rend FORT (tu gardes tes compétences + tu vas plus vite/plus loin). La différence ? TOI tu pilotes. Si tu sens que l'IA fait le travail à ta place, STOP. Si tu sens qu'elle t'ASSISTE pendant que tu crées, CONTINUE. Cette sensation, c'est ton GPS.",
+    "filename": "m15_defi4_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m15",
+    "defi_id": "defi4",
+    "content_type": "briefing_step_title",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "1. IA-Béquille vs IA-Turbo",
+    "filename": "m15_defi4_briefing_etape1_titre_fr.mp3"
+  },
+  {
+    "module_id": "m15",
+    "defi_id": "defi4",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Imagine deux élèves :\n- Élève A demande à l'IA : 'Fais mon exposé'. Il copie-colle. Note : 15/20. Mais il n'a rien appris.\n- Élève B réfléchit, crée, puis demande à l'IA : 'Comment améliorer cette phrase ?'. Note : 17/20. Et il a développé ses compétences.\n\nDans 5 ans, qui sera le plus fort ? Élève B, évidemment. L'IA-turbo te rend meilleur. L'IA-béquille te rend dépendant.",
+    "filename": "m15_defi4_briefing_etape1_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m15",
+    "defi_id": "defi4",
+    "content_type": "briefing_step_title",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "2. Ton Projet",
+    "filename": "m15_defi4_briefing_etape2_titre_fr.mp3"
+  },
+  {
+    "module_id": "m15",
+    "defi_id": "defi4",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "J'ai compris : Je vais créer quelque chose de cool en PILOTANT l'IA. Elle m'assiste, je ne lui délègue pas tout. Je veux être FIER de mon projet !",
+    "filename": "m15_defi4_briefing_etape2_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m15",
+    "defi_id": "defi4",
+    "content_type": "briefing_step_title",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "3. Ton Rapport Final",
+    "filename": "m15_defi4_briefing_etape3_titre_fr.mp3"
+  },
+  {
+    "module_id": "m15",
+    "defi_id": "defi4",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Après 1 semaine, partage :\n- Ton projet (ou un résumé)\n- 3 exemples précis où l'IA t'a aidé (IA-turbo)\n- Ce que TOI tu as créé que l'IA ne pouvait pas faire\n- Ta fierté : es-tu fier de ton projet ? Pourquoi ?",
+    "filename": "m15_defi4_briefing_etape3_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m16",
+    "defi_id": "defi1",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "Pose-toi la question : 'Est-ce qu'une IA pourrait faire ce que je fais ?' Si oui, cette compétence perd de la valeur. Investis dans les compétences que l'IA ne peut PAS copier : empathie, créativité originale, leadership, éthique, relations humaines. Ces compétences vaudront 10x plus cher dans 10 ans.",
+    "filename": "m16_defi1_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m16",
+    "defi_id": "defi2",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "Ton 'Portfolio IA-Proof' est ton assurance-vie professionnelle. Dans un monde où l'IA fait les tâches techniques, les humains qui maîtrisent l'HUMANITÉ seront les plus recherchés. Chaque jour où tu développes ces compétences, tu augmentes ta valeur. C'est l'investissement le plus rentable que tu puisses faire.",
+    "filename": "m16_defi2_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m16",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_title",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "1. Pourquoi 'IA-Proof' ?",
+    "filename": "m16_defi2_briefing_etape1_titre_fr.mp3"
+  },
+  {
+    "module_id": "m16",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "IA-Proof = à l'épreuve de l'IA. Ce sont les compétences que l'IA ne pourra JAMAIS copier. Même en 2050, avec une IA 1 million de fois plus puissante, elle ne pourra pas ressentir de vraies émotions, avoir de vraie créativité originale, ou comprendre ce qu'est l'amitié. TOI oui. C'est ton avantage compétitif.",
+    "filename": "m16_defi2_briefing_etape1_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m16",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_title",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "2. Tes 5 Super-Pouvoirs",
+    "filename": "m16_defi2_briefing_etape2_titre_fr.mp3"
+  },
+  {
+    "module_id": "m16",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "J'ai compris : Je vais identifier MES super-pouvoirs humains en donnant des exemples concrets de ma vie. Ensuite, je vais créer un plan pour les développer encore plus !",
+    "filename": "m16_defi2_briefing_etape2_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m16",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_title",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "3. Ton Portfolio + Plan",
+    "filename": "m16_defi2_briefing_etape3_titre_fr.mp3"
+  },
+  {
+    "module_id": "m16",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Partage :\n- Tes 5 super-pouvoirs avec exemples concrets\n- Ton plan d'entraînement pour la semaine (1 action par super-pouvoir)",
+    "filename": "m16_defi2_briefing_etape3_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m16",
+    "defi_id": "defi3",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "La formule du succès en 2035 : Compétences techniques (y compris IA) + Super-pouvoirs humains (empathie, créativité, leadership). Si tu n'as que la technique, l'IA te remplace. Si tu as la technique + l'humanité, tu es IRREMPLAÇABLE. Apex t'entraîne aux deux. C'est ton avantage.",
+    "filename": "m16_defi3_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m16",
+    "defi_id": "defi4",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "Écrire ta lettre ancre ta vision du futur. C'est une boussole. Chaque fois que tu sens que l'IA prend trop de place, relis ta lettre. Chaque fois que tu as un choix (copier-coller l'IA vs créer toi-même), pense à ta lettre. Ce document est ton identité pour les 10 prochaines années. Prends-le au sérieux.\n\n💡 BONUS (pour les curieux) : Ce type de lettre s'appelle aussi un 'manifeste' dans le monde professionnel. C'est ce qu'écrivent les grands leaders pour affirmer leurs valeurs !",
+    "filename": "m16_defi4_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m16",
+    "defi_id": "defi4",
+    "content_type": "briefing_step_title",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "1. Qu'est-ce qu'une Lettre de Super-Pouvoir ?",
+    "filename": "m16_defi4_briefing_etape1_titre_fr.mp3"
+  },
+  {
+    "module_id": "m16",
+    "defi_id": "defi4",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "C'est une lettre que TU écris pour TOI dans le futur. Tu expliques ce qui te rend UNIQUE et que l'IA ne pourra jamais copier. C'est comme écrire ta propre 'recette secrète' : ce qui fait que TOI, c'est TOI !\n\n💡 Dans le monde des adultes, on appelle ça un 'manifeste'. Des gens célèbres comme Martin Luther King ('I have a dream') ou la Déclaration d'Indépendance ('Tous les hommes naissent libres') ont écrit des manifestes pour changer le monde ! Toi aussi, tu peux en écrire un.",
+    "filename": "m16_defi4_briefing_etape1_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m16",
+    "defi_id": "defi4",
+    "content_type": "briefing_step_title",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "2. Ta Lettre de Super-Pouvoir",
+    "filename": "m16_defi4_briefing_etape2_titre_fr.mp3"
+  },
+  {
+    "module_id": "m16",
+    "defi_id": "defi4",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Écris ta Lettre de Super-Pouvoir (10-15 lignes). Inclus :\n- Ton nom\n- 3 choses que TU fais mieux que l'IA\n- Comment tu utiliseras l'IA sans perdre ton humanité\n- Ta promesse pour 2035\n\nFais-la sonner PUISSANTE !",
+    "filename": "m16_defi4_briefing_etape2_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m16",
+    "defi_id": "defi4",
+    "content_type": "briefing_step_title",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "3. Partage et Fierté",
+    "filename": "m16_defi4_briefing_etape3_titre_fr.mp3"
+  },
+  {
+    "module_id": "m16",
+    "defi_id": "defi4",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Je comprends : Cette lettre n'est pas un simple exercice, c'est MA déclaration d'indépendance. C'est ce qui me rendra irremplaçable dans un monde d'IA. Je vais la garder et la relire régulièrement.",
+    "filename": "m16_defi4_briefing_etape3_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m17",
+    "defi_id": "defi1",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "Ce nœud magique enseigne une leçon ÉNORME : Souvent, la solution n'est pas de changer COMMENT tu fais quelque chose, mais QUAND tu le fais.\n\nExemples :\n• Problème : 'Je n'ai jamais le temps pour mes devoirs' → Mauvaise question : 'Comment aller plus vite ?' → Bonne question : 'Comment PLANIFIER mon temps AVANT ?'\n• Problème : 'Je rate mes examens' → Mauvaise question : 'Comment réviser la veille ?' → Bonne question : 'Comment APPRENDRE dès le début ?'\n\nLes innovateurs changent le MOMENT où ils agissent, pas juste la méthode. Pense AVANT, agis APRÈS. C'est le secret des génies !\n\nhttps://youtu.be/ClxwTMwv6MY",
+    "filename": "m17_defi1_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m17",
+    "defi_id": "defi2",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "Les innovations ne viennent PAS de gens qui cherchent la 'bonne' réponse. Elles viennent de gens qui cherchent TOUTES les réponses possibles, même les 'folles'. Exemple : Les frères Wright (avion) → Tout le monde disait 'impossible'. Jeff Bezos (Amazon) → Tout le monde disait 'les gens n'achèteront jamais en ligne'. En listant 10 solutions, tu forces ton cerveau à quitter les sentiers battus. La solution n°8 ou n°10 contient souvent l'idée révolutionnaire.",
+    "filename": "m17_defi2_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m17",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_title",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "1. Pourquoi 10 Solutions ?",
+    "filename": "m17_defi2_briefing_etape1_titre_fr.mp3"
+  },
+  {
+    "module_id": "m17",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Les 3 premières solutions sont FACILES (tout le monde les trouve). Les solutions 4-7 demandent de réfléchir un peu. Les solutions 8-10 demandent de l'audace créative. C'est LÀ que se cache l'innovation. Si tu t'arrêtes à 3, tu penses comme tout le monde.",
+    "filename": "m17_defi2_briefing_etape1_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m17",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_title",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "2. Les 'Absurdes' d'Aujourd'hui = Les Réalités de Demain",
+    "filename": "m17_defi2_briefing_etape2_titre_fr.mp3"
+  },
+  {
+    "module_id": "m17",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "J'ai compris : En 1900, 'voler dans les airs' était absurde. En 1990, 'avoir toute la connaissance du monde dans sa poche' était absurde. Mes idées 'folles' d'aujourd'hui pourraient être normales en 2045 !",
+    "filename": "m17_defi2_briefing_etape2_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m17",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_title",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "3. Tes 10 Solutions",
+    "filename": "m17_defi2_briefing_etape3_titre_fr.mp3"
+  },
+  {
+    "module_id": "m17",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Liste tes 10 façons d'aller à l'école :\n- 3 normales\n- 4 originales\n- 3 absurdes\n\nPuis réponds aux 3 questions de réflexion.",
+    "filename": "m17_defi2_briefing_etape3_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m17",
+    "defi_id": "defi3",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "Les plus grandes innovations semblent ÉVIDENTES rétrospectivement, mais folles au moment de leur création. Netflix (streaming) → 'Personne ne regardera des films en ligne'. Tesla (voiture électrique) → 'Les voitures électriques ne marcheront jamais'. Airbnb → 'Dormir chez des inconnus ? Jamais !'. Tous ont eu raison contre TOUT LE MONDE. C'est le prix de l'innovation : être seul à voir quelque chose pendant un moment.",
+    "filename": "m17_defi3_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m17",
+    "defi_id": "defi4",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "Toutes les grandes innovations ont été défendues par quelqu'un qui a dit 'Tout le monde pense que c'est impossible, mais VOICI pourquoi ça marchera'. Les innovateurs ne sont pas plus intelligents que les autres. Ils sont juste plus AUDACIEUX dans leur imagination et plus TENACES dans leur défense. Ce que tu inventes aujourd'hui à 8-9 ans pourrait devenir ta startup à 20 ans. Garde cette idée. Sérieusement.",
+    "filename": "m17_defi4_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m17",
+    "defi_id": "defi4",
+    "content_type": "briefing_step_title",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "1. Pourquoi 'Impossible' ?",
+    "filename": "m17_defi4_briefing_etape1_titre_fr.mp3"
+  },
+  {
+    "module_id": "m17",
+    "defi_id": "defi4",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Si ta solution est 'facile' et 'évidente', elle existe déjà ou quelqu'un d'autre la fera avant toi. Les vraies innovations sont celles qui semblent impossibles aujourd'hui. Tu n'es pas limité par la technologie actuelle. Tu imagines le FUTUR.",
+    "filename": "m17_defi4_briefing_etape1_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m17",
+    "defi_id": "defi4",
+    "content_type": "briefing_step_title",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "2. Ignore les Contraintes",
+    "filename": "m17_defi4_briefing_etape2_titre_fr.mp3"
+  },
+  {
+    "module_id": "m17",
+    "defi_id": "defi4",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "J'ai compris : Pour cette mission, je ne dois PAS me demander 'est-ce réaliste aujourd'hui ?' Je dois me demander 'est-ce que ça résoudrait vraiment le problème si on pouvait le faire ?'",
+    "filename": "m17_defi4_briefing_etape2_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m17",
+    "defi_id": "defi4",
+    "content_type": "briefing_step_title",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "3. Ton Innovation Impossible",
+    "filename": "m17_defi4_briefing_etape3_titre_fr.mp3"
+  },
+  {
+    "module_id": "m17",
+    "defi_id": "defi4",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Présente :\n- Le problème que tu veux résoudre\n- Ta solution 'impossible'\n- Tes réponses aux 3 objections\n- Ton pitch final (style Steve Jobs)",
+    "filename": "m17_defi4_briefing_etape3_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m18",
+    "defi_id": "defi1",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "L'IA suit TOUJOURS la majorité (elle apprend des patterns dominants). TOI tu peux choisir de ne pas suivre. Les plus grands changements du monde sont venus de gens qui ont dit 'Non' quand tout le monde disait 'Oui'. Rosa Parks (droits civiques), Galilée (la Terre tourne), Malala (éducation des filles). Avoir raison SEUL est inconfortable. Mais c'est là que se trouve le changement.",
+    "filename": "m18_defi1_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m18",
+    "defi_id": "defi2",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "Beaucoup de 'règles' ne sont que des habitudes. Elles existaient à une époque pour une raison, mais cette raison a disparu. Pourtant, personne n'ose les remettre en question. Les innovateurs OSENT. Exemple : Avant, on disait 'Les femmes ne peuvent pas voter' → Stupide, mais accepté pendant des siècles. 'Les enfants doivent travailler dans les usines' → Accepté, puis interdit. Ton job : identifier les 'évidences' d'aujourd'hui qui seront les absurdités de demain.",
+    "filename": "m18_defi2_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m18",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_title",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "1. Règle vs Habitude",
+    "filename": "m18_defi2_briefing_etape1_titre_fr.mp3"
+  },
+  {
+    "module_id": "m18",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Une VRAIE règle a une raison (ex: 'On s'arrête au feu rouge' → sécurité). Une HABITUDE est suivie 'parce que c'est comme ça' (ex: 'On ne porte pas de chapeau en classe' → pourquoi ?). Les habitudes méritent d'être questionnées.",
+    "filename": "m18_defi2_briefing_etape1_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m18",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_title",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "2. Questionner ≠ Désobéir",
+    "filename": "m18_defi2_briefing_etape2_titre_fr.mp3"
+  },
+  {
+    "module_id": "m18",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "J'ai compris : Questionner une règle stupide, c'est INTELLIGENT. Désobéir juste pour embêter, c'est immature. Je vais chercher les règles qui n'ont plus de sens, pas désobéir aveuglément.",
+    "filename": "m18_defi2_briefing_etape2_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m18",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_title",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "3. Tes 3 Règles Stupides",
+    "filename": "m18_defi2_briefing_etape3_titre_fr.mp3"
+  },
+  {
+    "module_id": "m18",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Pour chacune des 3 règles :\n1. Quelle est la règle ?\n2. Pourquoi elle est suivie sans réfléchir ?\n3. Pourquoi elle est stupide/discutable ?\n4. Ta meilleure alternative ?",
+    "filename": "m18_defi2_briefing_etape3_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m18",
+    "defi_id": "defi3",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "Les plus grands héros de l'Histoire ont DÉSOBÉI : Gandhi (désobéissance civile contre l'occupation britannique), Mandela (lutte contre l'apartheid), Malala (défendre l'éducation des filles). Ils ont tous dit 'Cette règle est injuste, je refuse'. Mais ils ne désobéissaient pas 'pour désobéir'. Ils désobéissaient pour CHANGER une injustice. C'est la différence entre la rébellion stupide et la révolution intelligente.",
+    "filename": "m18_defi3_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m18",
+    "defi_id": "defi4",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "Ce manifeste est ton GPS moral. Dans 10 ans, tu seras confronté à des choix difficiles : suivre le groupe ou suivre tes valeurs ? Faire comme tout le monde ou oser être différent ? Ce document te rappellera qui tu es. Les leaders ont des principes. Les moutons suivent. TOI, tu es en train de définir TES principes. Garde ce document. Relis-le quand tu hésites.",
+    "filename": "m18_defi4_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m18",
+    "defi_id": "defi4",
+    "content_type": "briefing_step_title",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "1. Pourquoi un Manifeste ?",
+    "filename": "m18_defi4_briefing_etape1_titre_fr.mp3"
+  },
+  {
+    "module_id": "m18",
+    "defi_id": "defi4",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Un manifeste, c'est ta déclaration de QUI TU ES. Quand tu seras face à une décision difficile ('Tout le monde triche, je triche aussi ?'), tu reliras ce document et tu sauras quoi faire. C'est ton armure contre la pression du groupe.",
+    "filename": "m18_defi4_briefing_etape1_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m18",
+    "defi_id": "defi4",
+    "content_type": "briefing_step_title",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "2. Intelligent, Pas Rebelle",
+    "filename": "m18_defi4_briefing_etape2_titre_fr.mp3"
+  },
+  {
+    "module_id": "m18",
+    "defi_id": "defi4",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "J'ai compris : Ce manifeste n'est PAS 'Comment être un rebelle cool'. C'est 'Comment penser par moi-même et avoir le courage de mes convictions'. La désobéissance intelligente n'est pas un jeu, c'est une responsabilité.",
+    "filename": "m18_defi4_briefing_etape2_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m18",
+    "defi_id": "defi4",
+    "content_type": "briefing_step_title",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "3. Ton Manifeste Complet",
+    "filename": "m18_defi4_briefing_etape3_titre_fr.mp3"
+  },
+  {
+    "module_id": "m18",
+    "defi_id": "defi4",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Écris ton manifeste avec les 5 parties :\n1. Mes 3 valeurs non-négociables\n2. Quand j'obéis\n3. Quand je désobéis\n4. Comment je désobéis (méthode)\n5. Ma promesse",
+    "filename": "m18_defi4_briefing_etape3_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m19",
+    "defi_id": "defi1",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "Les plus grandes entreprises tech (Google, Meta, TikTok) gagnent des MILLIARDS en vendant ton attention aux publicitaires. Plus tu restes, plus elles gagnent. Elles ont investi des MILLIONS dans la recherche pour te rendre accro. Résultat : le temps d'écran moyen explose chaque année. Savoir ça te permet de reprendre le contrôle. Tu n'es pas 'faible', tu es face à une machine de guerre. Mais tu peux gagner.",
+    "filename": "m19_defi1_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m19",
+    "defi_id": "defi2",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "Si tu ne peux PAS passer 24h sans écrans de loisir, tu as un problème de dépendance. Ce n'est pas grave, la plupart des gens sont dans le même cas. MAIS maintenant tu SAIS. Et savoir, c'est le premier pas vers la liberté. Les personnes libres CHOISISSENT quand elles utilisent les écrans. Les personnes dépendantes SUBISSENT. Ce test te montre où tu en es.",
+    "filename": "m19_defi2_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m19",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_title",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "1. Pourquoi 24h ?",
+    "filename": "m19_defi2_briefing_etape1_titre_fr.mp3"
+  },
+  {
+    "module_id": "m19",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "24h, c'est suffisamment long pour ressentir le manque si tu es dépendant, mais suffisamment court pour être faisable. Si tu ne peux pas tenir 24h, tu as une dépendance. Point. Ce test est brutal mais honnête.",
+    "filename": "m19_defi2_briefing_etape1_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m19",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_title",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "2. Prépare-toi",
+    "filename": "m19_defi2_briefing_etape2_titre_fr.mp3"
+  },
+  {
+    "module_id": "m19",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "J'ai compris : Ce sera difficile. J'aurai des envies. C'est NORMAL. L'important n'est pas de ne jamais avoir envie, c'est de RÉSISTER à l'envie. Je vais noter tout ce que je ressens.",
+    "filename": "m19_defi2_briefing_etape2_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m19",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_title",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "3. Ton Rapport Post-Mission",
+    "filename": "m19_defi2_briefing_etape3_titre_fr.mp3"
+  },
+  {
+    "module_id": "m19",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Après les 24h, écris :\n- Nombre de fois où tu as eu envie de craquer\n- Moments les plus durs\n- Ce que tu as fait à la place\n- Comment tu t'es senti\n- Ta conclusion : dépendant ou libre ?",
+    "filename": "m19_defi2_briefing_etape3_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m19",
+    "defi_id": "defi3",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "Les leaders, les créateurs, les champions ont un point commun : ils savent RETARDER la gratification. Ils font l'effort MAINTENANT, la récompense PLUS TARD. Les perdants font l'inverse : plaisir maintenant, douleur plus tard. Ton cerveau doit réapprendre à attendre. Comment ? En réduisant les récompenses instantanées (écrans, sucre, jeux). C'est dur, mais ça te rend 10x plus fort.",
+    "filename": "m19_defi3_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m19",
+    "defi_id": "defi4",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "Les champions, les inventeurs, les artistes ont un secret : ils sont ACTIFS, pas PASSIFS. Être actif, ça veut dire : créer, construire, inventer, bouger, essayer. Être passif, ça veut dire : regarder, consommer, recevoir. Quand tu es actif, ton cerveau travaille et tu deviens PLUS FORT. Quand tu es passif trop longtemps, ton cerveau s'endort. La règle d'or ? Passe plus de temps à FAIRE qu'à REGARDER.",
+    "filename": "m19_defi4_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m19",
+    "defi_id": "defi4",
+    "content_type": "briefing_step_title",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "1. Comprends la différence",
+    "filename": "m19_defi4_briefing_etape1_titre_fr.mp3"
+  },
+  {
+    "module_id": "m19",
+    "defi_id": "defi4",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "ACTIF = tu fais quelque chose (créer, jouer, construire). PASSIF = tu reçois quelque chose (regarder, écouter). Quand tu es actif, tu grandis. Quand tu es trop passif, tu stagnes.",
+    "filename": "m19_defi4_briefing_etape1_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m19",
+    "defi_id": "defi4",
+    "content_type": "briefing_step_title",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "2. Trouve tes activités ACTIVES",
+    "filename": "m19_defi4_briefing_etape2_titre_fr.mp3"
+  },
+  {
+    "module_id": "m19",
+    "defi_id": "defi4",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Liste 3 choses que tu FAIS (pas que tu regardes). Exemples : dessiner, jouer au foot, construire, inventer...",
+    "filename": "m19_defi4_briefing_etape2_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m19",
+    "defi_id": "defi4",
+    "content_type": "briefing_step_title",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "3. Choisis une action cette semaine",
+    "filename": "m19_defi4_briefing_etape3_titre_fr.mp3"
+  },
+  {
+    "module_id": "m19",
+    "defi_id": "defi4",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Au lieu de 30 minutes de YouTube, tu fais quoi ? Écris ton idée !",
+    "filename": "m19_defi4_briefing_etape3_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m19",
+    "defi_id": "defi5",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Explique la leçon de manière réfléchie et sage, comme un mentor qui transmet un enseignement important] ",
+    "text": "Ce code est ton armure. Dans 10 ans, les écrans seront 100x plus addictifs qu'aujourd'hui (réalité virtuelle, IA hyper-personnalisée, etc.). Ceux qui n'ont pas de règles seront ESCLAVES. Ceux qui ont un Code de Liberté resteront MAÎTRES de leur vie. Ce document est aussi important que ton manifeste anti-IA (M16). Garde-le. Relis-le. Ajuste-le. C'est ton GPS pour rester libre.",
+    "filename": "m19_defi5_lecon_strategique_fr.mp3"
+  },
+  {
+    "module_id": "m19",
+    "defi_id": "defi5",
+    "content_type": "briefing_step_title",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "1. Pourquoi un Code ?",
+    "filename": "m19_defi5_briefing_etape1_titre_fr.mp3"
+  },
+  {
+    "module_id": "m19",
+    "defi_id": "defi5",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape1",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Sans règles claires, tu PERDRAS face aux algorithmes (= les programmes qui décident ce que tu vois pour te garder le plus longtemps possible). Ils sont trop puissants. Ils ont trop de données sur toi. Mais si tu as un Code personnel, tu SAIS quand tu dérapes. C'est ton système d'alerte précoce.",
+    "filename": "m19_defi5_briefing_etape1_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m19",
+    "defi_id": "defi5",
+    "content_type": "briefing_step_title",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "2. Sois Honnête, Pas Parfait",
+    "filename": "m19_defi5_briefing_etape2_titre_fr.mp3"
+  },
+  {
+    "module_id": "m19",
+    "defi_id": "defi5",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape2",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "J'ai compris : Ce Code n'est pas pour être parfait 100% du temps. C'est pour SAVOIR quand je dérape et me remettre sur les rails. L'important est d'être CONSCIENT, pas parfait.",
+    "filename": "m19_defi5_briefing_etape2_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m19",
+    "defi_id": "defi5",
+    "content_type": "briefing_step_title",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Annonce l'étape de manière structurée et claire] ",
+    "text": "3. Ton Code Complet",
+    "filename": "m19_defi5_briefing_etape3_titre_fr.mp3"
+  },
+  {
+    "module_id": "m19",
+    "defi_id": "defi5",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape3",
+    "voice_id": "QbsdzCokdlo98elkq4Pc",
+    "tone_prompt": "[Guide de manière patiente et encourageante, comme un bon professeur] ",
+    "text": "Écris ton Code de Liberté avec les 5 parties :\n1. Mes limites non-négociables\n2. Mes signaux d'alerte\n3. Mes alternatives\n4. Mon système de check\n5. Ma promesse",
+    "filename": "m19_defi5_briefing_etape3_instruction_fr.mp3"
+  }
+]

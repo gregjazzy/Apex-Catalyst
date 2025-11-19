@@ -1,7 +1,8 @@
 // /screens/AuthScreen.tsx
 
 import React, { useState } from 'react';
-import { View, Text, Button, StyleSheet, SafeAreaView, Platform, Dimensions, TextInput, Alert, ActivityIndicator, TouchableOpacity } from 'react-native';
+import { View, Text, Button, StyleSheet, Platform, Dimensions, TextInput, Alert, ActivityIndicator, TouchableOpacity } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../hooks/useAuth'; 

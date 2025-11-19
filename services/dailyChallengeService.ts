@@ -148,27 +148,126 @@ export async function submitDailyReport(
         how_went: string;
         what_learned: string;
         self_rating: number;
-    }
-): Promise<boolean> {
-    const { error } = await supabase
-        .from('daily_challenges')
-        .update({
-            report_what_did: report.what_did,
-            report_how_went: report.how_went,
-            report_what_learned: report.what_learned,
-            self_rating: report.self_rating,
-            status: 'completed',
-            completed_at: new Date().toISOString(),
-            xp_earned: 30,
-        })
-        .eq('id', challengeId);
+    },
+    language: 'fr' | 'en' = 'fr'
+): Promise<{ success: boolean; aiFeedback?: string; aiScore?: number; validated?: boolean }> {
+    console.log('📝 submitDailyReport appelé avec langue:', language);
     
-    if (error) {
+    try {
+        // 1. Récupérer les infos du défi et de l'explorateur
+        const { data: challengeData, error: fetchError } = await supabase
+            .from('daily_challenges')
+            .select('explorer_id, title, description')
+            .eq('id', challengeId)
+            .single();
+
+        if (fetchError || !challengeData) {
+            console.error('Erreur récupération défi:', fetchError);
+            return { success: false };
+        }
+
+        // 2. Vérifier si l'AI est activée pour cet explorateur
+        let aiFeedback: string | null = null;
+        let shouldValidate = false;
+        let aiScore = 0;
+
+        try {
+            const { isAIValidationEnabled, generateAIFeedback } = await import('./aiValidatorService');
+            const aiEnabled = await isAIValidationEnabled(challengeData.explorer_id);
+
+            if (aiEnabled) {
+                console.log('🤖 AI validation activée pour le défi quotidien');
+
+                // Récupérer le nom de l'explorateur
+                const { data: explorerData } = await supabase
+                    .from('explorers')
+                    .select('name')
+                    .eq('explorer_uuid', challengeData.explorer_id)
+                    .single();
+
+                // Construire la réponse complète pour l'IA
+                const combinedResponse = `
+Qu'as-tu fait ?
+${report.what_did}
+
+Comment ça s'est passé ?
+${report.how_went}
+
+Qu'as-tu appris ?
+${report.what_learned}
+
+Auto-évaluation : ${report.self_rating}/5
+                `.trim();
+
+                // Appeler l'AI avec la langue de l'interface
+                console.log('🌐 Langue passée à l\'IA:', language);
+                
+                const aiResponse = await generateAIFeedback({
+                    explorerId: challengeData.explorer_id,
+                    moduleId: 'daily_challenge',
+                    defiId: challengeId,
+                    defiTitle: challengeData.title,
+                    defiDescription: challengeData.description,
+                    explorerResponse: combinedResponse,
+                    explorerName: explorerData?.name || 'Explorateur',
+                    language: language, // Langue de l'interface
+                });
+                
+                console.log('🤖 Feedback IA reçu:', aiResponse.feedback?.substring(0, 100));
+
+                aiFeedback = aiResponse.feedback;
+                aiScore = aiResponse.score;
+                shouldValidate = aiResponse.shouldValidate && aiResponse.score >= 4 && aiResponse.confidence >= 70;
+
+                console.log(`✅ AI a analysé le défi quotidien (score: ${aiScore}/5, validation: ${shouldValidate})`);
+            }
+        } catch (error) {
+            console.error('❌ Erreur AI validation défi quotidien:', error);
+            // Continuer SILENCIEUSEMENT sans AI en cas d'erreur
+            // L'utilisateur ne voit rien, le défi est validé normalement
+            console.log('🔄 Basculement en validation automatique suite à erreur IA');
+        }
+
+        // 3. Déterminer le statut final selon la décision de l'IA
+        // Note: daily_challenges accepte seulement 'pending', 'completed', 'skipped'
+        // On utilise 'completed' + mentor_validated pour différencier validé/refusé
+        const finalStatus = shouldValidate ? 'completed' : 'pending';
+        const finalXP = shouldValidate ? 30 : 0; // XP seulement si validé
+        const mentorValidated = shouldValidate; // true si IA valide, false sinon
+
+        console.log(`📊 Statut final défi quotidien: ${finalStatus}, Validé: ${mentorValidated}, XP: ${finalXP}, Score IA: ${aiScore}/5`);
+
+        // 4. Mettre à jour le défi avec la réponse de l'enfant + feedback AI + décision
+        const { error } = await supabase
+            .from('daily_challenges')
+            .update({
+                report_what_did: report.what_did,
+                report_how_went: report.how_went,
+                report_what_learned: report.what_learned,
+                self_rating: report.self_rating,
+                status: finalStatus,
+                mentor_validated: mentorValidated,
+                completed_at: shouldValidate ? new Date().toISOString() : null,
+                xp_earned: finalXP,
+                mentor_comment: aiFeedback, // Feedback AI (positif ou constructif)
+            })
+            .eq('id', challengeId);
+
+        if (error) {
+            console.error('Erreur submitDailyReport:', error);
+            return { success: false };
+        }
+
+        return { 
+            success: true, 
+            aiFeedback: aiFeedback || undefined,
+            aiScore,
+            validated: shouldValidate // Important : indique si l'IA a validé ou refusé
+        };
+    } catch (error) {
         console.error('Erreur submitDailyReport:', error);
-        return false;
+        return { success: false };
     }
-    
-    return true;
 }
 
 export async function generateDailyChallenge(

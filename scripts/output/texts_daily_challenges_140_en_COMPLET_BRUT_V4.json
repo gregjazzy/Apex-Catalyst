@@ -1,0 +1,1262 @@
+[
+  {
+    "template_id": "COMM-01-EN",
+    "title": null,
+    "instruction": "LISTEN WITH ATTENTION",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Shyness\",\"Social difficulty\",\"Anger management\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_comm_01_en.mp3"
+  },
+  {
+    "template_id": "COMM-02-EN",
+    "title": null,
+    "instruction": "ASK 3 QUESTIONS",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Shyness\",\"Social difficulty\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_comm_02_en.mp3"
+  },
+  {
+    "template_id": "COMM-03-EN",
+    "title": null,
+    "instruction": "SAY THANK YOU 5 TIMES",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Shyness\",\"Social difficulty\",\"Lack of self-confidence\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_comm_03_en.mp3"
+  },
+  {
+    "template_id": "COMM-04-EN",
+    "title": null,
+    "instruction": "SAY NO POLITELY",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Shyness\",\"Social difficulty\",\"Lack of self-confidence\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_comm_04_en.mp3"
+  },
+  {
+    "template_id": "COMM-05-EN",
+    "title": null,
+    "instruction": "ASK FOR HELP",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Shyness\",\"Lack of self-confidence\",\"Social difficulty\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_comm_05_en.mp3"
+  },
+  {
+    "template_id": "COMM-06-EN",
+    "title": null,
+    "instruction": "EXPRESS YOUR OPINION",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Shyness\",\"Lack of self-confidence\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_comm_06_en.mp3"
+  },
+  {
+    "template_id": "COMM-07-EN",
+    "title": null,
+    "instruction": "MAKE A COMPLIMENT",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Shyness\",\"Social difficulty\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_comm_07_en.mp3"
+  },
+  {
+    "template_id": "COMM-08-EN",
+    "title": null,
+    "instruction": "TALK TO SOMEONE NEW",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Shyness\",\"Social difficulty\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_comm_08_en.mp3"
+  },
+  {
+    "template_id": "COMM-09-EN",
+    "title": null,
+    "instruction": "SOLVE A MISUNDERSTANDING",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Anger management\",\"Social difficulty\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_comm_09_en.mp3"
+  },
+  {
+    "template_id": "COMM-10-EN",
+    "title": null,
+    "instruction": "SHARE A SECRET",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Shyness\",\"Social difficulty\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_comm_10_en.mp3"
+  },
+  {
+    "template_id": "COMM-11-EN",
+    "title": null,
+    "instruction": "DEFEND YOUR IDEA",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Lack of self-confidence\",\"Shyness\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_comm_11_en.mp3"
+  },
+  {
+    "template_id": "COMM-12-EN",
+    "title": null,
+    "instruction": "SAY SORRY SINCERELY",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Anger management\",\"Social difficulty\",\"Empathy\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_comm_12_en.mp3"
+  },
+  {
+    "template_id": "COMM-13-EN",
+    "title": null,
+    "instruction": "EXPLAIN SOMETHING YOU KNOW",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Shyness\",\"Lack of self-confidence\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_comm_13_en.mp3"
+  },
+  {
+    "template_id": "COMM-14-EN",
+    "title": null,
+    "instruction": "CALL SOMEONE YOU MISS",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Shyness\",\"Social difficulty\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_comm_14_en.mp3"
+  },
+  {
+    "template_id": "COMM-15-EN",
+    "title": null,
+    "instruction": "LAUGH AT YOURSELF",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Shyness\",\"Lack of self-confidence\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_comm_15_en.mp3"
+  },
+  {
+    "template_id": "CONF-01-EN",
+    "title": null,
+    "instruction": "TRY SOMETHING NEW",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Shyness\",\"Lack of self-confidence\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_conf_01_en.mp3"
+  },
+  {
+    "template_id": "CONF-02-EN",
+    "title": null,
+    "instruction": "RAISE YOUR HAND IN CLASS",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Shyness\",\"Lack of self-confidence\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_conf_02_en.mp3"
+  },
+  {
+    "template_id": "CONF-03-EN",
+    "title": null,
+    "instruction": "ACCEPT A CHALLENGE",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Shyness\",\"Lack of self-confidence\",\"Fear of failure\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_conf_03_en.mp3"
+  },
+  {
+    "template_id": "CONF-04-EN",
+    "title": null,
+    "instruction": "DO IT YOURSELF",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Lack of self-confidence\",\"Dependence\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_conf_04_en.mp3"
+  },
+  {
+    "template_id": "CONF-05-EN",
+    "title": null,
+    "instruction": "SHOW YOUR CREATION",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Shyness\",\"Lack of self-confidence\",\"Fear of judgment\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_conf_05_en.mp3"
+  },
+  {
+    "template_id": "CONF-06-EN",
+    "title": null,
+    "instruction": "CHOOSE FOR THE GROUP",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Shyness\",\"Lack of self-confidence\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_conf_06_en.mp3"
+  },
+  {
+    "template_id": "CONF-07-EN",
+    "title": null,
+    "instruction": "PERFORM IN PUBLIC",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Shyness\",\"Lack of self-confidence\",\"Fear of judgment\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_conf_07_en.mp3"
+  },
+  {
+    "template_id": "CONF-08-EN",
+    "title": null,
+    "instruction": "SAY WHAT YOU'RE GOOD AT",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Lack of self-confidence\",\"Shyness\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_conf_08_en.mp3"
+  },
+  {
+    "template_id": "CONF-09-EN",
+    "title": null,
+    "instruction": "WEAR SOMETHING YOU LIKE",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Shyness\",\"Fear of judgment\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_conf_09_en.mp3"
+  },
+  {
+    "template_id": "CONF-10-EN",
+    "title": null,
+    "instruction": "LEAD AN ACTIVITY",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Shyness\",\"Lack of self-confidence\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_conf_10_en.mp3"
+  },
+  {
+    "template_id": "CONF-11-EN",
+    "title": null,
+    "instruction": "FILM YOURSELF",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Lack of self-confidence\",\"Shyness\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_conf_11_en.mp3"
+  },
+  {
+    "template_id": "CONF-12-EN",
+    "title": null,
+    "instruction": "CELEBRATE A SUCCESS",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Lack of self-confidence\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_conf_12_en.mp3"
+  },
+  {
+    "template_id": "EMO-01-EN",
+    "title": null,
+    "instruction": "NAME YOUR EMOTION",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Anger management\",\"Anxiety\",\"Impulsivity\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_emo_01_en.mp3"
+  },
+  {
+    "template_id": "EMO-02-EN",
+    "title": null,
+    "instruction": "BREATHE 5 TIMES",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Anger management\",\"Anxiety\",\"Stress\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_emo_02_en.mp3"
+  },
+  {
+    "template_id": "EMO-03-EN",
+    "title": null,
+    "instruction": "WAIT 10 SECONDS",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Anger management\",\"Impulsivity\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_emo_03_en.mp3"
+  },
+  {
+    "template_id": "EMO-04-EN",
+    "title": null,
+    "instruction": "WRITE YOUR EMOTIONS",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Anger management\",\"Anxiety\",\"Sadness\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_emo_04_en.mp3"
+  },
+  {
+    "template_id": "EMO-05-EN",
+    "title": null,
+    "instruction": "FIND THE TRIGGER",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Anger management\",\"Anxiety\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_emo_05_en.mp3"
+  },
+  {
+    "template_id": "EMO-06-EN",
+    "title": null,
+    "instruction": "TALK ABOUT YOUR EMOTIONS",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Anxiety\",\"Sadness\",\"Isolation\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_emo_06_en.mp3"
+  },
+  {
+    "template_id": "EMO-07-EN",
+    "title": null,
+    "instruction": "DO SOMETHING THAT CALMS YOU",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Anxiety\",\"Stress\",\"Sadness\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_emo_07_en.mp3"
+  },
+  {
+    "template_id": "EMO-08-EN",
+    "title": null,
+    "instruction": "SAY SOMETHING POSITIVE",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Sadness\",\"Anxiety\",\"Low self-esteem\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_emo_08_en.mp3"
+  },
+  {
+    "template_id": "EMO-09-EN",
+    "title": null,
+    "instruction": "ACCEPT YOUR EMOTION",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Anxiety\",\"Guilt\",\"Self-judgment\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_emo_09_en.mp3"
+  },
+  {
+    "template_id": "EMO-10-EN",
+    "title": null,
+    "instruction": "SMILE AT YOURSELF",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Sadness\",\"Stress\",\"Low mood\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_emo_10_en.mp3"
+  },
+  {
+    "template_id": "ORG-01-EN",
+    "title": null,
+    "instruction": "PLAN YOUR DAY",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Procrastination\",\"Disorganization\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_org_01_en.mp3"
+  },
+  {
+    "template_id": "ORG-02-EN",
+    "title": null,
+    "instruction": "TIDY FOR 10 MINUTES",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Disorganization\",\"Procrastination\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_org_02_en.mp3"
+  },
+  {
+    "template_id": "ORG-03-EN",
+    "title": null,
+    "instruction": "PREPARE YOUR BAG",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Disorganization\",\"Stress\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_org_03_en.mp3"
+  },
+  {
+    "template_id": "ORG-04-EN",
+    "title": null,
+    "instruction": "ONE TASK AT A TIME",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Concentration difficulty\",\"Procrastination\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_org_04_en.mp3"
+  },
+  {
+    "template_id": "ORG-05-EN",
+    "title": null,
+    "instruction": "SET A TIME LIMIT",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Screen addiction\",\"Procrastination\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_org_05_en.mp3"
+  },
+  {
+    "template_id": "ORG-06-EN",
+    "title": null,
+    "instruction": "FINISH WHAT YOU START",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Procrastination\",\"Lack of perseverance\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_org_06_en.mp3"
+  },
+  {
+    "template_id": "ORG-07-EN",
+    "title": null,
+    "instruction": "PUT THINGS IN THEIR PLACE",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Disorganization\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_org_07_en.mp3"
+  },
+  {
+    "template_id": "ORG-08-EN",
+    "title": null,
+    "instruction": "MAKE A TO-DO LIST",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Procrastination\",\"Disorganization\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_org_08_en.mp3"
+  },
+  {
+    "template_id": "SOC-01-EN",
+    "title": null,
+    "instruction": "INCLUDE SOMEONE",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Empathy\",\"Social difficulty\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_soc_01_en.mp3"
+  },
+  {
+    "template_id": "SOC-02-EN",
+    "title": null,
+    "instruction": "DEFEND SOMEONE",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Empathy\",\"Courage\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_soc_02_en.mp3"
+  },
+  {
+    "template_id": "SOC-03-EN",
+    "title": null,
+    "instruction": "SHARE SOMETHING",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Egocentrism\",\"Social difficulty\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_soc_03_en.mp3"
+  },
+  {
+    "template_id": "SOC-04-EN",
+    "title": null,
+    "instruction": "ORGANIZE A GROUP ACTIVITY",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Shyness\",\"Leadership\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_soc_04_en.mp3"
+  },
+  {
+    "template_id": "SOC-05-EN",
+    "title": null,
+    "instruction": "HELP WITHOUT BEING ASKED",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Empathy\",\"Egocentrism\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_soc_05_en.mp3"
+  },
+  {
+    "template_id": "SOC-06-EN",
+    "title": null,
+    "instruction": "MAKE PEACE",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Empathy\",\"Conflict resolution\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_soc_06_en.mp3"
+  },
+  {
+    "template_id": "SOC-07-EN",
+    "title": null,
+    "instruction": "REMEMBER SOMETHING ABOUT SOMEONE",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Social difficulty\",\"Empathy\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_soc_07_en.mp3"
+  },
+  {
+    "template_id": "SOC-08-EN",
+    "title": null,
+    "instruction": "CREATE A GROUP",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Shyness\",\"Leadership\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_soc_08_en.mp3"
+  },
+  {
+    "template_id": "SOC-09-EN",
+    "title": null,
+    "instruction": "SMILE AT 5 PEOPLE",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Shyness\",\"Social difficulty\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_soc_09_en.mp3"
+  },
+  {
+    "template_id": "SOC-10-EN",
+    "title": null,
+    "instruction": "INVITE SOMEONE HOME",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Shyness\",\"Social difficulty\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_soc_10_en.mp3"
+  },
+  {
+    "template_id": "PROB-01-EN",
+    "title": null,
+    "instruction": "FIND 3 SOLUTIONS",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Impulsivity\",\"Lack of reflection\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_prob_01_en.mp3"
+  },
+  {
+    "template_id": "PROB-02-EN",
+    "title": null,
+    "instruction": "ASK FOR ADVICE",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Impulsivity\",\"Pride\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_prob_02_en.mp3"
+  },
+  {
+    "template_id": "PROB-03-EN",
+    "title": null,
+    "instruction": "ANALYZE THE PROBLEM",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Impulsivity\",\"Confusion\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_prob_03_en.mp3"
+  },
+  {
+    "template_id": "PROB-04-EN",
+    "title": null,
+    "instruction": "TRY A NEW METHOD",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Stubbornness\",\"Frustration\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_prob_04_en.mp3"
+  },
+  {
+    "template_id": "PROB-05-EN",
+    "title": null,
+    "instruction": "BREAK IT DOWN",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Overwhelm\",\"Procrastination\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_prob_05_en.mp3"
+  },
+  {
+    "template_id": "PROB-06-EN",
+    "title": null,
+    "instruction": "LEARN FROM THE MISTAKE",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Fear of failure\",\"Frustration\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_prob_06_en.mp3"
+  },
+  {
+    "template_id": "PROB-07-EN",
+    "title": null,
+    "instruction": "USE AVAILABLE RESOURCES",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Lack of resourcefulness\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_prob_07_en.mp3"
+  },
+  {
+    "template_id": "PROB-08-EN",
+    "title": null,
+    "instruction": "STAY CALM FACING A PROBLEM",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Impulsivity\",\"Stress\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_prob_08_en.mp3"
+  },
+  {
+    "template_id": "DIV-01-EN",
+    "title": null,
+    "instruction": "TRY A NEW FOOD",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Rigidity\",\"Fear of new things\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_div_01_en.mp3"
+  },
+  {
+    "template_id": "DIV-02-EN",
+    "title": null,
+    "instruction": "READ FOR 15 MINUTES",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Screen addiction\",\"Concentration difficulty\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_div_02_en.mp3"
+  },
+  {
+    "template_id": "DIV-03-EN",
+    "title": null,
+    "instruction": "DRINK 6 GLASSES OF WATER",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Lack of self-care\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_div_03_en.mp3"
+  },
+  {
+    "template_id": "DIV-04-EN",
+    "title": null,
+    "instruction": "MOVE FOR 20 MINUTES",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Sedentary lifestyle\",\"Low energy\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_div_04_en.mp3"
+  },
+  {
+    "template_id": "DIV-05-EN",
+    "title": null,
+    "instruction": "LEARN SOMETHING NEW",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Lack of curiosity\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_div_05_en.mp3"
+  },
+  {
+    "template_id": "CONC-01-EN",
+    "title": null,
+    "instruction": "NO PHONE FOR 1 HOUR",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Screen addiction\",\"Phone dependence\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_conc_01_en.mp3"
+  },
+  {
+    "template_id": "CONC-02-EN",
+    "title": null,
+    "instruction": "POMODORO 25 MINUTES",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Concentration difficulty\",\"Procrastination\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_conc_02_en.mp3"
+  },
+  {
+    "template_id": "CONC-03-EN",
+    "title": null,
+    "instruction": "ONE APP AT A TIME",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Screen addiction\",\"Concentration difficulty\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_conc_03_en.mp3"
+  },
+  {
+    "template_id": "CONC-04-EN",
+    "title": null,
+    "instruction": "MEDITATION 5 MINUTES",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Anxiety\",\"Concentration difficulty\",\"Stress\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_conc_04_en.mp3"
+  },
+  {
+    "template_id": "CONC-05-EN",
+    "title": null,
+    "instruction": "FINISH BEFORE STARTING",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Concentration difficulty\",\"Impulsivity\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_conc_05_en.mp3"
+  },
+  {
+    "template_id": "CONC-06-EN",
+    "title": null,
+    "instruction": "CLEAN WORKSPACE",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Concentration difficulty\",\"Disorganization\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_conc_06_en.mp3"
+  },
+  {
+    "template_id": "CONC-07-EN",
+    "title": null,
+    "instruction": "NO MUSIC WHILE WORKING",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Concentration difficulty\",\"Distraction\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_conc_07_en.mp3"
+  },
+  {
+    "template_id": "CONC-08-EN",
+    "title": null,
+    "instruction": "FOCUS ON THE SPEAKER",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Concentration difficulty\",\"Distraction\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_conc_08_en.mp3"
+  },
+  {
+    "template_id": "CONC-09-EN",
+    "title": null,
+    "instruction": "SINGLE-TASK HOMEWORK",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Concentration difficulty\",\"Procrastination\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_conc_09_en.mp3"
+  },
+  {
+    "template_id": "CONC-10-EN",
+    "title": null,
+    "instruction": "SET A FOCUS GOAL",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Concentration difficulty\",\"Lack of intention\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_conc_10_en.mp3"
+  },
+  {
+    "template_id": "CONC-11-EN",
+    "title": null,
+    "instruction": "OBSERVE DETAILS",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Concentration difficulty\",\"Distraction\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_conc_11_en.mp3"
+  },
+  {
+    "template_id": "CONC-12-EN",
+    "title": null,
+    "instruction": "COUNT TO 100",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Concentration difficulty\",\"Impulsivity\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_conc_12_en.mp3"
+  },
+  {
+    "template_id": "CONC-13-EN",
+    "title": null,
+    "instruction": "READ WITHOUT REREADING",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Concentration difficulty\",\"Distraction\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_conc_13_en.mp3"
+  },
+  {
+    "template_id": "CONC-14-EN",
+    "title": null,
+    "instruction": "SILENT TIME",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Hyperactivity\",\"Noise dependence\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_conc_14_en.mp3"
+  },
+  {
+    "template_id": "CONC-15-EN",
+    "title": null,
+    "instruction": "PUZZLE OR MEMORY GAME",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Concentration difficulty\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_conc_15_en.mp3"
+  },
+  {
+    "template_id": "SCREEN-01-EN",
+    "title": null,
+    "instruction": "NO SCREENS 1 HOUR BEFORE BED",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Screen addiction\",\"Sleep problems\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_screen_01_en.mp3"
+  },
+  {
+    "template_id": "SCREEN-02-EN",
+    "title": null,
+    "instruction": "NO that habit TODAY",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Screen addiction\",\"Video game addiction\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_screen_02_en.mp3"
+  },
+  {
+    "template_id": "SCREEN-03-EN",
+    "title": null,
+    "instruction": "MAXIMUM 2 HOURS SCREENS",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Screen addiction\",\"Excessive usage\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_screen_03_en.mp3"
+  },
+  {
+    "template_id": "SCREEN-04-EN",
+    "title": null,
+    "instruction": "SCREEN-FREE MEAL",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Screen addiction\",\"Mindless eating\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_screen_04_en.mp3"
+  },
+  {
+    "template_id": "SCREEN-05-EN",
+    "title": null,
+    "instruction": "DELETE ONE APP",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Screen addiction\",\"Time wasting\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_screen_05_en.mp3"
+  },
+  {
+    "template_id": "SCREEN-06-EN",
+    "title": null,
+    "instruction": "OUTDOOR TIME",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Screen addiction\",\"Sedentary lifestyle\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_screen_06_en.mp3"
+  },
+  {
+    "template_id": "SCREEN-07-EN",
+    "title": null,
+    "instruction": "REPLACE SCREEN WITH ACTIVITY",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Screen addiction\",\"Automatic behavior\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_screen_07_en.mp3"
+  },
+  {
+    "template_id": "SCREEN-08-EN",
+    "title": null,
+    "instruction": "SCREEN TIMER",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Screen addiction\",\"Time loss\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_screen_08_en.mp3"
+  },
+  {
+    "template_id": "SCREEN-09-EN",
+    "title": null,
+    "instruction": "NO SCREENS IN MORNING",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Screen addiction\",\"Phone first thing\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_screen_09_en.mp3"
+  },
+  {
+    "template_id": "SCREEN-10-EN",
+    "title": null,
+    "instruction": "COUNT YOUR UNLOCKS",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Screen addiction\",\"Unconscious usage\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_screen_10_en.mp3"
+  },
+  {
+    "template_id": "SCREEN-11-EN",
+    "title": null,
+    "instruction": "GRAYSCALE MODE",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Screen addiction\",\"App appeal\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_screen_11_en.mp3"
+  },
+  {
+    "template_id": "SCREEN-12-EN",
+    "title": null,
+    "instruction": "PHONE IN ANOTHER ROOM",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Screen addiction\",\"Distraction\",\"Temptation\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_screen_12_en.mp3"
+  },
+  {
+    "template_id": "SCREEN-13-EN",
+    "title": null,
+    "instruction": "NO AUTO-PLAY",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Screen addiction\",\"Passive consumption\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_screen_13_en.mp3"
+  },
+  {
+    "template_id": "SCREEN-14-EN",
+    "title": null,
+    "instruction": "SCREEN-FREE SUNDAY",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Screen addiction\",\"Dependence\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_screen_14_en.mp3"
+  },
+  {
+    "template_id": "SCREEN-15-EN",
+    "title": null,
+    "instruction": "ASK BEFORE WATCHING",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Screen addiction\",\"Unconscious usage\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_screen_15_en.mp3"
+  },
+  {
+    "template_id": "AI-01-EN",
+    "title": null,
+    "instruction": "ASK AI A QUESTION",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Lack of resourcefulness\",\"Fear of technology\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_ai_01_en.mp3"
+  },
+  {
+    "template_id": "AI-02-EN",
+    "title": null,
+    "instruction": "CREATE WITH AI",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Lack of creativity\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_ai_02_en.mp3"
+  },
+  {
+    "template_id": "AI-03-EN",
+    "title": null,
+    "instruction": "FACT-CHECK AI",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Blind trust\",\"Lack of critical thinking\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_ai_03_en.mp3"
+  },
+  {
+    "template_id": "AI-04-EN",
+    "title": null,
+    "instruction": "LEARN TO CODE 15 MIN",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Fear of coding\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_ai_04_en.mp3"
+  },
+  {
+    "template_id": "AI-05-EN",
+    "title": null,
+    "instruction": "SEARCH EFFECTIVELY",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Inefficient searching\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_ai_05_en.mp3"
+  },
+  {
+    "template_id": "AI-06-EN",
+    "title": null,
+    "instruction": "TEACH AI SOMETHING",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Passive usage\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_ai_06_en.mp3"
+  },
+  {
+    "template_id": "AI-07-EN",
+    "title": null,
+    "instruction": "DIGITAL FOOTPRINT CHECK",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Unawareness\",\"Digital naivety\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_ai_07_en.mp3"
+  },
+  {
+    "template_id": "AI-08-EN",
+    "title": null,
+    "instruction": "PASSWORD STRENGTH",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Security naivety\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_ai_08_en.mp3"
+  },
+  {
+    "template_id": "AI-09-EN",
+    "title": null,
+    "instruction": "SPOT FAKE NEWS",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Blind trust\",\"Lack of critical thinking\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_ai_09_en.mp3"
+  },
+  {
+    "template_id": "AI-10-EN",
+    "title": null,
+    "instruction": "PRIVACY SETTINGS",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Privacy naivety\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_ai_10_en.mp3"
+  },
+  {
+    "template_id": "AI-11-EN",
+    "title": null,
+    "instruction": "CREATE SOMETHING DIGITAL",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Passive consumption\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_ai_11_en.mp3"
+  },
+  {
+    "template_id": "AI-12-EN",
+    "title": null,
+    "instruction": "KEYBOARD SHORTCUTS",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Inefficiency\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_ai_12_en.mp3"
+  },
+  {
+    "template_id": "AI-13-EN",
+    "title": null,
+    "instruction": "EXPLAIN WHAT AI CANNOT DO",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Fear of AI\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_ai_13_en.mp3"
+  },
+  {
+    "template_id": "AI-14-EN",
+    "title": null,
+    "instruction": "TYPE WITHOUT LOOKING",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Slow typing\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_ai_14_en.mp3"
+  },
+  {
+    "template_id": "AI-15-EN",
+    "title": null,
+    "instruction": "DIGITAL DETOX DAY",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Digital dependence\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_ai_15_en.mp3"
+  },
+  {
+    "template_id": "FAM-01-EN",
+    "title": null,
+    "instruction": "HELP AT HOME",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Egocentrism\",\"Lack of contribution\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_fam_01_en.mp3"
+  },
+  {
+    "template_id": "FAM-02-EN",
+    "title": null,
+    "instruction": "TALK WITH PARENTS",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Lack of communication\",\"Disconnect\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_fam_02_en.mp3"
+  },
+  {
+    "template_id": "FAM-03-EN",
+    "title": null,
+    "instruction": "PLAY WITH your sibling",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Sibling conflicts\",\"Egocentrism\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_fam_03_en.mp3"
+  },
+  {
+    "template_id": "FAM-04-EN",
+    "title": null,
+    "instruction": "FAMILY MEAL TOGETHER",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Family disconnect\",\"Isolation\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_fam_04_en.mp3"
+  },
+  {
+    "template_id": "FAM-05-EN",
+    "title": null,
+    "instruction": "SAY I LOVE YOU",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Lack of expression\",\"Shyness\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_fam_05_en.mp3"
+  },
+  {
+    "template_id": "FAM-06-EN",
+    "title": null,
+    "instruction": "MAKE PEACE WITH SIBLING",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Sibling conflicts\",\"Pride\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_fam_06_en.mp3"
+  },
+  {
+    "template_id": "FAM-07-EN",
+    "title": null,
+    "instruction": "THANK YOUR PARENTS",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Taking for granted\",\"Lack of gratitude\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_fam_07_en.mp3"
+  },
+  {
+    "template_id": "FAM-08-EN",
+    "title": null,
+    "instruction": "OBEY FIRST TIME",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Defiance\",\"Arguing\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_fam_08_en.mp3"
+  },
+  {
+    "template_id": "FAM-09-EN",
+    "title": null,
+    "instruction": "FAMILY GAME NIGHT",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Family disconnect\",\"Lack of initiative\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_fam_09_en.mp3"
+  },
+  {
+    "template_id": "FAM-10-EN",
+    "title": null,
+    "instruction": "SHOW YOUR WORK",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Isolation\",\"Lack of sharing\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_fam_10_en.mp3"
+  },
+  {
+    "template_id": "FAM-11-EN",
+    "title": null,
+    "instruction": "NO ARGUING TODAY",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Arguing\",\"Anger management\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_fam_11_en.mp3"
+  },
+  {
+    "template_id": "FAM-12-EN",
+    "title": null,
+    "instruction": "CALL GRANDPARENTS",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Family disconnect\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_fam_12_en.mp3"
+  },
+  {
+    "template_id": "FAM-13-EN",
+    "title": null,
+    "instruction": "SURPRISE YOUR FAMILY",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Lack of initiative\",\"Taking for granted\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_fam_13_en.mp3"
+  },
+  {
+    "template_id": "FAM-14-EN",
+    "title": null,
+    "instruction": "SHARE YOUR FEELINGS",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Isolation\",\"Lack of communication\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_fam_14_en.mp3"
+  },
+  {
+    "template_id": "FAM-15-EN",
+    "title": null,
+    "instruction": "FAMILY TRADITION",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Lack of rituals\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_fam_15_en.mp3"
+  },
+  {
+    "template_id": "DIV-06-EN",
+    "title": null,
+    "instruction": "WAKE UP WITHOUT SNOOZE",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Lack of discipline\",\"Fatigue\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_div_06_en.mp3"
+  },
+  {
+    "template_id": "DIV-07-EN",
+    "title": null,
+    "instruction": "STRETCH 5 MINUTES",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Sedentary lifestyle\",\"Stiffness\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_div_07_en.mp3"
+  },
+  {
+    "template_id": "DIV-08-EN",
+    "title": null,
+    "instruction": "MAKE YOUR BED",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Disorganization\",\"Lack of discipline\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_div_08_en.mp3"
+  },
+  {
+    "template_id": "DIV-09-EN",
+    "title": null,
+    "instruction": "NO SWEETS TODAY",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Sugar addiction\",\"Poor nutrition\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_div_09_en.mp3"
+  },
+  {
+    "template_id": "DIV-10-EN",
+    "title": null,
+    "instruction": "TEACH SOMEONE SOMETHING",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Lack of contribution\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_div_10_en.mp3"
+  },
+  {
+    "template_id": "DIV-11-EN",
+    "title": null,
+    "instruction": "COMPLIMENT YOURSELF",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Low self-esteem\",\"Self-criticism\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_div_11_en.mp3"
+  },
+  {
+    "template_id": "DIV-12-EN",
+    "title": null,
+    "instruction": "LISTEN TO MUSIC MINDFULLY",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Constant distraction\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_div_12_en.mp3"
+  },
+  {
+    "template_id": "DIV-13-EN",
+    "title": null,
+    "instruction": "WRITE 3 GOALS",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Lack of direction\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_div_13_en.mp3"
+  },
+  {
+    "template_id": "DIV-14-EN",
+    "title": null,
+    "instruction": "COLD SHOWER",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Lack of discipline\",\"Comfort zone\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_div_14_en.mp3"
+  },
+  {
+    "template_id": "DIV-15-EN",
+    "title": null,
+    "instruction": "GRATITUDE LIST",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Negativity\",\"Taking for granted\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_div_15_en.mp3"
+  },
+  {
+    "template_id": "DIV-16-EN",
+    "title": null,
+    "instruction": "RANDOM ACT OF KINDNESS",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Egocentrism\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_div_16_en.mp3"
+  },
+  {
+    "template_id": "DIV-17-EN",
+    "title": null,
+    "instruction": "EVENING REFLECTION",
+    "lecon_strategique": null,
+    "conseil_continuite": "{\"Lack of reflection\"}",
+    "impact_long_terme": null,
+    "filename": "daily_challenge_div_17_en.mp3"
+  }
+]

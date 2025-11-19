@@ -1,7 +1,8 @@
 // screens/DailyReportScreen.tsx - Rapport du défi quotidien (MOBILE)
 
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, SafeAreaView, ScrollView, TextInput, TouchableOpacity, Alert, ActivityIndicator } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, TextInput, TouchableOpacity, Alert, ActivityIndicator } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useTranslation } from 'react-i18next';
 import { submitDailyReport } from '../services/dailyChallengeService';
@@ -9,7 +10,7 @@ import { submitDailyReport } from '../services/dailyChallengeService';
 type DailyReportScreenProps = NativeStackScreenProps<any, 'DailyReport'>;
 
 const DailyReportScreen: React.FC<DailyReportScreenProps> = ({ navigation, route }) => {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
     const { challengeId } = route.params as { challengeId: string };
     
     const [whatDid, setWhatDid] = useState('');
@@ -26,15 +27,26 @@ const DailyReportScreen: React.FC<DailyReportScreenProps> = ({ navigation, route
 
         setSubmitting(true);
         try {
-            const success = await submitDailyReport(challengeId, {
+            // Récupérer la langue actuelle de l'interface
+            const currentLanguage = i18n.language.startsWith('fr') ? 'fr' : 'en';
+            console.log('🌐 [DailyReport] Langue détectée:', i18n.language, '→', currentLanguage);
+            
+            const result = await submitDailyReport(challengeId, {
                 what_did: whatDid,
                 how_went: howWent,
                 what_learned: whatLearned,
                 self_rating: rating,
-            });
+            }, currentLanguage);
 
-            if (success) {
-                navigation.navigate('DailyReward', { xpEarned: 30 });
+            if (result.success) {
+                // Afficher le feedback de l'IA immédiatement
+                navigation.navigate('DailyFeedback', { 
+                    aiFeedback: result.aiFeedback || t('daily_challenge.no_feedback'),
+                    validated: result.validated,
+                    aiScore: result.aiScore || 0,
+                    xpEarned: result.validated ? 30 : 0,
+                    challengeId
+                });
             } else {
                 Alert.alert(t('global.error'), 'Impossible de soumettre le rapport');
             }
@@ -64,6 +76,7 @@ const DailyReportScreen: React.FC<DailyReportScreenProps> = ({ navigation, route
                             value={whatDid}
                             onChangeText={setWhatDid}
                         />
+                        <Text style={styles.voiceHint}>{t('daily_challenge.voice_hint')}</Text>
                     </View>
 
                     {/* Question 2 */}
@@ -77,6 +90,7 @@ const DailyReportScreen: React.FC<DailyReportScreenProps> = ({ navigation, route
                             value={howWent}
                             onChangeText={setHowWent}
                         />
+                        <Text style={styles.voiceHint}>{t('daily_challenge.voice_hint')}</Text>
                     </View>
 
                     {/* Question 3 */}
@@ -90,6 +104,7 @@ const DailyReportScreen: React.FC<DailyReportScreenProps> = ({ navigation, route
                             value={whatLearned}
                             onChangeText={setWhatLearned}
                         />
+                        <Text style={styles.voiceHint}>{t('daily_challenge.voice_hint')}</Text>
                     </View>
 
                     {/* Auto-évaluation */}
@@ -197,6 +212,12 @@ const styles = StyleSheet.create({
         justifyContent: 'space-between',
     },
     ratingLabel: { fontSize: 14, color: '#78350F' },
+    voiceHint: {
+        fontSize: 12,
+        color: '#6B7280',
+        marginTop: 8,
+        fontStyle: 'italic',
+    },
     submitButton: {
         backgroundColor: '#4F46E5',
         borderRadius: 16,

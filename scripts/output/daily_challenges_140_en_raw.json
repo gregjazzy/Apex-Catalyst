@@ -1,0 +1,975 @@
+[
+  {
+    "template_id": "COMM-01-EN",
+    "title": "LISTEN WITH ATTENTION",
+    "instruction": "Today, ALL DAY LONG, when someone speaks to you (parent, teacher, friend), listen with ATTENTION. Show your interest by looking them in the eyes, nodding your head, and letting them finish BEFORE you respond. Count to 3 in your head before speaking.",
+    "lecon": "LISTEN WITH ATTENTION",
+    "conseil": "Today, ALL DAY LONG, when someone speaks to you (parent, teacher, friend), listen with ATTENTION. Show your interest by looking them in the eyes, nodding your head, and letting them finish BEFORE you respond. Count to 3 in your head before speaking.', 'communication"
+  },
+  {
+    "template_id": "COMM-02-EN",
+    "title": "ASK 3 QUESTIONS",
+    "instruction": "Today, when you talk with your friend, ask them 3 REAL questions about what they're telling you. Questions that show you're interested.\n\nExamples of real questions:\n• \"Why do you like that?\"\n• \"How did you feel?\"\n• \"What was the best moment?\"",
+    "lecon": "ASK 3 QUESTIONS",
+    "conseil": "Today, when you talk with your friend, ask them 3 REAL questions about what they're telling you. Questions that show you're interested.\n\nExamples of real questions:\n• \"Why do you like that?\"\n• \"How did you feel?\"\n• \"What was the best moment?\"', 'communication"
+  },
+  {
+    "template_id": "COMM-03-EN",
+    "title": "SAY THANK YOU 5 TIMES",
+    "instruction": "Today, say 'Thank you' 5 times to different people. A real thank you, looking them in the eyes.\n\nExamples:\n• \"Thank you mom for dinner\"\n• \"Thank you sir for the lesson\"\n• \"Thank you Lucas for helping me\"",
+    "lecon": "SAY THANK YOU 5 TIMES",
+    "conseil": "Today, say 'Thank you' 5 times to different people. A real thank you, looking them in the eyes.\n\nExamples:\n• \"Thank you mom for dinner\"\n• \"Thank you sir for the lesson\"\n• \"Thank you Lucas for helping me\"', 'communication"
+  },
+  {
+    "template_id": "COMM-04-EN",
+    "title": "SAY NO POLITELY",
+    "instruction": "Today, if someone suggests something you DON'T want to do, say NO politely.\n\nExample phrases:\n• \"No thank you, I prefer...\"\n• \"No, not today\"\n• \"Thanks, but I'll do something else\"",
+    "lecon": "SAY NO POLITELY",
+    "conseil": "Today, if someone suggests something you DON'T want to do, say NO politely.\n\nExample phrases:\n• \"No thank you, I prefer...\"\n• \"No, not today\"\n• \"Thanks, but I'll do something else\"', 'communication"
+  },
+  {
+    "template_id": "COMM-05-EN",
+    "title": "ASK FOR HELP",
+    "instruction": "Today, ask someone (parent, teacher, friend) for help with something you don't understand or can't do.\n\nExamples:\n• \"Dad, can you explain this math problem?\"\n• \"Miss, I don't understand this instruction\"\n• \"Lucas, can you help me with...\"",
+    "lecon": "ASK FOR HELP",
+    "conseil": "Today, ask someone (parent, teacher, friend) for help with something you don't understand or can't do.\n\nExamples:\n• \"Dad, can you explain this math problem?\"\n• \"Miss, I don't understand this instruction\"\n• \"Lucas, can you help me with...\"', 'communication"
+  },
+  {
+    "template_id": "COMM-06-EN",
+    "title": "EXPRESS YOUR OPINION",
+    "instruction": "Today, when you have an opinion on something (a game, an activity, a choice), say what YOU think clearly. Without being mean, but without staying silent.\n\nExample:\n• \"I think we should...\"\n• \"For me, it would be better if...\"\n• \"I prefer... because...\"",
+    "lecon": "EXPRESS YOUR OPINION",
+    "conseil": "Today, when you have an opinion on something (a game, an activity, a choice), say what YOU think clearly. Without being mean, but without staying silent.\n\nExample:\n• \"I think we should...\"\n• \"For me, it would be better if...\"\n• \"I prefer... because...\"', 'communication"
+  },
+  {
+    "template_id": "COMM-07-EN",
+    "title": "MAKE A COMPLIMENT",
+    "instruction": "Today, give a REAL compliment to 3 different people. A sincere compliment on something you really noticed.\n\nExamples:\n• \"Your drawing is really cool!\"\n• \"You explained it really well\"\n• \"I love your idea\"",
+    "lecon": "MAKE A COMPLIMENT",
+    "conseil": "Today, give a REAL compliment to 3 different people. A sincere compliment on something you really noticed.\n\nExamples:\n• \"Your drawing is really cool!\"\n• \"You explained it really well\"\n• \"I love your idea\"', 'communication"
+  },
+  {
+    "template_id": "COMM-08-EN",
+    "title": "TALK TO SOMEONE NEW",
+    "instruction": "Today, start a conversation with someone you don't usually talk to (in class, in the playground, at sports...).\n\nExample starts:\n• \"Hi! What are you playing?\"\n• \"Did you like the lesson?\"\n• \"What's your favorite game?\"",
+    "lecon": "TALK TO SOMEONE NEW",
+    "conseil": "Today, start a conversation with someone you don't usually talk to (in class, in the playground, at sports...).\n\nExample starts:\n• \"Hi! What are you playing?\"\n• \"Did you like the lesson?\"\n• \"What's your favorite game?\"', 'communication"
+  },
+  {
+    "template_id": "COMM-09-EN",
+    "title": "SOLVE A MISUNDERSTANDING",
+    "instruction": "Today, if there's a misunderstanding or conflict with someone, talk CALMLY to solve it.\n\nExample phrase:\n• \"I think there's a misunderstanding. Can we talk?\"\n• \"I felt sad when... Can you explain what happened?\"",
+    "lecon": "SOLVE A MISUNDERSTANDING",
+    "conseil": "Today, if there's a misunderstanding or conflict with someone, talk CALMLY to solve it.\n\nExample phrase:\n• \"I think there's a misunderstanding. Can we talk?\"\n• \"I felt sad when... Can you explain what happened?\"', 'communication"
+  },
+  {
+    "template_id": "COMM-10-EN",
+    "title": "SHARE A SECRET",
+    "instruction": "Today, share a small secret with your friend (something you like, a dream, a fear). Something true about you.\n\nExample:\n• \"Actually, I'm a little scared of...\"\n• \"My dream is to...\"\n• \"What I really love is...\"",
+    "lecon": "SHARE A SECRET",
+    "conseil": "Today, share a small secret with your friend (something you like, a dream, a fear). Something true about you.\n\nExample:\n• \"Actually, I'm a little scared of...\"\n• \"My dream is to...\"\n• \"What I really love is...\"', 'communication"
+  },
+  {
+    "template_id": "COMM-11-EN",
+    "title": "DEFEND YOUR IDEA",
+    "instruction": "Today, if you have an idea and someone says it's not good, EXPLAIN why you think it's good. Calmly and with arguments.\n\nExample:\n• \"I think it's a good idea because...\"\n• \"I understand your point, but look...\"",
+    "lecon": "DEFEND YOUR IDEA",
+    "conseil": "Today, if you have an idea and someone says it's not good, EXPLAIN why you think it's good. Calmly and with arguments.\n\nExample:\n• \"I think it's a good idea because...\"\n• \"I understand your point, but look...\"', 'communication"
+  },
+  {
+    "template_id": "COMM-12-EN",
+    "title": "SAY SORRY SINCERELY",
+    "instruction": "Today, if you hurt someone (even without meaning to), say SORRY sincerely. Look them in the eyes and explain what you understood.\n\nExample:\n• \"I'm sorry for... I understand it hurt you\"\n• \"Sorry, I shouldn't have...\"",
+    "lecon": "SAY SORRY SINCERELY",
+    "conseil": "Today, if you hurt someone (even without meaning to), say SORRY sincerely. Look them in the eyes and explain what you understood.\n\nExample:\n• \"I'm sorry for... I understand it hurt you\"\n• \"Sorry, I shouldn't have...\"', 'communication"
+  },
+  {
+    "template_id": "COMM-13-EN",
+    "title": "EXPLAIN SOMETHING YOU KNOW",
+    "instruction": "Today, explain something you know well to someone who doesn't know it (a game rule, how something works, a passion...).\n\nExample:\n• \"Do you want me to explain how Minecraft works?\"\n• \"I can show you how to do...\"",
+    "lecon": "EXPLAIN SOMETHING YOU KNOW",
+    "conseil": "Today, explain something you know well to someone who doesn't know it (a game rule, how something works, a passion...).\n\nExample:\n• \"Do you want me to explain how Minecraft works?\"\n• \"I can show you how to do...\"', 'communication"
+  },
+  {
+    "template_id": "COMM-14-EN",
+    "title": "CALL SOMEONE YOU MISS",
+    "instruction": "Today, call or video call someone you like but haven't talked to in a while (grandparent, cousin, old friend...).",
+    "lecon": "CALL SOMEONE YOU MISS",
+    "conseil": "Today, call or video call someone you like but haven't talked to in a while (grandparent, cousin, old friend...).', 'communication"
+  },
+  {
+    "template_id": "COMM-15-EN",
+    "title": "LAUGH AT YOURSELF",
+    "instruction": "Today, if you make a mistake or do something embarrassing, LAUGH at yourself before others do. Show it doesn't affect you.\n\nExample:\n• \"Haha, I totally messed up!\"\n• \"Oops, not my best moment!\"",
+    "lecon": "LAUGH AT YOURSELF",
+    "conseil": "Today, if you make a mistake or do something embarrassing, LAUGH at yourself before others do. Show it doesn't affect you.\n\nExample:\n• \"Haha, I totally messed up!\"\n• \"Oops, not my best moment!\"', 'communication"
+  },
+  {
+    "template_id": "CONF-01-EN",
+    "title": "TRY SOMETHING NEW",
+    "instruction": "Today, try ONE thing you've never done before (a new game, a new sport, a new activity...).\n\nExamples:\n• Play a game you don't know\n• Try a sport you've never done\n• Draw/paint if you never do it",
+    "lecon": "TRY SOMETHING NEW",
+    "conseil": "Today, try ONE thing you've never done before (a new game, a new sport, a new activity...).\n\nExamples:\n• Play a game you don't know\n• Try a sport you've never done\n• Draw/paint if you never do it', 'confidence"
+  },
+  {
+    "template_id": "CONF-02-EN",
+    "title": "RAISE YOUR HAND IN CLASS",
+    "instruction": "Today, raise your hand AT LEAST 2 times in class to answer or ask a question. Even if you're not 100% sure.",
+    "lecon": "RAISE YOUR HAND IN CLASS",
+    "conseil": "Today, raise your hand AT LEAST 2 times in class to answer or ask a question. Even if you're not 100% sure.', 'confidence"
+  },
+  {
+    "template_id": "CONF-03-EN",
+    "title": "ACCEPT A CHALLENGE",
+    "instruction": "Today, when someone challenges you to something (a game, a race, a bet...), ACCEPT even if you're afraid to lose.\n\nExample:\n• \"OK, I accept your challenge!\"\n• \"Let's try, we'll see!\"",
+    "lecon": "ACCEPT A CHALLENGE",
+    "conseil": "Today, when someone challenges you to something (a game, a race, a bet...), ACCEPT even if you're afraid to lose.\n\nExample:\n• \"OK, I accept your challenge!\"\n• \"Let's try, we'll see!\"', 'confidence"
+  },
+  {
+    "template_id": "CONF-04-EN",
+    "title": "DO IT YOURSELF",
+    "instruction": "Today, do something ALONE that you usually ask someone to help you with (tie your shoes, prepare your snack, solve a problem...).",
+    "lecon": "DO IT YOURSELF",
+    "conseil": "Today, do something ALONE that you usually ask someone to help you with (tie your shoes, prepare your snack, solve a problem...).', 'confidence"
+  },
+  {
+    "template_id": "CONF-05-EN",
+    "title": "SHOW YOUR CREATION",
+    "instruction": "Today, show something you created (a drawing, a construction, a story, a game...) to at least 2 people.",
+    "lecon": "SHOW YOUR CREATION",
+    "conseil": "Today, show something you created (a drawing, a construction, a story, a game...) to at least 2 people.', 'confidence"
+  },
+  {
+    "template_id": "CONF-06-EN",
+    "title": "CHOOSE FOR THE GROUP",
+    "instruction": "Today, when your group needs to make a decision (what game to play, where to go...), PROPOSE what YOU want.\n\nExample:\n• \"I suggest we play...\"\n• \"What if we did...\"",
+    "lecon": "CHOOSE FOR THE GROUP",
+    "conseil": "Today, when your group needs to make a decision (what game to play, where to go...), PROPOSE what YOU want.\n\nExample:\n• \"I suggest we play...\"\n• \"What if we did...\"', 'confidence"
+  },
+  {
+    "template_id": "CONF-07-EN",
+    "title": "PERFORM IN PUBLIC",
+    "instruction": "Today, do something in front of several people (sing, dance, tell a joke, present something...). Even if it's short!",
+    "lecon": "PERFORM IN PUBLIC",
+    "conseil": "Today, do something in front of several people (sing, dance, tell a joke, present something...). Even if it's short!', 'confidence"
+  },
+  {
+    "template_id": "CONF-09-EN",
+    "title": "WEAR SOMETHING YOU LIKE",
+    "instruction": "Today, wear a piece of clothing or accessory you really like, even if it's different or \"not cool.\"\n\nExamples:\n• That t-shirt with your favorite character\n• Those colorful shoes\n• That original hat",
+    "lecon": "WEAR SOMETHING YOU LIKE",
+    "conseil": "Today, wear a piece of clothing or accessory you really like, even if it's different or \"not cool.\"\n\nExamples:\n• That t-shirt with your favorite character\n• Those colorful shoes\n• That original hat', 'confidence"
+  },
+  {
+    "template_id": "CONF-10-EN",
+    "title": "LEAD AN ACTIVITY",
+    "instruction": "Today, propose to lead an activity with your friends (organize a game, explain rules, lead a team...).\n\nExample:\n• \"I can be the captain if you want\"\n• \"Let me explain the rules\"",
+    "lecon": "LEAD AN ACTIVITY",
+    "conseil": "Today, propose to lead an activity with your friends (organize a game, explain rules, lead a team...).\n\nExample:\n• \"I can be the captain if you want\"\n• \"Let me explain the rules\"', 'confidence"
+  },
+  {
+    "template_id": "CONF-11-EN",
+    "title": "FILM YOURSELF",
+    "instruction": "Today, film yourself doing something (explaining something, showing a talent, telling a story...) and watch it.",
+    "lecon": "FILM YOURSELF",
+    "conseil": "Today, film yourself doing something (explaining something, showing a talent, telling a story...) and watch it.', 'confidence"
+  },
+  {
+    "template_id": "CONF-12-EN",
+    "title": "CELEBRATE A SUCCESS",
+    "instruction": "Today, when you succeed at something (even small), CELEBRATE it! Say \"Yes!\" with a gesture of victory.\n\nExamples:\n• Finished homework → 👊 \"Yes, I did it!\"\n• Won a game → 🙌 \"I'm the best!\"\n• Good grade → ✌️ \"Awesome!\"",
+    "lecon": "CELEBRATE A SUCCESS",
+    "conseil": "Today, when you succeed at something (even small), CELEBRATE it! Say \"Yes!\" with a gesture of victory.\n\nExamples:\n• Finished homework → 👊 \"Yes, I did it!\"\n• Won a game → 🙌 \"I'm the best!\"\n• Good grade → ✌️ \"Awesome!\"', 'confidence"
+  },
+  {
+    "template_id": "EMO-01-EN",
+    "title": "NAME YOUR EMOTION",
+    "instruction": "Today, each time you feel a STRONG emotion (anger, joy, sadness, fear...), say OUT LOUD what you feel.\n\nExamples:\n• \"I feel angry because...\"\n• \"I feel happy because...\"\n• \"I feel sad because...\"",
+    "lecon": "NAME YOUR EMOTION",
+    "conseil": "Today, each time you feel a STRONG emotion (anger, joy, sadness, fear...), say OUT LOUD what you feel.\n\nExamples:\n• \"I feel angry because...\"\n• \"I feel happy because...\"\n• \"I feel sad because...\"', 'emotions"
+  },
+  {
+    "template_id": "EMO-02-EN",
+    "title": "BREATHE 5 TIMES",
+    "instruction": "Today, when you feel anger or stress rising, STOP and breathe DEEPLY 5 times. Count in your head.\n\nTechnique:\n• Breathe in through nose (5 seconds)\n• Hold (2 seconds)\n• Breathe out through mouth (5 seconds)\n• Repeat 5 times",
+    "lecon": "BREATHE 5 TIMES",
+    "conseil": "Today, when you feel anger or stress rising, STOP and breathe DEEPLY 5 times. Count in your head.\n\nTechnique:\n• Breathe in through nose (5 seconds)\n• Hold (2 seconds)\n• Breathe out through mouth (5 seconds)\n• Repeat 5 times', 'emotions"
+  },
+  {
+    "template_id": "EMO-03-EN",
+    "title": "WAIT 10 SECONDS",
+    "instruction": "Today, when you feel like yelling or hitting, WAIT 10 seconds before reacting. Count slowly to 10.\n\nTechnique:\n• Feel the anger\n• Count to 10 slowly\n• THEN decide what to do",
+    "lecon": "WAIT 10 SECONDS",
+    "conseil": "Today, when you feel like yelling or hitting, WAIT 10 seconds before reacting. Count slowly to 10.\n\nTechnique:\n• Feel the anger\n• Count to 10 slowly\n• THEN decide what to do', 'emotions"
+  },
+  {
+    "template_id": "EMO-04-EN",
+    "title": "WRITE YOUR EMOTIONS",
+    "instruction": "Today, write on paper (or tablet) what you feel when you have a strong emotion. Write EVERYTHING that comes to mind.\n\nExample:\n• \"I'm angry because Lucas took my...\"\n• \"I'm sad because...\"",
+    "lecon": "WRITE YOUR EMOTIONS",
+    "conseil": "Today, write on paper (or tablet) what you feel when you have a strong emotion. Write EVERYTHING that comes to mind.\n\nExample:\n• \"I'm angry because Lucas took my...\"\n• \"I'm sad because...\"', 'emotions"
+  },
+  {
+    "template_id": "EMO-05-EN",
+    "title": "FIND THE TRIGGER",
+    "instruction": "Today, when you feel a strong emotion, ask yourself: \"What exactly made me feel this?\"\n\nExamples:\n• \"I'm angry because he said...\"\n• \"I'm stressed because I have to...\"",
+    "lecon": "FIND THE TRIGGER",
+    "conseil": "Today, when you feel a strong emotion, ask yourself: \"What exactly made me feel this?\"\n\nExamples:\n• \"I'm angry because he said...\"\n• \"I'm stressed because I have to...\"', 'emotions"
+  },
+  {
+    "template_id": "EMO-06-EN",
+    "title": "TALK ABOUT YOUR EMOTIONS",
+    "instruction": "Today, talk to someone you trust (parent, friend) about what you're feeling. Without being ashamed.\n\nExample:\n• \"I feel sad because...\"\n• \"I'm stressed about...\"",
+    "lecon": "TALK ABOUT YOUR EMOTIONS",
+    "conseil": "Today, talk to someone you trust (parent, friend) about what you're feeling. Without being ashamed.\n\nExample:\n• \"I feel sad because...\"\n• \"I'm stressed about...\"', 'emotions"
+  },
+  {
+    "template_id": "EMO-07-EN",
+    "title": "DO SOMETHING THAT CALMS YOU",
+    "instruction": "Today, when you feel stressed or sad, do an activity that CALMS you (draw, listen to music, play, go outside...).\n\nExamples:\n• Draw\n• Listen to your favorite music\n• Play with your favorite game\n• Go outside",
+    "lecon": "DO SOMETHING THAT CALMS YOU",
+    "conseil": "Today, when you feel stressed or sad, do an activity that CALMS you (draw, listen to music, play, go outside...).\n\nExamples:\n• Draw\n• Listen to your favorite music\n• Play with your favorite game\n• Go outside', 'emotions"
+  },
+  {
+    "template_id": "EMO-08-EN",
+    "title": "SAY SOMETHING POSITIVE",
+    "instruction": "Today, when you feel negative emotions, say OUT LOUD 3 POSITIVE things about yourself or your day.\n\nExamples:\n• \"I'm good at...\"\n• \"Today I succeeded at...\"\n• \"I love my...\"",
+    "lecon": "SAY SOMETHING POSITIVE",
+    "conseil": "Today, when you feel negative emotions, say OUT LOUD 3 POSITIVE things about yourself or your day.\n\nExamples:\n• \"I'm good at...\"\n• \"Today I succeeded at...\"\n• \"I love my...\"', 'emotions"
+  },
+  {
+    "template_id": "EMO-09-EN",
+    "title": "ACCEPT YOUR EMOTION",
+    "instruction": "Today, when you feel an emotion (even negative), tell yourself: \"It's okay to feel this. It's normal.\"\n\nExamples:\n• \"It's okay to be sad\"\n• \"It's normal to be angry\"\n• \"I have the right to feel this\"",
+    "lecon": "ACCEPT YOUR EMOTION",
+    "conseil": "Today, when you feel an emotion (even negative), tell yourself: \"It's okay to feel this. It's normal.\"\n\nExamples:\n• \"It's okay to be sad\"\n• \"It's normal to be angry\"\n• \"I have the right to feel this\"', 'emotions"
+  },
+  {
+    "template_id": "EMO-10-EN",
+    "title": "SMILE AT YOURSELF",
+    "instruction": "Today, when you feel sad or stressed, look at yourself in the mirror and SMILE for 30 seconds. Even if it's forced!",
+    "lecon": "SMILE AT YOURSELF",
+    "conseil": "Today, when you feel sad or stressed, look at yourself in the mirror and SMILE for 30 seconds. Even if it's forced!', 'emotions"
+  },
+  {
+    "template_id": "ORG-01-EN",
+    "title": "PLAN YOUR DAY",
+    "instruction": "Today, write on paper (or tablet) 3 THINGS you want to do today. In order of priority.\n\nExample:\n1. Finish homework\n2. Play your favorite game\n3. Call your friend",
+    "lecon": "PLAN YOUR DAY",
+    "conseil": "Today, write on paper (or tablet) 3 THINGS you want to do today. In order of priority.\n\nExample:\n1. Finish homework\n2. Play your favorite game\n3. Call your friend', 'organization"
+  },
+  {
+    "template_id": "ORG-02-EN",
+    "title": "TIDY FOR 10 MINUTES",
+    "instruction": "Today, tidy your room (or space) for EXACTLY 10 minutes. Set a timer and GO!\n\nWhat to tidy:\n• Toys/games\n• Clothes\n• School stuff\n• Desk",
+    "lecon": "TIDY FOR 10 MINUTES",
+    "conseil": "Today, tidy your room (or space) for EXACTLY 10 minutes. Set a timer and GO!\n\nWhat to tidy:\n• Toys/games\n• Clothes\n• School stuff\n• Desk', 'organization"
+  },
+  {
+    "template_id": "ORG-03-EN",
+    "title": "PREPARE YOUR BAG",
+    "instruction": "Today, prepare your school bag (or activity bag) THE NIGHT BEFORE. Check you have everything.\n\nChecklist:\n• Homework\n• Books\n• Pencil case\n• Snack",
+    "lecon": "PREPARE YOUR BAG",
+    "conseil": "Today, prepare your school bag (or activity bag) THE NIGHT BEFORE. Check you have everything.\n\nChecklist:\n• Homework\n• Books\n• Pencil case\n• Snack', 'organization"
+  },
+  {
+    "template_id": "ORG-04-EN",
+    "title": "ONE TASK AT A TIME",
+    "instruction": "Today, when you do something, focus on ONE THING at a time. No distractions.\n\nExamples:\n• Homework → ONLY homework\n• Playing → ONLY playing\n• Eating → ONLY eating",
+    "lecon": "ONE TASK AT A TIME",
+    "conseil": "Today, when you do something, focus on ONE THING at a time. No distractions.\n\nExamples:\n• Homework → ONLY homework\n• Playing → ONLY playing\n• Eating → ONLY eating', 'organization"
+  },
+  {
+    "template_id": "ORG-05-EN",
+    "title": "SET A TIME LIMIT",
+    "instruction": "Today, when you do an activity (play, homework, screens...), set a TIME LIMIT before starting.\n\nExamples:\n• \"I play for 30 minutes\"\n• \"I do homework for 20 minutes\"\n• Use a timer!",
+    "lecon": "SET A TIME LIMIT",
+    "conseil": "Today, when you do an activity (play, homework, screens...), set a TIME LIMIT before starting.\n\nExamples:\n• \"I play for 30 minutes\"\n• \"I do homework for 20 minutes\"\n• Use a timer!', 'organization"
+  },
+  {
+    "template_id": "ORG-06-EN",
+    "title": "FINISH WHAT YOU START",
+    "instruction": "Today, choose ONE thing to do and FINISH it completely before starting something else.\n\nExamples:\n• Finish your drawing\n• Complete your Lego\n• Finish your homework",
+    "lecon": "FINISH WHAT YOU START",
+    "conseil": "Today, choose ONE thing to do and FINISH it completely before starting something else.\n\nExamples:\n• Finish your drawing\n• Complete your Lego\n• Finish your homework', 'organization"
+  },
+  {
+    "template_id": "ORG-07-EN",
+    "title": "PUT THINGS IN THEIR PLACE",
+    "instruction": "Today, EVERY TIME you use something, put it back in its place immediately after using it.\n\nExamples:\n• Toys → in toy box\n• Clothes → in closet\n• Game → on shelf",
+    "lecon": "PUT THINGS IN THEIR PLACE",
+    "conseil": "Today, EVERY TIME you use something, put it back in its place immediately after using it.\n\nExamples:\n• Toys → in toy box\n• Clothes → in closet\n• Game → on shelf', 'organization"
+  },
+  {
+    "template_id": "ORG-08-EN",
+    "title": "MAKE A TO-DO LIST",
+    "instruction": "Today, write a list of 3-5 things you MUST do. Check them off when done.\n\nFormat:\n□ Thing 1\n□ Thing 2\n□ Thing 3\n✅ When done!",
+    "lecon": "MAKE A TO-DO LIST",
+    "conseil": "Today, write a list of 3-5 things you MUST do. Check them off when done.\n\nFormat:\n□ Thing 1\n□ Thing 2\n□ Thing 3\n✅ When done!', 'organization"
+  },
+  {
+    "template_id": "SOC-01-EN",
+    "title": "INCLUDE SOMEONE",
+    "instruction": "Today, invite someone who is alone to play or work with you and your group.\n\nExample:\n• \"Do you want to play with us?\"\n• \"Come join us!\"",
+    "lecon": "INCLUDE SOMEONE",
+    "conseil": "Today, invite someone who is alone to play or work with you and your group.\n\nExample:\n• \"Do you want to play with us?\"\n• \"Come join us!\"', 'social"
+  },
+  {
+    "template_id": "SOC-02-EN",
+    "title": "DEFEND SOMEONE",
+    "instruction": "Today, if you see someone being teased or criticized, DEFEND them (without violence).\n\nExamples:\n• \"Stop, that's not cool\"\n• \"Leave them alone\"\n• \"I don't think that's funny\"",
+    "lecon": "DEFEND SOMEONE",
+    "conseil": "Today, if you see someone being teased or criticized, DEFEND them (without violence).\n\nExamples:\n• \"Stop, that's not cool\"\n• \"Leave them alone\"\n• \"I don't think that's funny\"', 'social"
+  },
+  {
+    "template_id": "SOC-03-EN",
+    "title": "SHARE SOMETHING",
+    "instruction": "Today, share something you have with someone (a snack, a toy, your turn...).\n\nExamples:\n• Share your snack\n• Lend a toy\n• Let someone go first",
+    "lecon": "SHARE SOMETHING",
+    "conseil": "Today, share something you have with someone (a snack, a toy, your turn...).\n\nExamples:\n• Share your snack\n• Lend a toy\n• Let someone go first', 'social"
+  },
+  {
+    "template_id": "SOC-04-EN",
+    "title": "ORGANIZE A GROUP ACTIVITY",
+    "instruction": "Today, organize an activity with several friends (a game, a sport, a project...).\n\nExample:\n• \"Who wants to play hide and seek?\"\n• \"Let's build something together!\"",
+    "lecon": "ORGANIZE A GROUP ACTIVITY",
+    "conseil": "Today, organize an activity with several friends (a game, a sport, a project...).\n\nExample:\n• \"Who wants to play hide and seek?\"\n• \"Let's build something together!\"', 'social"
+  },
+  {
+    "template_id": "SOC-05-EN",
+    "title": "HELP WITHOUT BEING ASKED",
+    "instruction": "Today, help someone WITHOUT them asking (do a chore, help with work, carry something...).\n\nExamples:\n• Help set the table\n• Help a classmate\n• Carry something heavy",
+    "lecon": "HELP WITHOUT BEING ASKED",
+    "conseil": "Today, help someone WITHOUT them asking (do a chore, help with work, carry something...).\n\nExamples:\n• Help set the table\n• Help a classmate\n• Carry something heavy', 'social"
+  },
+  {
+    "template_id": "SOC-06-EN",
+    "title": "MAKE PEACE",
+    "instruction": "Today, if two friends are arguing, try to make PEACE between them.\n\nExample:\n• \"Come on, you're friends, let's talk\"\n• \"I think there's a misunderstanding\"",
+    "lecon": "MAKE PEACE",
+    "conseil": "Today, if two friends are arguing, try to make PEACE between them.\n\nExample:\n• \"Come on, you're friends, let's talk\"\n• \"I think there's a misunderstanding\"', 'social"
+  },
+  {
+    "template_id": "SOC-07-EN",
+    "title": "REMEMBER SOMETHING ABOUT SOMEONE",
+    "instruction": "Today, remember and mention something personal about someone (what they like, what they did, what they said...).\n\nExample:\n• \"How did your match go?\"\n• \"Did you finish your drawing?\"\n• \"How's your dog?\"",
+    "lecon": "REMEMBER SOMETHING ABOUT SOMEONE",
+    "conseil": "Today, remember and mention something personal about someone (what they like, what they did, what they said...).\n\nExample:\n• \"How did your match go?\"\n• \"Did you finish your drawing?\"\n• \"How's your dog?\"', 'social"
+  },
+  {
+    "template_id": "SOC-08-EN",
+    "title": "CREATE A GROUP",
+    "instruction": "Today, create a group for something (a game, a project, a club...) and invite several people.\n\nExample:\n• \"Let's form a Minecraft team!\"\n• \"Who wants to start a drawing club?\"",
+    "lecon": "CREATE A GROUP",
+    "conseil": "Today, create a group for something (a game, a project, a club...) and invite several people.\n\nExample:\n• \"Let's form a Minecraft team!\"\n• \"Who wants to start a drawing club?\"', 'social"
+  },
+  {
+    "template_id": "SOC-09-EN",
+    "title": "SMILE AT 5 PEOPLE",
+    "instruction": "Today, smile sincerely at 5 different people you see (classmates, family, strangers...).",
+    "lecon": "SMILE AT 5 PEOPLE",
+    "conseil": "Today, smile sincerely at 5 different people you see (classmates, family, strangers...).', 'social"
+  },
+  {
+    "template_id": "SOC-10-EN",
+    "title": "INVITE SOMEONE HOME",
+    "instruction": "Today, invite your friend or someone else to come to your house (to play, work, eat...).\n\nExample:\n• \"Do you want to come to my house Saturday?\"\n• \"Do you want to come play?\"",
+    "lecon": "INVITE SOMEONE HOME",
+    "conseil": "Today, invite your friend or someone else to come to your house (to play, work, eat...).\n\nExample:\n• \"Do you want to come to my house Saturday?\"\n• \"Do you want to come play?\"', 'social"
+  },
+  {
+    "template_id": "PROB-01-EN",
+    "title": "FIND 3 SOLUTIONS",
+    "instruction": "Today, when you have a problem, find 3 DIFFERENT solutions before choosing one.\n\nExample format:\n• Solution 1: ...\n• Solution 2: ...\n• Solution 3: ...\n• I choose: ...",
+    "lecon": "FIND 3 SOLUTIONS",
+    "conseil": "Today, when you have a problem, find 3 DIFFERENT solutions before choosing one.\n\nExample format:\n• Solution 1: ...\n• Solution 2: ...\n• Solution 3: ...\n• I choose: ...', 'problem_solving"
+  },
+  {
+    "template_id": "PROB-02-EN",
+    "title": "ASK FOR ADVICE",
+    "instruction": "Today, when you have a problem, ask someone BEFORE deciding what to do.\n\nExamples:\n• \"What would you do?\"\n• \"Do you have an idea?\"\n• \"What do you think?\"",
+    "lecon": "ASK FOR ADVICE",
+    "conseil": "Today, when you have a problem, ask someone BEFORE deciding what to do.\n\nExamples:\n• \"What would you do?\"\n• \"Do you have an idea?\"\n• \"What do you think?\"', 'problem_solving"
+  },
+  {
+    "template_id": "PROB-03-EN",
+    "title": "ANALYZE THE PROBLEM",
+    "instruction": "Today, when you have a problem, write or say OUT LOUD:\n1. What's the EXACT problem?\n2. What caused it?\n3. What can I do?",
+    "lecon": "ANALYZE THE PROBLEM",
+    "conseil": "Today, when you have a problem, write or say OUT LOUD:\n1. What's the EXACT problem?\n2. What caused it?\n3. What can I do?', 'problem_solving"
+  },
+  {
+    "template_id": "PROB-04-EN",
+    "title": "TRY A NEW METHOD",
+    "instruction": "Today, if something doesn't work, try a DIFFERENT way of doing it.\n\nExamples:\n• Different technique\n• Different order\n• Different tool\n• Ask someone else",
+    "lecon": "TRY A NEW METHOD",
+    "conseil": "Today, if something doesn't work, try a DIFFERENT way of doing it.\n\nExamples:\n• Different technique\n• Different order\n• Different tool\n• Ask someone else', 'problem_solving"
+  },
+  {
+    "template_id": "PROB-05-EN",
+    "title": "BREAK IT DOWN",
+    "instruction": "Today, when you have a BIG problem, break it into SMALL steps.\n\nExample:\nBig problem: \"I have lots of homework\"\n→ Step 1: Math (15 min)\n→ Step 2: French (20 min)\n→ Step 3: Reading (10 min)",
+    "lecon": "BREAK IT DOWN",
+    "conseil": "Today, when you have a BIG problem, break it into SMALL steps.\n\nExample:\nBig problem: \"I have lots of homework\"\n→ Step 1: Math (15 min)\n→ Step 2: French (20 min)\n→ Step 3: Reading (10 min)', 'problem_solving"
+  },
+  {
+    "template_id": "PROB-06-EN",
+    "title": "LEARN FROM THE MISTAKE",
+    "instruction": "Today, when you make a mistake, ask yourself: \"What can I LEARN from this?\"\n\nQuestions:\n• What went wrong?\n• Why did it happen?\n• What will I do differently next time?",
+    "lecon": "LEARN FROM THE MISTAKE",
+    "conseil": "Today, when you make a mistake, ask yourself: \"What can I LEARN from this?\"\n\nQuestions:\n• What went wrong?\n• Why did it happen?\n• What will I do differently next time?', 'problem_solving"
+  },
+  {
+    "template_id": "PROB-07-EN",
+    "title": "USE AVAILABLE RESOURCES",
+    "instruction": "Today, when you have a problem, use ALL resources available (internet, books, people, apps...).\n\nExamples:\n• Search YouTube\n• Ask an adult\n• Look in a book\n• Use an app",
+    "lecon": "USE AVAILABLE RESOURCES",
+    "conseil": "Today, when you have a problem, use ALL resources available (internet, books, people, apps...).\n\nExamples:\n• Search YouTube\n• Ask an adult\n• Look in a book\n• Use an app', 'problem_solving"
+  },
+  {
+    "template_id": "PROB-08-EN",
+    "title": "STAY CALM FACING A PROBLEM",
+    "instruction": "Today, when you have a problem, take 5 DEEP BREATHS before trying to solve it.\n\nTechnique:\n• See the problem\n• Breathe 5 times\n• Then think about solutions",
+    "lecon": "STAY CALM FACING A PROBLEM",
+    "conseil": "Today, when you have a problem, take 5 DEEP BREATHS before trying to solve it.\n\nTechnique:\n• See the problem\n• Breathe 5 times\n• Then think about solutions', 'problem_solving"
+  },
+  {
+    "template_id": "DIV-01-EN",
+    "title": "TRY A NEW FOOD",
+    "instruction": "Today, taste a food you've NEVER tried before or that you said you didn't like.",
+    "lecon": "TRY A NEW FOOD",
+    "conseil": "Today, taste a food you've NEVER tried before or that you said you didn't like.', 'personal_growth"
+  },
+  {
+    "template_id": "DIV-02-EN",
+    "title": "READ FOR 15 MINUTES",
+    "instruction": "Today, read a book (or comic, manga...) for AT LEAST 15 minutes. Set a timer!",
+    "lecon": "READ FOR 15 MINUTES",
+    "conseil": "Today, read a book (or comic, manga...) for AT LEAST 15 minutes. Set a timer!', 'personal_growth"
+  },
+  {
+    "template_id": "DIV-03-EN",
+    "title": "DRINK 6 GLASSES OF WATER",
+    "instruction": "Today, drink AT LEAST 6 glasses of water. Track them on paper!\n\nFormat:\n💧💧💧💧💧💧",
+    "lecon": "DRINK 6 GLASSES OF WATER",
+    "conseil": "Today, drink AT LEAST 6 glasses of water. Track them on paper!\n\nFormat:\n💧💧💧💧💧💧', 'health"
+  },
+  {
+    "template_id": "DIV-04-EN",
+    "title": "MOVE FOR 20 MINUTES",
+    "instruction": "Today, move your body for 20 minutes (run, jump, dance, sport, play outside...).",
+    "lecon": "MOVE FOR 20 MINUTES",
+    "conseil": "Today, move your body for 20 minutes (run, jump, dance, sport, play outside...).', 'health"
+  },
+  {
+    "template_id": "DIV-05-EN",
+    "title": "LEARN SOMETHING NEW",
+    "instruction": "Today, learn ONE NEW thing (a word, a fact, a technique, a skill...).\n\nExamples:\n• A word in another language\n• How something works\n• A magic trick\n• A fact about animals",
+    "lecon": "LEARN SOMETHING NEW",
+    "conseil": "Today, learn ONE NEW thing (a word, a fact, a technique, a skill...).\n\nExamples:\n• A word in another language\n• How something works\n• A magic trick\n• A fact about animals', 'personal_growth"
+  },
+  {
+    "template_id": "CONC-01-EN",
+    "title": "NO PHONE FOR 1 HOUR",
+    "instruction": "Today, turn off your phone (or put it in another room) for 1 FULL HOUR. Do something else!\n\nIdeas:\n• Play\n• Read\n• Draw\n• Talk with family",
+    "lecon": "NO PHONE FOR 1 HOUR",
+    "conseil": "Today, turn off your phone (or put it in another room) for 1 FULL HOUR. Do something else!\n\nIdeas:\n• Play\n• Read\n• Draw\n• Talk with family', 'concentration"
+  },
+  {
+    "template_id": "CONC-02-EN",
+    "title": "POMODORO 25 MINUTES",
+    "instruction": "Today, work or study for 25 minutes NON-STOP. Then take a 5-minute break.\n\nTechnique:\n• Set timer to 25 min\n• Work with NO interruptions\n• Break 5 min\n• Repeat!",
+    "lecon": "POMODORO 25 MINUTES",
+    "conseil": "Today, work or study for 25 minutes NON-STOP. Then take a 5-minute break.\n\nTechnique:\n• Set timer to 25 min\n• Work with NO interruptions\n• Break 5 min\n• Repeat!', 'concentration"
+  },
+  {
+    "template_id": "CONC-03-EN",
+    "title": "ONE APP AT A TIME",
+    "instruction": "Today, when you use screens, use ONLY ONE app/game at a time. No switching!\n\nExample:\n• If you play → ONLY play\n• If you watch → ONLY watch\n• Finish before switching!",
+    "lecon": "ONE APP AT A TIME",
+    "conseil": "Today, when you use screens, use ONLY ONE app/game at a time. No switching!\n\nExample:\n• If you play → ONLY play\n• If you watch → ONLY watch\n• Finish before switching!', 'concentration"
+  },
+  {
+    "template_id": "CONC-04-EN",
+    "title": "MEDITATION 5 MINUTES",
+    "instruction": "Today, sit quietly for 5 minutes and focus on your BREATHING. Nothing else.\n\nTechnique:\n• Sit comfortably\n• Close eyes\n• Breathe calmly\n• If your mind wanders, come back to breathing",
+    "lecon": "MEDITATION 5 MINUTES",
+    "conseil": "Today, sit quietly for 5 minutes and focus on your BREATHING. Nothing else.\n\nTechnique:\n• Sit comfortably\n• Close eyes\n• Breathe calmly\n• If your mind wanders, come back to breathing', 'concentration"
+  },
+  {
+    "template_id": "CONC-05-EN",
+    "title": "FINISH BEFORE STARTING",
+    "instruction": "Today, FINISH what you're doing before starting something new. No interruptions!\n\nExamples:\n• Finish your game before eating\n• Finish homework before playing\n• Finish your drawing before watching",
+    "lecon": "FINISH BEFORE STARTING",
+    "conseil": "Today, FINISH what you're doing before starting something new. No interruptions!\n\nExamples:\n• Finish your game before eating\n• Finish homework before playing\n• Finish your drawing before watching', 'concentration"
+  },
+  {
+    "template_id": "CONC-06-EN",
+    "title": "CLEAN WORKSPACE",
+    "instruction": "Today, before working or playing, CLEAN your workspace completely. Nothing on the table except what you need!",
+    "lecon": "CLEAN WORKSPACE",
+    "conseil": "Today, before working or playing, CLEAN your workspace completely. Nothing on the table except what you need!', 'concentration"
+  },
+  {
+    "template_id": "CONC-07-EN",
+    "title": "NO MUSIC WHILE WORKING",
+    "instruction": "Today, work or study in COMPLETE SILENCE. No music, no TV, no sounds!",
+    "lecon": "NO MUSIC WHILE WORKING",
+    "conseil": "Today, work or study in COMPLETE SILENCE. No music, no TV, no sounds!', 'concentration"
+  },
+  {
+    "template_id": "CONC-08-EN",
+    "title": "FOCUS ON THE SPEAKER",
+    "instruction": "Today, when someone talks to you, look at them and focus ONLY on what they're saying. Nothing else!",
+    "lecon": "FOCUS ON THE SPEAKER",
+    "conseil": "Today, when someone talks to you, look at them and focus ONLY on what they're saying. Nothing else!', 'concentration"
+  },
+  {
+    "template_id": "CONC-09-EN",
+    "title": "SINGLE-TASK HOMEWORK",
+    "instruction": "Today, do your homework ONE SUBJECT at a time. Finish one before starting another!\n\nOrder:\n1. Choose a subject\n2. Finish it COMPLETELY\n3. Then move to next",
+    "lecon": "SINGLE-TASK HOMEWORK",
+    "conseil": "Today, do your homework ONE SUBJECT at a time. Finish one before starting another!\n\nOrder:\n1. Choose a subject\n2. Finish it COMPLETELY\n3. Then move to next', 'concentration"
+  },
+  {
+    "template_id": "CONC-10-EN",
+    "title": "SET A FOCUS GOAL",
+    "instruction": "Today, before starting an activity, say OUT LOUD: \"I will focus on this for X minutes.\"\n\nExample:\n• \"I will focus on math for 20 minutes\"\n• \"I will focus on this game for 30 minutes\"",
+    "lecon": "SET A FOCUS GOAL",
+    "conseil": "Today, before starting an activity, say OUT LOUD: \"I will focus on this for X minutes.\"\n\nExample:\n• \"I will focus on math for 20 minutes\"\n• \"I will focus on this game for 30 minutes\"', 'concentration"
+  },
+  {
+    "template_id": "CONC-11-EN",
+    "title": "OBSERVE DETAILS",
+    "instruction": "Today, choose an object and observe it for 2 minutes. Notice ALL the details (colors, shapes, texture...).",
+    "lecon": "OBSERVE DETAILS",
+    "conseil": "Today, choose an object and observe it for 2 minutes. Notice ALL the details (colors, shapes, texture...).', 'concentration"
+  },
+  {
+    "template_id": "CONC-12-EN",
+    "title": "COUNT TO 100",
+    "instruction": "Today, count from 1 to 100 OUT LOUD without making mistakes. If you make a mistake, start over!",
+    "lecon": "COUNT TO 100",
+    "conseil": "Today, count from 1 to 100 OUT LOUD without making mistakes. If you make a mistake, start over!', 'concentration"
+  },
+  {
+    "template_id": "CONC-13-EN",
+    "title": "READ WITHOUT REREADING",
+    "instruction": "Today, when you read, read EACH sentence once. Don't reread. Focus MAXIMUM the first time!",
+    "lecon": "READ WITHOUT REREADING",
+    "conseil": "Today, when you read, read EACH sentence once. Don't reread. Focus MAXIMUM the first time!', 'concentration"
+  },
+  {
+    "template_id": "CONC-14-EN",
+    "title": "SILENT TIME",
+    "instruction": "Today, spend 30 minutes in TOTAL SILENCE (no talking, no sounds). Just be.\n\nWhat you can do:\n• Read\n• Draw\n• Think\n• Observe",
+    "lecon": "SILENT TIME",
+    "conseil": "Today, spend 30 minutes in TOTAL SILENCE (no talking, no sounds). Just be.\n\nWhat you can do:\n• Read\n• Draw\n• Think\n• Observe', 'concentration"
+  },
+  {
+    "template_id": "CONC-15-EN",
+    "title": "PUZZLE OR MEMORY GAME",
+    "instruction": "Today, do a puzzle, memory game, or concentration game for AT LEAST 15 minutes.\n\nExamples:\n• Puzzle\n• Memory\n• Sudoku\n• Find the differences",
+    "lecon": "PUZZLE OR MEMORY GAME",
+    "conseil": "Today, do a puzzle, memory game, or concentration game for AT LEAST 15 minutes.\n\nExamples:\n• Puzzle\n• Memory\n• Sudoku\n• Find the differences', 'concentration"
+  },
+  {
+    "template_id": "SCREEN-01-EN",
+    "title": "NO SCREENS 1 HOUR BEFORE BED",
+    "instruction": "Today, turn off ALL screens (phone, tablet, TV, console) 1 HOUR before going to bed.\n\nWhat to do instead:\n• Read\n• Talk with family\n• Draw\n• Prepare for tomorrow",
+    "lecon": "NO SCREENS 1 HOUR BEFORE BED",
+    "conseil": "Today, turn off ALL screens (phone, tablet, TV, console) 1 HOUR before going to bed.\n\nWhat to do instead:\n• Read\n• Talk with family\n• Draw\n• Prepare for tomorrow', 'screens"
+  },
+  {
+    "template_id": "SCREEN-02-EN",
+    "title": "NO that habit TODAY",
+    "instruction": "Today, do NOT play that habit at all. Do something else instead!\n\nAlternatives:\n• Play a different game\n• Go outside\n• Play with your friend\n• Do your favorite activity",
+    "lecon": "NO that habit TODAY",
+    "conseil": "Today, do NOT play that habit at all. Do something else instead!\n\nAlternatives:\n• Play a different game\n• Go outside\n• Play with your friend\n• Do your favorite activity', 'screens"
+  },
+  {
+    "template_id": "SCREEN-03-EN",
+    "title": "MAXIMUM 2 HOURS SCREENS",
+    "instruction": "Today, limit your TOTAL screen time to 2 HOURS maximum (games, YouTube, TikTok, TV...). Track the time!\n\nTechnique:\n• Note start time\n• Note end time\n• Total = max 2h",
+    "lecon": "MAXIMUM 2 HOURS SCREENS",
+    "conseil": "Today, limit your TOTAL screen time to 2 HOURS maximum (games, YouTube, TikTok, TV...). Track the time!\n\nTechnique:\n• Note start time\n• Note end time\n• Total = max 2h', 'screens"
+  },
+  {
+    "template_id": "SCREEN-04-EN",
+    "title": "SCREEN-FREE MEAL",
+    "instruction": "Today, eat AT LEAST one meal with ZERO screens (no phone, no TV, no tablet).\n\nInstead:\n• Talk with family\n• Look at people\n• Enjoy your food\n• Be present",
+    "lecon": "SCREEN-FREE MEAL",
+    "conseil": "Today, eat AT LEAST one meal with ZERO screens (no phone, no TV, no tablet).\n\nInstead:\n• Talk with family\n• Look at people\n• Enjoy your food\n• Be present', 'screens"
+  },
+  {
+    "template_id": "SCREEN-05-EN",
+    "title": "DELETE ONE APP",
+    "instruction": "Today, delete (or hide) ONE app that wastes your time (TikTok, a game, YouTube...).\n\nCriteria:\n• Which app do you use the MOST?\n• Which brings you the LEAST?\n• Delete it for 1 week!",
+    "lecon": "DELETE ONE APP",
+    "conseil": "Today, delete (or hide) ONE app that wastes your time (TikTok, a game, YouTube...).\n\nCriteria:\n• Which app do you use the MOST?\n• Which brings you the LEAST?\n• Delete it for 1 week!', 'screens"
+  },
+  {
+    "template_id": "SCREEN-06-EN",
+    "title": "OUTDOOR TIME",
+    "instruction": "Today, spend AT LEAST 1 hour outside WITHOUT screens.\n\nIdeas:\n• Play in the park\n• Ride bike\n• Walk\n• Sport",
+    "lecon": "OUTDOOR TIME",
+    "conseil": "Today, spend AT LEAST 1 hour outside WITHOUT screens.\n\nIdeas:\n• Play in the park\n• Ride bike\n• Walk\n• Sport', 'screens"
+  },
+  {
+    "template_id": "SCREEN-07-EN",
+    "title": "REPLACE SCREEN WITH ACTIVITY",
+    "instruction": "Today, when you want to use screens, do ANOTHER activity first for 15 minutes. Then decide if you still want screens.\n\nAlternatives:\n• Read\n• Draw\n• Play\n• Build something",
+    "lecon": "REPLACE SCREEN WITH ACTIVITY",
+    "conseil": "Today, when you want to use screens, do ANOTHER activity first for 15 minutes. Then decide if you still want screens.\n\nAlternatives:\n• Read\n• Draw\n• Play\n• Build something', 'screens"
+  },
+  {
+    "template_id": "SCREEN-08-EN",
+    "title": "SCREEN TIMER",
+    "instruction": "Today, set a timer BEFORE using screens. When it rings, STOP immediately!\n\nTechnique:\n• Decide duration (e.g. 30 min)\n• Set timer\n• When it rings → STOP",
+    "lecon": "SCREEN TIMER",
+    "conseil": "Today, set a timer BEFORE using screens. When it rings, STOP immediately!\n\nTechnique:\n• Decide duration (e.g. 30 min)\n• Set timer\n• When it rings → STOP', 'screens"
+  },
+  {
+    "template_id": "SCREEN-09-EN",
+    "title": "NO SCREENS IN MORNING",
+    "instruction": "Today, do NOT use screens for the FIRST HOUR after waking up.\n\nMorning routine:\n• Get up\n• Get ready\n• Eat breakfast\n• Prepare for day\n• THEN screens if you want",
+    "lecon": "NO SCREENS IN MORNING",
+    "conseil": "Today, do NOT use screens for the FIRST HOUR after waking up.\n\nMorning routine:\n• Get up\n• Get ready\n• Eat breakfast\n• Prepare for day\n• THEN screens if you want', 'screens"
+  },
+  {
+    "template_id": "SCREEN-10-EN",
+    "title": "COUNT YOUR UNLOCKS",
+    "instruction": "Today, every time you unlock your phone, make a mark on paper. Count at the end!\n\nFormat:\n| | | | | | ...\nTotal = ?",
+    "lecon": "COUNT YOUR UNLOCKS",
+    "conseil": "Today, every time you unlock your phone, make a mark on paper. Count at the end!\n\nFormat:\n| | | | | | ...\nTotal = ?', 'screens"
+  },
+  {
+    "template_id": "SCREEN-11-EN",
+    "title": "GRAYSCALE MODE",
+    "instruction": "Today, put your phone in GRAYSCALE mode (black and white). Use it all day like that!\n\nHow:\n• iPhone: Settings > Accessibility > Display\n• Android: Settings > Accessibility > Color",
+    "lecon": "GRAYSCALE MODE",
+    "conseil": "Today, put your phone in GRAYSCALE mode (black and white). Use it all day like that!\n\nHow:\n• iPhone: Settings > Accessibility > Display\n• Android: Settings > Accessibility > Color', 'screens"
+  },
+  {
+    "template_id": "SCREEN-12-EN",
+    "title": "PHONE IN ANOTHER ROOM",
+    "instruction": "Today, when doing homework or reading, put your phone in ANOTHER ROOM. Not just silent, AWAY!",
+    "lecon": "PHONE IN ANOTHER ROOM",
+    "conseil": "Today, when doing homework or reading, put your phone in ANOTHER ROOM. Not just silent, AWAY!', 'screens"
+  },
+  {
+    "template_id": "SCREEN-13-EN",
+    "title": "NO AUTO-PLAY",
+    "instruction": "Today, turn off AUTO-PLAY on YouTube/Netflix. CHOOSE consciously what to watch next!\n\nSettings:\n• YouTube: Turn off autoplay\n• Netflix: Turn off autoplay",
+    "lecon": "NO AUTO-PLAY",
+    "conseil": "Today, turn off AUTO-PLAY on YouTube/Netflix. CHOOSE consciously what to watch next!\n\nSettings:\n• YouTube: Turn off autoplay\n• Netflix: Turn off autoplay', 'screens"
+  },
+  {
+    "template_id": "SCREEN-14-EN",
+    "title": "SCREEN-FREE SUNDAY",
+    "instruction": "Today (if it's Sunday), do a COMPLETE day without screens (except for important calls).\n\nActivities:\n• Play outside\n• Read\n• Build/create\n• Play board games\n• Talk with family",
+    "lecon": "SCREEN-FREE SUNDAY",
+    "conseil": "Today (if it's Sunday), do a COMPLETE day without screens (except for important calls).\n\nActivities:\n• Play outside\n• Read\n• Build/create\n• Play board games\n• Talk with family', 'screens"
+  },
+  {
+    "template_id": "SCREEN-15-EN",
+    "title": "ASK BEFORE WATCHING",
+    "instruction": "Today, before watching anything (YouTube, TikTok, TV...), ask yourself: \"Do I REALLY want this or am I just bored?\"",
+    "lecon": "ASK BEFORE WATCHING",
+    "conseil": "Today, before watching anything (YouTube, TikTok, TV...), ask yourself: \"Do I REALLY want this or am I just bored?\"', 'screens"
+  },
+  {
+    "template_id": "AI-01-EN",
+    "title": "ASK AI A QUESTION",
+    "instruction": "Today, use AI (ChatGPT, Google Bard, Siri...) to ask a question about something you're learning.\n\nExamples:\n• \"Explain photosynthesis simply\"\n• \"Help me with this math problem\"\n• \"Give me ideas for...\"",
+    "lecon": "ASK AI A QUESTION",
+    "conseil": "Today, use AI (ChatGPT, Google Bard, Siri...) to ask a question about something you're learning.\n\nExamples:\n• \"Explain photosynthesis simply\"\n• \"Help me with this math problem\"\n• \"Give me ideas for...\"', 'digital_ai"
+  },
+  {
+    "template_id": "AI-02-EN",
+    "title": "CREATE WITH AI",
+    "instruction": "Today, use AI to CREATE something (a story, an image, a song idea, a game concept...).\n\nTools:\n• ChatGPT for text\n• DALL-E/Midjourney for images\n• Any creative AI",
+    "lecon": "CREATE WITH AI",
+    "conseil": "Today, use AI to CREATE something (a story, an image, a song idea, a game concept...).\n\nTools:\n• ChatGPT for text\n• DALL-E/Midjourney for images\n• Any creative AI', 'digital_ai"
+  },
+  {
+    "template_id": "AI-03-EN",
+    "title": "FACT-CHECK AI",
+    "instruction": "Today, ask AI something and then VERIFY the answer on another source (book, adult, Google...).\n\nProcess:\n1. Ask AI\n2. Get answer\n3. Verify elsewhere\n4. Compare",
+    "lecon": "FACT-CHECK AI",
+    "conseil": "Today, ask AI something and then VERIFY the answer on another source (book, adult, Google...).\n\nProcess:\n1. Ask AI\n2. Get answer\n3. Verify elsewhere\n4. Compare', 'digital_ai"
+  },
+  {
+    "template_id": "AI-04-EN",
+    "title": "LEARN TO CODE 15 MIN",
+    "instruction": "Today, spend 15 minutes learning to code (Scratch, Python, JavaScript...).\n\nResources:\n• Scratch.mit.edu\n• Code.org\n• YouTube tutorials",
+    "lecon": "LEARN TO CODE 15 MIN",
+    "conseil": "Today, spend 15 minutes learning to code (Scratch, Python, JavaScript...).\n\nResources:\n• Scratch.mit.edu\n• Code.org\n• YouTube tutorials', 'digital_ai"
+  },
+  {
+    "template_id": "AI-05-EN",
+    "title": "SEARCH EFFECTIVELY",
+    "instruction": "Today, when you search on Google, use ADVANCED techniques (quotes, minus, site:...).\n\nTechniques:\n• \"exact phrase\" → exact match\n• word -exclude → without word\n• site:wikipedia.org → on specific site",
+    "lecon": "SEARCH EFFECTIVELY",
+    "conseil": "Today, when you search on Google, use ADVANCED techniques (quotes, minus, site:...).\n\nTechniques:\n• \"exact phrase\" → exact match\n• word -exclude → without word\n• site:wikipedia.org → on specific site', 'digital_ai"
+  },
+  {
+    "template_id": "AI-06-EN",
+    "title": "TEACH AI SOMETHING",
+    "instruction": "Today, try to TEACH something to AI. Explain a concept and ask it to repeat it back.\n\nProcess:\n• Choose something you know\n• Explain it to AI\n• Ask AI to repeat\n• Correct if wrong",
+    "lecon": "TEACH AI SOMETHING",
+    "conseil": "Today, try to TEACH something to AI. Explain a concept and ask it to repeat it back.\n\nProcess:\n• Choose something you know\n• Explain it to AI\n• Ask AI to repeat\n• Correct if wrong', 'digital_ai"
+  },
+  {
+    "template_id": "AI-07-EN",
+    "title": "DIGITAL FOOTPRINT CHECK",
+    "instruction": "Today, search your NAME on Google. See what appears. Ask parents to help check your digital footprint.",
+    "lecon": "DIGITAL FOOTPRINT CHECK",
+    "conseil": "Today, search your NAME on Google. See what appears. Ask parents to help check your digital footprint.', 'digital_ai"
+  },
+  {
+    "template_id": "AI-08-EN",
+    "title": "PASSWORD STRENGTH",
+    "instruction": "Today, check if your passwords are STRONG (long, different for each site, with numbers/symbols).\n\nStrong password:\n• 12+ characters\n• Letters + numbers + symbols\n• Different for each site\n• Use a password manager!",
+    "lecon": "PASSWORD STRENGTH",
+    "conseil": "Today, check if your passwords are STRONG (long, different for each site, with numbers/symbols).\n\nStrong password:\n• 12+ characters\n• Letters + numbers + symbols\n• Different for each site\n• Use a password manager!', 'digital_ai"
+  },
+  {
+    "template_id": "AI-09-EN",
+    "title": "SPOT FAKE NEWS",
+    "instruction": "Today, when you see information online, ask yourself: \"Is this true? Who says it? What's the source?\"\n\nChecklist:\n• ✅ Who wrote it?\n• ✅ What's the source?\n• ✅ Does it seem exaggerated?\n• ✅ Can I verify elsewhere?",
+    "lecon": "SPOT FAKE NEWS",
+    "conseil": "Today, when you see information online, ask yourself: \"Is this true? Who says it? What's the source?\"\n\nChecklist:\n• ✅ Who wrote it?\n• ✅ What's the source?\n• ✅ Does it seem exaggerated?\n• ✅ Can I verify elsewhere?', 'digital_ai"
+  },
+  {
+    "template_id": "AI-10-EN",
+    "title": "PRIVACY SETTINGS",
+    "instruction": "Today, check your privacy settings on ONE app/network (Instagram, TikTok, Snapchat...). Make it more private!\n\nCheck:\n• Who can see your posts?\n• Who can message you?\n• What info is public?",
+    "lecon": "PRIVACY SETTINGS",
+    "conseil": "Today, check your privacy settings on ONE app/network (Instagram, TikTok, Snapchat...). Make it more private!\n\nCheck:\n• Who can see your posts?\n• Who can message you?\n• What info is public?', 'digital_ai"
+  },
+  {
+    "template_id": "AI-11-EN",
+    "title": "CREATE SOMETHING DIGITAL",
+    "instruction": "Today, create something digital (a video, an edit, a drawing, a website...).\n\nTools:\n• Canva\n• iMovie/CapCut\n• Scratch\n• Any creation tool",
+    "lecon": "CREATE SOMETHING DIGITAL",
+    "conseil": "Today, create something digital (a video, an edit, a drawing, a website...).\n\nTools:\n• Canva\n• iMovie/CapCut\n• Scratch\n• Any creation tool', 'digital_ai"
+  },
+  {
+    "template_id": "AI-12-EN",
+    "title": "KEYBOARD SHORTCUTS",
+    "instruction": "Today, learn and use 3 keyboard shortcuts on your computer.\n\nMust-know:\n• Ctrl/Cmd + C = Copy\n• Ctrl/Cmd + V = Paste\n• Ctrl/Cmd + Z = Undo",
+    "lecon": "KEYBOARD SHORTCUTS",
+    "conseil": "Today, learn and use 3 keyboard shortcuts on your computer.\n\nMust-know:\n• Ctrl/Cmd + C = Copy\n• Ctrl/Cmd + V = Paste\n• Ctrl/Cmd + Z = Undo', 'digital_ai"
+  },
+  {
+    "template_id": "AI-13-EN",
+    "title": "EXPLAIN WHAT AI CANNOT DO",
+    "instruction": "Today, think and write: What is ONE thing AI cannot do but YOU can?\n\nExamples:\n• Feel real emotions\n• Give real hugs\n• Have true friendships\n• Create original ideas\n• ...",
+    "lecon": "EXPLAIN WHAT AI CANNOT DO",
+    "conseil": "Today, think and write: What is ONE thing AI cannot do but YOU can?\n\nExamples:\n• Feel real emotions\n• Give real hugs\n• Have true friendships\n• Create original ideas\n• ...', 'digital_ai"
+  },
+  {
+    "template_id": "AI-14-EN",
+    "title": "TYPE WITHOUT LOOKING",
+    "instruction": "Today, practice typing without looking at keyboard for 10 minutes (typing game, exercise...).\n\nGames:\n• TypingClub.com\n• Nitrotype.com\n• Keybr.com",
+    "lecon": "TYPE WITHOUT LOOKING",
+    "conseil": "Today, practice typing without looking at keyboard for 10 minutes (typing game, exercise...).\n\nGames:\n• TypingClub.com\n• Nitrotype.com\n• Keybr.com', 'digital_ai"
+  },
+  {
+    "template_id": "AI-15-EN",
+    "title": "DIGITAL DETOX DAY",
+    "instruction": "Today, do ONE activity you love WITHOUT using ANY technology.\n\nIdeas:\n• Build something physical\n• Draw on paper\n• Play outside\n• Board game with family",
+    "lecon": "DIGITAL DETOX DAY",
+    "conseil": "Today, do ONE activity you love WITHOUT using ANY technology.\n\nIdeas:\n• Build something physical\n• Draw on paper\n• Play outside\n• Board game with family', 'digital_ai"
+  },
+  {
+    "template_id": "FAM-01-EN",
+    "title": "HELP AT HOME",
+    "instruction": "Today, help at home WITHOUT being asked (dishes, tidying, table, chores...).\n\nExamples:\n• Set/clear the table\n• Do the dishes\n• Tidy your room\n• Take out trash",
+    "lecon": "HELP AT HOME",
+    "conseil": "Today, help at home WITHOUT being asked (dishes, tidying, table, chores...).\n\nExamples:\n• Set/clear the table\n• Do the dishes\n• Tidy your room\n• Take out trash', 'family"
+  },
+  {
+    "template_id": "FAM-02-EN",
+    "title": "TALK WITH PARENTS",
+    "instruction": "Today, have a REAL conversation with a parent for 15 minutes (about their day, their life, their dreams...).\n\nQuestions:\n• \"How was your day?\"\n• \"What did you do when you were my age?\"\n• \"What's your dream?\"",
+    "lecon": "TALK WITH PARENTS",
+    "conseil": "Today, have a REAL conversation with a parent for 15 minutes (about their day, their life, their dreams...).\n\nQuestions:\n• \"How was your day?\"\n• \"What did you do when you were my age?\"\n• \"What's your dream?\"', 'family"
+  },
+  {
+    "template_id": "FAM-03-EN",
+    "title": "PLAY WITH your sibling",
+    "instruction": "Today, play with your sibling for AT LEAST 30 minutes. Do something THEY want!\n\nRules:\n• Let them choose\n• No arguing\n• Be patient\n• Have fun together",
+    "lecon": "PLAY WITH your sibling",
+    "conseil": "Today, play with your sibling for AT LEAST 30 minutes. Do something THEY want!\n\nRules:\n• Let them choose\n• No arguing\n• Be patient\n• Have fun together', 'family"
+  },
+  {
+    "template_id": "FAM-04-EN",
+    "title": "FAMILY MEAL TOGETHER",
+    "instruction": "Today, eat AT LEAST one meal all together as a family (no screens, no distractions!).\n\nAt the table:\n• Everyone present\n• Talk together\n• Share your day\n• Enjoy the moment",
+    "lecon": "FAMILY MEAL TOGETHER",
+    "conseil": "Today, eat AT LEAST one meal all together as a family (no screens, no distractions!).\n\nAt the table:\n• Everyone present\n• Talk together\n• Share your day\n• Enjoy the moment', 'family"
+  },
+  {
+    "template_id": "FAM-05-EN",
+    "title": "SAY I LOVE YOU",
+    "instruction": "Today, tell AT LEAST one family member \"I love you\" (parent, sibling, grandparent...).",
+    "lecon": "SAY I LOVE YOU",
+    "conseil": "Today, tell AT LEAST one family member \"I love you\" (parent, sibling, grandparent...).', 'family"
+  },
+  {
+    "template_id": "FAM-06-EN",
+    "title": "MAKE PEACE WITH SIBLING",
+    "instruction": "Today, if you're fighting with your sibling, take the first step to MAKE PEACE.\n\nActions:\n• Say sorry if needed\n• Suggest talking\n• Offer to play together\n• Give a hug",
+    "lecon": "MAKE PEACE WITH SIBLING",
+    "conseil": "Today, if you're fighting with your sibling, take the first step to MAKE PEACE.\n\nActions:\n• Say sorry if needed\n• Suggest talking\n• Offer to play together\n• Give a hug', 'family"
+  },
+  {
+    "template_id": "FAM-07-EN",
+    "title": "THANK YOUR PARENTS",
+    "instruction": "Today, thank your parents for something specific they do for you.\n\nExamples:\n• \"Thank you for cooking\"\n• \"Thank you for taking me to...\"\n• \"Thank you for helping me with...\"",
+    "lecon": "THANK YOUR PARENTS",
+    "conseil": "Today, thank your parents for something specific they do for you.\n\nExamples:\n• \"Thank you for cooking\"\n• \"Thank you for taking me to...\"\n• \"Thank you for helping me with...\"', 'family"
+  },
+  {
+    "template_id": "FAM-08-EN",
+    "title": "OBEY FIRST TIME",
+    "instruction": "Today, when a parent asks you to do something, do it THE FIRST TIME. No arguing, no \"later\"!",
+    "lecon": "OBEY FIRST TIME",
+    "conseil": "Today, when a parent asks you to do something, do it THE FIRST TIME. No arguing, no \"later\"!', 'family"
+  },
+  {
+    "template_id": "FAM-09-EN",
+    "title": "FAMILY GAME NIGHT",
+    "instruction": "Today, suggest and organize a FAMILY GAME NIGHT (board game, card game, charades...).\n\nYour role:\n• Suggest the idea\n• Choose the game\n• Get everyone together\n• Lead the game",
+    "lecon": "FAMILY GAME NIGHT",
+    "conseil": "Today, suggest and organize a FAMILY GAME NIGHT (board game, card game, charades...).\n\nYour role:\n• Suggest the idea\n• Choose the game\n• Get everyone together\n• Lead the game', 'family"
+  },
+  {
+    "template_id": "FAM-10-EN",
+    "title": "SHOW YOUR WORK",
+    "instruction": "Today, show your parents something you created or learned (homework, drawing, project, new skill...).",
+    "lecon": "SHOW YOUR WORK",
+    "conseil": "Today, show your parents something you created or learned (homework, drawing, project, new skill...).', 'family"
+  },
+  {
+    "template_id": "FAM-11-EN",
+    "title": "NO ARGUING TODAY",
+    "instruction": "Today, if you disagree with a parent, EXPLAIN calmly instead of arguing.\n\nTechnique:\n• \"I understand but...\"\n• \"Can I explain my point?\"\n• Stay calm\n• No yelling",
+    "lecon": "NO ARGUING TODAY",
+    "conseil": "Today, if you disagree with a parent, EXPLAIN calmly instead of arguing.\n\nTechnique:\n• \"I understand but...\"\n• \"Can I explain my point?\"\n• Stay calm\n• No yelling', 'family"
+  },
+  {
+    "template_id": "FAM-12-EN",
+    "title": "CALL GRANDPARENTS",
+    "instruction": "Today, call (or video call) your grandparents. Ask about their life!\n\nQuestions:\n• \"How are you?\"\n• \"What did you do when you were young?\"\n• \"Tell me a story\"",
+    "lecon": "CALL GRANDPARENTS",
+    "conseil": "Today, call (or video call) your grandparents. Ask about their life!\n\nQuestions:\n• \"How are you?\"\n• \"What did you do when you were young?\"\n• \"Tell me a story\"', 'family"
+  },
+  {
+    "template_id": "FAM-13-EN",
+    "title": "SURPRISE YOUR FAMILY",
+    "instruction": "Today, do something NICE to surprise your family (draw a card, clean unexpectedly, make breakfast...).\n\nIdeas:\n• Draw a card\n• Make breakfast\n• Clean unexpectedly\n• Prepare a surprise",
+    "lecon": "SURPRISE YOUR FAMILY",
+    "conseil": "Today, do something NICE to surprise your family (draw a card, clean unexpectedly, make breakfast...).\n\nIdeas:\n• Draw a card\n• Make breakfast\n• Clean unexpectedly\n• Prepare a surprise', 'family"
+  },
+  {
+    "template_id": "FAM-14-EN",
+    "title": "SHARE YOUR FEELINGS",
+    "instruction": "Today, share with a parent how you FEEL about something (happy, sad, worried, excited...).\n\nExample:\n• \"I'm worried about...\"\n• \"I'm excited for...\"\n• \"I felt sad when...\"",
+    "lecon": "SHARE YOUR FEELINGS",
+    "conseil": "Today, share with a parent how you FEEL about something (happy, sad, worried, excited...).\n\nExample:\n• \"I'm worried about...\"\n• \"I'm excited for...\"\n• \"I felt sad when...\"', 'family"
+  },
+  {
+    "template_id": "FAM-15-EN",
+    "title": "FAMILY TRADITION",
+    "instruction": "Today, suggest creating a NEW family tradition (weekly movie, Sunday breakfast, game night...).\n\nIdeas:\n• Weekly movie night\n• Sunday breakfast together\n• Monthly outing\n• Daily gratitude moment",
+    "lecon": "FAMILY TRADITION",
+    "conseil": "Today, suggest creating a NEW family tradition (weekly movie, Sunday breakfast, game night...).\n\nIdeas:\n• Weekly movie night\n• Sunday breakfast together\n• Monthly outing\n• Daily gratitude moment', 'family"
+  },
+  {
+    "template_id": "DIV-06-EN",
+    "title": "WAKE UP WITHOUT SNOOZE",
+    "instruction": "Today, wake up at the FIRST alarm. No snooze button!\n\nTechnique:\n• Set alarm\n• Put phone across room\n• Get up immediately\n• Start the day!",
+    "lecon": "WAKE UP WITHOUT SNOOZE",
+    "conseil": "Today, wake up at the FIRST alarm. No snooze button!\n\nTechnique:\n• Set alarm\n• Put phone across room\n• Get up immediately\n• Start the day!', 'personal_growth"
+  },
+  {
+    "template_id": "DIV-07-EN",
+    "title": "STRETCH 5 MINUTES",
+    "instruction": "Today, stretch your body for 5 minutes (morning or evening).\n\nBasic stretches:\n• Arms\n• Legs\n• Back\n• Neck",
+    "lecon": "STRETCH 5 MINUTES",
+    "conseil": "Today, stretch your body for 5 minutes (morning or evening).\n\nBasic stretches:\n• Arms\n• Legs\n• Back\n• Neck', 'health"
+  },
+  {
+    "template_id": "DIV-08-EN",
+    "title": "MAKE YOUR BED",
+    "instruction": "Today, make your bed PERFECTLY as soon as you get up.\n\nSteps:\n• Smooth sheets\n• Arrange pillows\n• Tidy blanket\n• Make it perfect!",
+    "lecon": "MAKE YOUR BED",
+    "conseil": "Today, make your bed PERFECTLY as soon as you get up.\n\nSteps:\n• Smooth sheets\n• Arrange pillows\n• Tidy blanket\n• Make it perfect!', 'personal_growth"
+  },
+  {
+    "template_id": "DIV-09-EN",
+    "title": "NO SWEETS TODAY",
+    "instruction": "Today, don't eat ANY sweets/candy (chocolate, candy, cookies, soda...).\n\nAlternatives:\n• Fruit\n• Nuts\n• Water\n• Healthy snacks",
+    "lecon": "NO SWEETS TODAY",
+    "conseil": "Today, don't eat ANY sweets/candy (chocolate, candy, cookies, soda...).\n\nAlternatives:\n• Fruit\n• Nuts\n• Water\n• Healthy snacks', 'health"
+  },
+  {
+    "template_id": "DIV-10-EN",
+    "title": "TEACH SOMEONE SOMETHING",
+    "instruction": "Today, teach someone (parent, sibling, friend) something YOU know how to do.\n\nExamples:\n• A game trick\n• How to do something\n• A skill\n• Information",
+    "lecon": "TEACH SOMEONE SOMETHING",
+    "conseil": "Today, teach someone (parent, sibling, friend) something YOU know how to do.\n\nExamples:\n• A game trick\n• How to do something\n• A skill\n• Information', 'personal_growth"
+  },
+  {
+    "template_id": "DIV-11-EN",
+    "title": "COMPLIMENT YOURSELF",
+    "instruction": "Today, look in the mirror and give yourself 3 SINCERE compliments.\n\nExamples:\n• \"I'm good at...\"\n• \"I like my...\"\n• \"I'm proud of...\"",
+    "lecon": "COMPLIMENT YOURSELF",
+    "conseil": "Today, look in the mirror and give yourself 3 SINCERE compliments.\n\nExamples:\n• \"I'm good at...\"\n• \"I like my...\"\n• \"I'm proud of...\"', 'personal_growth"
+  },
+  {
+    "template_id": "DIV-12-EN",
+    "title": "LISTEN TO MUSIC MINDFULLY",
+    "instruction": "Today, listen to ONE SONG with FULL attention. No multitasking. Just listen.\n\nProcess:\n• Choose a song\n• Close eyes\n• Focus on music\n• Notice everything",
+    "lecon": "LISTEN TO MUSIC MINDFULLY",
+    "conseil": "Today, listen to ONE SONG with FULL attention. No multitasking. Just listen.\n\nProcess:\n• Choose a song\n• Close eyes\n• Focus on music\n• Notice everything', 'personal_growth"
+  },
+  {
+    "template_id": "DIV-13-EN",
+    "title": "WRITE 3 GOALS",
+    "instruction": "Today, write 3 GOALS you want to achieve (this week, this month, this year).\n\nFormat:\n1. Short-term goal (this week)\n2. Medium-term goal (this month)  \n3. Long-term goal (this year)",
+    "lecon": "WRITE 3 GOALS",
+    "conseil": "Today, write 3 GOALS you want to achieve (this week, this month, this year).\n\nFormat:\n1. Short-term goal (this week)\n2. Medium-term goal (this month)  \n3. Long-term goal (this year)', 'personal_growth"
+  },
+  {
+    "template_id": "DIV-14-EN",
+    "title": "COLD SHOWER",
+    "instruction": "Today, take a cold shower for AT LEAST 30 seconds (or finish your shower with 30 seconds cold).",
+    "lecon": "COLD SHOWER",
+    "conseil": "Today, take a cold shower for AT LEAST 30 seconds (or finish your shower with 30 seconds cold).', 'personal_growth"
+  },
+  {
+    "template_id": "DIV-15-EN",
+    "title": "GRATITUDE LIST",
+    "instruction": "Today, write a list of 10 THINGS you're grateful for.\n\nExamples:\n• Family\n• Health\n• Home\n• Friends\n• Food\n• Opportunities\n• ...",
+    "lecon": "GRATITUDE LIST",
+    "conseil": "Today, write a list of 10 THINGS you're grateful for.\n\nExamples:\n• Family\n• Health\n• Home\n• Friends\n• Food\n• Opportunities\n• ...', 'personal_growth"
+  },
+  {
+    "template_id": "DIV-16-EN",
+    "title": "RANDOM ACT OF KINDNESS",
+    "instruction": "Today, do ONE random act of kindness for a stranger or acquaintance.\n\nExamples:\n• Hold the door\n• Help carry something\n• Give a compliment\n• Pick up something dropped",
+    "lecon": "RANDOM ACT OF KINDNESS",
+    "conseil": "Today, do ONE random act of kindness for a stranger or acquaintance.\n\nExamples:\n• Hold the door\n• Help carry something\n• Give a compliment\n• Pick up something dropped', 'personal_growth"
+  },
+  {
+    "template_id": "DIV-17-EN",
+    "title": "EVENING REFLECTION",
+    "instruction": "Today, before bed, write or think: What went well today? What did I learn? What will I improve tomorrow?\n\nReflection:\n• ✅ What went well?\n• 📚 What did I learn?\n• 🎯 What will I improve tomorrow?",
+    "lecon": "EVENING REFLECTION",
+    "conseil": "Today, before bed, write or think: What went well today? What did I learn? What will I improve tomorrow?\n\nReflection:\n• ✅ What went well?\n• 📚 What did I learn?\n• 🎯 What will I improve tomorrow?', 'personal_growth"
+  }
+]

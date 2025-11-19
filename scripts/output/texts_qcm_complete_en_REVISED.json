@@ -1,0 +1,241 @@
+[
+  {
+    "module_id": "m1",
+    "defi_id": "defi3",
+    "content_type": "question_complete",
+    "text": "You want to make money selling homemade cookies. You calculated: making 1 cookie costs 1 euro. You want to sell 50. But you discover a DISCOUNT: if you buy ingredients for 100 cookies at once, the cost per cookie drops to 60 cents! What do you decide? Option A: Make only 50 cookies at 1 euro each. Cost: 50 euros, no risk. Option B: Make 100 cookies at 60 cents each. Cost: 60 euros, but I must sell double. Option C: Give up the idea, it's too complicated.",
+    "filename": "m1_defi3_question_complete_en.mp3"
+  },
+  {
+    "module_id": "m2",
+    "defi_id": "defi4",
+    "content_type": "question_complete",
+    "text": "You promise to finish an important assignment before 4 PM to help your friend who needs it. At 3:30 PM, you haven't started yet because you were playing. What is the BIGGEST cost of this delay? Option A: You'll have to work fast and do poor quality work. Option B: Your friend won't be able to count on you anymore. Option C: You'll have to apologize and waste time.",
+    "filename": "m2_defi4_question_complete_en.mp3"
+  },
+  {
+    "module_id": "m3",
+    "defi_id": "defi2",
+    "content_type": "question_complete",
+    "text": "You're on your bike at the top of a big downhill. You launch yourself without pedaling and you go faster and faster. What FORCE makes you accelerate? Option A: The force of your legs. Option B: Gravity, the slope pulls the bike down. Option C: The wind pushing the bike.",
+    "filename": "m3_defi2_question_complete_en.mp3"
+  },
+  {
+    "module_id": "m4",
+    "defi_id": "defi1",
+    "content_type": "question_complete",
+    "text": "Alice, Ben, and Claire have cats of different colors: red, blue, and green. Clues: Ben doesn't have the blue cat. Alice has neither the red nor the blue cat. What color is Claire's cat? Option A: Blue. Option B: Red. Option C: Green.",
+    "filename": "m4_defi1_question_complete_en.mp3"
+  },
+  {
+    "module_id": "m4",
+    "defi_id": "defi3",
+    "content_type": "question_complete",
+    "text": "You found a secret code! Each number follows a mysterious rule: 2 gives 4. 3 gives 9. 4 gives 16. 5 gives 25. Question: According to this rule, what does the number 7 give? Option A: 35. Option B: 49. Option C: 14.",
+    "filename": "m4_defi3_question_complete_en.mp3"
+  },
+  {
+    "module_id": "m4",
+    "defi_id": "defi4",
+    "content_type": "question_complete",
+    "text": "You're the captain of your soccer team! You must choose who will take the decisive penalty kick to win the match. You have 3 available players: Lucas, Very good kicker, BUT he's tired, ran a lot already. Emma, Good kicker, she's in great shape! Noah, Excellent kicker, BUT he's afraid of missing in front of everyone. Constraint: The penalty is VERY important, deciding match. Question: Who do you choose as captain and why? Option A: Lucas, very good but tired. Option B: Emma, good and in shape. Option C: Noah, excellent but stressed.",
+    "filename": "m4_defi4_question_complete_en.mp3"
+  },
+  {
+    "module_id": "m5",
+    "defi_id": "defi2",
+    "content_type": "question_complete",
+    "text": "You want to buy a used video game from a friend. They want to sell it for 20 euros, but you only want to spend 15 euros. What is the best way to make BOTH of you happy? Option A: Say no and ask another friend. Option B: Offer 15 euros plus lend them your favorite game for a week. Option C: Say '15 euros or nothing' to be firm.",
+    "filename": "m5_defi2_question_complete_en.mp3"
+  },
+  {
+    "module_id": "m5",
+    "defi_id": "defi4",
+    "content_type": "question_complete",
+    "text": "You're doing a group project at school. The other students are leaving materials everywhere. What do you say to get them to tidy up? Option A: Stop leaving the materials lying around! Option B: If you tidy up, I will be happy. Option C: Tidying up now will save us time to play later!",
+    "filename": "m5_defi4_question_complete_en.mp3"
+  },
+  {
+    "module_id": "m6",
+    "defi_id": "defi2",
+    "content_type": "question_complete",
+    "text": "You need to start a large project that scares you. What is the best approach to dare to begin? Option A: Wait for last-minute inspiration. Option B: Start with the smallest task to get momentum going. Option C: Ask someone else to do the beginning.",
+    "filename": "m6_defi2_question_complete_en.mp3"
+  },
+  {
+    "module_id": "m6",
+    "defi_id": "defi4",
+    "content_type": "question_complete",
+    "text": "After a failure, the most important thing to do is: Option A: Blame the situation or others. Option B: Ask for help and analyze what didn't work. Option C: Quickly move on without thinking about it.",
+    "filename": "m6_defi4_question_complete_en.mp3"
+  },
+  {
+    "module_id": "m7",
+    "defi_id": "defi2",
+    "content_type": "question_complete",
+    "text": "You want to hang a picture on the wall, but you don't have a hammer. What do you do? Option A: I wait to buy a hammer. Option B: I use a shoe, a rock, or the back of a heavy spoon. Option C: I try to push the nail in with my fingers.",
+    "filename": "m7_defi2_question_complete_en.mp3"
+  },
+  {
+    "module_id": "m7",
+    "defi_id": "defi4",
+    "content_type": "question_complete",
+    "text": "To solve a complex problem, what is the best source of ideas? Option A: Ask the opinion of a single expert person. Option B: Ask the opinion of several people with different experiences. Option C: Search for a solution in a book without talking to anyone.",
+    "filename": "m7_defi4_question_complete_en.mp3"
+  },
+  {
+    "module_id": "m8",
+    "defi_id": "defi2",
+    "content_type": "question_complete",
+    "text": "You have 10 euros and can buy a book to learn or a video game to play. If you buy the game, what is the hidden price? Option A: The price of the video game. Option B: The knowledge you could have gained from the book. Option C: The time you will spend playing.",
+    "filename": "m8_defi2_question_complete_en.mp3"
+  },
+  {
+    "module_id": "m8",
+    "defi_id": "defi4",
+    "content_type": "question_complete",
+    "text": "You can take a tool that does one thing perfectly, or a tool that does 3 things well. When your resources are limited, your backpack is small, which tool do you choose? Option A: The tool that does one thing perfectly. Option B: The tool that does 3 things well. Option C: The order doesn't matter.",
+    "filename": "m8_defi4_question_complete_en.mp3"
+  },
+  {
+    "module_id": "m9",
+    "defi_id": "defi1",
+    "content_type": "question_complete",
+    "text": "You go to the store and want a toy for 10 euros. Why do you have to give money to get it? Option A: Because it's the law. Option B: Because someone worked to make that toy and deserves to be paid. Option C: Because the store is mean and wants our money.",
+    "filename": "m9_defi1_question_complete_en.mp3"
+  },
+  {
+    "module_id": "m9",
+    "defi_id": "defi3",
+    "content_type": "question_complete",
+    "text": "There are 2 stores in your town. Store A sells candy for 1 euro. Store B sells the SAME candy for 2 euros. Why would someone go to Store B? Option A: Because people are stupid. Option B: Because Store B is closer to their home, it saves time. Option C: Nobody would go to Store B.",
+    "filename": "m9_defi3_question_complete_en.mp3"
+  },
+  {
+    "module_id": "m10",
+    "defi_id": "defi2",
+    "content_type": "question_complete",
+    "text": "Your big goal is to learn to code a game. What is the most effective first small step to take TODAY? Option A: Buy an advanced 500-page coding book. Option B: Watch a 5-minute introductory video on 'What is coding'. Option C: Wait until you have 5 free hours to start.",
+    "filename": "m10_defi2_question_complete_en.mp3"
+  },
+  {
+    "module_id": "m10",
+    "defi_id": "defi4",
+    "content_type": "question_complete",
+    "text": "The best way to teach a value to your friends, for example patience, is: Option A: To tell them to be patient. Option B: To read them a story about patience. Option C: To be patient yourself while doing a difficult task.",
+    "filename": "m10_defi4_question_complete_en.mp3"
+  },
+  {
+    "module_id": "m12",
+    "defi_id": "defi1",
+    "content_type": "question_complete",
+    "text": "It's recess at school. You observe three different people. Who would you prefer to spend time with? Option A: Alex, Silent, never speaks, always looking at their phone. Option B: Bea, Talks all the time about herself, never asks questions to others. Option C: Camille, Joyful, asks how you're doing, listens to your stories with attention.",
+    "filename": "m12_defi1_question_complete_en.mp3"
+  },
+  {
+    "module_id": "m12",
+    "defi_id": "defi3",
+    "content_type": "question_complete",
+    "text": "Your friend is telling you a super important story. You are sitting, arms crossed, looking out the window. Suddenly, your friend stops talking and leaves. Why? Option A: They forgot what they wanted to say. Option B: Your BODY told them 'I'm not interested' even if you were listening. Option C: They had to go to the bathroom.",
+    "filename": "m12_defi3_question_complete_en.mp3"
+  },
+  {
+    "module_id": "m13",
+    "defi_id": "defi3",
+    "content_type": "question_complete",
+    "text": "You're 8 years old. You want to earn money to buy things. What's the BEST strategy? Option A: Ask for more pocket money from your parents without doing anything extra. Option B: Wait for your birthday to receive money as a gift. Option C: Propose to do extra tasks, wash the car, clean the garage, help neighbors, and negotiate a price.",
+    "filename": "m13_defi3_question_complete_en.mp3"
+  },
+  {
+    "module_id": "m13",
+    "defi_id": "defi4",
+    "content_type": "question_complete",
+    "text": "It's your birthday! You receive 100 euros. You can buy 2 different things. Which one is an INVESTMENT, brings you money or skills, and which is an EXPENSE, immediate pleasure? Option A: Buy a bike to have fun equals INVESTMENT. Buy books to learn coding equals EXPENSE. Option B: Buy a bike to have fun equals EXPENSE. Buy books to learn coding equals INVESTMENT. Option C: Both are EXPENSES because you lose 100 euros.",
+    "filename": "m13_defi4_question_complete_en.mp3"
+  },
+  {
+    "module_id": "m14",
+    "defi_id": "defi1",
+    "content_type": "question_complete",
+    "text": "Your friend says: 'ChatGPT is magic! It knows everything!' What do you reply? Option A: Yes, it's pure magic! Option B: No, it's a super-computer that learned by reading millions of texts. Option C: It's a real human hidden behind the screen.",
+    "filename": "m14_defi1_question_complete_en.mp3"
+  },
+  {
+    "module_id": "m14",
+    "defi_id": "defi3",
+    "content_type": "question_complete",
+    "text": "In which situation is AI BETTER than you? Option A: Calculate 8,754 times 6,321 in 0.001 seconds. Option B: Understand that your friend is sad just by looking at them. Option C: Invent a new game that nobody has ever seen.",
+    "filename": "m14_defi3_question_complete_en.mp3"
+  },
+  {
+    "module_id": "m15",
+    "defi_id": "defi1",
+    "content_type": "question_complete",
+    "text": "You have a presentation to make on dolphins. What's the BEST way to use AI? Option A: Ask ChatGPT: 'Make me a presentation on dolphins' and copy-paste. Option B: Think of 5 specific questions, ask AI to help answer them, then write the presentation in your own words. Option C: Don't use AI at all, it's cheating.",
+    "filename": "m15_defi1_question_complete_en.mp3"
+  },
+  {
+    "module_id": "m15",
+    "defi_id": "defi3",
+    "content_type": "question_complete",
+    "text": "ChatGPT gives you an answer on a history subject. What should you do? Option A: Copy-paste directly, ChatGPT never makes mistakes. Option B: Verify the info on 2 to 3 sources, Wikipedia, book, educational site, before using it. Option C: Don't use ChatGPT for history, it knows nothing.",
+    "filename": "m15_defi3_question_complete_en.mp3"
+  },
+  {
+    "module_id": "m16",
+    "defi_id": "defi1",
+    "content_type": "question_complete",
+    "text": "In 2035, AI will be 1000 times more powerful than today. Which skill will be MOST VALUABLE? Option A: Know how to calculate mentally quickly. Option B: Understand people's emotions and create authentic connections. Option C: Know all the world's capitals by heart.",
+    "filename": "m16_defi1_question_complete_en.mp3"
+  },
+  {
+    "module_id": "m16",
+    "defi_id": "defi3",
+    "content_type": "question_complete",
+    "text": "Imagine 2035. Two candidates apply for the same job. Candidate A: AI expert, zero human skills. Candidate B: good at AI plus excellent at human relations. Who gets hired? Option A: Candidate A, the technical expert. Option B: Candidate B, technical plus human. Option C: Neither, AI took their job.",
+    "filename": "m16_defi3_question_complete_en.mp3"
+  },
+  {
+    "module_id": "m17",
+    "defi_id": "defi1",
+    "content_type": "question_complete",
+    "text": "THE ROPE CHALLENGE. Imagine: you're holding a rope by both ends, one end in each hand. Your challenge: Tie a knot in this rope WITHOUT EVER letting go of the two ends. You CAN'T let go of the ends. Normally, to make a knot, you need to let go of one end to pass it through the loop. Is there a solution? Option A: It's impossible, you must let go of one end. Option B: You cross your ARMS first, grab the rope with crossed arms, then uncross them: a knot appears! Option C: You ask someone to help you.",
+    "filename": "m17_defi1_question_complete_en.mp3"
+  },
+  {
+    "module_id": "m17",
+    "defi_id": "defi3",
+    "content_type": "question_complete",
+    "text": "In 2007, Steve Jobs presents the iPhone. EVERYONE mocks: 'Who would want a phone without a physical keyboard?' What allowed the iPhone to succeed? Option A: Steve Jobs was right, others were wrong, it's just luck. Option B: Steve Jobs saw a possibility nobody saw: a TOUCH screen that replaces everything. Option C: Apple forced people to buy the iPhone with advertising.",
+    "filename": "m17_defi3_question_complete_en.mp3"
+  },
+  {
+    "module_id": "m18",
+    "defi_id": "defi1",
+    "content_type": "question_complete",
+    "text": "Imagine: You're in a class. The teacher shows 2 lines. Line A is CLEARLY longer than line B. But 9 students, accomplices, say 'Line B is longer'. Your turn. What do you do? Option A: I say 'Line A is longer' even if everyone says the opposite. I trust my eyes. Option B: I say 'Line B is longer' to not be the only weird one. Option C: I say nothing to avoid conflict.",
+    "filename": "m18_defi1_question_complete_en.mp3"
+  },
+  {
+    "module_id": "m18",
+    "defi_id": "defi3",
+    "content_type": "question_complete",
+    "text": "In 1955, Rosa Parks, USA, refuses to give up her bus seat to a White person. It was ILLEGAL. She risked prison. Why is her act considered heroic? Option A: Because she disobeyed, and disobeying is always good. Option B: Because she disobeyed an UNJUST LAW, in the name of a higher value, equality. Option C: Because she became famous.",
+    "filename": "m18_defi3_question_complete_en.mp3"
+  },
+  {
+    "module_id": "m19",
+    "defi_id": "defi1",
+    "content_type": "question_complete",
+    "text": "You say 'I'll just watch one YouTube video', and 2 hours later you're still scrolling. Why? Option A: Because I have no willpower. Option B: Because YouTube is DESIGNED to keep you as long as possible, with algorithms, programs that choose videos to make you addicted. Option C: Because the videos are too interesting.",
+    "filename": "m19_defi1_question_complete_en.mp3"
+  },
+  {
+    "module_id": "m19",
+    "defi_id": "defi3",
+    "content_type": "question_complete",
+    "text": "You finish your homework. Your brain says 'Reward! YouTube 5 minutes!'. 2 hours later, you're still there. Why is it a trap? Option A: Because 5 minutes of YouTube deserve 5 minutes, not 2 hours. Option B: Because your brain becomes ADDICTED to instant reward and can't wait anymore. Option C: Because YouTube is too good.",
+    "filename": "m19_defi3_question_complete_en.mp3"
+  }
+]
+

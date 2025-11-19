@@ -1,7 +1,8 @@
 // /screens/ExplorerDashboardScreen.tsx
 
 import React, { useState, useEffect, useCallback } from 'react';
-import { View, Text, StyleSheet, SafeAreaView, Platform, Dimensions, ScrollView, TouchableOpacity, ActivityIndicator, Alert } from 'react-native';
+import { View, Text, StyleSheet, Platform, Dimensions, ScrollView, TouchableOpacity, ActivityIndicator, Alert } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { LinearGradient } from 'expo-linear-gradient';
 import * as Animatable from 'react-native-animatable';
@@ -158,6 +159,7 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
     // NOUVEAU : Compteurs d'éléments non vus
     const [unseenBadgesCount, setUnseenBadgesCount] = useState(0);
     const [unseenSpeedDrillCount, setUnseenSpeedDrillCount] = useState(0);
+    const [userPin, setUserPin] = useState<string>(''); // PIN pour inviter un mentor
     
     // Calculer le meilleur temps Speed Drill
     const bestSpeedTime = speedDrillStats?.bestTime || null;
@@ -183,6 +185,7 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                 const profile = await getExplorerProfile(user.id);
                 if (profile) {
                     setIsSoloExplorer(profile.is_solo === true);
+                    setUserPin(profile.pin_code || ''); // Récupérer le PIN
                 }
             }
             
@@ -469,7 +472,7 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                     style={styles.inviteButton}
                                     onPress={() => Alert.alert(
                                         t('dashboard.invite_mentor_title'),
-                                        t('dashboard.invite_mentor_message', { username: userName }),
+                                        t('dashboard.invite_mentor_message', { username: userName, pin: userPin }),
                                         [{ text: "OK" }]
                                     )}
                                 >

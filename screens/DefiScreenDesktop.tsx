@@ -1,16 +1,51 @@
 // /screens/DefiScreenDesktop.tsx - VERSION DESKTOP OPTIMISÉE
 
 import React, { useState, useEffect, useCallback } from 'react';
-import { View, Text, StyleSheet, SafeAreaView, Platform, Dimensions, ScrollView, Alert, TextInput, TouchableOpacity, ActivityIndicator, Modal } from 'react-native';
+import { View, Text, StyleSheet, Platform, Dimensions, ScrollView, Alert, TextInput, TouchableOpacity, ActivityIndicator, Modal } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useTranslation } from 'react-i18next';
 import { useFocusEffect } from '@react-navigation/native';
 import { saveDefiProgress, fetchExplorerProgressForDefi, ExplorerProgressItem, getExplorerProfile, willUnlockNewBadge } from '../services/dataService';
 import { useAuth } from '../hooks/useAuth';
 import { LinearGradient } from 'expo-linear-gradient';
+import { supabase } from '../config/supabase';
+import { AudioSection } from '../components/AudioSection';
 
 const { width, height } = Dimensions.get('window');
 const isWeb = Platform.OS === 'web';
+
+// Composant pour texte collapsible
+interface CollapsibleTextProps {
+    text: string;
+    maxLines?: number;
+    style?: any;
+}
+
+const CollapsibleText: React.FC<CollapsibleTextProps> = ({ text, maxLines = 2, style }) => {
+    const [expanded, setExpanded] = useState(false);
+    
+    return (
+        <>
+            <Text 
+                style={style}
+                numberOfLines={expanded ? undefined : maxLines}
+            >
+                {text}
+            </Text>
+            {text.length > 100 && (
+                <TouchableOpacity 
+                    onPress={() => setExpanded(!expanded)}
+                    style={{ marginTop: 8, alignSelf: 'flex-start' }}
+                >
+                    <Text style={{ fontSize: 14, color: '#4F46E5', fontWeight: '600' }}>
+                        {expanded ? '▲ Voir moins' : '▼ Voir plus'}
+                    </Text>
+                </TouchableOpacity>
+            )}
+        </>
+    );
+};
 
 type DefiRouteParams = {
     moduleId: string;
@@ -228,17 +263,63 @@ const DefiScreenDesktop: React.FC<DefiScreenProps> = ({ navigation, route }) => 
 
         setSubmitting(true);
         try {
-            const status = isSoloExplorer ? 'COMPLETION_IMMEDIATE' : 'SOUMISSION_MENTOR';
-            await saveDefiProgress(user.id, moduleId, defiId, responseText, status, isSoloExplorer ? 100 : 0);
+            // 🔍 Vérifier si l'IA est activée pour cet explorateur
+            const { data: explorerData } = await supabase
+                .from('explorers')
+                .select('ai_validation_enabled')
+                .eq('explorer_uuid', user.id)
+                .single();
+            
+            const aiEnabled = explorerData?.ai_validation_enabled !== false;
+            
+            // Déterminer le statut
+            let status: 'VALIDE' | 'SOUMIS' | 'COMPLETION_IMMEDIATE';
+            
+            if (isSoloExplorer) {
+                if (!aiEnabled) {
+                    // Solo SANS IA = impossible
+                    Alert.alert(
+                        t('global.error'),
+                        "La validation automatique par IA est désactivée. Vous devez activer un mentor pour soumettre ce défi."
+                    );
+                    setSubmitting(false);
+                    return;
+                }
+                status = 'COMPLETION_IMMEDIATE';
+            } else {
+                status = 'SOUMIS';
+            }
+            
+            const result = await saveDefiProgress(user.id, moduleId, defiId, responseText, status, isSoloExplorer ? 100 : 0);
+
+            // Si l'IA a refusé (mode solo), afficher le feedback
+            if (result && !result.aiValidated && result.aiFeedback) {
+                Alert.alert(
+                    '🤖 Révision Demandée',
+                    `${result.aiFeedback}\n\nScore: ${result.aiScore || 0}/100\n\nAméliore ta réponse et réessaie !`,
+                    [{ text: 'OK' }]
+                );
+                return;
+            }
 
             if (isSoloExplorer) {
+                // Mode solo : afficher la modale de succès
                 const hasBadge = await willUnlockNewBadge(user.id, moduleId, defiId);
                 setLessonIsCorrect(true);
                 setShowLessonModal(true);
                 if (hasBadge) navigation.navigate('Explorer', { shouldReload: true });
             } else {
-                Alert.alert(t('defi.submitted_title'), t('defi.submitted_message'));
-                navigation.goBack();
+                // Mode mentor : juste un message, pas de modale
+                Alert.alert(
+                    t('defi.submit_title') || '📤 Défi soumis !',
+                    t('defi.submit_message') || 'Ton mentor va le corriger bientôt.',
+                    [
+                        {
+                            text: 'OK',
+                            onPress: () => navigation.goBack()
+                        }
+                    ]
+                );
             }
         } catch (error) {
             console.error("Erreur soumission:", error);
@@ -310,14 +391,40 @@ const DefiScreenDesktop: React.FC<DefiScreenProps> = ({ navigation, route }) => 
                                 {defiContent.scenario && (
                                     <>
                                         <Text style={styles.sectionTitle}>📖 Scénario</Text>
-                                        <Text style={styles.text}>{defiContent.scenario}</Text>
+                                        <CollapsibleText 
+                                            text={defiContent.scenario}
+                                            maxLines={2}
+                                            style={styles.text}
+                                        />
+                                        <AudioSection
+                                            metadata={{
+                                                moduleId: moduleId,
+                                                defiId: defiId,
+                                                section: 'scenario',
+                                                contentType: 'cognitive_challenge'
+                                            }}
+                                            textContent={defiContent.scenario}
+                                        />
                                     </>
                                 )}
                                 <Text style={styles.sectionTitle}>📝 Instruction</Text>
                                 {!isTextDefi && (
                                     <Text style={styles.quizInstruction}>{t('defi.quiz_instruction')}</Text>
                                 )}
-                                <Text style={styles.text}>{defiContent.instruction}</Text>
+                                <CollapsibleText 
+                                    text={defiContent.instruction}
+                                    maxLines={2}
+                                    style={styles.text}
+                                />
+                                <AudioSection
+                                    metadata={{
+                                        moduleId: moduleId,
+                                        defiId: defiId,
+                                        section: 'instruction',
+                                        contentType: 'cognitive_challenge'
+                                    }}
+                                    textContent={defiContent.instruction}
+                                />
                             </View>
                         ) : (
                             <View style={styles.tabContent}>

@@ -1,7 +1,7 @@
 // /components/MentorEvaluationModal.tsx
 
 import React, { useState } from 'react';
-import { View, Text, Modal, ScrollView, StyleSheet, Button, Dimensions, Platform, TextInput, Alert, ActivityIndicator } from 'react-native';
+import { View, Text, Modal, ScrollView, StyleSheet, Button, Dimensions, Platform, TextInput, Alert, ActivityIndicator, TouchableOpacity } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { ExplorerProgressItem, validateDefi, requestRevision } from '../services/dataService';
 import { DiscussionModal } from './DiscussionModal';
@@ -28,7 +28,7 @@ interface EvaluationModalProps {
 }
 
 export const MentorEvaluationModal: React.FC<EvaluationModalProps> = ({ isVisible, onClose, progressItem, defiTitle, defiContent }) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [comment, setComment] = useState(progressItem.mentorComment || '');
   const [loading, setLoading] = useState(false);
   
@@ -37,6 +37,9 @@ export const MentorEvaluationModal: React.FC<EvaluationModalProps> = ({ isVisibl
   
   // NOUVEL ÉTAT pour afficher/masquer le contenu du défi
   const [showDefiContent, setShowDefiContent] = useState(false);
+  
+  // NOUVEL ÉTAT pour l'assistance IA
+  const [isGeneratingAI, setIsGeneratingAI] = useState(false);
   
   const isPendingReview = progressItem.evaluationStatus === 'SOUMIS';
   const isRevisionRequested = progressItem.evaluationStatus === 'REVISION_DEMANDEE';
@@ -48,6 +51,66 @@ export const MentorEvaluationModal: React.FC<EvaluationModalProps> = ({ isVisibl
   const discussionKey = `${progressItem.moduleId.toLowerCase()}_${progressItem.defiId}`;
   const discussionQuestions = t(`mentor.discussion.${discussionKey}`, { returnObjects: true });
   const hasDiscussionGuide = Array.isArray(discussionQuestions) && discussionQuestions.length > 0;
+
+  const handleAIAssist = async () => {
+    setIsGeneratingAI(true);
+    
+    try {
+      const { generateAIFeedback } = await import('../services/aiValidatorService');
+      
+      // Récupérer les infos nécessaires + LANGUE de l'explorateur
+      const { supabase } = await import('../config/supabase');
+      const { data: explorerData } = await supabase
+        .from('explorers')
+        .select('name, preferred_language')
+        .eq('explorer_uuid', progressItem.userId)
+        .single();
+      
+      const explorerName = explorerData?.name || 'Explorateur';
+      // IMPORTANT : Utiliser la langue de l'EXPLORATEUR, pas celle de l'interface mentor
+      const explorerLanguage = explorerData?.preferred_language || 'fr';
+      
+      // L'IA analyse et génère un feedback adapté (positif OU constructif selon la qualité)
+      const aiResponse = await generateAIFeedback({
+        explorerId: progressItem.userId,
+        moduleId: progressItem.moduleId,
+        defiId: progressItem.defiId,
+        defiTitle: defiTitle,
+        defiDescription: defiContent?.instruction || defiTitle,
+        explorerResponse: progressItem.responseText || '',
+        explorerName: explorerName,
+        language: explorerLanguage.startsWith('fr') ? 'fr' : 'en', // Langue de l'explorateur
+      });
+      
+      if (aiResponse && aiResponse.feedback) {
+        setComment(aiResponse.feedback);
+        
+        // Message adapté selon le score
+        const messageKey = aiResponse.score >= 4 
+          ? 'mentor.ai_positive_suggestion' 
+          : 'mentor.ai_constructive_suggestion';
+        
+        Alert.alert(
+          '✨ ' + (t('mentor.ai_suggestion_ready') || 'Suggestion prête'),
+          t(messageKey) || 'L\'IA a analysé la réponse et généré un commentaire. Vous pouvez le modifier avant de valider ou demander une révision.',
+          [{ text: t('global.ok') }]
+        );
+      } else {
+        Alert.alert(
+          t('global.error'),
+          t('mentor.ai_generation_failed') || 'Erreur lors de la génération. Réessayez.'
+        );
+      }
+    } catch (error) {
+      console.error('Erreur génération AI feedback mentor:', error);
+      Alert.alert(
+        t('global.error'),
+        t('mentor.ai_generation_error') || 'Une erreur est survenue. Vérifiez votre connexion.'
+      );
+    } finally {
+      setIsGeneratingAI(false);
+    }
+  };
 
   const handleAction = async (action: 'validate' | 'request_revision') => {
     setLoading(true);
@@ -205,6 +268,30 @@ export const MentorEvaluationModal: React.FC<EvaluationModalProps> = ({ isVisibl
                 <Text style={styles.sectionTitle}>
                   {t('mentor.add_feedback') || "Votre Feedback"}:
                 </Text>
+
+                {/* Bouton simple : Générer une réponse */}
+                <TouchableOpacity
+                  style={[styles.suggestButton, (isGeneratingAI || loading) && styles.suggestButtonDisabled]}
+                  onPress={handleAIAssist}
+                  disabled={isGeneratingAI || loading}
+                >
+                  {isGeneratingAI ? (
+                    <>
+                      <ActivityIndicator size="small" color="#7C3AED" style={{ marginRight: 8 }} />
+                      <Text style={styles.suggestButtonText}>
+                        {t('mentor.generating') || 'Génération...'}
+                      </Text>
+                    </>
+                  ) : (
+                    <>
+                      <Text style={styles.suggestButtonIcon}>✨</Text>
+                      <Text style={styles.suggestButtonText}>
+                        {t('mentor.generate_response') || 'Générer une réponse'}
+                      </Text>
+                    </>
+                  )}
+                </TouchableOpacity>
+
                 <TextInput
                   style={styles.commentInput}
                   onChangeText={setComment}
@@ -212,7 +299,7 @@ export const MentorEvaluationModal: React.FC<EvaluationModalProps> = ({ isVisibl
                   placeholder={t('mentor.comment_placeholder') || "Votre retour pédagogique..."}
                   multiline
                   numberOfLines={4}
-                  editable={!loading}
+                  editable={!loading && !isGeneratingAI}
                 />
                 
                 <View style={styles.buttonRow}>
@@ -388,6 +475,31 @@ const styles = StyleSheet.create({
     color: '#1F2937',
     lineHeight: 20,
     marginBottom: 8,
+  },
+  // Bouton suggestion simple et discret
+  suggestButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#F3F4F6',
+    borderWidth: 1,
+    borderColor: '#D1D5DB',
+    borderRadius: 8,
+    paddingVertical: 10,
+    paddingHorizontal: 14,
+    marginBottom: 12,
+  },
+  suggestButtonDisabled: {
+    opacity: 0.5,
+  },
+  suggestButtonIcon: {
+    fontSize: 16,
+    marginRight: 6,
+  },
+  suggestButtonText: {
+    fontSize: 14,
+    color: '#6B7280',
+    fontWeight: '500',
   },
 });
 

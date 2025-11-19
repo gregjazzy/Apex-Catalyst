@@ -1,14 +1,46 @@
 // screens/DailyChallengeScreen.tsx - Écran du défi quotidien (MOBILE)
 
 import React, { useState, useEffect } from 'react';
-import { View, Text, StyleSheet, SafeAreaView, ScrollView, TouchableOpacity, ActivityIndicator, Alert } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, ActivityIndicator, Alert } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../hooks/useAuth';
 import { getTodayDailyChallenge, generateDailyChallenge, DailyChallenge } from '../services/dailyChallengeService';
+import { AudioSection } from '../components/AudioSection';
 
 type DailyChallengeScreenProps = NativeStackScreenProps<any, 'DailyChallenge'>;
+
+interface CollapsibleTextProps {
+    text: string;
+    maxLines?: number;
+}
+
+const CollapsibleText: React.FC<CollapsibleTextProps> = ({ text, maxLines = 2 }) => {
+    const [expanded, setExpanded] = useState(false);
+    
+    return (
+        <>
+            <Text 
+                style={styles.instructionText}
+                numberOfLines={expanded ? undefined : maxLines}
+            >
+                {text}
+            </Text>
+            {text.length > 100 && (
+                <TouchableOpacity 
+                    onPress={() => setExpanded(!expanded)}
+                    style={styles.expandButton}
+                >
+                    <Text style={styles.expandButtonText}>
+                        {expanded ? '▲ Voir moins' : '▼ Voir plus'}
+                    </Text>
+                </TouchableOpacity>
+            )}
+        </>
+    );
+};
 
 const DailyChallengeScreen: React.FC<DailyChallengeScreenProps> = ({ navigation }) => {
     const { t, i18n } = useTranslation();
@@ -95,14 +127,21 @@ const DailyChallengeScreen: React.FC<DailyChallengeScreenProps> = ({ navigation 
                     {/* Instructions */}
                     <View style={styles.instructionCard}>
                         <Text style={styles.instructionTitle}>📝 {t('daily_challenge.instructions')}</Text>
-                        <Text style={styles.instructionText}>{challenge.description}</Text>
+                        <CollapsibleText text={challenge.description} maxLines={2} />
+                        <AudioSection
+                            metadata={{
+                                templateId: challenge.template_id,
+                                contentType: 'daily_challenge_complete'
+                            }}
+                            textContent={`${challenge.title}. Instructions. ${challenge.description}. Goal. ${challenge.lecon_strategique || ''}. Tips. ${challenge.conseil_continuite || ''}`}
+                        />
                     </View>
 
                     {/* Objectif (Leçon Stratégique) */}
                     {challenge.lecon_strategique && (
                         <View style={styles.goalCard}>
                             <Text style={styles.goalTitle}>🎯 {t('daily_challenge.goal')}</Text>
-                            <Text style={styles.goalText}>{challenge.lecon_strategique}</Text>
+                            <CollapsibleText text={challenge.lecon_strategique} maxLines={2} />
                         </View>
                     )}
 
@@ -110,7 +149,7 @@ const DailyChallengeScreen: React.FC<DailyChallengeScreenProps> = ({ navigation 
                     {challenge.conseil_continuite && (
                         <View style={styles.tipsCard}>
                             <Text style={styles.tipsTitle}>💡 {t('daily_challenge.tips')}</Text>
-                            <Text style={styles.tipText}>• {challenge.conseil_continuite}</Text>
+                            <CollapsibleText text={`• ${challenge.conseil_continuite}`} maxLines={2} />
                         </View>
                     )}
 
@@ -172,6 +211,15 @@ const styles = StyleSheet.create({
     },
     instructionTitle: { fontSize: 18, fontWeight: '600', color: '#1F2937', marginBottom: 12 },
     instructionText: { fontSize: 16, color: '#4B5563', lineHeight: 24 },
+    expandButton: { 
+        marginTop: 8,
+        alignSelf: 'flex-start'
+    },
+    expandButtonText: { 
+        fontSize: 14, 
+        color: '#4F46E5', 
+        fontWeight: '600' 
+    },
     goalCard: {
         backgroundColor: '#EEF2FF',
         borderRadius: 16,

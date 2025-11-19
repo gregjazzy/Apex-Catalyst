@@ -1,0 +1,66 @@
+[
+  {
+    "id": "'COMM-01-EN', 'LISTEN WITH ATTENTION', 'Today",
+    "title": "ALL DAY LONG",
+    "instruction": "when someone speaks to you (parent",
+    "lecon": "and letting them finish BEFORE you respond. Count to 3 in your head before speaking.', 'communication', '{\"Shyness\",\"Social difficulty\",\"Anger management\"}', '{\"Social relationships\",\"Communication\",\"Emotion management\"}', 30, 'Really listening to others is a SUPERPOWER. When you listen with attention",
+    "conseil": "people feel important and respected. You saw today how they reacted differently! Those who listen well are loved and respected by everyone.', 'If you continue to listen with attention EVERY DAY for 1 week",
+    "impact": "you''ll see incredible changes in your relationships. People will listen to you more too!'"
+  },
+  {
+    "id": "'COMM-14-EN', 'CALL SOMEONE YOU MISS', 'Today",
+    "title": "call or video call someone you like but haven''t talked to in a while (grandparent, cousin, old friend...).'",
+    "instruction": "communication",
+    "lecon": "If you keep in touch with people you like for 1 week, your relationships will be stronger and you'll have more people who love you and support you.', '{\"You'll have stronger relationships\",\"People will be happy you thought of them\",\"You'll feel less alone\",\"You'll have a solid support network\"}",
+    "conseil": "NULL",
+    "impact": "en"
+  },
+  {
+    "id": "'CONF-02-EN', 'RAISE YOUR HAND IN CLASS', 'Today",
+    "title": "raise your hand AT LEAST 2 times in class to answer or ask a question. Even if you''re not 100% sure.'",
+    "instruction": "confidence",
+    "lecon": "If you raise your hand every day for 1 week, it will become natural and you'll feel much more comfortable in class. Participation = learning!', '{\"You'll learn much faster\",\"Teachers will notice you positively\",\"You'll feel more comfortable in class\",\"You'll dare to speak more easily\"}",
+    "conseil": "NULL",
+    "impact": "en"
+  },
+  {
+    "id": "'CONF-07-EN', 'PERFORM IN PUBLIC', 'Today",
+    "title": "do something in front of several people (sing",
+    "instruction": "dance",
+    "lecon": "{\"Self-confidence\",\"Courage\",\"Public speaking\"}",
+    "conseil": "30",
+    "impact": "'Performing in public is MAXIMUM COURAGE. When you dare to do it. you overcome your biggest fear and nothing can stop you anymore. It''s a huge step!'. 'If you dare to perform in public for 1 week"
+  },
+  {
+    "id": "'DIV-04-EN', 'MOVE FOR 20 MINUTES', 'Today",
+    "title": "move your body for 20 minutes (run",
+    "instruction": "jump",
+    "lecon": "{\"You'll have more energy\",\"You'll be happier\",\"You'll be healthier\",\"You'll sleep better\"}",
+    "conseil": "NULL",
+    "impact": "en"
+  },
+  {
+    "id": "'CONC-08-EN', 'FOCUS ON THE SPEAKER', 'Today",
+    "title": "when someone talks to you",
+    "instruction": "look at them and focus ONLY on what they''re saying. Nothing else!'",
+    "lecon": "Focusing on one person is showing RESPECT. You also understand better and remember more. Attention = power!",
+    "conseil": "If you focus on speakers for 1 week, you'll understand better and people will appreciate you. Focus = respect!', '{\"You'll understand better\",\"You'll remember more\",\"People will appreciate you\",\"You'll learn more\"}",
+    "impact": "NULL"
+  },
+  {
+    "id": "'CONC-13-EN', 'READ WITHOUT REREADING', 'Today",
+    "title": "when you read",
+    "instruction": "read EACH sentence once. Don''t reread. Focus MAXIMUM the first time!'",
+    "lecon": "'Reading without rereading forces you to focus MAXIMUM. Your brain learns to concentrate intensely. It''s brain training!', 'If you read with maximum focus for 1 week",
+    "conseil": "you''ll read faster and remember more. Focus = efficiency!'",
+    "impact": "You'll read faster. You'll remember more. Your concentration will improve. You'll enjoy reading more'. NULL. 'en"
+  },
+  {
+    "id": "'SCREEN-15-EN', 'ASK BEFORE WATCHING', 'Today",
+    "title": "before watching anything (YouTube",
+    "instruction": "TikTok",
+    "lecon": "{\"You'll use screens much less\",\"You'll be more intentional\",\"You'll find better activities\",\"You'll feel more in control\"}",
+    "conseil": "NULL",
+    "impact": "en"
+  }
+]

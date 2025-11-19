@@ -1,16 +1,61 @@
 // /screens/AdvancedSettingsScreen.tsx
 
-import React, { useState } from 'react';
-import { View, Text, StyleSheet, SafeAreaView, ScrollView, TouchableOpacity, Platform } from 'react-native';
+import React, { useState, useEffect } from 'react';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Platform, Switch, Alert, ActivityIndicator } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useTranslation } from 'react-i18next';
 import { LinearGradient } from 'expo-linear-gradient';
+import { isAIValidationEnabled, setAIValidationEnabled } from '../services/aiValidatorService';
 
 type Props = NativeStackScreenProps<any, 'AdvancedSettings'>;
 
 const AdvancedSettingsScreen: React.FC<Props> = ({ navigation, route }) => {
   const { t } = useTranslation();
-  const { explorerName, explorerId, hasQuestionnaire } = route.params;
+  const { explorerName, explorerId, hasQuestionnaire} = route.params;
+  
+  // État pour l'AI validation
+  const [aiEnabled, setAiEnabled] = useState(true);
+  const [loadingAI, setLoadingAI] = useState(true);
+  
+  // Charger le statut AI au montage
+  useEffect(() => {
+    loadAIStatus();
+  }, [explorerId]);
+  
+  const loadAIStatus = async () => {
+    try {
+      const status = await isAIValidationEnabled(explorerId);
+      setAiEnabled(status);
+    } catch (error) {
+      console.error('Erreur chargement statut AI:', error);
+    } finally {
+      setLoadingAI(false);
+    }
+  };
+  
+  const handleToggleAI = async (value: boolean) => {
+    setLoadingAI(true);
+    try {
+      const success = await setAIValidationEnabled(explorerId, value);
+      if (success) {
+        setAiEnabled(value);
+        Alert.alert(
+          t('mentor.ai_settings_updated'),
+          value 
+            ? t('mentor.ai_enabled_message')
+            : t('mentor.ai_disabled_message')
+        );
+      } else {
+        Alert.alert(t('global.error'), t('mentor.ai_update_error'));
+      }
+    } catch (error) {
+      console.error('Erreur toggle AI:', error);
+      Alert.alert(t('global.error'), t('mentor.ai_update_error'));
+    } finally {
+      setLoadingAI(false);
+    }
+  };
 
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -80,6 +125,51 @@ const AdvancedSettingsScreen: React.FC<Props> = ({ navigation, route }) => {
             {t('mentor.daily_challenge_description')}
           </Text>
         </TouchableOpacity>
+
+        {/* Option 3 : Configuration AI Validator */}
+        <View style={styles.optionCard}>
+          <View style={styles.optionHeader}>
+            <View style={[styles.optionIcon, { backgroundColor: '#F3E8FF' }]}>
+              <Text style={styles.optionIconText}>🤖</Text>
+            </View>
+            <View style={styles.optionContent}>
+              <Text style={styles.optionTitle}>
+                {t('mentor.ai_validation_title') || 'Validation par IA'}
+              </Text>
+              <View style={[styles.newBadge, { backgroundColor: '#F3E8FF' }]}>
+                <Text style={[styles.newBadgeText, { color: '#9333EA' }]}>
+                  ✨ {t('mentor.beta') || 'Bêta'}
+                </Text>
+              </View>
+            </View>
+            {loadingAI ? (
+              <ActivityIndicator size="small" color="#9333EA" />
+            ) : (
+              <Switch
+                value={aiEnabled}
+                onValueChange={handleToggleAI}
+                trackColor={{ false: '#D1D5DB', true: '#C4B5FD' }}
+                thumbColor={aiEnabled ? '#9333EA' : '#F9FAFB'}
+              />
+            )}
+          </View>
+          <Text style={styles.optionDescription}>
+            {aiEnabled 
+              ? (t('mentor.ai_enabled_description') || "L'IA valide automatiquement les défis et génère des feedbacks personnalisés. Vous pouvez toujours corriger ou ajouter vos commentaires.")
+              : (t('mentor.ai_disabled_description') || "Vous validez manuellement chaque défi soumis par l'explorateur.")
+            }
+          </Text>
+          
+          {/* Stats AI (si disponible) */}
+          {aiEnabled && (
+            <View style={styles.aiStatsContainer}>
+              <Text style={styles.aiStatsTitle}>💡 {t('mentor.ai_benefits') || 'Avantages'}</Text>
+              <Text style={styles.aiStatItem}>• Feedback immédiat pour l'explorateur</Text>
+              <Text style={styles.aiStatItem}>• Personnalisé selon le questionnaire parent</Text>
+              <Text style={styles.aiStatItem}>• Vous gardez le contrôle final</Text>
+            </View>
+          )}
+        </View>
 
         {/* Info Card */}
         <View style={styles.infoCard}>
@@ -213,6 +303,24 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: '#1E40AF',
     lineHeight: 20,
+  },
+  aiStatsContainer: {
+    marginTop: 12,
+    paddingTop: 12,
+    borderTopWidth: 1,
+    borderTopColor: '#E5E7EB',
+  },
+  aiStatsTitle: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#374151',
+    marginBottom: 8,
+  },
+  aiStatItem: {
+    fontSize: 13,
+    color: '#6B7280',
+    marginBottom: 4,
+    lineHeight: 18,
   },
 });
 

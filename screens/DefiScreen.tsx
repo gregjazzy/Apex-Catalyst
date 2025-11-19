@@ -9,11 +9,44 @@ import { BriefingModal } from '../components/BriefingModal';
 import VideoModal from '../components/VideoModal';
 import { saveDefiProgress, fetchExplorerProgressForDefi, ExplorerProgressItem, getExplorerProfile, willUnlockNewBadge } from '../services/dataService';
 import { useAuth } from '../hooks/useAuth'; 
-import { LinearGradient } from 'expo-linear-gradient'; 
+import { LinearGradient } from 'expo-linear-gradient';
+import { AudioSection } from '../components/AudioSection'; 
 
 const { width } = Dimensions.get('window');
 const isWeb = Platform.OS === 'web';
 const MAX_WIDTH = 900;
+
+// Composant pour texte collapsible
+interface CollapsibleTextProps {
+    text: string;
+    maxLines?: number;
+    style?: any;
+}
+
+const CollapsibleText: React.FC<CollapsibleTextProps> = ({ text, maxLines = 2, style }) => {
+    const [expanded, setExpanded] = useState(false);
+    
+    return (
+        <>
+            <Text 
+                style={style}
+                numberOfLines={expanded ? undefined : maxLines}
+            >
+                {text}
+            </Text>
+            {text.length > 100 && (
+                <TouchableOpacity 
+                    onPress={() => setExpanded(!expanded)}
+                    style={{ marginTop: 8, alignSelf: 'flex-start' }}
+                >
+                    <Text style={{ fontSize: 14, color: '#4F46E5', fontWeight: '600' }}>
+                        {expanded ? '▲ Voir moins' : '▼ Voir plus'}
+                    </Text>
+                </TouchableOpacity>
+            )}
+        </>
+    );
+};
 
 // Typage pour les props de navigation
 type DefiRouteParams = {
@@ -583,12 +616,38 @@ const DefiScreen: React.FC<DefiScreenProps> = ({ navigation, route }) => {
                     {defiContent.scenario && (
                         <>
                             <Text style={styles.sectionTitle}>{t('defi.scenario_title') || "Scénario"} :</Text>
-                            <Text style={styles.scenarioText}>{defiContent.scenario}</Text>
+                            <CollapsibleText 
+                                text={defiContent.scenario}
+                                maxLines={2}
+                                style={styles.scenarioText}
+                            />
+                            <AudioSection
+                                metadata={{
+                                    moduleId: moduleId,
+                                    defiId: defiId,
+                                    section: 'scenario',
+                                    contentType: 'cognitive_challenge'
+                                }}
+                                textContent={defiContent.scenario}
+                            />
                         </>
                     )}
                     
                     <Text style={styles.sectionTitle}>{t('defi.instruction_title') || "Instruction"} :</Text>
-                    <Text style={styles.instructionText}>{defiContent.instruction}</Text>
+                    <CollapsibleText 
+                        text={defiContent.instruction}
+                        maxLines={2}
+                        style={styles.instructionText}
+                    />
+                    <AudioSection
+                        metadata={{
+                            moduleId: moduleId,
+                            defiId: defiId,
+                            section: 'instruction',
+                            contentType: 'cognitive_challenge'
+                        }}
+                        textContent={defiContent.instruction}
+                    />
                     
                     {/* Zone de travail (Rendu Dynamique) */}
                     <View style={styles.workArea}>

@@ -1,0 +1,402 @@
+[
+  {
+    "module_id": "m3",
+    "defi_id": "defi4",
+    "content_type": "scenario",
+    "filename": "m3_defi4_scenario_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/fr/m3_defi4_scenario_fr.mp3",
+    "text_length": 382
+  },
+  {
+    "module_id": "m3",
+    "defi_id": "defi4",
+    "content_type": "instruction",
+    "filename": "m3_defi4_instruction_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/fr/m3_defi4_instruction_fr.mp3",
+    "text_length": 412
+  },
+  {
+    "module_id": "m4",
+    "defi_id": "defi1",
+    "content_type": "question",
+    "filename": "m4_defi1_question_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/fr/m4_defi1_question_fr.mp3",
+    "text_length": 207
+  },
+  {
+    "module_id": "m4",
+    "defi_id": "defi1",
+    "content_type": "options",
+    "filename": "m4_defi1_options_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/fr/m4_defi1_options_fr.mp3",
+    "text_length": 48
+  },
+  {
+    "module_id": "m4",
+    "defi_id": "defi2",
+    "content_type": "scenario",
+    "filename": "m4_defi2_scenario_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/fr/m4_defi2_scenario_fr.mp3",
+    "text_length": 294
+  },
+  {
+    "module_id": "m4",
+    "defi_id": "defi2",
+    "content_type": "instruction",
+    "filename": "m4_defi2_instruction_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/fr/m4_defi2_instruction_fr.mp3",
+    "text_length": 413
+  },
+  {
+    "module_id": "m4",
+    "defi_id": "defi3",
+    "content_type": "question",
+    "filename": "m4_defi3_question_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/fr/m4_defi3_question_fr.mp3",
+    "text_length": 154
+  },
+  {
+    "module_id": "m4",
+    "defi_id": "defi3",
+    "content_type": "options",
+    "filename": "m4_defi3_options_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/fr/m4_defi3_options_fr.mp3",
+    "text_length": 41
+  },
+  {
+    "module_id": "m4",
+    "defi_id": "defi4",
+    "content_type": "question",
+    "filename": "m4_defi4_question_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/fr/m4_defi4_question_fr.mp3",
+    "text_length": 453
+  },
+  {
+    "module_id": "m4",
+    "defi_id": "defi4",
+    "content_type": "options",
+    "filename": "m4_defi4_options_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/fr/m4_defi4_options_fr.mp3",
+    "text_length": 117
+  },
+  {
+    "module_id": "m5",
+    "defi_id": "defi1",
+    "content_type": "scenario",
+    "filename": "m5_defi1_scenario_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/fr/m5_defi1_scenario_fr.mp3",
+    "text_length": 309
+  },
+  {
+    "module_id": "m5",
+    "defi_id": "defi1",
+    "content_type": "instruction",
+    "filename": "m5_defi1_instruction_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/fr/m5_defi1_instruction_fr.mp3",
+    "text_length": 508
+  },
+  {
+    "module_id": "m5",
+    "defi_id": "defi2",
+    "content_type": "question",
+    "filename": "m5_defi2_question_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/fr/m5_defi2_question_fr.mp3",
+    "text_length": 193
+  },
+  {
+    "module_id": "m5",
+    "defi_id": "defi2",
+    "content_type": "options",
+    "filename": "m5_defi2_options_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/fr/m5_defi2_options_fr.mp3",
+    "text_length": 171
+  },
+  {
+    "module_id": "m5",
+    "defi_id": "defi3",
+    "content_type": "scenario",
+    "filename": "m5_defi3_scenario_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/fr/m5_defi3_scenario_fr.mp3",
+    "text_length": 161
+  },
+  {
+    "module_id": "m5",
+    "defi_id": "defi3",
+    "content_type": "instruction",
+    "filename": "m5_defi3_instruction_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/fr/m5_defi3_instruction_fr.mp3",
+    "text_length": 111
+  },
+  {
+    "module_id": "m5",
+    "defi_id": "defi4",
+    "content_type": "question",
+    "filename": "m5_defi4_question_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/fr/m5_defi4_question_fr.mp3",
+    "text_length": 127
+  },
+  {
+    "module_id": "m5",
+    "defi_id": "defi4",
+    "content_type": "options",
+    "filename": "m5_defi4_options_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/fr/m5_defi4_options_fr.mp3",
+    "text_length": 170
+  },
+  {
+    "module_id": "m6",
+    "defi_id": "defi1",
+    "content_type": "scenario",
+    "filename": "m6_defi1_scenario_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/fr/m6_defi1_scenario_fr.mp3",
+    "text_length": 262
+  },
+  {
+    "module_id": "m6",
+    "defi_id": "defi1",
+    "content_type": "instruction",
+    "filename": "m6_defi1_instruction_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/fr/m6_defi1_instruction_fr.mp3",
+    "text_length": 136
+  },
+  {
+    "module_id": "m6",
+    "defi_id": "defi2",
+    "content_type": "question",
+    "filename": "m6_defi2_question_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/fr/m6_defi2_question_fr.mp3",
+    "text_length": 105
+  },
+  {
+    "module_id": "m6",
+    "defi_id": "defi2",
+    "content_type": "options",
+    "filename": "m6_defi2_options_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/fr/m6_defi2_options_fr.mp3",
+    "text_length": 186
+  },
+  {
+    "module_id": "m6",
+    "defi_id": "defi3",
+    "content_type": "scenario",
+    "filename": "m6_defi3_scenario_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/fr/m6_defi3_scenario_fr.mp3",
+    "text_length": 310
+  },
+  {
+    "module_id": "m6",
+    "defi_id": "defi3",
+    "content_type": "instruction",
+    "filename": "m6_defi3_instruction_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/fr/m6_defi3_instruction_fr.mp3",
+    "text_length": 113
+  },
+  {
+    "module_id": "m6",
+    "defi_id": "defi4",
+    "content_type": "question",
+    "filename": "m6_defi4_question_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/fr/m6_defi4_question_fr.mp3",
+    "text_length": 56
+  },
+  {
+    "module_id": "m6",
+    "defi_id": "defi4",
+    "content_type": "options",
+    "filename": "m6_defi4_options_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/fr/m6_defi4_options_fr.mp3",
+    "text_length": 168
+  },
+  {
+    "module_id": "m7",
+    "defi_id": "defi1",
+    "content_type": "scenario",
+    "filename": "m7_defi1_scenario_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/fr/m7_defi1_scenario_fr.mp3",
+    "text_length": 168
+  },
+  {
+    "module_id": "m7",
+    "defi_id": "defi1",
+    "content_type": "instruction",
+    "filename": "m7_defi1_instruction_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/fr/m7_defi1_instruction_fr.mp3",
+    "text_length": 167
+  },
+  {
+    "module_id": "m7",
+    "defi_id": "defi2",
+    "content_type": "question",
+    "filename": "m7_defi2_question_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/fr/m7_defi2_question_fr.mp3",
+    "text_length": 83
+  },
+  {
+    "module_id": "m7",
+    "defi_id": "defi2",
+    "content_type": "options",
+    "filename": "m7_defi2_options_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/fr/m7_defi2_options_fr.mp3",
+    "text_length": 179
+  },
+  {
+    "module_id": "m7",
+    "defi_id": "defi3",
+    "content_type": "scenario",
+    "filename": "m7_defi3_scenario_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/fr/m7_defi3_scenario_fr.mp3",
+    "text_length": 146
+  },
+  {
+    "module_id": "m7",
+    "defi_id": "defi3",
+    "content_type": "instruction",
+    "filename": "m7_defi3_instruction_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/fr/m7_defi3_instruction_fr.mp3",
+    "text_length": 129
+  },
+  {
+    "module_id": "m7",
+    "defi_id": "defi4",
+    "content_type": "question",
+    "filename": "m7_defi4_question_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/fr/m7_defi4_question_fr.mp3",
+    "text_length": 76
+  },
+  {
+    "module_id": "m7",
+    "defi_id": "defi4",
+    "content_type": "options",
+    "filename": "m7_defi4_options_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/fr/m7_defi4_options_fr.mp3",
+    "text_length": 211
+  },
+  {
+    "module_id": "m8",
+    "defi_id": "defi1",
+    "content_type": "scenario",
+    "filename": "m8_defi1_scenario_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/fr/m8_defi1_scenario_fr.mp3",
+    "text_length": 179
+  },
+  {
+    "module_id": "m8",
+    "defi_id": "defi1",
+    "content_type": "instruction",
+    "filename": "m8_defi1_instruction_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/fr/m8_defi1_instruction_fr.mp3",
+    "text_length": 99
+  },
+  {
+    "module_id": "m8",
+    "defi_id": "defi2",
+    "content_type": "question",
+    "filename": "m8_defi2_question_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/fr/m8_defi2_question_fr.mp3",
+    "text_length": 127
+  },
+  {
+    "module_id": "m8",
+    "defi_id": "defi2",
+    "content_type": "options",
+    "filename": "m8_defi2_options_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/fr/m8_defi2_options_fr.mp3",
+    "text_length": 147
+  },
+  {
+    "module_id": "m8",
+    "defi_id": "defi3",
+    "content_type": "scenario",
+    "filename": "m8_defi3_scenario_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/fr/m8_defi3_scenario_fr.mp3",
+    "text_length": 179
+  },
+  {
+    "module_id": "m8",
+    "defi_id": "defi3",
+    "content_type": "instruction",
+    "filename": "m8_defi3_instruction_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/fr/m8_defi3_instruction_fr.mp3",
+    "text_length": 91
+  },
+  {
+    "module_id": "m8",
+    "defi_id": "defi4",
+    "content_type": "question",
+    "filename": "m8_defi4_question_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/fr/m8_defi4_question_fr.mp3",
+    "text_length": 185
+  },
+  {
+    "module_id": "m8",
+    "defi_id": "defi4",
+    "content_type": "options",
+    "filename": "m8_defi4_options_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/fr/m8_defi4_options_fr.mp3",
+    "text_length": 141
+  },
+  {
+    "module_id": "m9",
+    "defi_id": "defi1",
+    "content_type": "question",
+    "filename": "m9_defi1_question_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/fr/m9_defi1_question_fr.mp3",
+    "text_length": 95
+  },
+  {
+    "module_id": "m9",
+    "defi_id": "defi1",
+    "content_type": "options",
+    "filename": "m9_defi1_options_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/fr/m9_defi1_options_fr.mp3",
+    "text_length": 187
+  },
+  {
+    "module_id": "m9",
+    "defi_id": "defi2",
+    "content_type": "scenario",
+    "filename": "m9_defi2_scenario_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/fr/m9_defi2_scenario_fr.mp3",
+    "text_length": 137
+  },
+  {
+    "module_id": "m9",
+    "defi_id": "defi2",
+    "content_type": "instruction",
+    "filename": "m9_defi2_instruction_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/fr/m9_defi2_instruction_fr.mp3",
+    "text_length": 591
+  },
+  {
+    "module_id": "m9",
+    "defi_id": "defi3",
+    "content_type": "question",
+    "filename": "m9_defi3_question_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/fr/m9_defi3_question_fr.mp3",
+    "text_length": 150
+  },
+  {
+    "module_id": "m9",
+    "defi_id": "defi3",
+    "content_type": "options",
+    "filename": "m9_defi3_options_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/fr/m9_defi3_options_fr.mp3",
+    "text_length": 167
+  },
+  {
+    "module_id": "m9",
+    "defi_id": "defi4",
+    "content_type": "scenario",
+    "filename": "m9_defi4_scenario_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/fr/m9_defi4_scenario_fr.mp3",
+    "text_length": 190
+  },
+  {
+    "module_id": "m9",
+    "defi_id": "defi4",
+    "content_type": "instruction",
+    "filename": "m9_defi4_instruction_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/fr/m9_defi4_instruction_fr.mp3",
+    "text_length": 934
+  }
+]

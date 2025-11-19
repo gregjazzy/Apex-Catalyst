@@ -1,0 +1,866 @@
+[
+  {
+    "module_id": "m1",
+    "defi_id": "defi1",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "filename": "m1_defi1_lecon_strategique_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m1_defi1_lecon_strategique_fr.mp3",
+    "text_length": 233
+  },
+  {
+    "module_id": "m1",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_title",
+    "step_key": "etape1",
+    "filename": "m1_defi1_briefing_etape1_titre_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m1_defi1_briefing_etape1_titre_fr.mp3",
+    "text_length": 33
+  },
+  {
+    "module_id": "m1",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape1",
+    "filename": "m1_defi1_briefing_etape1_instruction_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m1_defi1_briefing_etape1_instruction_fr.mp3",
+    "text_length": 116
+  },
+  {
+    "module_id": "m1",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_title",
+    "step_key": "etape2",
+    "filename": "m1_defi1_briefing_etape2_titre_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m1_defi1_briefing_etape2_titre_fr.mp3",
+    "text_length": 34
+  },
+  {
+    "module_id": "m1",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape2",
+    "filename": "m1_defi1_briefing_etape2_instruction_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m1_defi1_briefing_etape2_instruction_fr.mp3",
+    "text_length": 105
+  },
+  {
+    "module_id": "m1",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_title",
+    "step_key": "etape3",
+    "filename": "m1_defi1_briefing_etape3_titre_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m1_defi1_briefing_etape3_titre_fr.mp3",
+    "text_length": 20
+  },
+  {
+    "module_id": "m1",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape3",
+    "filename": "m1_defi1_briefing_etape3_instruction_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m1_defi1_briefing_etape3_instruction_fr.mp3",
+    "text_length": 162
+  },
+  {
+    "module_id": "m1",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_title",
+    "step_key": "etape4",
+    "filename": "m1_defi1_briefing_etape4_titre_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m1_defi1_briefing_etape4_titre_fr.mp3",
+    "text_length": 15
+  },
+  {
+    "module_id": "m1",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape4",
+    "filename": "m1_defi1_briefing_etape4_instruction_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m1_defi1_briefing_etape4_instruction_fr.mp3",
+    "text_length": 104
+  },
+  {
+    "module_id": "m1",
+    "defi_id": "defi2",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "filename": "m1_defi2_lecon_strategique_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m1_defi2_lecon_strategique_fr.mp3",
+    "text_length": 182
+  },
+  {
+    "module_id": "m1",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_title",
+    "step_key": "etape1",
+    "filename": "m1_defi2_briefing_etape1_titre_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m1_defi2_briefing_etape1_titre_fr.mp3",
+    "text_length": 18
+  },
+  {
+    "module_id": "m1",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape1",
+    "filename": "m1_defi2_briefing_etape1_instruction_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m1_defi2_briefing_etape1_instruction_fr.mp3",
+    "text_length": 116
+  },
+  {
+    "module_id": "m1",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_title",
+    "step_key": "etape2",
+    "filename": "m1_defi2_briefing_etape2_titre_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m1_defi2_briefing_etape2_titre_fr.mp3",
+    "text_length": 19
+  },
+  {
+    "module_id": "m1",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape2",
+    "filename": "m1_defi2_briefing_etape2_instruction_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m1_defi2_briefing_etape2_instruction_fr.mp3",
+    "text_length": 303
+  },
+  {
+    "module_id": "m1",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_title",
+    "step_key": "etape3",
+    "filename": "m1_defi2_briefing_etape3_titre_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m1_defi2_briefing_etape3_titre_fr.mp3",
+    "text_length": 14
+  },
+  {
+    "module_id": "m1",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape3",
+    "filename": "m1_defi2_briefing_etape3_instruction_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m1_defi2_briefing_etape3_instruction_fr.mp3",
+    "text_length": 103
+  },
+  {
+    "module_id": "m1",
+    "defi_id": "defi3",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "filename": "m1_defi3_lecon_strategique_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m1_defi3_lecon_strategique_fr.mp3",
+    "text_length": 227
+  },
+  {
+    "module_id": "m1",
+    "defi_id": "defi4",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "filename": "m1_defi4_lecon_strategique_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m1_defi4_lecon_strategique_fr.mp3",
+    "text_length": 296
+  },
+  {
+    "module_id": "m1",
+    "defi_id": "defi4",
+    "content_type": "briefing_step_title",
+    "step_key": "etape1",
+    "filename": "m1_defi4_briefing_etape1_titre_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m1_defi4_briefing_etape1_titre_fr.mp3",
+    "text_length": 42
+  },
+  {
+    "module_id": "m1",
+    "defi_id": "defi4",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape1",
+    "filename": "m1_defi4_briefing_etape1_instruction_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m1_defi4_briefing_etape1_instruction_fr.mp3",
+    "text_length": 150
+  },
+  {
+    "module_id": "m1",
+    "defi_id": "defi4",
+    "content_type": "briefing_step_title",
+    "step_key": "etape2",
+    "filename": "m1_defi4_briefing_etape2_titre_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m1_defi4_briefing_etape2_titre_fr.mp3",
+    "text_length": 32
+  },
+  {
+    "module_id": "m1",
+    "defi_id": "defi4",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape2",
+    "filename": "m1_defi4_briefing_etape2_instruction_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m1_defi4_briefing_etape2_instruction_fr.mp3",
+    "text_length": 328
+  },
+  {
+    "module_id": "m1",
+    "defi_id": "defi4",
+    "content_type": "briefing_step_title",
+    "step_key": "etape3",
+    "filename": "m1_defi4_briefing_etape3_titre_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m1_defi4_briefing_etape3_titre_fr.mp3",
+    "text_length": 22
+  },
+  {
+    "module_id": "m1",
+    "defi_id": "defi4",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape3",
+    "filename": "m1_defi4_briefing_etape3_instruction_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m1_defi4_briefing_etape3_instruction_fr.mp3",
+    "text_length": 190
+  },
+  {
+    "module_id": "m2",
+    "defi_id": "defi1",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "filename": "m2_defi1_lecon_strategique_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m2_defi1_lecon_strategique_fr.mp3",
+    "text_length": 275
+  },
+  {
+    "module_id": "m2",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_title",
+    "step_key": "etape1",
+    "filename": "m2_defi1_briefing_etape1_titre_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m2_defi1_briefing_etape1_titre_fr.mp3",
+    "text_length": 26
+  },
+  {
+    "module_id": "m2",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape1",
+    "filename": "m2_defi1_briefing_etape1_instruction_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m2_defi1_briefing_etape1_instruction_fr.mp3",
+    "text_length": 314
+  },
+  {
+    "module_id": "m2",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_title",
+    "step_key": "etape2",
+    "filename": "m2_defi1_briefing_etape2_titre_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m2_defi1_briefing_etape2_titre_fr.mp3",
+    "text_length": 22
+  },
+  {
+    "module_id": "m2",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape2",
+    "filename": "m2_defi1_briefing_etape2_instruction_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m2_defi1_briefing_etape2_instruction_fr.mp3",
+    "text_length": 136
+  },
+  {
+    "module_id": "m2",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_title",
+    "step_key": "etape3",
+    "filename": "m2_defi1_briefing_etape3_titre_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m2_defi1_briefing_etape3_titre_fr.mp3",
+    "text_length": 16
+  },
+  {
+    "module_id": "m2",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape3",
+    "filename": "m2_defi1_briefing_etape3_instruction_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m2_defi1_briefing_etape3_instruction_fr.mp3",
+    "text_length": 116
+  },
+  {
+    "module_id": "m2",
+    "defi_id": "defi2",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "filename": "m2_defi2_lecon_strategique_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m2_defi2_lecon_strategique_fr.mp3",
+    "text_length": 407
+  },
+  {
+    "module_id": "m2",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_title",
+    "step_key": "etape1",
+    "filename": "m2_defi2_briefing_etape1_titre_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m2_defi2_briefing_etape1_titre_fr.mp3",
+    "text_length": 14
+  },
+  {
+    "module_id": "m2",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape1",
+    "filename": "m2_defi2_briefing_etape1_instruction_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m2_defi2_briefing_etape1_instruction_fr.mp3",
+    "text_length": 176
+  },
+  {
+    "module_id": "m2",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_title",
+    "step_key": "etape2",
+    "filename": "m2_defi2_briefing_etape2_titre_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m2_defi2_briefing_etape2_titre_fr.mp3",
+    "text_length": 18
+  },
+  {
+    "module_id": "m2",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape2",
+    "filename": "m2_defi2_briefing_etape2_instruction_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m2_defi2_briefing_etape2_instruction_fr.mp3",
+    "text_length": 163
+  },
+  {
+    "module_id": "m2",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_title",
+    "step_key": "etape3",
+    "filename": "m2_defi2_briefing_etape3_titre_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m2_defi2_briefing_etape3_titre_fr.mp3",
+    "text_length": 19
+  },
+  {
+    "module_id": "m2",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape3",
+    "filename": "m2_defi2_briefing_etape3_instruction_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m2_defi2_briefing_etape3_instruction_fr.mp3",
+    "text_length": 117
+  },
+  {
+    "module_id": "m2",
+    "defi_id": "defi3",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "filename": "m2_defi3_lecon_strategique_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m2_defi3_lecon_strategique_fr.mp3",
+    "text_length": 413
+  },
+  {
+    "module_id": "m2",
+    "defi_id": "defi3",
+    "content_type": "briefing_step_title",
+    "step_key": "etape1",
+    "filename": "m2_defi3_briefing_etape1_titre_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m2_defi3_briefing_etape1_titre_fr.mp3",
+    "text_length": 30
+  },
+  {
+    "module_id": "m2",
+    "defi_id": "defi3",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape1",
+    "filename": "m2_defi3_briefing_etape1_instruction_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m2_defi3_briefing_etape1_instruction_fr.mp3",
+    "text_length": 217
+  },
+  {
+    "module_id": "m2",
+    "defi_id": "defi3",
+    "content_type": "briefing_step_title",
+    "step_key": "etape2",
+    "filename": "m2_defi3_briefing_etape2_titre_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m2_defi3_briefing_etape2_titre_fr.mp3",
+    "text_length": 28
+  },
+  {
+    "module_id": "m2",
+    "defi_id": "defi3",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape2",
+    "filename": "m2_defi3_briefing_etape2_instruction_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m2_defi3_briefing_etape2_instruction_fr.mp3",
+    "text_length": 190
+  },
+  {
+    "module_id": "m2",
+    "defi_id": "defi3",
+    "content_type": "briefing_step_title",
+    "step_key": "etape3",
+    "filename": "m2_defi3_briefing_etape3_titre_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m2_defi3_briefing_etape3_titre_fr.mp3",
+    "text_length": 22
+  },
+  {
+    "module_id": "m2",
+    "defi_id": "defi3",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape3",
+    "filename": "m2_defi3_briefing_etape3_instruction_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m2_defi3_briefing_etape3_instruction_fr.mp3",
+    "text_length": 110
+  },
+  {
+    "module_id": "m2",
+    "defi_id": "defi4",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "filename": "m2_defi4_lecon_strategique_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m2_defi4_lecon_strategique_fr.mp3",
+    "text_length": 391
+  },
+  {
+    "module_id": "m3",
+    "defi_id": "defi1",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "filename": "m3_defi1_lecon_strategique_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m3_defi1_lecon_strategique_fr.mp3",
+    "text_length": 304
+  },
+  {
+    "module_id": "m3",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_title",
+    "step_key": "etape1",
+    "filename": "m3_defi1_briefing_etape1_titre_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m3_defi1_briefing_etape1_titre_fr.mp3",
+    "text_length": 26
+  },
+  {
+    "module_id": "m3",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape1",
+    "filename": "m3_defi1_briefing_etape1_instruction_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m3_defi1_briefing_etape1_instruction_fr.mp3",
+    "text_length": 148
+  },
+  {
+    "module_id": "m3",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_title",
+    "step_key": "etape2",
+    "filename": "m3_defi1_briefing_etape2_titre_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m3_defi1_briefing_etape2_titre_fr.mp3",
+    "text_length": 26
+  },
+  {
+    "module_id": "m3",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape2",
+    "filename": "m3_defi1_briefing_etape2_instruction_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m3_defi1_briefing_etape2_instruction_fr.mp3",
+    "text_length": 314
+  },
+  {
+    "module_id": "m3",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_title",
+    "step_key": "etape3",
+    "filename": "m3_defi1_briefing_etape3_titre_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m3_defi1_briefing_etape3_titre_fr.mp3",
+    "text_length": 28
+  },
+  {
+    "module_id": "m3",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape3",
+    "filename": "m3_defi1_briefing_etape3_instruction_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m3_defi1_briefing_etape3_instruction_fr.mp3",
+    "text_length": 120
+  },
+  {
+    "module_id": "m3",
+    "defi_id": "defi2",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "filename": "m3_defi2_lecon_strategique_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m3_defi2_lecon_strategique_fr.mp3",
+    "text_length": 445
+  },
+  {
+    "module_id": "m3",
+    "defi_id": "defi3",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "filename": "m3_defi3_lecon_strategique_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m3_defi3_lecon_strategique_fr.mp3",
+    "text_length": 472
+  },
+  {
+    "module_id": "m3",
+    "defi_id": "defi3",
+    "content_type": "briefing_step_title",
+    "step_key": "etape1",
+    "filename": "m3_defi3_briefing_etape1_titre_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m3_defi3_briefing_etape1_titre_fr.mp3",
+    "text_length": 23
+  },
+  {
+    "module_id": "m3",
+    "defi_id": "defi3",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape1",
+    "filename": "m3_defi3_briefing_etape1_instruction_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m3_defi3_briefing_etape1_instruction_fr.mp3",
+    "text_length": 188
+  },
+  {
+    "module_id": "m3",
+    "defi_id": "defi3",
+    "content_type": "briefing_step_title",
+    "step_key": "etape2",
+    "filename": "m3_defi3_briefing_etape2_titre_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m3_defi3_briefing_etape2_titre_fr.mp3",
+    "text_length": 27
+  },
+  {
+    "module_id": "m3",
+    "defi_id": "defi3",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape2",
+    "filename": "m3_defi3_briefing_etape2_instruction_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m3_defi3_briefing_etape2_instruction_fr.mp3",
+    "text_length": 328
+  },
+  {
+    "module_id": "m3",
+    "defi_id": "defi3",
+    "content_type": "briefing_step_title",
+    "step_key": "etape3",
+    "filename": "m3_defi3_briefing_etape3_titre_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m3_defi3_briefing_etape3_titre_fr.mp3",
+    "text_length": 26
+  },
+  {
+    "module_id": "m3",
+    "defi_id": "defi3",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape3",
+    "filename": "m3_defi3_briefing_etape3_instruction_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m3_defi3_briefing_etape3_instruction_fr.mp3",
+    "text_length": 114
+  },
+  {
+    "module_id": "m3",
+    "defi_id": "defi4",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "filename": "m3_defi4_lecon_strategique_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m3_defi4_lecon_strategique_fr.mp3",
+    "text_length": 738
+  },
+  {
+    "module_id": "m3",
+    "defi_id": "defi4",
+    "content_type": "briefing_step_title",
+    "step_key": "etape1",
+    "filename": "m3_defi4_briefing_etape1_titre_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m3_defi4_briefing_etape1_titre_fr.mp3",
+    "text_length": 23
+  },
+  {
+    "module_id": "m3",
+    "defi_id": "defi4",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape1",
+    "filename": "m3_defi4_briefing_etape1_instruction_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m3_defi4_briefing_etape1_instruction_fr.mp3",
+    "text_length": 190
+  },
+  {
+    "module_id": "m3",
+    "defi_id": "defi4",
+    "content_type": "briefing_step_title",
+    "step_key": "etape2",
+    "filename": "m3_defi4_briefing_etape2_titre_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m3_defi4_briefing_etape2_titre_fr.mp3",
+    "text_length": 29
+  },
+  {
+    "module_id": "m3",
+    "defi_id": "defi4",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape2",
+    "filename": "m3_defi4_briefing_etape2_instruction_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m3_defi4_briefing_etape2_instruction_fr.mp3",
+    "text_length": 482
+  },
+  {
+    "module_id": "m3",
+    "defi_id": "defi4",
+    "content_type": "briefing_step_title",
+    "step_key": "etape3",
+    "filename": "m3_defi4_briefing_etape3_titre_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m3_defi4_briefing_etape3_titre_fr.mp3",
+    "text_length": 24
+  },
+  {
+    "module_id": "m3",
+    "defi_id": "defi4",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape3",
+    "filename": "m3_defi4_briefing_etape3_instruction_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m3_defi4_briefing_etape3_instruction_fr.mp3",
+    "text_length": 123
+  },
+  {
+    "module_id": "m4",
+    "defi_id": "defi1",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "filename": "m4_defi1_lecon_strategique_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m4_defi1_lecon_strategique_fr.mp3",
+    "text_length": 416
+  },
+  {
+    "module_id": "m4",
+    "defi_id": "defi2",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "filename": "m4_defi2_lecon_strategique_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m4_defi2_lecon_strategique_fr.mp3",
+    "text_length": 561
+  },
+  {
+    "module_id": "m4",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_title",
+    "step_key": "etape1",
+    "filename": "m4_defi2_briefing_etape1_titre_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m4_defi2_briefing_etape1_titre_fr.mp3",
+    "text_length": 25
+  },
+  {
+    "module_id": "m4",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape1",
+    "filename": "m4_defi2_briefing_etape1_instruction_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m4_defi2_briefing_etape1_instruction_fr.mp3",
+    "text_length": 210
+  },
+  {
+    "module_id": "m4",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_title",
+    "step_key": "etape2",
+    "filename": "m4_defi2_briefing_etape2_titre_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m4_defi2_briefing_etape2_titre_fr.mp3",
+    "text_length": 22
+  },
+  {
+    "module_id": "m4",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape2",
+    "filename": "m4_defi2_briefing_etape2_instruction_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m4_defi2_briefing_etape2_instruction_fr.mp3",
+    "text_length": 334
+  },
+  {
+    "module_id": "m4",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_title",
+    "step_key": "etape3",
+    "filename": "m4_defi2_briefing_etape3_titre_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m4_defi2_briefing_etape3_titre_fr.mp3",
+    "text_length": 21
+  },
+  {
+    "module_id": "m4",
+    "defi_id": "defi2",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape3",
+    "filename": "m4_defi2_briefing_etape3_instruction_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m4_defi2_briefing_etape3_instruction_fr.mp3",
+    "text_length": 103
+  },
+  {
+    "module_id": "m4",
+    "defi_id": "defi3",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "filename": "m4_defi3_lecon_strategique_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m4_defi3_lecon_strategique_fr.mp3",
+    "text_length": 643
+  },
+  {
+    "module_id": "m4",
+    "defi_id": "defi4",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "filename": "m4_defi4_lecon_strategique_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m4_defi4_lecon_strategique_fr.mp3",
+    "text_length": 696
+  },
+  {
+    "module_id": "m5",
+    "defi_id": "defi1",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "filename": "m5_defi1_lecon_strategique_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m5_defi1_lecon_strategique_fr.mp3",
+    "text_length": 640
+  },
+  {
+    "module_id": "m5",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_title",
+    "step_key": "etape1",
+    "filename": "m5_defi1_briefing_etape1_titre_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m5_defi1_briefing_etape1_titre_fr.mp3",
+    "text_length": 25
+  },
+  {
+    "module_id": "m5",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape1",
+    "filename": "m5_defi1_briefing_etape1_instruction_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m5_defi1_briefing_etape1_instruction_fr.mp3",
+    "text_length": 268
+  },
+  {
+    "module_id": "m5",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_title",
+    "step_key": "etape2",
+    "filename": "m5_defi1_briefing_etape2_titre_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m5_defi1_briefing_etape2_titre_fr.mp3",
+    "text_length": 21
+  },
+  {
+    "module_id": "m5",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape2",
+    "filename": "m5_defi1_briefing_etape2_instruction_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m5_defi1_briefing_etape2_instruction_fr.mp3",
+    "text_length": 222
+  },
+  {
+    "module_id": "m5",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_title",
+    "step_key": "etape3",
+    "filename": "m5_defi1_briefing_etape3_titre_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m5_defi1_briefing_etape3_titre_fr.mp3",
+    "text_length": 20
+  },
+  {
+    "module_id": "m5",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape3",
+    "filename": "m5_defi1_briefing_etape3_instruction_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m5_defi1_briefing_etape3_instruction_fr.mp3",
+    "text_length": 63
+  },
+  {
+    "module_id": "m5",
+    "defi_id": "defi2",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "filename": "m5_defi2_lecon_strategique_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m5_defi2_lecon_strategique_fr.mp3",
+    "text_length": 601
+  },
+  {
+    "module_id": "m5",
+    "defi_id": "defi3",
+    "content_type": "lecon_strategique",
+    "step_key": null,
+    "filename": "m5_defi3_lecon_strategique_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m5_defi3_lecon_strategique_fr.mp3",
+    "text_length": 482
+  },
+  {
+    "module_id": "m5",
+    "defi_id": "defi3",
+    "content_type": "briefing_step_title",
+    "step_key": "etape1",
+    "filename": "m5_defi3_briefing_etape1_titre_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m5_defi3_briefing_etape1_titre_fr.mp3",
+    "text_length": 24
+  },
+  {
+    "module_id": "m5",
+    "defi_id": "defi3",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape1",
+    "filename": "m5_defi3_briefing_etape1_instruction_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m5_defi3_briefing_etape1_instruction_fr.mp3",
+    "text_length": 150
+  },
+  {
+    "module_id": "m5",
+    "defi_id": "defi3",
+    "content_type": "briefing_step_title",
+    "step_key": "etape2",
+    "filename": "m5_defi3_briefing_etape2_titre_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m5_defi3_briefing_etape2_titre_fr.mp3",
+    "text_length": 20
+  },
+  {
+    "module_id": "m5",
+    "defi_id": "defi3",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape2",
+    "filename": "m5_defi3_briefing_etape2_instruction_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m5_defi3_briefing_etape2_instruction_fr.mp3",
+    "text_length": 250
+  },
+  {
+    "module_id": "m5",
+    "defi_id": "defi3",
+    "content_type": "briefing_step_title",
+    "step_key": "etape3",
+    "filename": "m5_defi3_briefing_etape3_titre_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m5_defi3_briefing_etape3_titre_fr.mp3",
+    "text_length": 42
+  },
+  {
+    "module_id": "m5",
+    "defi_id": "defi3",
+    "content_type": "briefing_step_instruction",
+    "step_key": "etape3",
+    "filename": "m5_defi3_briefing_etape3_instruction_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m5_defi3_briefing_etape3_instruction_fr.mp3",
+    "text_length": 553
+  },
+  {
+    "module_id": "m6",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_title",
+    "step_key": "etape1",
+    "filename": "m6_defi1_briefing_etape1_titre_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m6_defi1_briefing_etape1_titre_fr.mp3",
+    "text_length": 29
+  },
+  {
+    "module_id": "m6",
+    "defi_id": "defi1",
+    "content_type": "briefing_step_title",
+    "step_key": "etape2",
+    "filename": "m6_defi1_briefing_etape2_titre_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m6_defi1_briefing_etape2_titre_fr.mp3",
+    "text_length": 35
+  },
+  {
+    "module_id": "m7",
+    "defi_id": "defi3",
+    "content_type": "briefing_step_title",
+    "step_key": "etape3",
+    "filename": "m7_defi3_briefing_etape3_titre_fr.mp3",
+    "url": "https://wbnhtuktxccnxqqonryg.supabase.co/storage/v1/object/public/Apex-audio/modules/briefing_fr/m7_defi3_briefing_etape3_titre_fr.mp3",
+    "text_length": 23
+  }
+]

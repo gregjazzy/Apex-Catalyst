@@ -1,0 +1,290 @@
+[
+  {
+    "module_id": "m1",
+    "defi_id": "defi1",
+    "content_type": "instruction",
+    "text": "First: How many complete boxes will you have? Second: How many cupcakes constitute the surplus, the 'remainder'? Third: Propose 2 reallocation strategies for this surplus to avoid any loss.",
+    "filename": "m1_defi1_instruction_en.mp3"
+  },
+  {
+    "module_id": "m1",
+    "defi_id": "defi2",
+    "content_type": "instruction",
+    "text": "First: If you shared equally, how much would each group receive? Calculation: 900 divided by 5. Second: Now, rank the groups from MOST to LEAST important. Why? Third: Propose your final distribution in liters for each group. Important word: PRIORITIZATION, choosing what's most important when you can't do everything. Important word: IMPACT, the effect of your decision on the whole camp. Example: The kitchen feeds EVERYONE, big impact!",
+    "filename": "m1_defi2_instruction_en.mp3"
+  },
+  {
+    "module_id": "m1",
+    "defi_id": "defi4",
+    "content_type": "instruction",
+    "text": "First: If the recipe is for 4 people and you want it for 8, what should you multiply by? Second: Calculate the new quantities for each ingredient. Third: If you only have 5 eggs at home, for how many people maximum can you make the cake? Important words: RATIO, the relationship between two quantities. PROPORTIONALITY, keeping the same ratio when scaling.",
+    "filename": "m1_defi4_instruction_en.mp3"
+  },
+  {
+    "module_id": "m2",
+    "defi_id": "defi1",
+    "content_type": "instruction",
+    "text": "First: Rank the four missions in the order you should do them, from 1 to 4. Second: Explain why the mission you put in position 2 is more important than the one in position 3. Important words: URGENT, to do right now. IMPORTANT, has an impact on your future or responsibilities.",
+    "filename": "m2_defi1_instruction_en.mp3"
+  },
+  {
+    "module_id": "m2",
+    "defi_id": "defi2",
+    "content_type": "instruction",
+    "text": "First: In what order should you do these 4 tasks to be ready Saturday 2pm? Write the order: A, then, then, then. Second: What day and time should you start the first task to finish on time? Third: Which task is the most critical? If you miss it, everything fails. Why? Important word: PLAN BACKWARD, start from the end, the deadline, and go back in time to know when to start. It's like going back in time!",
+    "filename": "m2_defi2_instruction_en.mp3"
+  },
+  {
+    "module_id": "m2",
+    "defi_id": "defi3",
+    "content_type": "instruction",
+    "text": "First: With only 1 hour, which strategies do you choose? You can combine several if time allows. Second: Explain your choice by talking about RESULT, number of tickets, and EFFORT, time. Third: Which strategies did you decide NOT to do? Why does a leader say 'NO'? Important word: BEST RESULT WITH LESS EFFORT, look for actions that give great results without taking too much time.",
+    "filename": "m2_defi3_instruction_en.mp3"
+  },
+  {
+    "module_id": "m3",
+    "defi_id": "defi1",
+    "content_type": "instruction",
+    "text": "First: Where should you put the heaviest planks, up high or down low? Second: Explain your leader's reasoning. Why does the BASE of the treehouse need the heavy planks? Think about stability and balance. Third: What would happen if you put all the weight up high? Important word: STABILITY, ability of a structure to stay balanced without falling.",
+    "filename": "m3_defi1_instruction_en.mp3"
+  },
+  {
+    "module_id": "m3",
+    "defi_id": "defi3",
+    "content_type": "instruction",
+    "text": "First: What shape would you give the paper to make it stronger? Accordion fold? Rolled tube? V-fold? Second: Explain why this shape is stronger than a flat sheet. Think about rigidity and weight distribution. Third: If you had to build 10 identical bridges quickly, which shape would be easiest to replicate? Fourth: Test mentally, what could make your bridge fail? Important words: RIGIDITY, resistance to bending. DO THE SAME EVERY TIME, reproduce the same thing multiple times. That's how you guarantee quality!",
+    "filename": "m3_defi3_instruction_en.mp3"
+  },
+  {
+    "module_id": "m3",
+    "defi_id": "defi4",
+    "content_type": "instruction",
+    "text": "First: Which option do you choose? Second: Explain why it's more efficient than the other options. Think about effort, cooperation, time. Third: In real life, how do adults transport very heavy loads up stairs without getting tired? Important words: COOPERATION, working together to share the effort. LEVERAGE, smart trick that makes work easier.",
+    "filename": "m3_defi4_instruction_en.mp3"
+  },
+  {
+    "module_id": "m4",
+    "defi_id": "defi2",
+    "content_type": "instruction",
+    "text": "First: Write the perfect order of steps. For example: A, B, C, D. Second: Explain the biggest problem with the current order, C, D, A, B. Why does this error create a total BLOCKAGE? Third: Your trick, why did you put Drying at the end? Important words: BLOCKAGE, when a step can't be done because the previous step isn't finished. BEST ORDER, the perfect sequence where each step prepares the next one.",
+    "filename": "m4_defi2_instruction_en.mp3"
+  },
+  {
+    "module_id": "m5",
+    "defi_id": "defi1",
+    "content_type": "instruction",
+    "text": "Write 3 sentences to convince your classmates. First, PROBLEM: What boredom will your game solve? Example: 'Are you tired of always playing the same game?' Second, SOLUTION: What is your game and how does it work in 1 sentence? Example: 'My game is called, and you have to.' Third, BENEFIT: Why is it great for them? Example: 'It's fun because, and everyone can win!' Important word: CLEAR MESSAGE, explain simply and quickly so others understand right away.",
+    "filename": "m5_defi1_instruction_en.mp3"
+  },
+  {
+    "module_id": "m5",
+    "defi_id": "defi3",
+    "content_type": "instruction",
+    "text": "Write a sentence that VALIDATES the friend's emotion without justifying yourself. For example: 'I understand you are angry.'",
+    "filename": "m5_defi3_instruction_en.mp3"
+  },
+  {
+    "module_id": "m6",
+    "defi_id": "defi1",
+    "content_type": "instruction",
+    "text": "Answer in 2 to 3 short sentences. First: What did you LEARN from this failure? Second: What is the ONE thing you would change for the next attempt?",
+    "filename": "m6_defi1_instruction_en.mp3"
+  },
+  {
+    "module_id": "m6",
+    "defi_id": "defi3",
+    "content_type": "instruction",
+    "text": "Write ONE CALM sentence to respond to Lucas. Magic trick: Before writing, take 3 deep breaths!",
+    "filename": "m6_defi3_instruction_en.mp3"
+  },
+  {
+    "module_id": "m7",
+    "defi_id": "defi1",
+    "content_type": "instruction",
+    "text": "Write AT LEAST 5 ideas, 1, 2, 3, 4, 5, keeping them simple and without judgment. Golden rule: QUANTITY before QUALITY. Don't criticize ANY idea while generating!",
+    "filename": "m7_defi1_instruction_en.mp3"
+  },
+  {
+    "module_id": "m7",
+    "defi_id": "defi3",
+    "content_type": "instruction",
+    "text": "Write the two materials chosen and EXPLAIN why they allow floating AND respect the constraints: recycled plus paper.",
+    "filename": "m7_defi3_instruction_en.mp3"
+  },
+  {
+    "module_id": "m8",
+    "defi_id": "defi1",
+    "content_type": "instruction",
+    "text": "Write the list of your 5 items AND explain why you chose your item number 1, the most important.",
+    "filename": "m8_defi1_instruction_en.mp3"
+  },
+  {
+    "module_id": "m8",
+    "defi_id": "defi3",
+    "content_type": "instruction",
+    "text": "Write the total amount in numbers AND show your calculation, how you arrive at this result.",
+    "filename": "m8_defi3_instruction_en.mp3"
+  },
+  {
+    "module_id": "m9",
+    "defi_id": "defi2",
+    "content_type": "instruction",
+    "text": "Invent an exchange you could make. First: What I give. Example: 2 Pokémon cards, a toy, a drawing I made, my snack. WARNING: DON'T use this example! Invent YOUR own exchange. Second: What I receive. Example: 2 other cards, another toy, a book, another snack. Third: Why am I happy with this exchange? Example: Because I love what I receive and I didn't like what I had. Fourth: Why is the other person happy? Example: Because they love what I give them. Important: If BOTH are happy, it's a GOOD exchange!",
+    "filename": "m9_defi2_instruction_en.mp3"
+  },
+  {
+    "module_id": "m9",
+    "defi_id": "defi4",
+    "content_type": "instruction",
+    "text": "Discover the secret of big companies. Example 1: PlayStation. Main product: Console, 300 euros. They ALSO earn on: Games, 50 euros each, online subscription, 5 euros per month. The customer spends 300 euros plus 600 euros on games over 2 years, equals 900 euros! Example 2: Lemonade stand. Main product: Lemonade, 1 euro. You can ALSO sell: Cookies, 50 cents, large size, 1 euro 50, loyalty card. The customer spends 1 euro plus 50 cents, equals 1 euro 50 instead of 1 euro! YOUR MISSION: Choose a product you could sell: lemonade, drawings, homework help, car washing. Find 3 ways to earn MORE from the same customer. First: A complementary product, what can you sell IN ADDITION? Second: A premium option, a more expensive but better version? Third: Build loyalty, how to make them come back? Important: Successful businesses earn on EVERYTHING, not just the main product!",
+    "filename": "m9_defi4_instruction_en.mp3"
+  },
+  {
+    "module_id": "m10",
+    "defi_id": "defi1",
+    "content_type": "instruction",
+    "text": "Write your golden rule, what you will do each day, and how you will make sure you follow it.",
+    "filename": "m10_defi1_instruction_en.mp3"
+  },
+  {
+    "module_id": "m10",
+    "defi_id": "defi3",
+    "content_type": "instruction",
+    "text": "Write your choice and the main consequence on your reputation, how others see you.",
+    "filename": "m10_defi3_instruction_en.mp3"
+  },
+  {
+    "module_id": "m11",
+    "defi_id": "defi1",
+    "content_type": "instruction",
+    "text": "Create your project in 5 steps. First: WHAT DO YOU SELL? Examples: Lemonade, drawings, homework help, lawn mowing, car washing. Second: WHO DO YOU SELL TO? Examples: Neighbors, family, friends, people in the neighborhood. Third: HOW MUCH DO YOU SELL FOR? Example: Lemonade 1 euro per cup. Fourth: WHAT DO YOU NEED TO START? Examples: Lemons, 2 euros, sugar, 1 euro, cups, free at home, equals 3 euros to start. Fifth: HOW MUCH CAN YOU EARN? Example: If I sell 20 cups at 1 euro, equals 20 euros. Minus 3 euros expenses, equals 17 euros profit!",
+    "filename": "m11_defi1_instruction_en.mp3"
+  },
+  {
+    "module_id": "m11",
+    "defi_id": "defi2",
+    "content_type": "instruction",
+    "text": "Tell about your project, 3 things. First: Did it work? Example: 'I sold 10 cups of lemonade!' OR 'Nobody wanted to buy.' Second: What did you learn? Example: 'People love fresh lemonade' OR 'It was too cold to sell lemonade.' Third: If you do it again, what do you do differently? Example: 'I add more sugar' OR 'I sell cookies instead of lemonade.' Important: Even if you didn't sell anything, it's NOT A PROBLEM! You learned something, that's what counts!",
+    "filename": "m11_defi2_instruction_en.mp3"
+  },
+  {
+    "module_id": "m12",
+    "defi_id": "defi2",
+    "content_type": "instruction",
+    "text": "Apply these 3 Golden Rules with one person for 5 minutes. RULE 1: Ask questions, be interested in what they say. RULE 2: Really listen. Look in the eyes, nod your head. RULE 3: Encourage. Smile, say \"Cool!\" \"Great!\" Then write your experience: Who was the person? What did you notice?",
+    "filename": "m12_defi2_instruction_en.mp3"
+  },
+  {
+    "module_id": "m12",
+    "defi_id": "defi4",
+    "content_type": "instruction",
+    "text": "Choose the option you would REALLY do. Option A: You yell \"YOU ALWAYS BREAK EVERYTHING!\" Option B: You take your toy and go sulk in your room. Option C: You breathe for 3 seconds and say: \"It was an accident. Can we fix it?\" Then explain: Which option did you choose and why?",
+    "filename": "m12_defi4_instruction_en.mp3"
+  },
+  {
+    "module_id": "m13",
+    "defi_id": "defi1",
+    "content_type": "instruction",
+    "text": "The 3 Jars Method: Short, Medium, Long Term. Example with 50 euros per month. Adapt to YOUR pocket money. JAR 1: PLEASURE THIS MONTH, 20%, 10 euros. This is all you can spend this month. It's the price of discipline. You'll have to CHOOSE what really matters to you. JAR 2: GOAL IN 6 to 12 MONTHS, 30%, 15 euros. In 12 months, 180 euros! You can achieve a nice project, sign up for an activity, go on a weekend trip. JAR 3: BIG DREAM, 1 to 2 years, 50%, 25 euros. In 12 months, 300 euros. In 2 years, 600 euros! Extraordinary trip, sports equipment, new musical instrument, build something amazing. Things your friends can't do because they spend everything. Important: Those who succeed always think about TOMORROW and THE DAY AFTER, not just TODAY. With this method and 50 euros per month, after 1 year you'll have: Spent 120 euros on small pleasures. Saved 180 euros in Jar 2, plus 300 euros in Jar 3, equals 480 euros to achieve your dreams! YOUR MISSION: First, calculate the 3 jars with the 50 euros per month example. Second, now calculate with YOUR real pocket money: 20 euros, 100 euros, 200 euros? Third, look at your Jar 1, what can you afford each month? Fourth, choose your MEDIUM TERM GOAL, Jar 2, 6 to 12 months. What could you do? Fifth, choose your BIG DREAM, Jar 3, 1 to 2 years. What could you do? Sixth, explain: is it worth limiting your monthly spending if it allows you to achieve your big dream?",
+    "filename": "m13_defi1_instruction_en.mp3"
+  },
+  {
+    "module_id": "m13",
+    "defi_id": "defi2",
+    "content_type": "instruction",
+    "text": "Starting situation, example with 50 euros per month. Goal: Something at 150 euros. Pocket money: 50 euros per month. Savings in Jar 2: 15 euros per month, 30%. Time needed: 150 euros divided by 15, equals 10 months! The problem: It's TOO LONG! You have 3 options. Option A: Borrow money from your parents. 'Mom, Dad, lend me 150 euros, I'll pay you back later.' You have it NOW, but you must repay. Option B: Use ALL your pocket money, 100%. Instead of 15 euros per month, you put the entire 50 euros in Jar 2. You have it in 3 months, but you can't spend anything for 3 months. Option C: Find ADDITIONAL INCOME. Propose extra missions to your parents or neighbors: Clean your room perfectly, 5 euros. Wash the car with mom or dad, 8 euros. Organize the garage or basement, 10 euros. Water the plants all week, 3 euros. Help prepare meals, 5 euros. You keep your 15 euros per month AND you earn more! YOUR MISSION: First, which option would you choose? Why? Second, calculate: If you earn an extra 25 euros per month through missions, how long to reach 150 euros? Third, explain: Which is the BEST option for someone who wants to succeed?",
+    "filename": "m13_defi2_instruction_en.mp3"
+  },
+  {
+    "module_id": "m14",
+    "defi_id": "defi2",
+    "content_type": "instruction",
+    "text": "Step 1: YOU first. Make up a funny story about 'A dinosaur goes to school', 3 to 5 sentences. Step 2: AI next. Ask ChatGPT: 'Tell me a funny story about a dinosaur goes to school.' Step 3: Compare. Which story is funnier? Which has details from YOUR life? What can YOU do that AI cannot?",
+    "filename": "m14_defi2_instruction_en.mp3"
+  },
+  {
+    "module_id": "m14",
+    "defi_id": "defi4",
+    "content_type": "instruction",
+    "text": "Your detective mission, 3 days. Note each time you encounter AI. YouTube, Netflix, recommendations. Video games, automatic opponents. Siri, Alexa. Photos, face recognition. Internet ads. After 3 days: How many times per day do you interact with AI? Does it help you or decide for you?",
+    "filename": "m14_defi4_instruction_en.mp3"
+  },
+  {
+    "module_id": "m15",
+    "defi_id": "defi2",
+    "content_type": "instruction",
+    "text": "Your challenge: Create a 5-question quiz on a subject you LOVE. The 5-2-1 Method. 5 minutes: Think ALONE. Choose a subject you love. Note 5 things YOU already know. Invent 2 quiz questions. 2 questions to AI: Ask ChatGPT: 'Give me 3 surprising facts about your subject.' 1 creation: Create your 5-question quiz by mixing your ideas plus AI's info. Then explain: What did AI bring you? What did YOU create?",
+    "filename": "m15_defi2_instruction_en.mp3"
+  },
+  {
+    "module_id": "m15",
+    "defi_id": "defi4",
+    "content_type": "instruction",
+    "text": "Your project for the week: Create something cool. Choose 1 project: 3-page story. Tutorial: origami, drawing. Theater sketch. Video game plans. Rule: AI-TURBO, not AI-CRUTCH. AI-TURBO, good: 'Give me 3 title ideas.' 'What word to replace nice?' AI-CRUTCH, forbidden: 'Write everything for me.' After 1 week: Share your project, how AI helped you, and what YOU created. Are you proud? Why?",
+    "filename": "m15_defi4_instruction_en.mp3"
+  },
+  {
+    "module_id": "m16",
+    "defi_id": "defi2",
+    "content_type": "instruction",
+    "text": "Identify YOUR 3 human superpowers. First: Empathy, a time when you understood what someone felt. Second: Creativity, the most original thing you have created. Third: Connection, why your best friend is your best friend. Then for EACH superpower, write 1 action for this week. Empathy: \"I'll ask mom how her day went.\" Creativity: \"I'll invent a new game.\" Connection: \"I'll tell my friend what I like about them.\" Share your notebook plus your plan.",
+    "filename": "m16_defi2_instruction_en.mp3"
+  },
+  {
+    "module_id": "m16",
+    "defi_id": "defi4",
+    "content_type": "instruction",
+    "text": "Write your Superpower Letter, 10 to 15 lines. Your letter must contain: First, your name: \"I am your name, and here's what AI will never be able to do in my place.\" Second, your 3 human superpowers: \"I can make my friend happy just by being there.\" \"I can invent a unique joke.\" \"I can choose what's RIGHT even if it's hard.\" Third, how you'll use AI: \"AI will be my assistant, never my replacement.\" Fourth, your promise for 2035: \"In 2035, I'll be someone AI can't replace.\" Your letter must sound STRONG and PROUD!",
+    "filename": "m16_defi4_instruction_en.mp3"
+  },
+  {
+    "module_id": "m17",
+    "defi_id": "defi2",
+    "content_type": "instruction",
+    "text": "Your problem: How to get to school? Step 1: The 3 NORMAL solutions, everyone knows them. Example: 1, Walking. 2, Car with parents. 3, School bus. Step 2: The 4 ORIGINAL solutions, but realistic. Example: 4, Electric bike. 5, Scooter with a friend. 6, Rollerblades. 7, Carpool with 3 neighborhood families. Step 3: The 3 ABSURD solutions, but creative! Example: 8, With a jetpack, like Iron Man. 9, Through a secret tunnel under the city. 10, Quantum teleportation. Important: These examples are here to inspire you, but come up with YOUR own ideas! After finding your 10 solutions, answer: Which 'absurd' solution could become real in 20 years? Which 'original' solution could you test next week? Why do most people only think of the first 3 solutions?",
+    "filename": "m17_defi2_instruction_en.mp3"
+  },
+  {
+    "module_id": "m17",
+    "defi_id": "defi4",
+    "content_type": "instruction",
+    "text": "Step 1: Choose a REAL problem. Examples: Homework is boring. Children don't move enough, health. Too much plastic waste. People spend too much time on screens. School doesn't prepare for the future. Step 2: Invent an 'IMPOSSIBLE' solution. Rules: It must seem crazy or unrealistic. But it must solve the problem. Ignore 'normal' constraints: money, technology, laws. Example: Problem: Homework is boring. IMPOSSIBLE Solution: A video game that adapts exercises to YOUR passions. You like Minecraft? Math becomes construction challenges. You like football? Fractions become team strategies. Step 3: Defend your idea. Answer these objections: First, 'It's technically impossible.' Why it might be in 10 years? Second, 'It costs too much.' Why it could become profitable? Third, 'Nobody will want it.' Why people would LOVE it actually? Step 4: Present your pitch. Write your pitch like Steve Jobs: 'Today, I'm going to solve this problem. Here's your solution. Here's why it will change the world: 3 reasons.'",
+    "filename": "m17_defi4_instruction_en.mp3"
+  },
+  {
+    "module_id": "m18",
+    "defi_id": "defi2",
+    "content_type": "instruction",
+    "text": "Your mission: Identify 3 stupid rules everyone follows. Examples of rules to analyze: At school: 'You must raise your hand to speak.' Why? What if we had another method? At home: 'We eat at the table.' Why not a picnic in the living room sometimes? In society: 'Boys in blue, girls in pink.' Who decided that? At school: 'Everyone must learn the same thing at the same time.' Why? Everywhere: 'You must be serious to be respected.' What about humor? For EACH rule you identify, answer: First, what's the rule? Second, why does everyone follow it without thinking? Third, why is this rule stupid, or at least debatable? Fourth, what would be a better rule? Attention: This is NOT 'disobey for the sake of disobedience.' It's THINKING before obeying.",
+    "filename": "m18_defi2_instruction_en.mp3"
+  },
+  {
+    "module_id": "m18",
+    "defi_id": "defi4",
+    "content_type": "instruction",
+    "text": "Write your Intelligent Disobedience Manifesto. Part 1: My Non-Negotiable Values, 3 values. Examples: Honesty, I'll never lie, even if everyone does. Equality, I'll never let someone be excluded or mocked. Curiosity, I'll always ask questions, even if I'm told 'Shut up.' Part 2: When I'll OBEY, even if I don't like it. Examples: When the rule protects someone: safety, respect, health. When disobeying wouldn't change anything important. When I don't yet understand why the rule exists. Part 3: When I'll DISOBEY, with courage. Examples: When a rule is unjust towards someone. When everyone follows a stupid idea and I can propose better. When I'm asked to do something that violates my values from Part 1. Part 4: How I'll Disobey, intelligently, not stupidly. Examples: By explaining WHY I'm disobeying. By proposing a BETTER solution. By accepting the consequences of my choice. Without violence, with respect. Part 5: My Promise. Example: 'I promise to think BEFORE obeying. I promise to have the courage to say No when it's right. I promise to never follow the crowd blindly.'",
+    "filename": "m18_defi4_instruction_en.mp3"
+  },
+  {
+    "module_id": "m19",
+    "defi_id": "defi2",
+    "content_type": "instruction",
+    "text": "The rules of the 24 hour no-screens challenge. ALLOWED: Screens for school or homework, mandatory. Phone for calls or important messages. Reading books, playing outside, drawing, building, creating. FORBIDDEN: YouTube, TikTok, Instagram, Snapchat. Video games: console, phone, tablet. Netflix, series, movies. Scrolling on social media. During these 24 hours, note on paper: First, how many times you wanted to take your phone or tablet. Count! Second, when it was hardest. After school? Before sleeping? Third, what you did instead? Fourth, how you felt? Boredom, stress, freedom, creativity? After 24 hours, answer: Was it harder or easier than expected? What did you discover about yourself? Are you dependent or free?",
+    "filename": "m19_defi2_instruction_en.mp3"
+  },
+  {
+    "module_id": "m19",
+    "defi_id": "defi4",
+    "content_type": "instruction",
+    "text": "On YouTube, there are 2 roles. THE ONE WHO MAKES VIDEOS. ACTIVE: they create, decide, learn. THE ONE WHO WATCHES. PASSIVE: they receive, endure, waste time. Your 3 questions: First, list 3 things where you are ACTIVE. You create, build, invent. Example: drawing, playing outside, building. Second, list 3 things where you are PASSIVE. You watch, consume. Example: YouTube, Netflix, TikTok. Third, this week, what ACTIVE activity will you do instead of being passive? Important: Watching a video from time to time is OK! But if you spend TOO MUCH time passive, you never become strong.",
+    "filename": "m19_defi4_instruction_en.mp3"
+  },
+  {
+    "module_id": "m19",
+    "defi_id": "defi5",
+    "content_type": "instruction",
+    "text": "Write your Freedom Code, 5 parts. Part 1: My Non-Negotiable Limits. Example, to understand the concept: No screens 1 hour before sleeping. WARNING: DON'T use this example! Find YOUR own limits according to YOUR life. Part 2: My Warning Signs. How I know I'm losing control. Example: When I say 'just 5 minutes' and can't stop. WARNING: Find YOUR own warning signs! Observe yourself this week. Part 3: My Alternatives. What to do instead of taking the screen. Examples: Read a book. Play outside. WARNING: Find what WORKS for YOU! Not what others do. Part 4: My Check System. How I verify I'm free. Example: Every week, I test: 'Can I spend 24 hours without leisure screens?' If yes, I'm free. If no, I take back control. Part 5: My Promise. Example: 'I promise to never let an algorithm control my life. I promise to stay FREE.' WARNING: Write a promise that comes from YOUR heart, not a copied sentence!",
+    "filename": "m19_defi5_instruction_en.mp3"
+  }
+]
+

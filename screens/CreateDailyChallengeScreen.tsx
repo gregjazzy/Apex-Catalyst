@@ -1,7 +1,8 @@
 // /screens/CreateDailyChallengeScreen.tsx
 
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, SafeAreaView, ScrollView, TouchableOpacity, TextInput, Alert, ActivityIndicator, Platform, Modal } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, TextInput, Alert, ActivityIndicator, Platform, Modal } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useTranslation } from 'react-i18next';
 import { createCustomDailyChallenge } from '../services/dataService';
@@ -88,6 +89,67 @@ const CreateDailyChallengeScreen: React.FC<Props> = ({ navigation, route }) => {
   const [impactLongTerme, setImpactLongTerme] = useState(['', '', '']);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isThemeModalVisible, setIsThemeModalVisible] = useState(false);
+  const [aiHelperVisible, setAiHelperVisible] = useState(false);
+  const [parentIdea, setParentIdea] = useState('');
+  const [isGeneratingAI, setIsGeneratingAI] = useState(false);
+
+  const handleGenerateWithAI = async () => {
+    if (!parentIdea || parentIdea.trim().length < 10) {
+      Alert.alert(
+        t('global.error'),
+        t('mentor.ai_helper_idea_required') || 'Décrivez d\'abord ce que vous souhaitez (minimum 10 caractères)'
+      );
+      return;
+    }
+
+    setIsGeneratingAI(true);
+
+    try {
+      const { generateDailyChallengeFromParentIdea } = await import('../services/aiValidatorService');
+      
+      const result = await generateDailyChallengeFromParentIdea(
+        explorerId,
+        parentIdea,
+        i18n.language.startsWith('fr') ? 'fr' : 'en'
+      );
+
+      if (result) {
+        // Remplir tous les champs avec la proposition de l'IA
+        setTitle(result.title);
+        setDescription(result.description);
+        setTheme(result.theme.toLowerCase());
+        setLeconStrategique(result.leconStrategique);
+        setConseilContinuite(result.conseilContinuite);
+        setImpactLongTerme([
+          result.impactLongTerme[0] || '',
+          result.impactLongTerme[1] || '',
+          result.impactLongTerme[2] || '',
+        ]);
+
+        // Fermer le modal d'aide IA
+        setAiHelperVisible(false);
+
+        Alert.alert(
+          '✨ ' + (t('global.success') || 'Succès'),
+          t('mentor.ai_challenge_generated') || 'L\'IA a généré un défi complet ! Vous pouvez le modifier avant de l\'enregistrer.',
+          [{ text: t('global.ok') }]
+        );
+      } else {
+        Alert.alert(
+          t('global.error'),
+          t('mentor.ai_generation_failed') || 'Erreur lors de la génération. Réessayez.'
+        );
+      }
+    } catch (error) {
+      console.error('Erreur génération AI:', error);
+      Alert.alert(
+        t('global.error'),
+        t('mentor.ai_generation_error') || 'Une erreur est survenue. Vérifiez votre connexion.'
+      );
+    } finally {
+      setIsGeneratingAI(false);
+    }
+  };
 
   const handleSave = async () => {
     if (!title || !description) {
@@ -174,6 +236,23 @@ const CreateDailyChallengeScreen: React.FC<Props> = ({ navigation, route }) => {
             {t('mentor.daily_challenge_create_info')}
           </Text>
         </View>
+
+        {/* Bouton AI Helper */}
+        <TouchableOpacity
+          style={styles.aiHelperButton}
+          onPress={() => setAiHelperVisible(true)}
+        >
+          <Text style={styles.aiHelperIcon}>✨</Text>
+          <View style={styles.aiHelperContent}>
+            <Text style={styles.aiHelperTitle}>
+              {t('mentor.ai_helper_title') || 'Être aidé par l\'IA'}
+            </Text>
+            <Text style={styles.aiHelperSubtitle}>
+              {t('mentor.ai_helper_subtitle') || 'Décrivez votre idée, l\'IA génère un défi complet'}
+            </Text>
+          </View>
+          <Text style={styles.aiHelperArrow}>→</Text>
+        </TouchableOpacity>
 
         {/* Formulaire */}
         <View style={styles.form}>
@@ -361,6 +440,79 @@ const CreateDailyChallengeScreen: React.FC<Props> = ({ navigation, route }) => {
                   )}
                 </TouchableOpacity>
               ))}
+            </ScrollView>
+          </View>
+        </View>
+      </Modal>
+
+      {/* Modal AI Helper */}
+      <Modal
+        visible={aiHelperVisible}
+        transparent
+        animationType="slide"
+        onRequestClose={() => setAiHelperVisible(false)}
+      >
+        <View style={styles.modalOverlay}>
+          <View style={[styles.modalContent, { maxHeight: '70%' }]}>
+            <View style={styles.modalHeader}>
+              <Text style={styles.modalTitle}>✨ {t('mentor.ai_helper_title') || 'Assistant IA'}</Text>
+              <TouchableOpacity onPress={() => setAiHelperVisible(false)}>
+                <Text style={styles.modalClose}>✕</Text>
+              </TouchableOpacity>
+            </View>
+
+            <ScrollView style={styles.modalBody} showsVerticalScrollIndicator={false}>
+              <View style={styles.aiHelperExplanation}>
+                <Text style={styles.aiHelperExplanationTitle}>
+                  💡 {t('mentor.ai_helper_how_it_works') || 'Comment ça marche ?'}
+                </Text>
+                <Text style={styles.aiHelperExplanationText}>
+                  {t('mentor.ai_helper_explanation') || 
+                    '1. Décrivez ce que vous voulez que votre enfant fasse\n2. L\'IA génère un défi complet avec tous les champs pédagogiques\n3. Vous pouvez modifier la proposition avant de l\'enregistrer'}
+                </Text>
+              </View>
+
+              <View style={styles.formGroup}>
+                <Text style={styles.label}>
+                  {t('mentor.ai_helper_your_idea') || 'Votre idée de défi'} <Text style={styles.required}>*</Text>
+                </Text>
+                <Text style={styles.helperText}>
+                  {t('mentor.ai_helper_idea_example') || 
+                    'Ex: "Je veux qu\'il apprenne à ranger sa chambre tout seul" ou "Qu\'il aide un camarade en difficulté à l\'école"'}
+                </Text>
+                <TextInput
+                  style={[styles.input, styles.textArea]}
+                  value={parentIdea}
+                  onChangeText={setParentIdea}
+                  placeholder={t('mentor.ai_helper_idea_placeholder') || 'Décrivez ce que vous souhaitez...'}
+                  placeholderTextColor="#9CA3AF"
+                  multiline
+                  numberOfLines={4}
+                  autoFocus
+                />
+              </View>
+
+              <TouchableOpacity
+                style={[styles.saveButton, isGeneratingAI && styles.saveButtonDisabled]}
+                onPress={handleGenerateWithAI}
+                disabled={isGeneratingAI}
+              >
+                {isGeneratingAI ? (
+                  <>
+                    <ActivityIndicator size="small" color="#FFFFFF" />
+                    <Text style={styles.saveButtonText}>
+                      {t('mentor.ai_generating') || 'Génération en cours...'}
+                    </Text>
+                  </>
+                ) : (
+                  <>
+                    <Text style={styles.saveButtonIcon}>✨</Text>
+                    <Text style={styles.saveButtonText}>
+                      {t('mentor.ai_generate_challenge') || 'Générer le défi'}
+                    </Text>
+                  </>
+                )}
+              </TouchableOpacity>
             </ScrollView>
           </View>
         </View>
@@ -574,6 +726,66 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '700',
     color: '#FFFFFF',
+  },
+  // AI Helper Button Styles
+  aiHelperButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#F3E8FF',
+    borderWidth: 2,
+    borderColor: '#9333EA',
+    borderRadius: 16,
+    padding: 16,
+    marginBottom: 24,
+  },
+  aiHelperIcon: {
+    fontSize: 32,
+    marginRight: 12,
+  },
+  aiHelperContent: {
+    flex: 1,
+  },
+  aiHelperTitle: {
+    fontSize: 16,
+    fontWeight: '700',
+    color: '#9333EA',
+    marginBottom: 2,
+  },
+  aiHelperSubtitle: {
+    fontSize: 13,
+    color: '#6B21A8',
+  },
+  aiHelperArrow: {
+    fontSize: 20,
+    color: '#9333EA',
+    fontWeight: '700',
+  },
+  aiHelperExplanation: {
+    backgroundColor: '#FFFBEB',
+    padding: 16,
+    borderRadius: 12,
+    marginBottom: 20,
+    borderLeftWidth: 4,
+    borderLeftColor: '#F59E0B',
+  },
+  aiHelperExplanationTitle: {
+    fontSize: 15,
+    fontWeight: '700',
+    color: '#92400E',
+    marginBottom: 8,
+  },
+  aiHelperExplanationText: {
+    fontSize: 14,
+    color: '#92400E',
+    lineHeight: 20,
+  },
+  modalClose: {
+    fontSize: 28,
+    color: '#6B7280',
+    fontWeight: '300',
+  },
+  modalBody: {
+    padding: 20,
   },
   sectionHeader: {
     marginBottom: 16,

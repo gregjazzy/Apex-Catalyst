@@ -1,0 +1,402 @@
+[
+  {
+    "module_id": "m3",
+    "defi_id": "defi4",
+    "content_type": "scenario",
+    "tone_prompt": "[Raconte comme si tu racontais à un ami] ",
+    "text": "Départ en vacances ! Ta valise pèse 20 kg et tu dois la monter au 3ème étage par les escaliers (pas d'ascenseur).\n\nOption 1 : La porter seul à bout de bras (très fatigant)\nOption 2 : Demander à quelqu'un de t'aider à la porter (diviser le poids)\nOption 3 : Faire plusieurs voyages en divisant le contenu en sacs plus légers\n\nQuelle est la solution la PLUS INTELLIGENTE et pourquoi ?",
+    "filename": "m3_defi4_scenario_fr.mp3"
+  },
+  {
+    "module_id": "m3",
+    "defi_id": "defi4",
+    "content_type": "instruction",
+    "tone_prompt": "[Explique de manière claire et sympa, comme à un ami] ",
+    "text": "1. Quelle option choisis-tu ?\n\n2. Explique pourquoi c'est plus efficace que les autres options (pense à l'effort, à la coopération, au temps).\n\n3. Dans la vraie vie, comment les adultes transportent-ils des charges très lourdes dans les escaliers sans se fatiguer ?\n\n💡 Mots importants :\n• COOPÉRATION = travailler ensemble pour partager l'effort\n• EFFET DE LEVIER = truc astucieux qui rend le travail plus facile",
+    "filename": "m3_defi4_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m4",
+    "defi_id": "defi1",
+    "content_type": "question",
+    "tone_prompt": "[Pose une question de façon curieuse et intriguée] ",
+    "text": "Alice, Ben et Claire ont des chats de couleurs différentes : rouge, bleu et vert.\n\nIndices :\n• Ben n'a pas le chat bleu\n• Alice n'a ni le chat rouge ni le chat bleu\n\nQuelle est la couleur du chat de Claire ?",
+    "filename": "m4_defi1_question_fr.mp3"
+  },
+  {
+    "module_id": "m4",
+    "defi_id": "defi1",
+    "content_type": "options",
+    "tone_prompt": "[Énumère les options de façon claire et posée] ",
+    "text": "Option A : Bleu Option B : Rouge Option C : Vert",
+    "filename": "m4_defi1_options_fr.mp3"
+  },
+  {
+    "module_id": "m4",
+    "defi_id": "defi2",
+    "content_type": "scenario",
+    "tone_prompt": "[Raconte comme si tu racontais à un ami] ",
+    "text": "Tu gères la fabrication d'un jouet. Il y a 4 étapes obligatoires :\n\nA = Couper les pièces\nB = Peindre les pièces\nC = Assembler le jouet\nD = Sécher le jouet\n\nProblème : L'ordre actuel de l'usine est (C, D, A, B). C'est le chaos !\n\nTa mission : Trouver le MEILLEUR ORDRE pour être ultra-efficace.",
+    "filename": "m4_defi2_scenario_fr.mp3"
+  },
+  {
+    "module_id": "m4",
+    "defi_id": "defi2",
+    "content_type": "instruction",
+    "tone_prompt": "[Explique de manière claire et sympa, comme à un ami] ",
+    "text": "1. Écris l'ordre parfait des étapes (ex: A, B, C, D).\n\n2. Explique le plus gros problème de l'ordre actuel (C, D, A, B). Pourquoi cette erreur crée un BLOCAGE total ?\n\n3. Ton astuce : Pourquoi as-tu mis le Séchage (D) à la fin ?\n\n💡 Mots importants :\n• BLOCAGE = quand une étape ne peut pas se faire car l'étape d'avant n'est pas terminée\n• MEILLEUR ORDRE = la séquence parfaite où chaque étape prépare la suivante",
+    "filename": "m4_defi2_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m4",
+    "defi_id": "defi3",
+    "content_type": "question",
+    "tone_prompt": "[Pose une question de façon curieuse et intriguée] ",
+    "text": "Tu as trouvé un code secret ! Chaque nombre suit une règle mystérieuse :\n\n2 → 4\n3 → 9\n4 → 16\n5 → 25\n\nQuestion : Selon cette règle, que donne le nombre 7 ?",
+    "filename": "m4_defi3_question_fr.mp3"
+  },
+  {
+    "module_id": "m4",
+    "defi_id": "defi3",
+    "content_type": "options",
+    "tone_prompt": "[Énumère les options de façon claire et posée] ",
+    "text": "Option A : 35 Option B : 49 Option C : 14",
+    "filename": "m4_defi3_options_fr.mp3"
+  },
+  {
+    "module_id": "m4",
+    "defi_id": "defi4",
+    "content_type": "question",
+    "tone_prompt": "[Pose une question de façon curieuse et intriguée] ",
+    "text": "Tu es capitaine de ton équipe de foot ! Tu dois choisir qui va tirer le penalty décisif pour gagner le match.\n\nTu as 3 joueurs disponibles :\n\n• Lucas : Très bon tireur, MAIS il est fatigué (a déjà beaucoup couru)\n• Emma : Bonne tireuse, elle est en pleine forme !\n• Noah : Excellent tireur, MAIS il a peur de rater devant tout le monde\n\nContrainte : Le penalty est TRÈS important (match décisif).\n\nQuestion : Qui choisis-tu comme capitaine et pourquoi ?",
+    "filename": "m4_defi4_question_fr.mp3"
+  },
+  {
+    "module_id": "m4",
+    "defi_id": "defi4",
+    "content_type": "options",
+    "tone_prompt": "[Énumère les options de façon claire et posée] ",
+    "text": "Option A : Lucas (très bon mais fatigué) Option B : Emma (bonne et en forme) Option C : Noah (excellent mais stressé)",
+    "filename": "m4_defi4_options_fr.mp3"
+  },
+  {
+    "module_id": "m5",
+    "defi_id": "defi1",
+    "content_type": "scenario",
+    "tone_prompt": "[Raconte comme si tu racontais à un ami] ",
+    "text": "Tu as créé un jeu de société super amusant ! Tu veux convaincre tes camarades de classe d'y jouer avec toi à la récréation.\n\nLe problème : Tu n'as que 30 secondes pour leur expliquer ton jeu avant qu'ils partent jouer au foot.\n\nTa mission : Expliquer ton jeu en 3 phrases courtes pour donner envie d'y jouer !",
+    "filename": "m5_defi1_scenario_fr.mp3"
+  },
+  {
+    "module_id": "m5",
+    "defi_id": "defi1",
+    "content_type": "instruction",
+    "tone_prompt": "[Explique de manière claire et sympa, comme à un ami] ",
+    "text": "Écris 3 phrases pour convaincre tes camarades :\n\n1. PROBLÈME : Quel ennui ton jeu va résoudre ?\n   (Ex: 'Vous en avez marre de toujours jouer au même jeu ?')\n\n2. SOLUTION : C'est quoi ton jeu et comment ça marche en 1 phrase ?\n   (Ex: 'Mon jeu s'appelle ... et on doit ...')\n\n3. BÉNÉFICE : Pourquoi c'est génial pour eux ?\n   (Ex: 'C'est amusant parce que... et tout le monde peut gagner !')\n\n💡 Mot important : MESSAGE CLAIR = Expliquer simplement et rapidement pour que les autres comprennent tout de suite.",
+    "filename": "m5_defi1_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m5",
+    "defi_id": "defi2",
+    "content_type": "question",
+    "tone_prompt": "[Pose une question de façon curieuse et intriguée] ",
+    "text": "Tu veux acheter un jeu vidéo d'occasion à un copain. Il veut le vendre 20€, mais tu ne veux dépenser que 15€. Quelle est la meilleure façon de faire pour que vous soyez TOUS LES DEUX contents ?",
+    "filename": "m5_defi2_question_fr.mp3"
+  },
+  {
+    "module_id": "m5",
+    "defi_id": "defi2",
+    "content_type": "options",
+    "tone_prompt": "[Énumère les options de façon claire et posée] ",
+    "text": "Option A : Dire non et demander à un autre copain. Option B : Proposer 15€ + lui prêter ton jeu préféré pendant une semaine. Option C : Dire '15€ ou rien' pour être ferme.",
+    "filename": "m5_defi2_options_fr.mp3"
+  },
+  {
+    "module_id": "m5",
+    "defi_id": "defi3",
+    "content_type": "scenario",
+    "tone_prompt": "[Raconte comme si tu racontais à un ami] ",
+    "text": "Ton ami est fâché parce que tu as cassé son jouet. Il crie 'Je te déteste !'. Au lieu de te défendre, que réponds-tu pour montrer que tu as compris son émotion ?",
+    "filename": "m5_defi3_scenario_fr.mp3"
+  },
+  {
+    "module_id": "m5",
+    "defi_id": "defi3",
+    "content_type": "instruction",
+    "tone_prompt": "[Explique de manière claire et sympa, comme à un ami] ",
+    "text": "Écris une phrase qui VALIDE l'émotion de l'ami sans te justifier (Ex: 'Je comprends que tu sois en colère...').",
+    "filename": "m5_defi3_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m5",
+    "defi_id": "defi4",
+    "content_type": "question",
+    "tone_prompt": "[Pose une question de façon curieuse et intriguée] ",
+    "text": "Tu fais un projet de groupe à l'école. Les autres élèves laissent traîner le matériel partout. Que dis-tu pour qu'ils rangent ?",
+    "filename": "m5_defi4_question_fr.mp3"
+  },
+  {
+    "module_id": "m5",
+    "defi_id": "defi4",
+    "content_type": "options",
+    "tone_prompt": "[Énumère les options de façon claire et posée] ",
+    "text": "Option A : Arrêtez de laisser traîner le matériel ! Option B : Si vous rangez, je serai content. Option C : Ranger maintenant nous fera gagner du temps pour jouer après !",
+    "filename": "m5_defi4_options_fr.mp3"
+  },
+  {
+    "module_id": "m6",
+    "defi_id": "defi1",
+    "content_type": "scenario",
+    "tone_prompt": "[Raconte comme si tu racontais à un ami] ",
+    "text": "Tu as construit un pont en LEGO pour faire passer une petite voiture. Mais quand tu poses la voiture dessus, le pont s'effondre! 💥\n\nTu pourrais être frustré et abandonner... Mais un vrai leader fait différemment : il comprend ce qui n'a pas marché et recommence!",
+    "filename": "m6_defi1_scenario_fr.mp3"
+  },
+  {
+    "module_id": "m6",
+    "defi_id": "defi1",
+    "content_type": "instruction",
+    "tone_prompt": "[Explique de manière claire et sympa, comme à un ami] ",
+    "text": "Réponds en 2-3 phrases courtes :\n1. Qu'as-tu APPRIS de cet échec?\n2. Quelle est la SEULE chose que tu changerais pour le prochain essai?",
+    "filename": "m6_defi1_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m6",
+    "defi_id": "defi2",
+    "content_type": "question",
+    "tone_prompt": "[Pose une question de façon curieuse et intriguée] ",
+    "text": "Tu dois commencer un grand projet qui te fait peur. Quelle est la meilleure approche pour oser démarrer ?",
+    "filename": "m6_defi2_question_fr.mp3"
+  },
+  {
+    "module_id": "m6",
+    "defi_id": "defi2",
+    "content_type": "options",
+    "tone_prompt": "[Énumère les options de façon claire et posée] ",
+    "text": "Option A : Attendre l'inspiration de dernière minute. Option B : Commencer par la plus petite tâche pour démarrer le mouvement. Option C : Demander à quelqu'un d'autre de faire le début.",
+    "filename": "m6_defi2_options_fr.mp3"
+  },
+  {
+    "module_id": "m6",
+    "defi_id": "defi3",
+    "content_type": "scenario",
+    "tone_prompt": "[Raconte comme si tu racontais à un ami] ",
+    "text": "Tu as passé 2 heures à faire une maquette du système solaire pour ton exposé de sciences. Tu es super fier ! 🌍🪐\n\nMais ton ami Lucas regarde ta maquette et dit devant toute la classe : 'C'est nul ton truc ! Jupiter est même pas à la bonne taille !'\n\nTu te sens triste et en colère. 😠💔\n\nQue vas-tu lui répondre ?",
+    "filename": "m6_defi3_scenario_fr.mp3"
+  },
+  {
+    "module_id": "m6",
+    "defi_id": "defi3",
+    "content_type": "instruction",
+    "tone_prompt": "[Explique de manière claire et sympa, comme à un ami] ",
+    "text": "Écris UNE phrase CALME pour répondre à Lucas.\n\n💡 Truc magique : Avant d'écrire, fais 3 grandes respirations ! 😤😤😤",
+    "filename": "m6_defi3_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m6",
+    "defi_id": "defi4",
+    "content_type": "question",
+    "tone_prompt": "[Pose une question de façon curieuse et intriguée] ",
+    "text": "Après un échec, la chose la plus importante à faire est:",
+    "filename": "m6_defi4_question_fr.mp3"
+  },
+  {
+    "module_id": "m6",
+    "defi_id": "defi4",
+    "content_type": "options",
+    "tone_prompt": "[Énumère les options de façon claire et posée] ",
+    "text": "Option A : Blâmer la situation ou les autres. Option B : Demander de l'aide et analyser ce qui n'a pas marché. Option C : Passer rapidement à autre chose sans y penser.",
+    "filename": "m6_defi4_options_fr.mp3"
+  },
+  {
+    "module_id": "m7",
+    "defi_id": "defi1",
+    "content_type": "scenario",
+    "tone_prompt": "[Raconte comme si tu racontais à un ami] ",
+    "text": "Tu dois inventer une solution pour réduire les déchets plastiques. Au lieu de trouver UNE idée parfaite, tu vas générer le MAXIMUM d'idées en 5 minutes, même farfelues!",
+    "filename": "m7_defi1_scenario_fr.mp3"
+  },
+  {
+    "module_id": "m7",
+    "defi_id": "defi1",
+    "content_type": "instruction",
+    "tone_prompt": "[Explique de manière claire et sympa, comme à un ami] ",
+    "text": "Écris AU MOINS 5 idées (1-2-3-4-5...) en les laissant simples et sans jugement.\n\n💡 Règle d'or : QUANTITÉ avant QUALITÉ. Ne critique AUCUNE idée pendant que tu génères!",
+    "filename": "m7_defi1_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m7",
+    "defi_id": "defi2",
+    "content_type": "question",
+    "tone_prompt": "[Pose une question de façon curieuse et intriguée] ",
+    "text": "Tu veux accrocher un tableau au mur, mais tu n'as pas de marteau. Comment fais-tu ?",
+    "filename": "m7_defi2_question_fr.mp3"
+  },
+  {
+    "module_id": "m7",
+    "defi_id": "defi2",
+    "content_type": "options",
+    "tone_prompt": "[Énumère les options de façon claire et posée] ",
+    "text": "Option A : J'attends d'acheter un marteau. Option B : J'utilise une chaussure, une pierre, ou le dos d'une cuillère lourde. Option C : J'essaie d'enfoncer le clou avec mes doigts.",
+    "filename": "m7_defi2_options_fr.mp3"
+  },
+  {
+    "module_id": "m7",
+    "defi_id": "defi3",
+    "content_type": "scenario",
+    "tone_prompt": "[Raconte comme si tu racontais à un ami] ",
+    "text": "Tu dois construire une maison qui flotte, mais tu n'as le droit d'utiliser que des objets recyclés et du papier. Quels deux matériaux choisis-tu ?",
+    "filename": "m7_defi3_scenario_fr.mp3"
+  },
+  {
+    "module_id": "m7",
+    "defi_id": "defi3",
+    "content_type": "instruction",
+    "tone_prompt": "[Explique de manière claire et sympa, comme à un ami] ",
+    "text": "Écris les deux matériaux choisis et EXPLIQUE pourquoi ils permettent de flotter ET respectent les contraintes (recyclé + papier).",
+    "filename": "m7_defi3_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m7",
+    "defi_id": "defi4",
+    "content_type": "question",
+    "tone_prompt": "[Pose une question de façon curieuse et intriguée] ",
+    "text": "Pour résoudre un problème complexe, quelle est la meilleure source d'idées ?",
+    "filename": "m7_defi4_question_fr.mp3"
+  },
+  {
+    "module_id": "m7",
+    "defi_id": "defi4",
+    "content_type": "options",
+    "tone_prompt": "[Énumère les options de façon claire et posée] ",
+    "text": "Option A : Demander l'avis d'une seule personne experte. Option B : Demander l'avis de plusieurs personnes avec des expériences différentes. Option C : Chercher une solution dans un livre sans parler à personne.",
+    "filename": "m7_defi4_options_fr.mp3"
+  },
+  {
+    "module_id": "m8",
+    "defi_id": "defi1",
+    "content_type": "scenario",
+    "tone_prompt": "[Raconte comme si tu racontais à un ami] ",
+    "text": "Tu dois partir en excursion d'une semaine et tu n'as le droit qu'à 5 objets essentiels dans ton sac. Quels 5 objets choisis-tu pour maximiser tes chances de réussir ton aventure ?",
+    "filename": "m8_defi1_scenario_fr.mp3"
+  },
+  {
+    "module_id": "m8",
+    "defi_id": "defi1",
+    "content_type": "instruction",
+    "tone_prompt": "[Explique de manière claire et sympa, comme à un ami] ",
+    "text": "Écris la liste de tes 5 objets ET explique pourquoi tu as choisi ton objet n°1 (le plus important).",
+    "filename": "m8_defi1_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m8",
+    "defi_id": "defi2",
+    "content_type": "question",
+    "tone_prompt": "[Pose une question de façon curieuse et intriguée] ",
+    "text": "Tu as 10€ et tu peux acheter un livre pour apprendre ou un jeu vidéo pour jouer. Si tu achètes le jeu, quel est le prix caché ?",
+    "filename": "m8_defi2_question_fr.mp3"
+  },
+  {
+    "module_id": "m8",
+    "defi_id": "defi2",
+    "content_type": "options",
+    "tone_prompt": "[Énumère les options de façon claire et posée] ",
+    "text": "Option A : Le prix du jeu vidéo. Option B : La connaissance que tu aurais pu acquérir avec le livre. Option C : Le temps que tu vas passer à jouer.",
+    "filename": "m8_defi2_options_fr.mp3"
+  },
+  {
+    "module_id": "m8",
+    "defi_id": "defi3",
+    "content_type": "scenario",
+    "tone_prompt": "[Raconte comme si tu racontais à un ami] ",
+    "text": "Tu organises un festival de 3 jours qui attend 15 000 personnes. Le coût total par personne est estimé à 5€ par jour. Quel est le budget total minimum à prévoir pour les 3 jours ?",
+    "filename": "m8_defi3_scenario_fr.mp3"
+  },
+  {
+    "module_id": "m8",
+    "defi_id": "defi3",
+    "content_type": "instruction",
+    "tone_prompt": "[Explique de manière claire et sympa, comme à un ami] ",
+    "text": "Écris le montant total en chiffres ET montre ton calcul (comment tu arrives à ce résultat).",
+    "filename": "m8_defi3_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m8",
+    "defi_id": "defi4",
+    "content_type": "question",
+    "tone_prompt": "[Pose une question de façon curieuse et intriguée] ",
+    "text": "Tu peux prendre un outil qui fait une seule chose parfaitement, ou un outil qui fait 3 choses bien. Quand tes ressources sont limitées (ton sac à dos est petit), quel outil choisis-tu ?",
+    "filename": "m8_defi4_question_fr.mp3"
+  },
+  {
+    "module_id": "m8",
+    "defi_id": "defi4",
+    "content_type": "options",
+    "tone_prompt": "[Énumère les options de façon claire et posée] ",
+    "text": "Option A : L'outil qui fait une seule chose parfaitement. Option B : L'outil qui fait 3 choses bien. Option C : L'ordre n'a pas d'importance.",
+    "filename": "m8_defi4_options_fr.mp3"
+  },
+  {
+    "module_id": "m9",
+    "defi_id": "defi1",
+    "content_type": "question",
+    "tone_prompt": "[Pose une question de façon curieuse et intriguée] ",
+    "text": "Tu vas au magasin et tu veux un jouet à 10€. Pourquoi tu dois donner de l'argent pour l'avoir ?",
+    "filename": "m9_defi1_question_fr.mp3"
+  },
+  {
+    "module_id": "m9",
+    "defi_id": "defi1",
+    "content_type": "options",
+    "tone_prompt": "[Énumère les options de façon claire et posée] ",
+    "text": "Option A : Parce que c'est la loi Option B : Parce que quelqu'un a travaillé pour fabriquer ce jouet et mérite d'être payé Option C : Parce que le magasin est méchant et veut notre argent",
+    "filename": "m9_defi1_options_fr.mp3"
+  },
+  {
+    "module_id": "m9",
+    "defi_id": "defi2",
+    "content_type": "scenario",
+    "tone_prompt": "[Raconte comme si tu racontais à un ami] ",
+    "text": "Un échange, c'est quand tu donnes quelque chose à quelqu'un et que tu reçois quelque chose en retour. Les DEUX personnes sont contentes !",
+    "filename": "m9_defi2_scenario_fr.mp3"
+  },
+  {
+    "module_id": "m9",
+    "defi_id": "defi2",
+    "content_type": "instruction",
+    "tone_prompt": "[Explique de manière claire et sympa, comme à un ami] ",
+    "text": "**Invente un échange que tu pourrais faire :**\n\n1. **Ce que je donne :**\nExemple : 2 cartes Pokémon, un jouet, un dessin que j'ai fait, mon goûter...\n⚠️ **N'utilise PAS cet exemple ! Invente TON échange à toi.**\n\n2. **Ce que je reçois :**\nExemple : 2 autres cartes, un autre jouet, un livre, un autre goûter...\n\n3. **Pourquoi je suis content de cet échange ?**\nExemple : Parce que j'adore ce que je reçois et je n'aimais pas ce que j'avais\n\n4. **Pourquoi l'autre personne est contente ?**\nExemple : Parce qu'elle adore ce que je lui donne\n\n💡 Si les DEUX sont contents, c'est un BON échange !",
+    "filename": "m9_defi2_instruction_fr.mp3"
+  },
+  {
+    "module_id": "m9",
+    "defi_id": "defi3",
+    "content_type": "question",
+    "tone_prompt": "[Pose une question de façon curieuse et intriguée] ",
+    "text": "Il y a 2 magasins dans ta ville. Le Magasin A vend des bonbons à 1€. Le Magasin B vend les MÊMES bonbons à 2€. Pourquoi quelqu'un irait au Magasin B ?",
+    "filename": "m9_defi3_question_fr.mp3"
+  },
+  {
+    "module_id": "m9",
+    "defi_id": "defi3",
+    "content_type": "options",
+    "tone_prompt": "[Énumère les options de façon claire et posée] ",
+    "text": "Option A : Parce que les gens sont bêtes Option B : Parce que le Magasin B est plus proche de chez eux (ça économise du temps) Option C : Personne n'irait au Magasin B",
+    "filename": "m9_defi3_options_fr.mp3"
+  },
+  {
+    "module_id": "m9",
+    "defi_id": "defi4",
+    "content_type": "scenario",
+    "tone_prompt": "[Raconte comme si tu racontais à un ami] ",
+    "text": "Tu vends de la limonade à 1€ le verre. Un client achète 1 verre. Tu gagnes 1€. MAIS les entreprises intelligentes ne vendent pas QUE le produit principal. Elles vendent PLUS au même client !",
+    "filename": "m9_defi4_scenario_fr.mp3"
+  },
+  {
+    "module_id": "m9",
+    "defi_id": "defi4",
+    "content_type": "instruction",
+    "tone_prompt": "[Explique de manière claire et sympa, comme à un ami] ",
+    "text": "**Découvre le secret des grandes entreprises :**\n\n**Exemple 1 : PlayStation**\n- Produit principal : Console (300€)\n- Ils gagnent AUSSI sur : Jeux (50€ chacun), abonnement en ligne (5€/mois)\n- **Le client dépense 300€ + 600€ de jeux sur 2 ans = 900€ !**\n\n**Exemple 2 : Stand de limonade**\n- Produit principal : Limonade (1€)\n- Tu peux AUSSI vendre : Cookies (0,50€), grand format (1,50€), carte de fidélité\n- **Le client dépense 1€ + 0,50€ = 1,50€ au lieu de 1€ !**\n\n**TA MISSION :**\n\nChoisis un produit que tu pourrais vendre (limonade, dessins, aide aux devoirs, lavage de voitures...).\n\n**Trouve 3 façons de gagner PLUS avec le même client :**\n\n1. **Un produit complémentaire** : Qu'est-ce que tu peux vendre EN PLUS ?\n2. **Une option premium** : Une version plus chère mais meilleure ?\n3. **Fidéliser le client** : Comment le faire revenir ?\n\n💡 Les entreprises qui réussissent gagnent sur TOUT, pas juste sur le produit principal !",
+    "filename": "m9_defi4_instruction_fr.mp3"
+  }
+]

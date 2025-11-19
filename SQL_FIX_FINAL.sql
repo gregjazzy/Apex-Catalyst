@@ -108,3 +108,4 @@ $$ LANGUAGE plpgsql SECURITY DEFINER;
 
 DELETE FROM daily_challenges WHERE challenge_date = CURRENT_DATE;
 
+
