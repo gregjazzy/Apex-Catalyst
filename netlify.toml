@@ -1,0 +1,33 @@
+# Configuration Netlify pour Apex Desktop
+[build]
+  # Commande de build
+  command = "npx expo export --platform web"
+  
+  # Dossier à publier (résultat du build)
+  publish = "dist"
+  
+  # Variables d'environnement de build
+  [build.environment]
+    NODE_VERSION = "18"
+
+# Redirections pour SPA (Single Page Application)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Headers de sécurité
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    X-XSS-Protection = "1; mode=block"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Cache pour les assets statiques
+[[headers]]
+  for = "/_expo/static/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
