@@ -4,16 +4,10 @@ import React, { useState, useEffect, useRef } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, ActivityIndicator, Alert } from 'react-native';
 import { Audio } from 'expo-av';
 import { useTranslation } from 'react-i18next';
-import { supabase } from '../config/supabase';
+import { getAudioUrl, AudioMetadata } from '../services/audioService';
 
 interface AudioSectionProps {
-    metadata: {
-        templateId?: string;
-        moduleId?: string;
-        defiId?: string;
-        section?: string;
-        contentType: 'daily_challenge_complete' | 'cognitive_challenge';
-    };
+    metadata: AudioMetadata;
     textContent: string;
 }
 
@@ -23,7 +17,7 @@ export const AudioSection: React.FC<AudioSectionProps> = ({ metadata, textConten
     const [isPlaying, setIsPlaying] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
     const [audioUrl, setAudioUrl] = useState<string | null>(null);
-    const [hasAudio, setHasAudio] = useState(false);
+    const [hasAudio, setHasAudio] = useState(true); // Assume true initially
     const [audioInitialized, setAudioInitialized] = useState(false);
 
     // Initialiser l'audio au montage
@@ -35,11 +29,13 @@ export const AudioSection: React.FC<AudioSectionProps> = ({ metadata, textConten
                     playsInSilentModeIOS: true,
                     staysActiveInBackground: false,
                     shouldDuckAndroid: true,
+                    interruptionModeIOS: 1, // DoNotMix
+                    interruptionModeAndroid: 1,
                 });
                 setAudioInitialized(true);
-                console.log('✅ [AudioSection] Audio initialisé');
             } catch (error) {
                 console.error('❌ [AudioSection] Erreur init audio:', error);
+                setAudioInitialized(true);
             }
         };
         
@@ -55,36 +51,10 @@ export const AudioSection: React.FC<AudioSectionProps> = ({ metadata, textConten
         };
     }, [sound]);
 
-    // Fonction pour construire le chemin vers le fichier audio
-    const getAudioPath = () => {
-        const currentLang = i18n.language === 'en' ? 'en' : 'fr';
-
-        if (metadata.contentType === 'daily_challenge_complete') {
-            // Pour les daily challenges : daily_challenges/fr/daily_challenge_comm_01_fr.mp3
-            const templateIdLower = metadata.templateId?.toLowerCase().replace(/-/g, '_');
-            return `daily_challenges/${currentLang}/daily_challenge_${templateIdLower}.mp3`;
-        } else if (metadata.contentType === 'cognitive_challenge') {
-            // Pour les défis cognitifs : cognitive_challenges/fr/mod1/scenario_mod1_defi1_fr.mp3
-            const moduleIdLower = metadata.moduleId?.toLowerCase();
-            const defiIdLower = metadata.defiId?.toLowerCase().replace('defi', 'defi');
-            const section = metadata.section || 'instruction';
-            return `cognitive_challenges/${currentLang}/${moduleIdLower}/${section}_${moduleIdLower}_${defiIdLower}_${currentLang}.mp3`;
-        }
-
-        return null;
-    };
-
-    // Toujours afficher le bouton (on vérifiera lors du clic)
-    useEffect(() => {
-        const path = getAudioPath();
-        console.log('🎵 [AudioSection] Chemin audio construit:', path);
-        setHasAudio(true); // Toujours activer le bouton
-    }, [metadata, i18n.language]);
-
     // Fonction pour charger et jouer l'audio
     const handlePlayAudio = async () => {
         if (!audioInitialized) {
-            Alert.alert('Erreur', 'Audio non initialisé');
+            console.warn('⚠️ [AudioSection] Audio pas encore initialisé');
             return;
         }
         
@@ -99,39 +69,41 @@ export const AudioSection: React.FC<AudioSectionProps> = ({ metadata, textConten
                 setIsPlaying(false);
             }
 
-            // Obtenir l'URL publique de l'audio
-            const path = getAudioPath();
-            console.log('🎵 [AudioSection] Chemin construit:', path);
+            // Obtenir l'URL publique via audioService
+            const currentLang = i18n.language === 'en' ? 'en' : 'fr';
+            const publicUrl = getAudioUrl(metadata, currentLang);
             
-            if (!path) {
-                console.log('⚠️ Chemin audio introuvable');
-                Alert.alert('Erreur', 'Chemin audio non trouvé');
-                setIsLoading(false);
-                return;
-            }
-
-            const { data } = supabase.storage.from('Apex-audio').getPublicUrl(path);
-            const publicUrl = data.publicUrl;
-
-            console.log('🎵 [AudioSection] URL publique:', publicUrl);
-            console.log('🎵 [AudioSection] Tentative de chargement...');
+            console.log('🎵 [AudioSection] Tentative de chargement audio:');
+            console.log('   URL:', publicUrl);
+            console.log('   Metadata:', metadata);
 
             // Charger et jouer le son
-            const { sound: newSound, status } = await Audio.Sound.createAsync(
+            const result = await Audio.Sound.createAsync(
                 { uri: publicUrl },
-                { shouldPlay: true },
+                { 
+                    shouldPlay: true,
+                    progressUpdateIntervalMillis: 500,
+                },
                 onPlaybackStatusUpdate
             );
 
-            console.log('✅ [AudioSection] Audio chargé avec succès', status);
-            setSound(newSound);
+            setSound(result.sound);
             setAudioUrl(publicUrl);
             setIsPlaying(true);
+            console.log('✅ [AudioSection] Audio chargé avec succès');
         } catch (error: any) {
-            console.error('❌ [AudioSection] Erreur lecture audio:', error);
-            console.error('❌ [AudioSection] Error message:', error?.message);
-            console.error('❌ [AudioSection] Error code:', error?.code);
-            Alert.alert('Erreur', `Impossible de lire l'audio: ${error?.message || 'Erreur inconnue'}`);
+            // Si c'est une erreur "resource unavailable" ou "sound is not loaded", masquer le bouton silencieusement
+            const errorMessage = error?.message?.toLowerCase() || '';
+            if (errorMessage.includes('resource unavailable') || 
+                errorMessage.includes('sound is not loaded') ||
+                errorMessage.includes('cannot complete operation')) {
+                console.log('⚠️ [AudioSection] Fichier audio non disponible ou non chargé, masquage du bouton');
+                setHasAudio(false);
+            } else {
+                // Pour d'autres erreurs, logger et afficher l'alerte
+                console.error('💥 [AudioSection] ERREUR Audio:', error?.message);
+                Alert.alert('Erreur Audio', `${error?.message || 'Erreur inconnue'}`);
+            }
             setIsPlaying(false);
         } finally {
             setIsLoading(false);
@@ -153,7 +125,11 @@ export const AudioSection: React.FC<AudioSectionProps> = ({ metadata, textConten
         }
     };
 
-    // Afficher le bouton (toujours visible maintenant)
+    // Afficher le bouton seulement si hasAudio est true
+    if (!hasAudio) {
+        return null;
+    }
+    
     return (
         <View style={styles.audioContainer}>
             <TouchableOpacity
@@ -180,8 +156,9 @@ export const AudioSection: React.FC<AudioSectionProps> = ({ metadata, textConten
 
 const styles = StyleSheet.create({
     audioContainer: {
-        marginTop: 8,
-        marginBottom: 4,
+        marginTop: 0,
+        marginBottom: 0,
+        marginLeft: 8,
         alignItems: 'center',
         justifyContent: 'center',
     },
@@ -209,7 +186,7 @@ const styles = StyleSheet.create({
         opacity: 0.5,
     },
     audioIcon: {
-        fontSize: 20,
+        fontSize: 18,
     },
     audioText: {
         color: '#fff',

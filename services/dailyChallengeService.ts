@@ -154,10 +154,10 @@ export async function submitDailyReport(
     console.log('📝 submitDailyReport appelé avec langue:', language);
     
     try {
-        // 1. Récupérer les infos du défi et de l'explorateur
+        // 1. Récupérer les infos du défi et de l'explorateur (avec tous les champs pédagogiques)
         const { data: challengeData, error: fetchError } = await supabase
             .from('daily_challenges')
-            .select('explorer_id, title, description')
+            .select('explorer_id, title, description, lecon_strategique, conseil_continuite, impact_long_terme')
             .eq('id', challengeId)
             .single();
 
@@ -211,6 +211,9 @@ Auto-évaluation : ${report.self_rating}/5
                     explorerResponse: combinedResponse,
                     explorerName: explorerData?.name || 'Explorateur',
                     language: language, // Langue de l'interface
+                    leconStrategique: challengeData.lecon_strategique,
+                    conseilContinuite: challengeData.conseil_continuite,
+                    impactLongTerme: challengeData.impact_long_terme,
                 });
                 
                 console.log('🤖 Feedback IA reçu:', aiResponse.feedback?.substring(0, 100));

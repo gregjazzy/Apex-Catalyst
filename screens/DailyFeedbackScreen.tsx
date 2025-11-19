@@ -40,8 +40,8 @@ const DailyFeedbackScreen: React.FC<DailyFeedbackScreenProps> = ({ navigation, r
                         </Text>
                         <Text style={styles.title}>
                             {validated 
-                                ? t('daily_challenge.ai_validated_title') || 'Défi Validé !'
-                                : t('daily_challenge.ai_refused_title') || 'Défi à Améliorer'
+                                ? t('daily_challenge.ai_validated_title')
+                                : t('daily_challenge.ai_refused_title')
                             }
                         </Text>
                     </View>
@@ -49,7 +49,7 @@ const DailyFeedbackScreen: React.FC<DailyFeedbackScreenProps> = ({ navigation, r
                     {/* Score IA */}
                     <View style={styles.scoreContainer}>
                         <Text style={styles.scoreLabel}>
-                            {t('daily_challenge.ai_score') || 'Score IA'}:
+                            {t('daily_challenge.ai_score')}:
                         </Text>
                         <View style={styles.starsContainer}>
                             {[1, 2, 3, 4, 5].map((star) => (
@@ -66,7 +66,7 @@ const DailyFeedbackScreen: React.FC<DailyFeedbackScreenProps> = ({ navigation, r
                         validated ? styles.feedbackValidated : styles.feedbackRefused
                     ]}>
                         <Text style={styles.feedbackTitle}>
-                            🤖 {t('daily_challenge.ai_feedback') || 'Retour de ton Mentor IA'}:
+                            🤖 {t('daily_challenge.ai_feedback')}:
                         </Text>
                         <Text style={styles.feedbackText}>{aiFeedback}</Text>
                     </View>
@@ -75,7 +75,7 @@ const DailyFeedbackScreen: React.FC<DailyFeedbackScreenProps> = ({ navigation, r
                     {validated && (
                         <View style={styles.xpCard}>
                             <Text style={styles.xpText}>
-                                ⚡ +{xpEarned} XP {t('global.earned') || 'gagnés'}
+                                ⚡ +{xpEarned} XP {t('global.earned')}
                             </Text>
                         </View>
                     )}
@@ -84,8 +84,7 @@ const DailyFeedbackScreen: React.FC<DailyFeedbackScreenProps> = ({ navigation, r
                     {!validated && (
                         <View style={styles.encouragementCard}>
                             <Text style={styles.encouragementText}>
-                                {t('daily_challenge.try_again_message') || 
-                                "Pas de souci ! Prends le temps de compléter ton rapport avec plus de détails. Tu peux y arriver ! 💪"}
+                                {t('daily_challenge.try_again_message')}
                             </Text>
                         </View>
                     )}
@@ -100,8 +99,8 @@ const DailyFeedbackScreen: React.FC<DailyFeedbackScreenProps> = ({ navigation, r
                     >
                         <Text style={styles.actionButtonText}>
                             {validated 
-                                ? (t('daily_challenge.see_reward') || 'Voir ma Récompense 🎁')
-                                : (t('daily_challenge.try_again') || 'Recommencer 🔄')
+                                ? t('daily_challenge.see_reward')
+                                : t('daily_challenge.try_again')
                             }
                         </Text>
                     </TouchableOpacity>

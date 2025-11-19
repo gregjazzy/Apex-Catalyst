@@ -33,16 +33,14 @@ const CollapsibleText: React.FC<CollapsibleTextProps> = ({ text, maxLines = 2, s
             >
                 {text}
             </Text>
-            {text.length > 100 && (
-                <TouchableOpacity 
-                    onPress={() => setExpanded(!expanded)}
-                    style={{ marginTop: 8, alignSelf: 'flex-start' }}
-                >
-                    <Text style={{ fontSize: 14, color: '#4F46E5', fontWeight: '600' }}>
-                        {expanded ? '▲ Voir moins' : '▼ Voir plus'}
-                    </Text>
-                </TouchableOpacity>
-            )}
+            <TouchableOpacity 
+                onPress={() => setExpanded(!expanded)}
+                style={{ marginTop: 8, alignSelf: 'flex-start' }}
+            >
+                <Text style={{ fontSize: 14, color: '#4F46E5', fontWeight: '600' }}>
+                    {expanded ? '▲ Voir moins' : '▼ Voir plus'}
+                </Text>
+            </TouchableOpacity>
         </>
     );
 };
@@ -77,7 +75,7 @@ interface WorkAreaRendererProps {
 }
 
 const WorkAreaRenderer: React.FC<WorkAreaRendererProps> = ({ content, responseText, setResponseText, onQuizValidation, onQuizError }) => {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
     const [selectedOption, setSelectedOption] = useState<number | null>(null);
     const [validated, setValidated] = useState(false);
     const [isCorrect, setIsCorrect] = useState(false);
@@ -103,7 +101,7 @@ const WorkAreaRenderer: React.FC<WorkAreaRendererProps> = ({ content, responseTe
     if (isQuiz) {
         return (
             <View style={workStyles.quizContainer}>
-                <Text style={workStyles.questionText}>{content.question}</Text>
+                {/* La question est déjà affichée dans la section "Instruction" plus haut */}
                 {content.options?.map((option, index) => (
                     <TouchableOpacity
                         key={index}
@@ -115,7 +113,14 @@ const WorkAreaRenderer: React.FC<WorkAreaRendererProps> = ({ content, responseTe
                         onPress={() => handleOptionSelect(index)}
                         disabled={validated && isCorrect}
                     >
-                        <Text style={workStyles.optionText}>{option}</Text>
+                        <View style={workStyles.optionContent}>
+                            <View style={workStyles.optionLetter}>
+                                <Text style={workStyles.optionLetterText}>
+                                    {String.fromCharCode(65 + index)}
+                                </Text>
+                            </View>
+                            <Text style={workStyles.optionText}>{option}</Text>
+                        </View>
                     </TouchableOpacity>
                 ))}
                 {!validated && (
@@ -140,6 +145,9 @@ const WorkAreaRenderer: React.FC<WorkAreaRendererProps> = ({ content, responseTe
                 numberOfLines={10}
                 value={responseText}
                 onChangeText={setResponseText}
+            />
+                onResult={(text) => setResponseText(prev => prev ? `${prev} ${text}` : text)}
+                language={i18n.language === 'en' ? 'en' : 'fr'}
             />
         </View>
     );
@@ -390,40 +398,46 @@ const DefiScreenDesktop: React.FC<DefiScreenProps> = ({ navigation, route }) => 
                             <View style={styles.tabContent}>
                                 {defiContent.scenario && (
                                     <>
-                                        <Text style={styles.sectionTitle}>📖 Scénario</Text>
+                                        <View style={styles.sectionHeader}>
+                                            <Text style={styles.sectionTitle}>📖 Scénario</Text>
+                                            <View style={styles.audioButtonContainer}>
+                                                <AudioSection
+                                                    metadata={{
+                                                        moduleId: moduleId,
+                                                        defiId: defiId,
+                                                        contentType: 'scenario'
+                                                    }}
+                                                    textContent={defiContent.scenario}
+                                                />
+                                            </View>
+                                        </View>
                                         <CollapsibleText 
                                             text={defiContent.scenario}
                                             maxLines={2}
                                             style={styles.text}
                                         />
+                                    </>
+                                )}
+                                <View style={styles.sectionHeader}>
+                                    <Text style={styles.sectionTitle}>📝 Instruction</Text>
+                                    <View style={styles.audioButtonContainer}>
                                         <AudioSection
                                             metadata={{
                                                 moduleId: moduleId,
                                                 defiId: defiId,
-                                                section: 'scenario',
-                                                contentType: 'cognitive_challenge'
+                                                contentType: !isTextDefi ? 'question_complete' : 'instruction'
                                             }}
-                                            textContent={defiContent.scenario}
+                                            textContent={!isTextDefi ? defiContent.question : defiContent.instruction}
                                         />
-                                    </>
-                                )}
-                                <Text style={styles.sectionTitle}>📝 Instruction</Text>
+                                    </View>
+                                </View>
                                 {!isTextDefi && (
                                     <Text style={styles.quizInstruction}>{t('defi.quiz_instruction')}</Text>
                                 )}
                                 <CollapsibleText 
-                                    text={defiContent.instruction}
+                                    text={!isTextDefi ? defiContent.question : defiContent.instruction}
                                     maxLines={2}
                                     style={styles.text}
-                                />
-                                <AudioSection
-                                    metadata={{
-                                        moduleId: moduleId,
-                                        defiId: defiId,
-                                        section: 'instruction',
-                                        contentType: 'cognitive_challenge'
-                                    }}
-                                    textContent={defiContent.instruction}
                                 />
                             </View>
                         ) : (
@@ -533,9 +547,27 @@ const workStyles = StyleSheet.create({
         borderWidth: 2,
         borderColor: '#E5E7EB',
     },
+    optionContent: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 12,
+    },
+    optionLetter: {
+        width: 32,
+        height: 32,
+        borderRadius: 16,
+        backgroundColor: '#E5E7EB',
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+    optionLetterText: {
+        fontSize: 16,
+        fontWeight: '700',
+        color: '#6B7280',
+    },
     selectedOption: { borderColor: '#4F46E5', backgroundColor: '#EEF2FF' },
     correctOption: { borderColor: '#10B981', backgroundColor: '#D1FAE5' },
-    optionText: { fontSize: 16, color: '#1F2937' },
+    optionText: { fontSize: 16, color: '#1F2937', flex: 1 },
     validateButton: {
         backgroundColor: '#4F46E5',
         padding: 16,
@@ -650,7 +682,16 @@ const styles = StyleSheet.create({
     tabText: { fontSize: 16, color: '#6B7280', fontWeight: '500' },
     activeTabText: { color: '#4F46E5', fontWeight: '600' },
     tabContent: { marginBottom: 30 },
-    sectionTitle: { fontSize: 20, fontWeight: '600', color: '#4F46E5', marginBottom: 12, marginTop: 20 },
+    sectionHeader: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        marginTop: 20,
+        marginBottom: 12,
+    },
+    sectionTitle: { fontSize: 20, fontWeight: '600', color: '#4F46E5' },
+    audioButtonContainer: {
+        marginLeft: 8,
+    },
     text: { fontSize: 16, color: '#4B5563', lineHeight: 24, marginBottom: 15 },
     quizInstruction: { fontSize: 14, color: '#6B7280', fontStyle: 'italic', marginBottom: 10 },
     stepCard: {

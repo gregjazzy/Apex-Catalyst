@@ -352,18 +352,19 @@ const CreateDailyChallengeScreen: React.FC<Props> = ({ navigation, route }) => {
             </Text>
             <Text style={styles.helperText}>{t('mentor.long_term_impact_helper')}</Text>
             {impactLongTerme.map((impact, index) => (
-              <TextInput
-                key={index}
-                style={[styles.input, styles.inputSmall]}
-                value={impact}
-                onChangeText={(text) => {
-                  const newImpact = [...impactLongTerme];
-                  newImpact[index] = text;
-                  setImpactLongTerme(newImpact);
-                }}
-                placeholder={`${t('mentor.impact')} ${index + 1}`}
-                placeholderTextColor="#9CA3AF"
-              />
+              <View key={index}>
+                <TextInput
+                  style={[styles.input, styles.inputSmall]}
+                  value={impact}
+                  onChangeText={(text) => {
+                    const newImpact = [...impactLongTerme];
+                    newImpact[index] = text;
+                    setImpactLongTerme(newImpact);
+                  }}
+                  placeholder={`${t('mentor.impact')} ${index + 1}`}
+                  placeholderTextColor="#9CA3AF"
+                />
+              </View>
             ))}
           </View>
         </View>

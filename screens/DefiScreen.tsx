@@ -11,6 +11,7 @@ import { saveDefiProgress, fetchExplorerProgressForDefi, ExplorerProgressItem, g
 import { useAuth } from '../hooks/useAuth'; 
 import { LinearGradient } from 'expo-linear-gradient';
 import { AudioSection } from '../components/AudioSection'; 
+import { TextInputWithVoice } from '../components/TextInputWithVoice'; 
 
 const { width } = Dimensions.get('window');
 const isWeb = Platform.OS === 'web';
@@ -34,16 +35,14 @@ const CollapsibleText: React.FC<CollapsibleTextProps> = ({ text, maxLines = 2, s
             >
                 {text}
             </Text>
-            {text.length > 100 && (
-                <TouchableOpacity 
-                    onPress={() => setExpanded(!expanded)}
-                    style={{ marginTop: 8, alignSelf: 'flex-start' }}
-                >
-                    <Text style={{ fontSize: 14, color: '#4F46E5', fontWeight: '600' }}>
-                        {expanded ? '▲ Voir moins' : '▼ Voir plus'}
-                    </Text>
-                </TouchableOpacity>
-            )}
+            <TouchableOpacity 
+                onPress={() => setExpanded(!expanded)}
+                style={{ marginTop: 8, alignSelf: 'flex-start' }}
+            >
+                <Text style={{ fontSize: 14, color: '#4F46E5', fontWeight: '600' }}>
+                    {expanded ? '▲ Voir moins' : '▼ Voir plus'}
+                </Text>
+            </TouchableOpacity>
         </>
     );
 };
@@ -79,6 +78,8 @@ interface DefiContentRendererProps {
     setResponseText: (text: string) => void;
     onQuizValidation: (isCorrect: boolean, selectedIndex: number) => void;
     onQuizError: () => void; // Nouveau callback pour les erreurs
+    moduleId?: string;
+    defiId?: string;
 }
 
 const DefiContentRenderer: React.FC<DefiContentRendererProps> = ({ 
@@ -86,7 +87,9 @@ const DefiContentRenderer: React.FC<DefiContentRendererProps> = ({
     responseText, 
     setResponseText,
     onQuizValidation,
-    onQuizError
+    onQuizError,
+    moduleId,
+    defiId
 }) => {
     const { t } = useTranslation();
     
@@ -126,9 +129,13 @@ const DefiContentRenderer: React.FC<DefiContentRendererProps> = ({
     };
     
     if (isQuiz) {
+        // Construire le texte complet de la question avec les options pour l'audio
+        const fullQuestionText = `${content.question} Options: ${content.options?.join(', ')}`;
+        
         return (
             <View style={rendererStyles.quizContainer}>
-                <Text style={rendererStyles.questionText}>{content.question}</Text>
+                {/* La question est déjà affichée dans la section "Instruction" plus haut avec son bouton audio */}
+                
                 {content.options?.map((option, index) => (
                     <TouchableOpacity
                         key={index}
@@ -142,7 +149,14 @@ const DefiContentRenderer: React.FC<DefiContentRendererProps> = ({
                         onPress={() => handleOptionSelect(index)}
                         disabled={validated && isCorrect}
                     >
-                        <Text style={rendererStyles.optionText}>{option}</Text>
+                        <View style={rendererStyles.optionContent}>
+                            <View style={rendererStyles.optionLetter}>
+                                <Text style={rendererStyles.optionLetterText}>
+                                    {String.fromCharCode(65 + index)}
+                                </Text>
+                            </View>
+                            <Text style={rendererStyles.optionText}>{option}</Text>
+                        </View>
                     </TouchableOpacity>
                 ))}
                 
@@ -170,13 +184,14 @@ const DefiContentRenderer: React.FC<DefiContentRendererProps> = ({
     // Champ de Texte (par défaut)
     return (
         <View style={rendererStyles.textInputContainer}>
-            <TextInput
+            <TextInputWithVoice
                 style={rendererStyles.simpleInput}
                 placeholder={t('defi.write_here') || "Écris ta réponse ici..."}
                 multiline
                 numberOfLines={6}
                 value={responseText}
                 onChangeText={setResponseText}
+                onVoiceResult={(text) => setResponseText(prev => prev ? `${prev} ${text}` : text)}
             />
         </View>
     );
@@ -190,9 +205,11 @@ interface StrategicLessonModalProps {
     lesson: string;
     isCorrect: boolean;
     isMentorSubmission?: boolean; // Nouveau : défi soumis au mentor
+    moduleId?: string;
+    defiId?: string;
 }
 
-const StrategicLessonModal: React.FC<StrategicLessonModalProps> = ({ visible, onClose, lesson, isCorrect, isMentorSubmission = false }) => {
+const StrategicLessonModal: React.FC<StrategicLessonModalProps> = ({ visible, onClose, lesson, isCorrect, isMentorSubmission = false, moduleId, defiId }) => {
     const { t } = useTranslation();
     
     // Extraire l'URL YouTube si elle existe
@@ -246,6 +263,18 @@ const StrategicLessonModal: React.FC<StrategicLessonModalProps> = ({ visible, on
                             <Text style={lessonModalStyles.lessonTitle}>
                                 {t('defi.lecon_title') || 'Leçon Stratégique'}
                             </Text>
+                            {moduleId && defiId && (
+                                <View style={styles.audioButtonContainer}>
+                                    <AudioSection
+                                        metadata={{
+                                            moduleId: moduleId,
+                                            defiId: defiId,
+                                            contentType: 'lecon_strategique'
+                                        }}
+                                        textContent={lesson}
+                                    />
+                                </View>
+                            )}
                         </View>
                         
                         <Text style={lessonModalStyles.lessonText}>
@@ -302,6 +331,8 @@ const DefiScreen: React.FC<DefiScreenProps> = ({ navigation, route }) => {
     const [existingProgress, setExistingProgress] = useState<ExplorerProgressItem | null>(null);
     const [loading, setLoading] = useState(true);
     const [submitting, setSubmitting] = useState(false);
+    const [showAIFeedbackModal, setShowAIFeedbackModal] = useState(false);
+    const [aiFeedbackData, setAIFeedbackData] = useState<{ feedback: string; score: number } | null>(null);
     
     // États pour les Quiz (QCM) - simplifiés
     const [quizValidated, setQuizValidated] = useState(false);
@@ -519,7 +550,7 @@ const DefiScreen: React.FC<DefiScreenProps> = ({ navigation, route }) => {
                 ? (isSoloExplorer ? 'COMPLETION_IMMEDIATE' : 'SOUMIS')
                 : 'COMPLETION_IMMEDIATE';
             
-            await saveDefiProgress(
+            const result = await saveDefiProgress(
                 userId, 
                 moduleId, 
                 defiId,
@@ -527,6 +558,17 @@ const DefiScreen: React.FC<DefiScreenProps> = ({ navigation, route }) => {
                 evaluationStatus,
                 100
             );
+            
+            // 🆕 Si l'IA a refusé la validation (mode solo)
+            if (result && !result.aiValidated && result.aiFeedback && result.finalStatus === 'submitted') {
+                setAIFeedbackData({
+                    feedback: result.aiFeedback,
+                    score: result.aiScore || 0
+                });
+                setShowAIFeedbackModal(true);
+                setSubmitting(false);
+                return;
+            }
             
             // Message de succès adapté au mode
             if (evaluationStatus === 'SOUMIS') {
@@ -593,13 +635,6 @@ const DefiScreen: React.FC<DefiScreenProps> = ({ navigation, route }) => {
                     <Text style={styles.moduleTag}>{moduleId.toUpperCase()} / {defiId.toUpperCase().replace('DEFI', 'D')}</Text>
                     <Text style={styles.header}>{defiContent.titre || defiTitle}</Text>
                     
-                    {/* Badge Mode Autonome */}
-                    {isSoloExplorer && isTextDefi && (
-                        <View style={styles.soloBadge}>
-                            <Text style={styles.soloBadgeText}>{t('defi.solo_mode_badge')}</Text>
-                        </View>
-                    )}
-                    
                     {/* Alerte de statut si elle existe */}
                     {statusInfo.message && (
                         <View style={[styles.statusAlert, { borderLeftColor: statusInfo.color }]}>
@@ -615,38 +650,45 @@ const DefiScreen: React.FC<DefiScreenProps> = ({ navigation, route }) => {
                     {/* Affiche le Scénario si présent */}
                     {defiContent.scenario && (
                         <>
-                            <Text style={styles.sectionTitle}>{t('defi.scenario_title') || "Scénario"} :</Text>
+                            <View style={styles.sectionHeader}>
+                                <Text style={styles.sectionTitle}>{t('defi.scenario_title') || "Scénario"} :</Text>
+                                <View style={styles.audioButtonContainer}>
+                                    <AudioSection
+                                        metadata={{
+                                            moduleId: moduleId,
+                                            defiId: defiId,
+                                            contentType: 'scenario'
+                                        }}
+                                        textContent={defiContent.scenario}
+                                    />
+                                </View>
+                            </View>
                             <CollapsibleText 
                                 text={defiContent.scenario}
                                 maxLines={2}
                                 style={styles.scenarioText}
                             />
+                        </>
+                    )}
+                    
+                    {/* Instruction (ou Question pour les quiz) */}
+                    <View style={styles.sectionHeader}>
+                        <Text style={styles.sectionTitle}>{t('defi.instruction_title') || "Instruction"} :</Text>
+                        <View style={styles.audioButtonContainer}>
                             <AudioSection
                                 metadata={{
                                     moduleId: moduleId,
                                     defiId: defiId,
-                                    section: 'scenario',
-                                    contentType: 'cognitive_challenge'
+                                    contentType: !isTextDefi ? 'question_complete' : 'instruction'
                                 }}
-                                textContent={defiContent.scenario}
+                                textContent={!isTextDefi ? defiContent.question : defiContent.instruction}
                             />
-                        </>
-                    )}
-                    
-                    <Text style={styles.sectionTitle}>{t('defi.instruction_title') || "Instruction"} :</Text>
+                        </View>
+                    </View>
                     <CollapsibleText 
-                        text={defiContent.instruction}
+                        text={!isTextDefi ? defiContent.question : defiContent.instruction}
                         maxLines={2}
                         style={styles.instructionText}
-                    />
-                    <AudioSection
-                        metadata={{
-                            moduleId: moduleId,
-                            defiId: defiId,
-                            section: 'instruction',
-                            contentType: 'cognitive_challenge'
-                        }}
-                        textContent={defiContent.instruction}
                     />
                     
                     {/* Zone de travail (Rendu Dynamique) */}
@@ -657,6 +699,8 @@ const DefiScreen: React.FC<DefiScreenProps> = ({ navigation, route }) => {
                             setResponseText={setResponseText}
                             onQuizValidation={handleQuizValidation}
                             onQuizError={handleQuizError}
+                            moduleId={moduleId}
+                            defiId={defiId}
                         /> 
                     </View>
                     
@@ -723,7 +767,9 @@ const DefiScreen: React.FC<DefiScreenProps> = ({ navigation, route }) => {
                     isVisible={isBriefingVisible}
                     onClose={() => setIsBriefingVisible(false)}
                     defiTitle={defiContent.titre || defiTitle}
-                    briefingContent={defiContent.briefing} 
+                    briefingContent={defiContent.briefing}
+                    moduleId={moduleId}
+                    defiId={defiId}
                 />
             )}
             
@@ -734,7 +780,70 @@ const DefiScreen: React.FC<DefiScreenProps> = ({ navigation, route }) => {
                 lesson={defiContent.leconStrategique}
                 isCorrect={lessonIsCorrect}
                 isMentorSubmission={isMentorSubmission}
+                moduleId={moduleId}
+                defiId={defiId}
             />
+            
+            {/* Modal AI Feedback (Révision Demandée) */}
+            <Modal
+                visible={showAIFeedbackModal}
+                transparent={true}
+                animationType="fade"
+                onRequestClose={() => setShowAIFeedbackModal(false)}
+            >
+                <View style={lessonModalStyles.overlay}>
+                    <View style={lessonModalStyles.modalContainer}>
+                        {/* Header */}
+                        <LinearGradient
+                            colors={['#F59E0B', '#D97706']}
+                            start={{ x: 0, y: 0 }}
+                            end={{ x: 1, y: 1 }}
+                            style={lessonModalStyles.header}
+                        >
+                            <Text style={lessonModalStyles.headerEmoji}>🤖</Text>
+                            <Text style={lessonModalStyles.headerTitle}>
+                                {t('defi.ai_revision_title')}
+                            </Text>
+                        </LinearGradient>
+                        
+                        {/* Score (en premier) */}
+                        <View style={lessonModalStyles.aiFeedbackScoreContainer}>
+                            <Text style={lessonModalStyles.aiFeedbackScoreLabel}>{t('defi.ai_score')}</Text>
+                            <View style={lessonModalStyles.scoreCircle}>
+                                <Text style={lessonModalStyles.aiFeedbackScoreValue}>{aiFeedbackData?.score}</Text>
+                                <Text style={lessonModalStyles.scoreDivider}>/</Text>
+                                <Text style={lessonModalStyles.scoreMax}>5</Text>
+                            </View>
+                        </View>
+                        
+                        {/* Contenu du Feedback */}
+                        <ScrollView 
+                            style={lessonModalStyles.content}
+                            contentContainerStyle={{ paddingBottom: 20 }}
+                        >
+                            <Text style={lessonModalStyles.lessonText}>
+                                {aiFeedbackData?.feedback}
+                            </Text>
+                        </ScrollView>
+                        
+                        {/* Message d'encouragement */}
+                        <View style={lessonModalStyles.aiFeedbackFooter}>
+                            <Text style={lessonModalStyles.aiFeedbackImproveText}>
+                                💪 {t('defi.ai_improve_message')}
+                            </Text>
+                        </View>
+                        
+                        {/* Bouton */}
+                        <TouchableOpacity
+                            style={lessonModalStyles.button}
+                            onPress={() => setShowAIFeedbackModal(false)}
+                            activeOpacity={0.8}
+                        >
+                            <Text style={lessonModalStyles.buttonText}>OK</Text>
+                        </TouchableOpacity>
+                    </View>
+                </View>
+            </Modal>
         </SafeAreaView>
     );
 };
@@ -760,6 +869,24 @@ const rendererStyles = StyleSheet.create({
         borderColor: '#D1D5DB',
         borderRadius: 6,
         backgroundColor: 'white',
+    },
+    optionContent: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 12,
+    },
+    optionLetter: {
+        width: 28,
+        height: 28,
+        borderRadius: 14,
+        backgroundColor: '#E5E7EB',
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+    optionLetterText: {
+        fontSize: 14,
+        fontWeight: '700',
+        color: '#6B7280',
     },
     selectedOption: {
         borderColor: '#3B82F6',
@@ -800,6 +927,7 @@ const rendererStyles = StyleSheet.create({
     optionText: {
         fontSize: isWeb ? 16 : 14,
         color: '#1F2937',
+        flex: 1,
     },
     textInputContainer: {
         marginBottom: 30,
@@ -873,7 +1001,16 @@ const styles = StyleSheet.create({
     fontStyle: 'italic',
   },
   
-  sectionTitle: { fontSize: isWeb ? 22 : 18, fontWeight: '600', color: '#3B82F6', marginTop: 15, marginBottom: 10 },
+  sectionHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: 15,
+    marginBottom: 10,
+  },
+  sectionTitle: { fontSize: isWeb ? 22 : 18, fontWeight: '600', color: '#3B82F6' },
+  audioButtonContainer: {
+    marginLeft: 8,
+  },
   scenarioText: { fontSize: isWeb ? 18 : 16, color: '#4B5563', marginBottom: 10, lineHeight: isWeb ? 28 : 24 },
   instructionText: { fontSize: isWeb ? 16 : 14, color: '#4B5563', marginBottom: 20 },
   workArea: { 
@@ -1032,7 +1169,67 @@ const lessonModalStyles = StyleSheet.create({
         fontSize: 16,
         fontWeight: '600',
         color: '#FFFFFF',
-  },
+    },
+    // Styles AI Feedback
+    aiFeedbackScoreContainer: {
+        alignItems: 'center',
+        justifyContent: 'center',
+        paddingVertical: 12,
+        paddingHorizontal: 16,
+        backgroundColor: '#FEF3C7',
+        borderRadius: 12,
+        marginHorizontal: 20,
+        marginTop: 16,
+        marginBottom: 12,
+        borderWidth: 2,
+        borderColor: '#FBBF24',
+    },
+    aiFeedbackScoreLabel: {
+        fontSize: 10,
+        fontWeight: '700',
+        color: '#92400E',
+        textTransform: 'uppercase',
+        letterSpacing: 1.2,
+        marginBottom: 6,
+    },
+    scoreCircle: {
+        flexDirection: 'row',
+        alignItems: 'baseline',
+        justifyContent: 'center',
+    },
+    aiFeedbackScoreValue: {
+        fontSize: 40,
+        fontWeight: '800',
+        color: '#F59E0B',
+    },
+    scoreDivider: {
+        fontSize: 28,
+        fontWeight: '400',
+        color: '#F59E0B',
+        marginHorizontal: 4,
+    },
+    scoreMax: {
+        fontSize: 28,
+        fontWeight: '600',
+        color: '#F59E0B',
+    },
+    aiFeedbackFooter: {
+        backgroundColor: '#DBEAFE',
+        paddingVertical: 12,
+        paddingHorizontal: 20,
+        borderRadius: 12,
+        marginHorizontal: 20,
+        marginBottom: 16,
+        borderWidth: 2,
+        borderColor: '#60A5FA',
+    },
+    aiFeedbackImproveText: {
+        fontSize: 14,
+        fontWeight: '700',
+        color: '#1E40AF',
+        textAlign: 'center',
+        lineHeight: 20,
+    },
 });
 
 export default DefiScreen;

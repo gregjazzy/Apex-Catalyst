@@ -28,18 +28,44 @@ const CollapsibleText: React.FC<CollapsibleTextProps> = ({ text, maxLines = 2 })
             >
                 {text}
             </Text>
-            {text.length > 100 && (
-                <TouchableOpacity 
-                    onPress={() => setExpanded(!expanded)}
-                    style={styles.expandButton}
-                >
-                    <Text style={styles.expandButtonText}>
-                        {expanded ? '▲ Voir moins' : '▼ Voir plus'}
-                    </Text>
-                </TouchableOpacity>
-            )}
+            <TouchableOpacity 
+                onPress={() => setExpanded(!expanded)}
+                style={styles.expandButton}
+            >
+                <Text style={styles.expandButtonText}>
+                    {expanded ? '▲ Voir moins' : '▼ Voir plus'}
+                </Text>
+            </TouchableOpacity>
         </>
     );
+};
+
+// Fonction pour formater impact_long_terme (peut être JSON array ou texte)
+const formatImpactLongTerme = (impact: any): string => {
+    if (!impact) return '';
+    
+    // Si c'est déjà un string, le retourner tel quel
+    if (typeof impact === 'string') {
+        // Vérifier si c'est un JSON stringifié
+        if (impact.startsWith('[') || impact.startsWith('{')) {
+            try {
+                const parsed = JSON.parse(impact);
+                if (Array.isArray(parsed)) {
+                    return parsed.map(item => `• ${item}`).join('\n');
+                }
+            } catch (e) {
+                return impact;
+            }
+        }
+        return impact;
+    }
+    
+    // Si c'est un array, formater avec des bullets
+    if (Array.isArray(impact)) {
+        return impact.map(item => `• ${item}`).join('\n');
+    }
+    
+    return '';
 };
 
 const DailyChallengeScreen: React.FC<DailyChallengeScreenProps> = ({ navigation }) => {
@@ -126,15 +152,19 @@ const DailyChallengeScreen: React.FC<DailyChallengeScreenProps> = ({ navigation 
 
                     {/* Instructions */}
                     <View style={styles.instructionCard}>
-                        <Text style={styles.instructionTitle}>📝 {t('daily_challenge.instructions')}</Text>
+                        <View style={styles.instructionHeader}>
+                            <Text style={styles.instructionTitle}>📝 {t('daily_challenge.instructions')}</Text>
+                            <View style={styles.audioButtonContainer}>
+                                <AudioSection
+                                    metadata={{
+                                        templateId: challenge.template_id,
+                                        contentType: 'daily_challenge_complete'
+                                    }}
+                                    textContent={`${challenge.title}. Instructions. ${challenge.description}. Goal. ${challenge.lecon_strategique || ''}. Tips. ${challenge.conseil_continuite || ''}`}
+                                />
+                            </View>
+                        </View>
                         <CollapsibleText text={challenge.description} maxLines={2} />
-                        <AudioSection
-                            metadata={{
-                                templateId: challenge.template_id,
-                                contentType: 'daily_challenge_complete'
-                            }}
-                            textContent={`${challenge.title}. Instructions. ${challenge.description}. Goal. ${challenge.lecon_strategique || ''}. Tips. ${challenge.conseil_continuite || ''}`}
-                        />
                     </View>
 
                     {/* Objectif (Leçon Stratégique) */}
@@ -150,6 +180,14 @@ const DailyChallengeScreen: React.FC<DailyChallengeScreenProps> = ({ navigation 
                         <View style={styles.tipsCard}>
                             <Text style={styles.tipsTitle}>💡 {t('daily_challenge.tips')}</Text>
                             <CollapsibleText text={`• ${challenge.conseil_continuite}`} maxLines={2} />
+                        </View>
+                    )}
+
+                    {/* Impact à long terme */}
+                    {challenge.impact_long_terme && (
+                        <View style={styles.impactCard}>
+                            <Text style={styles.impactTitle}>🌟 {t('daily_challenge.long_term_impact')}</Text>
+                            <CollapsibleText text={formatImpactLongTerme(challenge.impact_long_terme)} maxLines={2} />
                         </View>
                     )}
 
@@ -186,6 +224,9 @@ const styles = StyleSheet.create({
     header: { marginBottom: 24 },
     dateText: { fontSize: 14, color: '#6B7280', marginBottom: 8 },
     headerTitle: { fontSize: 28, fontWeight: 'bold', color: '#1F2937' },
+    audioButtonContainer: {
+        marginLeft: 8,
+    },
     challengeCard: {
         borderRadius: 20,
         padding: 32,
@@ -209,7 +250,12 @@ const styles = StyleSheet.create({
         borderLeftWidth: 4,
         borderLeftColor: '#4F46E5',
     },
-    instructionTitle: { fontSize: 18, fontWeight: '600', color: '#1F2937', marginBottom: 12 },
+    instructionHeader: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        marginBottom: 12,
+    },
+    instructionTitle: { fontSize: 18, fontWeight: '600', color: '#1F2937' },
     instructionText: { fontSize: 16, color: '#4B5563', lineHeight: 24 },
     expandButton: { 
         marginTop: 8,
@@ -232,10 +278,17 @@ const styles = StyleSheet.create({
         backgroundColor: '#FEF3C7',
         borderRadius: 16,
         padding: 20,
-        marginBottom: 24,
+        marginBottom: 16,
     },
     tipsTitle: { fontSize: 18, fontWeight: '600', color: '#92400E', marginBottom: 12 },
     tipText: { fontSize: 15, color: '#78350F', lineHeight: 22, marginBottom: 8 },
+    impactCard: {
+        backgroundColor: '#DBEAFE',
+        borderRadius: 16,
+        padding: 20,
+        marginBottom: 24,
+    },
+    impactTitle: { fontSize: 18, fontWeight: '600', color: '#1E40AF', marginBottom: 12 },
     startButton: {
         borderRadius: 16,
         overflow: 'hidden',

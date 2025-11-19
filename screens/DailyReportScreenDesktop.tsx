@@ -10,7 +10,7 @@ import { submitDailyReport } from '../services/dailyChallengeService';
 type DailyReportScreenProps = NativeStackScreenProps<any, 'DailyReport'>;
 
 const DailyReportScreen: React.FC<DailyReportScreenProps> = ({ navigation, route }) => {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
     const { challengeId } = route.params as { challengeId: string };
     
     const [whatDid, setWhatDid] = useState('');
@@ -65,6 +65,9 @@ const DailyReportScreen: React.FC<DailyReportScreenProps> = ({ navigation, route
                             value={whatDid}
                             onChangeText={setWhatDid}
                         />
+                            onResult={(text) => setWhatDid(prev => prev ? `${prev} ${text}` : text)}
+                            language={i18n.language === 'en' ? 'en' : 'fr'}
+                        />
                     </View>
 
                     {/* Question 2 */}
@@ -78,6 +81,9 @@ const DailyReportScreen: React.FC<DailyReportScreenProps> = ({ navigation, route
                             value={howWent}
                             onChangeText={setHowWent}
                         />
+                            onResult={(text) => setHowWent(prev => prev ? `${prev} ${text}` : text)}
+                            language={i18n.language === 'en' ? 'en' : 'fr'}
+                        />
                     </View>
 
                     {/* Question 3 */}
@@ -90,6 +96,9 @@ const DailyReportScreen: React.FC<DailyReportScreenProps> = ({ navigation, route
                             numberOfLines={4}
                             value={whatLearned}
                             onChangeText={setWhatLearned}
+                        />
+                            onResult={(text) => setWhatLearned(prev => prev ? `${prev} ${text}` : text)}
+                            language={i18n.language === 'en' ? 'en' : 'fr'}
                         />
                     </View>
 

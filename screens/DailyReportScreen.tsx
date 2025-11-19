@@ -76,7 +76,6 @@ const DailyReportScreen: React.FC<DailyReportScreenProps> = ({ navigation, route
                             value={whatDid}
                             onChangeText={setWhatDid}
                         />
-                        <Text style={styles.voiceHint}>{t('daily_challenge.voice_hint')}</Text>
                     </View>
 
                     {/* Question 2 */}
@@ -90,7 +89,6 @@ const DailyReportScreen: React.FC<DailyReportScreenProps> = ({ navigation, route
                             value={howWent}
                             onChangeText={setHowWent}
                         />
-                        <Text style={styles.voiceHint}>{t('daily_challenge.voice_hint')}</Text>
                     </View>
 
                     {/* Question 3 */}
@@ -104,7 +102,6 @@ const DailyReportScreen: React.FC<DailyReportScreenProps> = ({ navigation, route
                             value={whatLearned}
                             onChangeText={setWhatLearned}
                         />
-                        <Text style={styles.voiceHint}>{t('daily_challenge.voice_hint')}</Text>
                     </View>
 
                     {/* Auto-évaluation */}

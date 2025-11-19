@@ -16,7 +16,11 @@
     ],
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.apexjuniorexplorer.app"
+      "bundleIdentifier": "com.apexjuniorexplorer.app",
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "L'application a besoin d'accéder au microphone pour la saisie vocale.",
+        "NSSpeechRecognitionUsageDescription": "L'application a besoin d'accéder à la reconnaissance vocale pour t'aider à écrire."
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -24,7 +28,9 @@
         "backgroundColor": "#ffffff"
       },
       "package": "com.apexjuniorexplorer.app",
-      "permissions": []
+      "permissions": [
+        "android.permission.RECORD_AUDIO"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -33,6 +39,7 @@
       "eas": {
         "projectId": "c3126ce9-82cc-48bd-b0a9-99714648d1de"
       }
-    }
+    },
+    "plugins": []
   }
 }

@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { View, Text, Modal, ScrollView, StyleSheet, Button, Dimensions, Platform, TextInput, Alert, TouchableOpacity } from 'react-native';
 import { useTranslation } from 'react-i18next';
+import { AudioSection } from './AudioSection';
 
 const { width } = Dimensions.get('window');
 const isWeb = Platform.OS === 'web';
@@ -26,10 +27,12 @@ interface BriefingProps {
   isVisible: boolean;
   onClose: () => void;
   defiTitle: string;
-  briefingContent: BriefingContent; 
+  briefingContent: BriefingContent;
+  moduleId?: string;
+  defiId?: string;
 }
 
-export const BriefingModal: React.FC<BriefingProps> = ({ isVisible, onClose, defiTitle, briefingContent }) => {
+export const BriefingModal: React.FC<BriefingProps> = ({ isVisible, onClose, defiTitle, briefingContent, moduleId, defiId }) => {
   const { t } = useTranslation();
   const [currentStep, setCurrentStep] = useState(1);
   const [checkedSteps, setCheckedSteps] = useState<Record<number, boolean>>({}); // État pour les checkboxes
@@ -99,7 +102,22 @@ export const BriefingModal: React.FC<BriefingProps> = ({ isVisible, onClose, def
           </View>
 
           <ScrollView style={styles.scrollView}>
-            <Text style={styles.stepTitle}>{etape.titre}</Text>
+            <View style={styles.stepHeader}>
+              <Text style={styles.stepTitle}>{etape.titre}</Text>
+              {moduleId && defiId && (
+                <View style={styles.audioButtonContainer}>
+                  <AudioSection
+                    metadata={{
+                      moduleId: moduleId,
+                      defiId: defiId,
+                      stepKey: `etape${currentStep}`,
+                      contentType: 'briefing_step_instruction'
+                    }}
+                    textContent={etape.instruction}
+                  />
+                </View>
+              )}
+            </View>
             
             <View style={styles.contentArea}>
               {renderStepContent(etape)}
@@ -145,7 +163,16 @@ const styles = StyleSheet.create({
   stepIndicator: { marginBottom: 15, paddingVertical: 5, borderBottomWidth: 1, borderBottomColor: '#E5E7EB' },
   stepText: { fontSize: 16, fontWeight: '500', color: '#3B82F6', textAlign: 'center' },
   scrollView: { width: '100%', marginBottom: 20 },
-  stepTitle: { fontSize: isWeb ? 24 : 20, fontWeight: 'bold', marginTop: 15, marginBottom: 10, color: '#1F2937' },
+  stepHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: 15,
+    marginBottom: 10,
+  },
+  stepTitle: { fontSize: isWeb ? 24 : 20, fontWeight: 'bold', color: '#1F2937' },
+  audioButtonContainer: {
+    marginLeft: 8,
+  },
   instructionText: { fontSize: isWeb ? 16 : 14, color: '#4B5563', marginBottom: 20, lineHeight: isWeb ? 24 : 20, textAlign: 'center' },
   contentArea: { padding: 15, backgroundColor: '#F9FAFB', borderRadius: 10, borderWidth: 1, borderColor: '#E5E7EB' },
   guideText: { fontSize: isWeb ? 18 : 16, color: '#10B981', fontWeight: '500' },

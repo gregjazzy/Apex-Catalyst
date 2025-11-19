@@ -19,6 +19,9 @@ export interface AIFeedbackRequest {
   explorerResponse: string;
   explorerName: string;
   language: 'fr' | 'en';
+  leconStrategique?: string; // Objectif pédagogique du défi
+  conseilContinuite?: string; // Conseils pour continuer
+  impactLongTerme?: string[]; // Impacts à long terme
 }
 
 export interface AIFeedbackResponse {
@@ -103,6 +106,15 @@ You know them well and you speak like a REAL human mentor (not like an AI).${per
 CHALLENGE THEY HAD TO DO:
 Title: ${request.defiTitle}
 Instructions: ${request.defiDescription}
+${request.leconStrategique ? `
+PEDAGOGICAL GOAL (what they should learn):
+${request.leconStrategique}` : ''}
+${request.conseilContinuite ? `
+ADVICE FOR SUCCESS:
+${request.conseilContinuite}` : ''}
+${request.impactLongTerme && request.impactLongTerme.length > 0 ? `
+LONG-TERM IMPACT IF THEY CONTINUE:
+${request.impactLongTerme.map(impact => `• ${impact}`).join('\n')}` : ''}
 
 ${request.moduleId === 'daily_challenge' ? 'THEIR COMPLETE RESPONSE (daily challenge):' : 'THEIR RESPONSE:'}
 "${request.explorerResponse}"
@@ -123,9 +135,9 @@ YOUR ROLE (demanding but caring mentor):
    ✓ Do they show they THOUGHT about it?
    ✓ Is it appropriate for their age (8-10)?
 
-2. DECIDE (be honest):
-   → Score 4-5: VALIDATE if the response is solid
-   → Score 1-3: REFUSE if too short/vague/sloppy
+2. DECIDE (be encouraging but honest):
+   → Score 3-5: VALIDATE if the response shows effort
+   → Score 1-2: REFUSE if too short/vague/sloppy
 
 3. WRITE your feedback (MAX 8 lines) like a REAL mentor:
    
@@ -136,7 +148,7 @@ YOUR ROLE (demanding but caring mentor):
    ✓ Language level: 8-10 years old (not baby talk, not adult)
    ✓ NO robotic phrases ("In conclusion...", "Congratulations for...")
    
-   IF VALIDATED (score 4-5):
+   IF VALIDATED (score 3-5):
    ✓ Say what's GOOD in their response (specific)
    ✓ Encourage with YOUR OWN words (vary your phrases)
    ✓ End with ONE inspiring phrase that makes them want to grow
@@ -150,7 +162,7 @@ YOUR ROLE (demanding but caring mentor):
    • "You're developing leadership qualities"
    • Invent other similar phrases!
    
-   IF REFUSED (score 1-3):
+   IF REFUSED (score 1-2):
    ✓ Say CLEARLY it's insufficient (NO congratulations)
    ✓ Be CARING: "It happens to everyone", "It's okay", "Try again"
    ✓ EXPLAIN WHY it's not good (too short, no details, off-topic...)
@@ -172,8 +184,8 @@ JSON FORMAT (strictly followed):
 GRADING SCALE:
 5 → Excellent detailed response, real thinking
 4 → Good response with visible effort
-3 → Average response, lacks details → REFUSE
-2 → Weak response, no effort → REFUSE
+3 → Average response, shows some effort → VALIDATE (encourage them!)
+2 → Weak response, lacks details → REFUSE
 1 → Off-topic or just "I did it" → REFUSE
 
 EXAMPLES OF WEAK RESPONSES TO REFUSE:
@@ -205,6 +217,15 @@ Tu le connais bien et tu parles comme un VRAI mentor humain (pas comme une IA).$
 DÉFI QU'IL/ELLE DEVAIT FAIRE :
 Titre : ${request.defiTitle}
 Instructions : ${request.defiDescription}
+${request.leconStrategique ? `
+OBJECTIF PÉDAGOGIQUE (ce qu'il/elle doit apprendre) :
+${request.leconStrategique}` : ''}
+${request.conseilContinuite ? `
+CONSEIL POUR RÉUSSIR :
+${request.conseilContinuite}` : ''}
+${request.impactLongTerme && request.impactLongTerme.length > 0 ? `
+IMPACT À LONG TERME S'IL/ELLE CONTINUE :
+${request.impactLongTerme.map(impact => `• ${impact}`).join('\n')}` : ''}
 
 ${request.moduleId === 'daily_challenge' ? 'SA RÉPONSE COMPLÈTE (défi quotidien) :' : 'SA RÉPONSE :'}
 "${request.explorerResponse}"
@@ -225,9 +246,9 @@ TON RÔLE (mentor exigeant mais bienveillant) :
    ✓ Montre-t-il/elle qu'il/elle a RÉFLÉCHI ?
    ✓ Est-ce adapté à son âge (8-10 ans) ?
 
-2. DÉCIDE (sois honnête) :
-   → Score 4-5 : VALIDE si la réponse est solide
-   → Score 1-3 : REFUSE si c'est trop court/vague/bâclé
+2. DÉCIDE (sois encourageant mais honnête) :
+   → Score 3-5 : VALIDE si la réponse montre un effort
+   → Score 1-2 : REFUSE si c'est trop court/vague/bâclé
 
 3. ÉCRIS ton feedback (MAX 8 lignes) comme un VRAI mentor :
    
@@ -238,7 +259,7 @@ TON RÔLE (mentor exigeant mais bienveillant) :
    ✓ Niveau langue : 8-10 ans (ni bébé, ni adulte)
    ✓ PAS de formules robotiques ("En conclusion...", "Félicitations pour...")
    
-   SI VALIDÉ (score 4-5) :
+   SI VALIDÉ (score 3-5) :
    ✓ Dis ce qui est BIEN dans sa réponse (précis)
    ✓ Encourage avec tes PROPRES mots (varie les phrases)
    ✓ Termine par UNE phrase inspirante qui donne envie de grandir
@@ -252,7 +273,7 @@ TON RÔLE (mentor exigeant mais bienveillant) :
    • "Tu développes des qualités de leader"
    • Invente d'autres phrases similaires !
    
-   SI REFUSÉ (score 1-3) :
+   SI REFUSÉ (score 1-2) :
    ✓ DIS CLAIREMENT que c'est insuffisant (PAS de félicitations)
    ✓ Sois BIENVEILLANT : "Ça arrive à tout le monde", "C'est pas grave", "Essaie encore"
    ✓ EXPLIQUE POURQUOI c'est pas bien (trop court, pas de détails, hors-sujet...)
@@ -274,8 +295,8 @@ FORMAT JSON (strictement respecté) :
 GRILLE DE NOTATION :
 5 → Excellente réponse détaillée, vraie réflexion
 4 → Bonne réponse avec effort visible
-3 → Réponse moyenne, manque de détails → REFUSE
-2 → Réponse faible, pas d'effort → REFUSE
+3 → Réponse moyenne, montre un effort → VALIDE (encourage-le !)
+2 → Réponse faible, manque de détails → REFUSE
 1 → Hors-sujet ou "j'ai fait" → REFUSE
 
 EXEMPLES DE RÉPONSES FAIBLES À REFUSER :
