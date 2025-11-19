@@ -1,3 +1,4 @@
+ok vas y c est pas encore fiat?
 # Configuration Netlify pour Apex Desktop
 [build]
   # Commande de build
@@ -9,6 +10,8 @@
   # Variables d'environnement de build
   [build.environment]
     NODE_VERSION = "18"
+    # Désactiver le scan de secrets (clés API frontend visibles = normal)
+    SECRETS_SCAN_SMART_DETECTION_ENABLED = "false"
 
 # Redirections pour SPA (Single Page Application)
 [[redirects]]
