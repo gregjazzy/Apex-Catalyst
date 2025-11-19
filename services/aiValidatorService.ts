@@ -6,12 +6,16 @@ import i18n from '../config/i18n';
 
 // URL de la Netlify Function (auto-détectée selon l'environnement)
 const getNetlifyFunctionUrl = () => {
-  // Production : utilise le domaine Netlify
-  if (typeof window !== 'undefined' && window.location.hostname !== 'localhost') {
+  // Vérifier si on est dans un environnement web (avec window.location)
+  if (typeof window !== 'undefined' && window.location && window.location.hostname) {
+    // Web : utiliser le domaine actuel ou Netlify en production
+    if (window.location.hostname === 'localhost') {
+      return 'http://localhost:8888/.netlify/functions/ai-feedback-proxy';
+    }
     return 'https://apex-explorer.netlify.app/.netlify/functions/ai-feedback-proxy';
   }
-  // Local : utilise le serveur Netlify Dev si disponible, sinon fallback sur Gemini direct
-  return 'http://localhost:8888/.netlify/functions/ai-feedback-proxy';
+  // React Native (mobile) : toujours utiliser l'URL de production Netlify
+  return 'https://apex-explorer.netlify.app/.netlify/functions/ai-feedback-proxy';
 };
 
 const NETLIFY_FUNCTION_URL = getNetlifyFunctionUrl();
