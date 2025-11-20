@@ -11,7 +11,7 @@ from pathlib import Path
 
 # Prompts de ton pour chaque type de contenu
 TONE_PROMPTS = {
-    'titre': '[Annonce avec excitation et enthousiasme] ',
+    'titre': '[Annonce avec excitation et enthousiasme] ',ok on prend celle lambda
     'scenario': '[Raconte comme si tu racontais à un ami] ',
     'instruction': '[Explique de manière claire et sympa, comme à un ami] ',
     'question': '[Pose une question de façon curieuse et intriguée] ',
@@ -179,4 +179,5 @@ def main():
 
 if __name__ == '__main__':
     main()
+
 

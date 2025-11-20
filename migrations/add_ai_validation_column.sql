@@ -25,3 +25,4 @@ COMMENT ON COLUMN explorer_progress.ai_feedback IS 'Feedback généré par l''IA
 COMMENT ON COLUMN explorer_progress.feedback_source IS 'Source du feedback : ai (IA seule), mentor (mentor seul), ai_edited (IA modifié par mentor)';
 
 
+

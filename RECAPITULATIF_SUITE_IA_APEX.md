@@ -541,3 +541,4 @@ Le tout propulsé par **Gemini 2.0 Flash** avec :
 **Prêt pour production** : Oui (après tests utilisateurs)
 
 
+

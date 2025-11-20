@@ -240,3 +240,4 @@ Le système sera considéré comme fonctionnel quand:
 **ACTION IMMÉDIATE**: Appliquer ce SQL dans Supabase et tester
 
 
+

@@ -1071,3 +1071,4 @@ Reflection:
 • 🎯 What will I improve tomorrow?', 'personal_growth', '{"Lack of reflection"}', '{"Self-awareness","Growth","Reflection"}', 30, 'Reflection is how EXPERTS grow. Every day is a lesson. 5 minutes of reflection = exponential growth!', 'If you reflect daily for 1 week, you''ll improve 10X faster. Reflection = acceleration!', '{"You''ll improve 10X faster","Better self-awareness","Learn from everything","Continuous growth"}', NULL, 'en');
 
 
+

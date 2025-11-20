@@ -175,3 +175,4 @@ Avec cette version plus exigeante :
 **🎯 L'IA est maintenant un VRAI MENTOR PÉDAGOGIQUE, pas juste un distributeur de "bravo" !**
 
 
+

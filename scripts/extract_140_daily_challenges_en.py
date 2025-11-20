@@ -51,3 +51,4 @@ print(f"\n📂 Fichier créé:")
 print(f"   - output/texts_daily_challenges_140_en.json")
 print(f"\n💡 Ces textes doivent encore être révisés pour la ponctuation!")
 
+

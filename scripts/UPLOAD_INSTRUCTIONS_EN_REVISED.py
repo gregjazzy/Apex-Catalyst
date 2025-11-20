@@ -101,3 +101,4 @@ print(f"   ❌ Erreurs: {errors}")
 print(f"\n📂 Dossier Supabase: modules/en/")
 print(f"\n💡 Les instructions anglaises sont maintenant prêtes dans l'app!")
 
+

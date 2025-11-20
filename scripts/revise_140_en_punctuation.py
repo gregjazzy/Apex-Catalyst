@@ -62,3 +62,4 @@ print(f"\n📂 Fichier créé:")
 print(f"   {output_file.absolute()}")
 print(f"\n💡 Prêt pour la génération TTS avec la voix Jenny!")
 
+

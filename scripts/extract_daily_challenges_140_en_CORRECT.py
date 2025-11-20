@@ -122,3 +122,4 @@ with open(output_file, 'w', encoding='utf-8') as f:
 print(f"\n✅ {len(challenges_revised)} challenges révisés!")
 print(f"\n📂 Fichier: {output_file.absolute()}")
 
+

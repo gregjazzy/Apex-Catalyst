@@ -11,3 +11,4 @@ CREATE INDEX IF NOT EXISTS idx_explorers_ai_validation
 ON explorers(ai_validation_enabled);
 
 
+

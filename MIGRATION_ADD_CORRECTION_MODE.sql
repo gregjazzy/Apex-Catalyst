@@ -65,3 +65,4 @@ DROP INDEX IF EXISTS idx_explorers_correction_mode;
 ALTER TABLE explorers DROP COLUMN IF EXISTS correction_mode;
 */
 
+

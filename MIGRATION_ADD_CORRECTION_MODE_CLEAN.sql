@@ -15,3 +15,4 @@ UPDATE explorers
 SET correction_mode = 'manual'
 WHERE correction_mode IS NULL;
 
+
