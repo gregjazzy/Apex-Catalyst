@@ -520,6 +520,39 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
           style={{ flex: 1 }}
         >
       <SafeAreaView style={[styles.safeArea, { backgroundColor: 'transparent' }]}>
+            {/* Bouton Retour pour iPad */}
+            {isLargeScreen && (
+              <TouchableOpacity 
+                onPress={() => setStep('role_choice')}
+                style={{
+                  position: 'absolute',
+                  top: 20,
+                  left: 32,
+                  zIndex: 10,
+                  backgroundColor: 'rgba(255, 255, 255, 0.95)',
+                  paddingHorizontal: 20,
+                  paddingVertical: 12,
+                  borderRadius: 12,
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  gap: 8,
+                  shadowColor: '#000',
+                  shadowOffset: { width: 0, height: 2 },
+                  shadowOpacity: 0.15,
+                  shadowRadius: 4,
+                }}
+              >
+                <Text style={{ fontSize: 20, color: ApexTheme2025.colors.primary }}>←</Text>
+                <Text style={{ 
+                  fontSize: 15, 
+                  color: ApexTheme2025.colors.primary, 
+                  fontWeight: '600',
+                }}>
+                  {t('auth.back_button')}
+                </Text>
+              </TouchableOpacity>
+            )}
+            
             <ScrollView 
               contentContainerStyle={[styles.scrollContent, { 
                 paddingTop: isLargeScreen ? 40 : 5,
@@ -873,6 +906,39 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
           style={{ flex: 1 }}
         >
       <SafeAreaView style={styles.safeArea}>
+            {/* Bouton Retour pour iPad */}
+            {isLargeScreen && (
+              <TouchableOpacity 
+                onPress={() => setStep('role_choice')}
+                style={{
+                  position: 'absolute',
+                  top: 20,
+                  left: 32,
+                  zIndex: 10,
+                  backgroundColor: 'rgba(255, 255, 255, 0.95)',
+                  paddingHorizontal: 20,
+                  paddingVertical: 12,
+                  borderRadius: 12,
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  gap: 8,
+                  shadowColor: '#000',
+                  shadowOffset: { width: 0, height: 2 },
+                  shadowOpacity: 0.15,
+                  shadowRadius: 4,
+                }}
+              >
+                <Text style={{ fontSize: 20, color: ApexTheme2025.colors.success }}>←</Text>
+                <Text style={{ 
+                  fontSize: 15, 
+                  color: ApexTheme2025.colors.success, 
+                  fontWeight: '600',
+                }}>
+                  {t('auth.back_button')}
+                </Text>
+              </TouchableOpacity>
+            )}
+            
             <ScrollView 
               contentContainerStyle={[styles.scrollContent, { paddingTop: isTablet ? 40 : 8 }]}
               showsVerticalScrollIndicator={false}

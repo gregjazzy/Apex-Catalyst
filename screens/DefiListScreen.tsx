@@ -10,6 +10,7 @@ import { useTranslation } from 'react-i18next';
 import { useFocusEffect } from '@react-navigation/native';
 import { Defi, fetchModulesWithProgress } from '../services/dataService';
 import { useAuth } from '../hooks/useAuth';
+import { useResponsive } from '../hooks/useResponsive';
 import PremiumTheme from '../config/premiumTheme';
 
 const { width } = Dimensions.get('window');
@@ -29,6 +30,7 @@ type DefiListScreenProps = NativeStackScreenProps<any, 'DefiList'> & {
 const DefiListScreen: React.FC<DefiListScreenProps> = ({ navigation, route }) => {
     const { t } = useTranslation();
     const { user } = useAuth();
+    const { isLargeScreen } = useResponsive();
     const { moduleId, moduleTitle, defis: initialDefis } = route.params;
     const [defis, setDefis] = useState<Defi[]>(initialDefis || []);
 
@@ -96,6 +98,7 @@ const DefiListScreen: React.FC<DefiListScreenProps> = ({ navigation, route }) =>
                 animation="fadeInUp"
                 delay={index * 50}
                 duration={400}
+                style={isLargeScreen ? { width: '49%' } : undefined}
             >
                 <TouchableOpacity 
                     style={[styles.defiItem, isLocked && styles.lockedItem]}
@@ -293,6 +296,9 @@ const DefiListScreen: React.FC<DefiListScreenProps> = ({ navigation, route }) =>
                     keyExtractor={(item) => item.id}
                     renderItem={renderDefiItem}
                     contentContainerStyle={styles.listContent}
+                    numColumns={isLargeScreen ? 2 : 1}
+                    key={isLargeScreen ? 'two-col' : 'one-col'}
+                    columnWrapperStyle={isLargeScreen ? { gap: 16, justifyContent: 'space-between' } : undefined}
                 />
             </View>
         </SafeAreaView>

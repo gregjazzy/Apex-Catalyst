@@ -9,6 +9,7 @@ import { BriefingModal } from '../components/BriefingModal';
 import VideoModal from '../components/VideoModal';
 import { saveDefiProgress, fetchExplorerProgressForDefi, ExplorerProgressItem, getExplorerProfile, willUnlockNewBadge } from '../services/dataService';
 import { useAuth } from '../hooks/useAuth'; 
+import { useResponsive } from '../hooks/useResponsive';
 import { LinearGradient } from 'expo-linear-gradient';
 import { AudioSection } from '../components/AudioSection'; 
 import { TextInputWithVoice } from '../components/TextInputWithVoice'; 
@@ -320,6 +321,7 @@ const StrategicLessonModal: React.FC<StrategicLessonModalProps> = ({ visible, on
 const DefiScreen: React.FC<DefiScreenProps> = ({ navigation, route }) => {
     const { t } = useTranslation();
     const { user } = useAuth();
+    const { isLargeScreen } = useResponsive();
     const { moduleId, defiId, defiTitle } = route.params;
     const [isBriefingVisible, setIsBriefingVisible] = useState(false);
     
@@ -624,6 +626,167 @@ const DefiScreen: React.FC<DefiScreenProps> = ({ navigation, route }) => {
 
     return (
         <SafeAreaView style={styles.safeArea}>
+            {isLargeScreen ? (
+                // iPad : Layout Split Horizontal
+                <View style={{ flex: 1, flexDirection: 'row', backgroundColor: '#F9FAFB' }}>
+                    {/* COLONNE GAUCHE : Consignes (40%) */}
+                    <ScrollView 
+                        style={{ 
+                            flex: 0.4, 
+                            backgroundColor: '#FFFFFF',
+                            borderRightWidth: 1,
+                            borderRightColor: '#E5E7EB',
+                        }}
+                        contentContainerStyle={{ padding: 24 }}
+                        showsVerticalScrollIndicator={true}
+                    >
+                        {/* En-tête */}
+                        <Text style={[styles.moduleTag, { fontSize: 13, marginBottom: 12 }]}>
+                            {moduleId.toUpperCase()} / {defiId.toUpperCase().replace('DEFI', 'D')}
+                        </Text>
+                        <Text style={[styles.header, { fontSize: 24, marginBottom: 20 }]}>
+                            {defiContent.titre || defiTitle}
+                        </Text>
+                        
+                        {/* Alerte de statut */}
+                        {statusInfo.message && (
+                            <View style={[styles.statusAlert, { borderLeftColor: statusInfo.color, marginBottom: 20 }]}>
+                                <Text style={styles.statusAlertText}>{statusInfo.message}</Text>
+                                {existingProgress?.attemptCount && existingProgress.attemptCount > 1 && (
+                                    <Text style={styles.attemptText}>
+                                        Tentative #{existingProgress.attemptCount}
+                                    </Text>
+                                )}
+                            </View>
+                        )}
+                        
+                        {/* Scénario */}
+                        {defiContent.scenario && (
+                            <View style={{ marginBottom: 24 }}>
+                                <View style={styles.sectionHeader}>
+                                    <Text style={[styles.sectionTitle, { fontSize: 16 }]}>
+                                        {t('defi.scenario_title') || "Scénario"} :
+                                    </Text>
+                                    <View style={styles.audioButtonContainer}>
+                                        <AudioSection
+                                            metadata={{
+                                                moduleId: moduleId,
+                                                defiId: defiId,
+                                                contentType: 'scenario'
+                                            }}
+                                            textContent={defiContent.scenario}
+                                        />
+                                    </View>
+                                </View>
+                                <Text style={[styles.scenarioText, { fontSize: 14, lineHeight: 22 }]}>
+                                    {defiContent.scenario}
+                                </Text>
+                            </View>
+                        )}
+                        
+                        {/* Instruction */}
+                        <View style={{ marginBottom: 24 }}>
+                            <View style={styles.sectionHeader}>
+                                <Text style={[styles.sectionTitle, { fontSize: 16 }]}>
+                                    {t('defi.instruction_title') || "Instruction"} :
+                                </Text>
+                                <View style={styles.audioButtonContainer}>
+                                    <AudioSection
+                                        metadata={{
+                                            moduleId: moduleId,
+                                            defiId: defiId,
+                                            contentType: !isTextDefi ? 'question_complete' : 'instruction'
+                                        }}
+                                        textContent={!isTextDefi ? defiContent.question : defiContent.instruction}
+                                    />
+                                </View>
+                            </View>
+                            <Text style={[styles.instructionText, { fontSize: 14, lineHeight: 22 }]}>
+                                {!isTextDefi ? defiContent.question : defiContent.instruction}
+                            </Text>
+                        </View>
+                    </ScrollView>
+                    
+                    {/* COLONNE DROITE : Zone de Travail (60%) */}
+                    <ScrollView 
+                        style={{ flex: 0.6 }}
+                        contentContainerStyle={{ padding: 32 }}
+                        showsVerticalScrollIndicator={true}
+                    >
+                        {/* Zone de travail */}
+                        <View style={[styles.workArea, { marginBottom: 24 }]}>
+                            <DefiContentRenderer 
+                                content={defiContent} 
+                                responseText={responseText}
+                                setResponseText={setResponseText}
+                                onQuizValidation={handleQuizValidation}
+                                onQuizError={handleQuizError}
+                                moduleId={moduleId}
+                                defiId={defiId}
+                            /> 
+                        </View>
+                        
+                        {/* Feedback pour les Quiz */}
+                        {!isTextDefi && quizFeedback && (
+                            <View style={[
+                                styles.feedbackBox,
+                                { 
+                                    backgroundColor: quizFeedback === 'correct' ? '#D1FAE5' : '#FEE2E2',
+                                    marginBottom: 24
+                                }
+                            ]}>
+                                <Text style={[
+                                    styles.feedbackText,
+                                    { color: quizFeedback === 'correct' ? '#065F46' : '#991B1B' }
+                                ]}>
+                                    {quizFeedback === 'correct' 
+                                        ? t('defi.correct_answer')
+                                        : t('defi.incorrect_answer')
+                                    }
+                                </Text>
+                            </View>
+                        )}
+
+                        {/* Boutons d'Action */}
+                        <View style={[styles.buttonRow, { flexDirection: 'row', gap: 12 }]}>
+                            {defiContent.briefing && (
+                                <TouchableOpacity
+                                    style={[styles.actionButton, { flex: 1 }]}
+                                    onPress={() => setIsBriefingVisible(true)}
+                                >
+                                    <Text style={styles.actionButtonText}>{t('defi.briefing_button')}</Text>
+                                </TouchableOpacity>
+                            )}
+                            
+                            {/* Bouton Soumettre */}
+                            {isTextDefi && (
+                                <TouchableOpacity
+                                    style={[
+                                        styles.actionButton, 
+                                        styles.submitButton,
+                                        { flex: 1 },
+                                        (!canSubmit || submitting) && styles.disabledButton
+                                    ]}
+                                    onPress={handleSubmit}
+                                    disabled={!canSubmit || submitting}
+                                >
+                                    <Text style={[
+                                        styles.actionButtonText,
+                                        (!canSubmit || submitting) && styles.disabledButtonText
+                                    ]}>
+                                        {existingProgress?.evaluationStatus === 'REVISION_DEMANDEE'
+                                            ? t('defi.resubmit_button') || "📤 Soumettre à nouveau"
+                                            : t('defi.submit_button') || "Soumettre le Défi"}
+                                    </Text>
+                                </TouchableOpacity>
+                            )}
+                        </View>
+
+                        {submitting && <ActivityIndicator size="large" color="#3B82F6" style={{ marginVertical: 20 }} />}
+                    </ScrollView>
+                </View>
+            ) : (
+                // Mobile : Layout Vertical (inchangé)
             <ScrollView 
                 style={{ flex: 1 }} 
                 contentContainerStyle={styles.scrollContent}
@@ -760,6 +923,7 @@ const DefiScreen: React.FC<DefiScreenProps> = ({ navigation, route }) => {
 
                 </View>
             </ScrollView>
+            )}
             
             {/* Le Modal de la Fiche de Travail Guidée */}
             {defiContent.briefing && (

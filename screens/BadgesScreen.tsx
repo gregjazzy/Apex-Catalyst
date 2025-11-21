@@ -11,6 +11,7 @@ import { useNavigation } from '@react-navigation/native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../hooks/useAuth';
+import { useResponsive } from '../hooks/useResponsive';
 import { 
     calculateAdvancedBadges, 
     EarnedBadge, 
@@ -26,6 +27,7 @@ const BadgesScreen: React.FC = () => {
     const { t } = useTranslation();
     const navigation = useNavigation();
     const { user } = useAuth();
+    const { isLargeScreen } = useResponsive();
     const [badges, setBadges] = useState<EarnedBadge[]>([]);
     const [loading, setLoading] = useState(true);
     const [selectedCategory, setSelectedCategory] = useState<BadgeCategory>('all');
@@ -169,19 +171,19 @@ const BadgesScreen: React.FC = () => {
 
             {/* Badges Grid */}
             <ScrollView style={styles.badgesScroll} showsVerticalScrollIndicator={false}>
-                <View style={styles.badgesGrid}>
+                <View style={[styles.badgesGrid, isLargeScreen && { flexWrap: 'wrap', flexDirection: 'row', gap: 16 }]}>
                     {filteredBadges.map((badge, index) => (
-                        <View key={badge.id} style={styles.badgeCard}>
+                        <View key={badge.id} style={[styles.badgeCard, isLargeScreen && { width: '23%' }]}>
                             <Badge3D
                                 tier={badge.tier}
                                 icon={badge.icon}
                                 earned={badge.earned}
-                                size={60}
+                                size={isLargeScreen ? 70 : 60}
                             />
-                            <Text style={styles.badgeTitle} numberOfLines={2}>
+                            <Text style={[styles.badgeTitle, isLargeScreen && { fontSize: 15 }]} numberOfLines={2}>
                                 {badge.title}
                             </Text>
-                            <Text style={styles.badgeDescription} numberOfLines={3}>
+                            <Text style={[styles.badgeDescription, isLargeScreen && { fontSize: 12 }]} numberOfLines={3}>
                                 {badge.description}
                             </Text>
                         </View>

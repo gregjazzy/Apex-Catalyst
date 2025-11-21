@@ -11,6 +11,7 @@ import { useNavigation } from '@react-navigation/native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../hooks/useAuth';
+import { useResponsive } from '../hooks/useResponsive';
 import {
     getXPLeaderboard,
     getStreakLeaderboard,
@@ -35,6 +36,7 @@ const HallOfFameScreen: React.FC<HallOfFameScreenProps> = ({ route }) => {
     const { t } = useTranslation();
     const navigation = useNavigation();
     const { user } = useAuth();
+    const { isLargeScreen } = useResponsive();
     const [loading, setLoading] = useState(true);
     const [selectedTab, setSelectedTab] = useState<TabType>(route?.params?.initialTab || 'xp');
     const [xpLeaderboard, setXpLeaderboard] = useState<LeaderboardEntry[]>([]);
@@ -79,20 +81,21 @@ const HallOfFameScreen: React.FC<HallOfFameScreenProps> = ({ route }) => {
                         style={[
                             styles.leaderboardRow,
                             isCurrentUser && styles.currentUserRow,
+                            isLargeScreen && { paddingVertical: 18, paddingHorizontal: 24 }
                         ]}
                     >
-                        <Text style={styles.rank}>
+                        <Text style={[styles.rank, isLargeScreen && { fontSize: 24, width: 60 }]}>
                             {medalEmoji || `#${entry.rank}`}
                         </Text>
                         <View style={styles.userInfo}>
-                            <Text style={[styles.userName, isCurrentUser && styles.currentUserText]}>
+                            <Text style={[styles.userName, isCurrentUser && styles.currentUserText, isLargeScreen && { fontSize: 18 }]}>
                                 {entry.user_name} {isCurrentUser && '(Toi)'}
                             </Text>
-                            <Text style={styles.userSubtext}>
+                            <Text style={[styles.userSubtext, isLargeScreen && { fontSize: 14 }]}>
                                 {entry.completed_modules} {t('hall_of_fame.modules_completed')}
                             </Text>
                         </View>
-                        <Text style={[styles.userXP, isCurrentUser && styles.currentUserText]}>
+                        <Text style={[styles.userXP, isCurrentUser && styles.currentUserText, isLargeScreen && { fontSize: 20 }]}>
                             {entry.xp} XP
                         </Text>
                     </View>
@@ -113,20 +116,21 @@ const HallOfFameScreen: React.FC<HallOfFameScreenProps> = ({ route }) => {
                         style={[
                             styles.leaderboardRow,
                             isCurrentUser && styles.currentUserRow,
+                            isLargeScreen && { paddingVertical: 18, paddingHorizontal: 24 }
                         ]}
                     >
-                        <Text style={styles.rank}>
+                        <Text style={[styles.rank, isLargeScreen && { fontSize: 24, width: 60 }]}>
                             {medalEmoji || `#${index + 1}`}
                         </Text>
                         <View style={styles.userInfo}>
-                            <Text style={[styles.userName, isCurrentUser && styles.currentUserText]}>
+                            <Text style={[styles.userName, isCurrentUser && styles.currentUserText, isLargeScreen && { fontSize: 18 }]}>
                                 {entry.user_name} {isCurrentUser && '(Toi)'}
                             </Text>
-                            <Text style={styles.userSubtext}>
+                            <Text style={[styles.userSubtext, isLargeScreen && { fontSize: 14 }]}>
                                 🔥 {t('hall_of_fame.current')}: {entry.current_streak} {t('hall_of_fame.days')}
                             </Text>
                         </View>
-                        <Text style={[styles.userXP, isCurrentUser && styles.currentUserText]}>
+                        <Text style={[styles.userXP, isCurrentUser && styles.currentUserText, isLargeScreen && { fontSize: 20 }]}>
                             🔥 {entry.longest_streak}
                         </Text>
                     </View>
