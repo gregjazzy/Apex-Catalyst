@@ -493,12 +493,7 @@ const ExplorerDashboardDesktopScreen: React.FC<NativeStackScreenProps<any, 'Expl
                                 end={PremiumTheme.gradients.speedDrill.end}
                                 style={styles.speedDrillGradient}
                             >
-                                <Text style={styles.speedDrillButtonText}>⚡ {t('speed_drills.button')}</Text>
-                                {speedDrillStats && speedDrillStats.totalSessions > 0 && (
-                                    <Text style={styles.speedDrillStats}>
-                                        🏆 {t('dashboard.best_score')}: {speedDrillStats.bestScore}/10 {t('global.in')} {speedDrillStats.bestTime}s
-                                    </Text>
-                                )}
+                                <Text style={styles.speedDrillButtonText}>Speed Challenges</Text>
                             </LinearGradient>
                         </TouchableOpacity>
 

@@ -1,19 +1,25 @@
 // /screens/AuthScreen.tsx
+// 🎨 Premium Design 2025
 
-import React, { useState } from 'react';
-import { View, Text, Button, StyleSheet, Platform, Dimensions, TextInput, Alert, ActivityIndicator, TouchableOpacity } from 'react-native';
+import React, { useState, useEffect } from 'react';
+import { View, Text, Button, StyleSheet, Platform, Dimensions, TextInput, Alert, ActivityIndicator, TouchableOpacity, ScrollView, Image } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { LinearGradient } from 'expo-linear-gradient';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../hooks/useAuth'; 
+import { useResponsive } from '../hooks/useResponsive';
+import { ApexTheme2025 } from '../config/premiumTheme2025';
+import { getSpacing, getFontSize, getBorderRadius } from '../config/responsive';
 
 const { width } = Dimensions.get('window');
 const isWeb = Platform.OS === 'web';
 const MAX_WIDTH = 550; 
 
-const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = () => {
-  const { t } = useTranslation();
+const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation }) => {
+  const { t, i18n } = useTranslation();
   const { login, signUpMentor, loading } = useAuth();
+  const { deviceType, isTablet, isPhone } = useResponsive();
   
   // États
   const [step, setStep] = useState<'role_choice' | 'explorer' | 'mentor'>('role_choice');
@@ -24,6 +30,33 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = () => {
   const [mentorEmail, setMentorEmail] = useState('');
   const [mentorPassword, setMentorPassword] = useState('');
   const [mentorName, setMentorName] = useState('');
+
+  // Configuration du header selon l'étape
+  useEffect(() => {
+    if (step === 'explorer' || step === 'mentor') {
+      navigation.setOptions({
+        headerLeft: () => (
+          <TouchableOpacity 
+            onPress={() => setStep('role_choice')}
+            style={{
+              flexDirection: 'row',
+              alignItems: 'center',
+              paddingLeft: 10,
+            }}
+          >
+            <Text style={{ fontSize: 24, marginRight: 4 }}>←</Text>
+            <Text style={{ fontSize: 16, color: ApexTheme2025.colors.gray700, fontWeight: '600' }}>
+              {t('auth.back_button')}
+            </Text>
+          </TouchableOpacity>
+        ),
+      });
+    } else {
+      navigation.setOptions({
+        headerLeft: undefined,
+      });
+    }
+  }, [step, navigation, t]);
 
   // Gestion Explorateur (avec auto-création si nouveau)
   const handleExplorerSubmit = () => {
@@ -60,210 +93,667 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = () => {
   // --- ÉTAPE 1 : CHOIX DU RÔLE ---
   if (step === 'role_choice') {
     return (
+      <View style={{ flex: 1, backgroundColor: ApexTheme2025.colors.background }}>
+        <LinearGradient
+          colors={[
+            '#F0F9FF', // Bleu ciel très pâle
+            '#FCE7F3', // Rose très pâle
+            '#FEF9C3', // Jaune très pâle
+            '#FFFFFF', // Blanc
+          ]}
+          locations={[0, 0.3, 0.7, 1]}
+          style={{ flex: 1 }}
+        >
       <SafeAreaView style={styles.safeArea}>
-        <View style={styles.container}>
-          <Text style={styles.header}>APEX</Text>
-          <Text style={styles.subtitle}>Bienvenue !</Text>
-
-          <View style={styles.roleChoiceContainer}>
-            <Text style={styles.roleTitle}>Qui es-tu ?</Text>
-            
+            {/* Bouton langue en haut à droite */}
             <TouchableOpacity 
-              style={[styles.roleButton, styles.explorerButton]}
-              onPress={() => setStep('explorer')}
+              onPress={() => {
+                const currentLang = i18n.language.substring(0, 2);
+                const nextLang = currentLang === 'fr' ? 'en' : 'fr';
+                i18n.changeLanguage(nextLang);
+              }}
+              style={{
+                position: 'absolute',
+                top: isTablet ? 50 : 40,
+                right: isTablet ? 30 : 20,
+                width: isTablet ? 50 : 44,
+                height: isTablet ? 50 : 44,
+                borderRadius: isTablet ? 25 : 22,
+                backgroundColor: 'rgba(255, 255, 255, 0.9)',
+                justifyContent: 'center',
+                alignItems: 'center',
+                zIndex: 10,
+                ...ApexTheme2025.shadows.sm,
+              }}
             >
-              <Text style={styles.roleButtonIcon}>👦</Text>
-              <Text style={styles.roleButtonText}>Un Explorateur</Text>
-              <Text style={styles.roleButtonSubtext}>Je veux apprendre et m'amuser !</Text>
+              <Text style={{ fontSize: isTablet ? 24 : 20 }}>🌐</Text>
             </TouchableOpacity>
 
+            <ScrollView 
+              contentContainerStyle={[styles.scrollContent]}
+              showsVerticalScrollIndicator={false}
+            >
+              <View style={styles.container}>
+                <Text style={styles.header}>APEX</Text>
+                <Text style={styles.subtitle}>{t('auth.welcome_title')}</Text>
+
+                <View style={styles.roleChoiceContainer}>
+                  <Text style={styles.roleTitle}>{t('auth.who_are_you')}</Text>
+                  
+                  {/* Carte Explorateur avec image */}
+                  <TouchableOpacity 
+                    activeOpacity={0.9}
+                    onPress={() => setStep('explorer')}
+                    style={{ marginBottom: isTablet ? 24 : 20 }}
+                  >
+                    <View style={[
+                      styles.roleButton,
+                      {
+                        backgroundColor: '#FFFFFF',
+                        borderRadius: getBorderRadius(isTablet ? 24 : 20, deviceType),
+                        padding: getSpacing(isTablet ? 28 : 24, deviceType),
+                        ...ApexTheme2025.shadows.lg,
+                        borderWidth: 2,
+                        borderColor: ApexTheme2025.colors.primary + '20',
+                      }
+                    ]}>
+                      <LinearGradient
+                        colors={['#F0F0FF', '#FFFFFF']}
+                        style={[StyleSheet.absoluteFill, { borderRadius: getBorderRadius(isTablet ? 24 : 20, deviceType) }]}
+                      />
+                      <View style={{ position: 'relative', zIndex: 1, alignItems: 'center' }}>
+                        <Image 
+                          source={require('../assets/explorer-mascot.png')}
+                          style={{
+                            width: isTablet ? 120 : 100,
+                            height: isTablet ? 120 : 100,
+                            resizeMode: 'contain',
+                            marginBottom: isTablet ? 16 : 12,
+                          }}
+                        />
+                        <Text style={[styles.roleButtonText, { 
+                          fontSize: getFontSize(isTablet ? 24 : 22, deviceType),
+                          color: ApexTheme2025.colors.gray900,
+                          fontWeight: '700',
+                          marginBottom: isTablet ? 8 : 6,
+                        }]}>
+                          {t('auth.explorer_title')}
+                        </Text>
+                        <Text style={[styles.roleButtonSubtext, { 
+                          fontSize: getFontSize(isTablet ? 16 : 14, deviceType),
+                          color: ApexTheme2025.colors.gray600,
+                          textAlign: 'center',
+                          lineHeight: isTablet ? 22 : 20,
+                        }]}>
+                          {t('auth.explorer_subtitle')}
+                        </Text>
+                      </View>
+                    </View>
+                  </TouchableOpacity>
+
+                  {/* Carte Mentor avec image */}
             <TouchableOpacity 
-              style={[styles.roleButton, styles.mentorButton]}
+                    activeOpacity={0.9}
               onPress={() => setStep('mentor')}
             >
-              <Text style={styles.roleButtonIcon}>👨‍🏫</Text>
-              <Text style={styles.roleButtonText}>Un Mentor</Text>
-              <Text style={styles.roleButtonSubtext}>J'accompagne des explorateurs</Text>
+                    <View style={[
+                      styles.roleButton,
+                      {
+                        backgroundColor: '#FFFFFF',
+                        borderRadius: getBorderRadius(isTablet ? 24 : 20, deviceType),
+                        padding: getSpacing(isTablet ? 28 : 24, deviceType),
+                        ...ApexTheme2025.shadows.lg,
+                        borderWidth: 2,
+                        borderColor: ApexTheme2025.colors.success + '20',
+                      }
+                    ]}>
+                      <LinearGradient
+                        colors={['#F0FFF4', '#FFFFFF']}
+                        style={[StyleSheet.absoluteFill, { borderRadius: getBorderRadius(isTablet ? 24 : 20, deviceType) }]}
+                      />
+                      <View style={{ position: 'relative', zIndex: 1, alignItems: 'center' }}>
+                        <Image 
+                          source={require('../assets/mascot-pointing.png')}
+                          style={{
+                            width: isTablet ? 120 : 100,
+                            height: isTablet ? 120 : 100,
+                            resizeMode: 'contain',
+                            marginBottom: isTablet ? 16 : 12,
+                          }}
+                        />
+                        <Text style={[styles.roleButtonText, { 
+                          fontSize: getFontSize(isTablet ? 24 : 22, deviceType),
+                          color: ApexTheme2025.colors.gray900,
+                          fontWeight: '700',
+                          marginBottom: isTablet ? 8 : 6,
+                        }]}>
+                          {t('auth.mentor_title')}
+                        </Text>
+                        <Text style={[styles.roleButtonSubtext, { 
+                          fontSize: getFontSize(isTablet ? 16 : 14, deviceType),
+                          color: ApexTheme2025.colors.gray600,
+                          textAlign: 'center',
+                          lineHeight: isTablet ? 22 : 20,
+                        }]}>
+                          {t('auth.mentor_subtitle')}
+                        </Text>
+                      </View>
+                    </View>
             </TouchableOpacity>
           </View>
 
-          <Text style={styles.footer}>{t('auth.choose_role')}</Text>
+                <Text style={[styles.footer, { 
+                  color: ApexTheme2025.colors.gray500,
+                  fontSize: getFontSize(isTablet ? 14 : 12, deviceType),
+                  marginTop: getSpacing(isTablet ? 32 : 24, deviceType),
+                }]}>
+                  {t('auth.choose_role')}
+                </Text>
         </View>
+            </ScrollView>
       </SafeAreaView>
+        </LinearGradient>
+      </View>
     );
   }
 
   // --- ÉTAPE 2A : FORMULAIRE EXPLORATEUR ---
   if (step === 'explorer') {
     return (
+      <View style={{ flex: 1, backgroundColor: ApexTheme2025.colors.background }}>
+        <LinearGradient
+          colors={[
+            '#F0F9FF', // Bleu ciel très pâle
+            '#FCE7F3', // Rose très pâle
+            '#FEF9C3', // Jaune très pâle
+            '#FFFFFF', // Blanc
+          ]}
+          locations={[0, 0.3, 0.7, 1]}
+          style={{ flex: 1 }}
+        >
       <SafeAreaView style={styles.safeArea}>
-        <View style={styles.container}>
-          <Text style={styles.header}>🚀 Espace Explorateur</Text>
-          
-          <View style={styles.formGroup}>
-            <Text style={styles.infoBox}>
-              💡 Entre ton nom et ton code PIN.{'\n\n'}
-              • Déjà inscrit ? → Tu seras connecté !{'\n'}
-              • Première fois ? → Ton compte sera créé !
-            </Text>
+            <ScrollView 
+              contentContainerStyle={[styles.scrollContent, { paddingTop: isTablet ? 40 : 5 }]}
+              showsVerticalScrollIndicator={false}
+            >
+              <View style={[styles.container, { maxWidth: isTablet ? 600 : MAX_WIDTH }]}>
 
+                {/* Header */}
+                <View style={{ alignItems: 'center', marginBottom: getSpacing(isTablet ? 28 : 24, deviceType), width: '100%' }}>
+                  <Image 
+                    source={require('../assets/explorer-mascot.png')}
+                    style={{
+                      width: isTablet ? 160 : 140,
+                      height: isTablet ? 160 : 140,
+                      resizeMode: 'contain',
+                      marginBottom: isTablet ? 16 : 12,
+                    }}
+                  />
+                  <Text style={{
+                    fontSize: getFontSize(isTablet ? 28 : 26, deviceType),
+                    fontWeight: '800',
+                    color: ApexTheme2025.colors.primary,
+                    marginBottom: isTablet ? 8 : 6,
+                  }}>
+                    {t('auth.explorer_space')}
+                  </Text>
+                  <Text style={{
+                    fontSize: getFontSize(isTablet ? 16 : 15, deviceType),
+                    color: ApexTheme2025.colors.gray600,
+                    textAlign: 'center',
+                    paddingHorizontal: 20,
+                  }}>
+                    {t('auth.explorer_instructions')}
+            </Text>
+                </View>
+
+                {/* Form Card */}
+                <View style={{
+                  backgroundColor: '#FFFFFF',
+                  borderRadius: getBorderRadius(isTablet ? 24 : 20, deviceType),
+                  padding: getSpacing(isTablet ? 32 : 24, deviceType),
+                  ...ApexTheme2025.shadows.lg,
+                  borderWidth: 2,
+                  borderColor: ApexTheme2025.colors.primary + '20',
+                  width: '100%',
+                }}>
+                  
+                  {/* Info box */}
+                  <View style={{
+                    backgroundColor: ApexTheme2025.colors.primaryLight + '15',
+                    borderRadius: getBorderRadius(isTablet ? 14 : 12, deviceType),
+                    padding: getSpacing(isTablet ? 16 : 14, deviceType),
+                    marginBottom: getSpacing(isTablet ? 20 : 18, deviceType),
+                    borderLeftWidth: 4,
+                    borderLeftColor: ApexTheme2025.colors.primary,
+                  }}>
+                    <Text style={{
+                      fontSize: getFontSize(isTablet ? 15 : 14, deviceType),
+                      color: ApexTheme2025.colors.gray700,
+                      lineHeight: isTablet ? 22 : 20,
+                    }}>
+                      💡 <Text style={{ fontWeight: '600' }}>{t('auth.explorer_tip_title')}</Text>{'\n\n'}
+                      • {t('auth.explorer_tip_returning')}{'\n'}
+                      • {t('auth.explorer_tip_new')}
+                    </Text>
+                  </View>
+
+                  {/* Name Input */}
+                  <View style={{ marginBottom: getSpacing(isTablet ? 18 : 16, deviceType) }}>
+                    <Text style={{
+                      fontSize: getFontSize(isTablet ? 15 : 14, deviceType),
+                      fontWeight: '600',
+                      color: ApexTheme2025.colors.gray900,
+                      marginBottom: 8,
+                    }}>
+                      {t('auth.explorer_name_label')}
+                    </Text>
             <TextInput
-              style={styles.input}
-              placeholder="Ton nom d'explorateur"
+                      style={{
+                        backgroundColor: ApexTheme2025.colors.gray100,
+                        borderRadius: getBorderRadius(isTablet ? 14 : 12, deviceType),
+                        padding: getSpacing(isTablet ? 16 : 14, deviceType),
+                        fontSize: getFontSize(isTablet ? 17 : 16, deviceType),
+                        color: ApexTheme2025.colors.gray900,
+                        borderWidth: 2,
+                        borderColor: 'transparent',
+                      }}
+                      placeholder={t('auth.explorer_name_placeholder')}
               value={explorerName}
               onChangeText={setExplorerName}
-              placeholderTextColor="#9CA3AF"
+                      placeholderTextColor={ApexTheme2025.colors.gray400}
               editable={!loading}
               autoFocus
             />
-            
+                  </View>
+
+                  {/* PIN Input */}
+                  <View style={{ marginBottom: getSpacing(isTablet ? 20 : 18, deviceType) }}>
+                    <Text style={{
+                      fontSize: getFontSize(isTablet ? 15 : 14, deviceType),
+                      fontWeight: '600',
+                      color: ApexTheme2025.colors.gray900,
+                      marginBottom: 8,
+                    }}>
+                      {t('auth.explorer_pin_label')}
+                    </Text>
             <TextInput
-              style={styles.input}
-              placeholder="Ton code PIN (4 chiffres)"
+                      style={{
+                        backgroundColor: ApexTheme2025.colors.gray100,
+                        borderRadius: getBorderRadius(isTablet ? 14 : 12, deviceType),
+                        padding: getSpacing(isTablet ? 16 : 14, deviceType),
+                        fontSize: getFontSize(isTablet ? 17 : 16, deviceType),
+                        color: ApexTheme2025.colors.gray900,
+                        borderWidth: 2,
+                        borderColor: 'transparent',
+                      }}
+                      placeholder={t('auth.explorer_pin_placeholder')}
               value={explorerPin}
               onChangeText={setExplorerPin}
               keyboardType="numeric"
               maxLength={4}
-              placeholderTextColor="#9CA3AF"
+                      placeholderTextColor={ApexTheme2025.colors.gray400}
               editable={!loading}
               secureTextEntry
-            />
-
-            <View style={styles.buttonWrapper}>
-              <Button
-                title={loading ? t('global.loading') : "C'est parti ! 🎯"}
-                onPress={handleExplorerSubmit}
-                color="#3B82F6"
-                disabled={loading}
               />
             </View>
 
-            <Button
-              title="← Retour"
-              onPress={() => setStep('role_choice')}
-              color="#9CA3AF"
-            />
+                  {/* Submit Button */}
+                  <TouchableOpacity
+                    onPress={handleExplorerSubmit}
+                    disabled={loading}
+                    style={{
+                      opacity: loading ? 0.6 : 1,
+                    }}
+                  >
+                    <LinearGradient
+                      colors={ApexTheme2025.gradients.primary}
+                      start={ApexTheme2025.gradients.start}
+                      end={ApexTheme2025.gradients.end}
+                      style={{
+                        borderRadius: getBorderRadius(isTablet ? 14 : 12, deviceType),
+                        padding: getSpacing(isTablet ? 18 : 16, deviceType),
+                        alignItems: 'center',
+                        ...ApexTheme2025.shadows.colored(ApexTheme2025.colors.primary),
+                      }}
+                    >
+                      <Text style={{
+                        fontSize: getFontSize(isTablet ? 18 : 17, deviceType),
+                        fontWeight: '700',
+                        color: '#FFFFFF',
+                      }}>
+                        {loading ? "Chargement..." : t('auth.explorer_submit')}
+                      </Text>
+                    </LinearGradient>
+                  </TouchableOpacity>
           </View>
-
-          {loading && <ActivityIndicator size="small" color="#3B82F6" style={{ marginTop: 20 }} />}
         </View>
+            </ScrollView>
       </SafeAreaView>
+        </LinearGradient>
+      </View>
     );
   }
 
   // --- ÉTAPE 2B : FORMULAIRE MENTOR ---
   if (step === 'mentor') {
     return (
+      <View style={{ flex: 1, backgroundColor: ApexTheme2025.colors.background }}>
+        <LinearGradient
+          colors={[
+            '#F0F9FF', // Bleu ciel très pâle
+            '#FCE7F3', // Rose très pâle
+            '#FEF9C3', // Jaune très pâle
+            '#FFFFFF', // Blanc
+          ]}
+          locations={[0, 0.3, 0.7, 1]}
+          style={{ flex: 1 }}
+        >
       <SafeAreaView style={styles.safeArea}>
-        <View style={styles.container}>
-          <Text style={styles.header}>👨‍🏫 Espace Mentor</Text>
-          
-          {/* Tabs Connexion / Inscription */}
-          <View style={styles.tabContainer}>
-            <TouchableOpacity 
-              style={[styles.tab, mentorMode === 'login' && styles.tabActive]}
-              onPress={() => setMentorMode('login')}
+            <ScrollView 
+              contentContainerStyle={[styles.scrollContent, { paddingTop: isTablet ? 40 : 8 }]}
+              showsVerticalScrollIndicator={false}
             >
-              <Text style={[styles.tabText, mentorMode === 'login' && styles.tabTextActive]}>
-                Connexion
+              <View style={[styles.container, { maxWidth: isTablet ? 600 : MAX_WIDTH }]}>
+
+                {/* Header */}
+                <View style={{ alignItems: 'center', marginBottom: getSpacing(isTablet ? 24 : 16, deviceType), width: '100%' }}>
+                  <Image 
+                    source={require('../assets/mascot-pointing.png')}
+                    style={{
+                      width: isTablet ? 160 : 130,
+                      height: isTablet ? 160 : 130,
+                      resizeMode: 'contain',
+                      marginBottom: isTablet ? 16 : 8,
+                    }}
+                  />
+                  <Text style={{
+                    fontSize: getFontSize(isTablet ? 28 : 26, deviceType),
+                    fontWeight: '800',
+                    color: ApexTheme2025.colors.success,
+                    marginBottom: isTablet ? 8 : 6,
+                  }}>
+                    {t('auth.mentor_space')}
+                  </Text>
+                  <Text style={{
+                    fontSize: getFontSize(isTablet ? 16 : 15, deviceType),
+                    color: ApexTheme2025.colors.gray600,
+                    textAlign: 'center',
+                    paddingHorizontal: 20,
+                  }}>
+                    {t('auth.mentor_subtitle')}
+                  </Text>
+                </View>
+
+                {/* Tabs */}
+                <View style={{
+                  flexDirection: 'row',
+                  backgroundColor: ApexTheme2025.colors.gray100,
+                  borderRadius: getBorderRadius(isTablet ? 14 : 12, deviceType),
+                  padding: 4,
+                  marginBottom: getSpacing(isTablet ? 24 : 20, deviceType),
+                  width: '100%',
+                }}>
+            <TouchableOpacity 
+              onPress={() => setMentorMode('login')}
+                    style={{
+                      flex: 1,
+                      backgroundColor: mentorMode === 'login' ? '#FFFFFF' : 'transparent',
+                      borderRadius: getBorderRadius(isTablet ? 12 : 10, deviceType),
+                      padding: getSpacing(isTablet ? 14 : 12, deviceType),
+                      alignItems: 'center',
+                      ...(mentorMode === 'login' ? ApexTheme2025.shadows.sm : {}),
+                    }}
+                  >
+                    <Text style={{
+                      fontSize: getFontSize(isTablet ? 16 : 15, deviceType),
+                      fontWeight: mentorMode === 'login' ? '700' : '500',
+                      color: mentorMode === 'login' ? ApexTheme2025.colors.success : ApexTheme2025.colors.gray600,
+                    }}>
+                      {t('auth.mentor_login')}
               </Text>
             </TouchableOpacity>
             
             <TouchableOpacity 
-              style={[styles.tab, mentorMode === 'signup' && styles.tabActive]}
               onPress={() => setMentorMode('signup')}
-            >
-              <Text style={[styles.tabText, mentorMode === 'signup' && styles.tabTextActive]}>
-                Inscription
+                    style={{
+                      flex: 1,
+                      backgroundColor: mentorMode === 'signup' ? '#FFFFFF' : 'transparent',
+                      borderRadius: getBorderRadius(isTablet ? 12 : 10, deviceType),
+                      padding: getSpacing(isTablet ? 14 : 12, deviceType),
+                      alignItems: 'center',
+                      ...(mentorMode === 'signup' ? ApexTheme2025.shadows.sm : {}),
+                    }}
+                  >
+                    <Text style={{
+                      fontSize: getFontSize(isTablet ? 16 : 15, deviceType),
+                      fontWeight: mentorMode === 'signup' ? '700' : '500',
+                      color: mentorMode === 'signup' ? ApexTheme2025.colors.success : ApexTheme2025.colors.gray600,
+                    }}>
+                      {t('auth.mentor_signup')}
               </Text>
             </TouchableOpacity>
           </View>
 
-          <View style={styles.formGroup}>
+                {/* Form Card */}
+                <View style={{
+                  backgroundColor: '#FFFFFF',
+                  borderRadius: getBorderRadius(isTablet ? 24 : 20, deviceType),
+                  padding: getSpacing(isTablet ? 32 : 24, deviceType),
+                  ...ApexTheme2025.shadows.lg,
+                  borderWidth: 2,
+                  borderColor: ApexTheme2025.colors.success + '20',
+                  width: '100%',
+                }}>
+                  
             {mentorMode === 'login' ? (
               // CONNEXION
               <>
+                      <View style={{ marginBottom: getSpacing(isTablet ? 18 : 16, deviceType) }}>
+                        <Text style={{
+                          fontSize: getFontSize(isTablet ? 15 : 14, deviceType),
+                          fontWeight: '600',
+                          color: ApexTheme2025.colors.gray900,
+                          marginBottom: 8,
+                        }}>
+                          {t('auth.mentor_email')}
+                        </Text>
                 <TextInput
-                  style={styles.input}
-                  placeholder={t('mentor.email_placeholder')}
+                          style={{
+                            backgroundColor: ApexTheme2025.colors.gray100,
+                            borderRadius: getBorderRadius(isTablet ? 14 : 12, deviceType),
+                            padding: getSpacing(isTablet ? 16 : 14, deviceType),
+                            fontSize: getFontSize(isTablet ? 17 : 16, deviceType),
+                            color: ApexTheme2025.colors.gray900,
+                            borderWidth: 2,
+                            borderColor: 'transparent',
+                          }}
+                          placeholder={t('auth.mentor_email_placeholder')}
                   value={mentorEmail}
                   onChangeText={setMentorEmail}
                   keyboardType="email-address"
                   autoCapitalize="none"
-                  placeholderTextColor="#9CA3AF"
+                          placeholderTextColor={ApexTheme2025.colors.gray400}
                   editable={!loading}
                   autoFocus
                 />
+                      </View>
+
+                      <View style={{ marginBottom: getSpacing(isTablet ? 20 : 18, deviceType) }}>
+                        <Text style={{
+                          fontSize: getFontSize(isTablet ? 15 : 14, deviceType),
+                          fontWeight: '600',
+                          color: ApexTheme2025.colors.gray900,
+                          marginBottom: 8,
+                        }}>
+                          {t('auth.mentor_password')}
+                        </Text>
                 <TextInput
-                  style={styles.input}
-                  placeholder={t('mentor.password_placeholder')}
+                          style={{
+                            backgroundColor: ApexTheme2025.colors.gray100,
+                            borderRadius: getBorderRadius(isTablet ? 14 : 12, deviceType),
+                            padding: getSpacing(isTablet ? 16 : 14, deviceType),
+                            fontSize: getFontSize(isTablet ? 17 : 16, deviceType),
+                            color: ApexTheme2025.colors.gray900,
+                            borderWidth: 2,
+                            borderColor: 'transparent',
+                          }}
+                          placeholder={t('auth.mentor_password_placeholder')}
                   value={mentorPassword}
                   onChangeText={setMentorPassword}
                   secureTextEntry
-                  placeholderTextColor="#9CA3AF"
+                          placeholderTextColor={ApexTheme2025.colors.gray400}
                   editable={!loading}
                 />
-                <View style={styles.buttonWrapper}>
-                  <Button
-                    title={loading ? t('global.loading') : "Me connecter"}
+                      </View>
+
+                      <TouchableOpacity
                     onPress={handleMentorLogin}
-                    color="#10B981"
                     disabled={loading}
-                  />
-                </View>
+                        style={{ opacity: loading ? 0.6 : 1 }}
+                      >
+                        <LinearGradient
+                          colors={[ApexTheme2025.colors.success, ApexTheme2025.colors.successDark || ApexTheme2025.colors.success]}
+                          start={ApexTheme2025.gradients.start}
+                          end={ApexTheme2025.gradients.end}
+                          style={{
+                            borderRadius: getBorderRadius(isTablet ? 14 : 12, deviceType),
+                            padding: getSpacing(isTablet ? 18 : 16, deviceType),
+                            alignItems: 'center',
+                            ...ApexTheme2025.shadows.colored(ApexTheme2025.colors.success),
+                          }}
+                        >
+                          <Text style={{
+                            fontSize: getFontSize(isTablet ? 18 : 17, deviceType),
+                            fontWeight: '700',
+                            color: '#FFFFFF',
+                          }}>
+                            {loading ? "Connexion..." : t('auth.mentor_connect')}
+                          </Text>
+                        </LinearGradient>
+                      </TouchableOpacity>
               </>
             ) : (
               // INSCRIPTION
               <>
+                      <View style={{ marginBottom: getSpacing(isTablet ? 18 : 16, deviceType) }}>
+                        <Text style={{
+                          fontSize: getFontSize(isTablet ? 15 : 14, deviceType),
+                          fontWeight: '600',
+                          color: ApexTheme2025.colors.gray900,
+                          marginBottom: 8,
+                        }}>
+                          {t('auth.mentor_name_label')}
+                        </Text>
                 <TextInput
-                  style={styles.input}
-                  placeholder={t('mentor.name_placeholder') || "Votre Nom"}
+                          style={{
+                            backgroundColor: ApexTheme2025.colors.gray100,
+                            borderRadius: getBorderRadius(isTablet ? 14 : 12, deviceType),
+                            padding: getSpacing(isTablet ? 16 : 14, deviceType),
+                            fontSize: getFontSize(isTablet ? 17 : 16, deviceType),
+                            color: ApexTheme2025.colors.gray900,
+                            borderWidth: 2,
+                            borderColor: 'transparent',
+                          }}
+                          placeholder={t('auth.mentor_name_placeholder')}
                   value={mentorName}
                   onChangeText={setMentorName}
-                  placeholderTextColor="#9CA3AF"
+                          placeholderTextColor={ApexTheme2025.colors.gray400}
                   editable={!loading}
                   autoFocus
                 />
+                      </View>
+
+                      <View style={{ marginBottom: getSpacing(isTablet ? 18 : 16, deviceType) }}>
+                        <Text style={{
+                          fontSize: getFontSize(isTablet ? 15 : 14, deviceType),
+                          fontWeight: '600',
+                          color: ApexTheme2025.colors.gray900,
+                          marginBottom: 8,
+                        }}>
+                          {t('auth.mentor_email')}
+                        </Text>
                 <TextInput
-                  style={styles.input}
-                  placeholder={t('mentor.email_placeholder')}
+                          style={{
+                            backgroundColor: ApexTheme2025.colors.gray100,
+                            borderRadius: getBorderRadius(isTablet ? 14 : 12, deviceType),
+                            padding: getSpacing(isTablet ? 16 : 14, deviceType),
+                            fontSize: getFontSize(isTablet ? 17 : 16, deviceType),
+                            color: ApexTheme2025.colors.gray900,
+                            borderWidth: 2,
+                            borderColor: 'transparent',
+                          }}
+                          placeholder={t('auth.mentor_email_placeholder')}
                   value={mentorEmail}
                   onChangeText={setMentorEmail}
                   keyboardType="email-address"
                   autoCapitalize="none"
-                  placeholderTextColor="#9CA3AF"
+                          placeholderTextColor={ApexTheme2025.colors.gray400}
                   editable={!loading}
                 />
+                      </View>
+
+                      <View style={{ marginBottom: getSpacing(isTablet ? 20 : 18, deviceType) }}>
+                        <Text style={{
+                          fontSize: getFontSize(isTablet ? 15 : 14, deviceType),
+                          fontWeight: '600',
+                          color: ApexTheme2025.colors.gray900,
+                          marginBottom: 8,
+                        }}>
+                          {t('auth.mentor_password')}
+                        </Text>
                 <TextInput
-                  style={styles.input}
-                  placeholder={t('mentor.password_placeholder')}
+                          style={{
+                            backgroundColor: ApexTheme2025.colors.gray100,
+                            borderRadius: getBorderRadius(isTablet ? 14 : 12, deviceType),
+                            padding: getSpacing(isTablet ? 16 : 14, deviceType),
+                            fontSize: getFontSize(isTablet ? 17 : 16, deviceType),
+                            color: ApexTheme2025.colors.gray900,
+                            borderWidth: 2,
+                            borderColor: 'transparent',
+                          }}
+                          placeholder={t('auth.mentor_password_placeholder')}
                   value={mentorPassword}
                   onChangeText={setMentorPassword}
                   secureTextEntry
-                  placeholderTextColor="#9CA3AF"
+                          placeholderTextColor={ApexTheme2025.colors.gray400}
                   editable={!loading}
                 />
-                <View style={styles.buttonWrapper}>
-                  <Button
-                    title={loading ? t('global.loading') : "Créer mon compte"}
+                      </View>
+
+                      <TouchableOpacity
                     onPress={handleMentorSignup}
-                    color="#3B82F6"
                     disabled={loading}
-                  />
+                        style={{ opacity: loading ? 0.6 : 1 }}
+                      >
+                        <LinearGradient
+                          colors={[ApexTheme2025.colors.success, ApexTheme2025.colors.successDark || ApexTheme2025.colors.success]}
+                          start={ApexTheme2025.gradients.start}
+                          end={ApexTheme2025.gradients.end}
+                          style={{
+                            borderRadius: getBorderRadius(isTablet ? 14 : 12, deviceType),
+                            padding: getSpacing(isTablet ? 18 : 16, deviceType),
+                            alignItems: 'center',
+                            ...ApexTheme2025.shadows.colored(ApexTheme2025.colors.success),
+                          }}
+                        >
+                          <Text style={{
+                            fontSize: getFontSize(isTablet ? 18 : 17, deviceType),
+                            fontWeight: '700',
+                            color: '#FFFFFF',
+                          }}>
+                            {loading ? "Création..." : t('auth.mentor_create_account')}
+                          </Text>
+                        </LinearGradient>
+                      </TouchableOpacity>
+                    </>
+                  )}
                 </View>
-              </>
-            )}
-
-            <Button
-              title="← Retour"
-              onPress={() => setStep('role_choice')}
-              color="#9CA3AF"
-            />
           </View>
-
-          {loading && <ActivityIndicator size="small" color="#3B82F6" style={{ marginTop: 20 }} />}
+            </ScrollView>
+          </SafeAreaView>
+        </LinearGradient>
         </View>
-      </SafeAreaView>
     );
   }
 
@@ -273,39 +763,38 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = () => {
 const styles = StyleSheet.create({
   safeArea: { 
     flex: 1, 
-    backgroundColor: '#E5E7EB' 
+    backgroundColor: 'transparent',
+  },
+  scrollContent: {
+    flexGrow: 1,
+    paddingHorizontal: isWeb ? 40 : 20,
+    paddingTop: isWeb ? 80 : 20,
+    paddingBottom: isWeb ? 40 : 20,
+    alignItems: 'center',
   },
   container: {
-    flex: 1,
-    padding: isWeb ? 60 : 25,
-    backgroundColor: 'white',
-    width: isWeb ? Math.min(width * 0.9, MAX_WIDTH) : '100%',
-    alignSelf: 'center',
-    shadowColor: isWeb ? '#000' : 'transparent',
-    shadowOpacity: isWeb ? 0.1 : 0,
-    shadowRadius: isWeb ? 10 : 0,
-    elevation: isWeb ? 5 : 0,
-    borderRadius: isWeb ? 10 : 0,
-    marginTop: isWeb ? 40 : 0,
-    marginBottom: isWeb ? 40 : 0,
-    justifyContent: 'center', 
+    width: '100%',
+    maxWidth: isWeb ? 600 : MAX_WIDTH,
+    alignItems: 'center',
   },
   header: {
-    fontSize: isWeb ? 38 : 28,
+    fontSize: isWeb ? 42 : 36,
     fontWeight: '900',
-    color: '#1F2937',
-    marginBottom: 10,
+    color: '#6366F1',
+    marginBottom: 6,
     textAlign: 'center',
+    letterSpacing: 2,
   },
   subtitle: {
-    fontSize: isWeb ? 22 : 18,
+    fontSize: isWeb ? 18 : 16,
     color: '#6B7280',
-    marginBottom: 40,
+    marginBottom: isWeb ? 48 : 32,
     textAlign: 'center',
+    fontWeight: '500',
   },
   footer: {
-    marginTop: 60,
-    fontSize: 14,
+    marginTop: isWeb ? 40 : 30,
+    fontSize: 13,
     color: '#9CA3AF',
     textAlign: 'center',
   },
@@ -313,18 +802,18 @@ const styles = StyleSheet.create({
   // CHOIX DU RÔLE
   roleChoiceContainer: {
     width: '100%',
-    maxWidth: 400,
-    alignSelf: 'center',
+    maxWidth: isWeb ? 500 : 400,
   },
   roleTitle: {
-    fontSize: 24,
+    fontSize: isWeb ? 26 : 22,
     fontWeight: '700',
     color: '#1F2937',
-    marginBottom: 30,
+    marginBottom: isWeb ? 32 : 20,
     textAlign: 'center',
   },
   roleButton: {
-    padding: 25,
+    position: 'relative',
+    overflow: 'hidden',
     borderRadius: 15,
     marginBottom: 20,
     alignItems: 'center',
@@ -358,67 +847,6 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: '#6B7280',
     textAlign: 'center',
-  },
-  
-  // FORMULAIRES
-  formGroup: {
-    width: '100%',
-    maxWidth: 400,
-    alignSelf: 'center',
-    padding: isWeb ? 20 : 0,
-  },
-  infoBox: {
-    backgroundColor: '#EFF6FF',
-    padding: 15,
-    borderRadius: 10,
-    marginBottom: 25,
-    fontSize: 14,
-    color: '#1F2937',
-    textAlign: 'center',
-    lineHeight: 20,
-    borderLeftWidth: 4,
-    borderLeftColor: '#3B82F6',
-  },
-  input: {
-    height: 50,
-    borderColor: '#D1D5DB',
-    borderWidth: 1,
-    paddingHorizontal: 15,
-    borderRadius: 8,
-    marginBottom: 15,
-    backgroundColor: 'white',
-    fontSize: isWeb ? 18 : 16,
-  },
-  buttonWrapper: {
-    marginVertical: 10,
-  },
-  
-  // TABS MENTOR
-  tabContainer: {
-    flexDirection: 'row',
-    marginBottom: 30,
-    borderBottomWidth: 1,
-    borderBottomColor: '#E5E7EB',
-    maxWidth: 400,
-    alignSelf: 'center',
-    width: '100%',
-  },
-  tab: {
-    flex: 1,
-    paddingVertical: 15,
-    alignItems: 'center',
-  },
-  tabActive: {
-    borderBottomWidth: 3,
-    borderBottomColor: '#3B82F6',
-  },
-  tabText: {
-    fontSize: 16,
-    fontWeight: '600',
-    color: '#9CA3AF',
-  },
-  tabTextActive: {
-    color: '#3B82F6',
   },
 });
 

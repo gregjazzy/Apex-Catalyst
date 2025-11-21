@@ -1,18 +1,18 @@
-// /screens/ExplorerDashboardScreen.tsx
-
-import React, { useState, useEffect, useCallback } from 'react';
-import { View, Text, StyleSheet, Platform, Dimensions, ScrollView, TouchableOpacity, ActivityIndicator, Alert } from 'react-native';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
+import { View, Text, StyleSheet, Platform, Dimensions, ScrollView, TouchableOpacity, ActivityIndicator, Alert, Image, Animated } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { LinearGradient } from 'expo-linear-gradient';
 import * as Animatable from 'react-native-animatable';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../hooks/useAuth';
+import { useResponsive } from '../hooks/useResponsive';
+import { ApexTheme2025 } from '../config/premiumTheme2025';
+import { getSpacing, getFontSize, getBorderRadius } from '../config/responsive';
 import { fetchModulesWithProgress, Module, calculateBadges, Badge, ExplorerProgressItem, fetchSpeedDrillStats, SpeedDrillStats, calculateAdvancedBadges, EarnedBadge, getUserStreak, UserStreak, updateUserStreak, getExplorerProfile, markBadgeAsDisplayed, MODULE_BLOCKS, ModuleBlock, getUnseenBadgesCount, getUnseenSpeedDrillCount, updateLastSeenTimestamp } from '../services/dataService'; 
 import ProgressBar from '../components/ProgressBar';
 import BadgeList from '../components/BadgeList';
 import XPCounter from '../components/XPCounter';
-import Mascot from '../components/Mascot';
 import StreakDisplay from '../components/StreakDisplay';
 import BadgeUnlockModal from '../components/BadgeUnlockModal';
 import { useBadgeUnlock } from '../hooks/useBadgeUnlock';
@@ -146,6 +146,7 @@ const ModuleItem: React.FC<{
 const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>> = ({ navigation }) => {
     const { user, logout } = useAuth();
     const { t, i18n } = useTranslation();
+    const { deviceType, isPhone, isTablet } = useResponsive();
     const [modules, setModules] = useState<Module[]>([]);
     const [badges, setBadges] = useState<EarnedBadge[]>([]);
     const [speedDrillStats, setSpeedDrillStats] = useState<SpeedDrillStats | null>(null);
@@ -155,6 +156,16 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
     const [loading, setLoading] = useState(true);
     const [showMascot, setShowMascot] = useState(false);
     const [mascotAnimation, setMascotAnimation] = useState<'fadeInDown' | 'fadeOutUp'>('fadeInDown');
+    const [showSoloBanner, setShowSoloBanner] = useState(true); // NOUVEAU: contrôle du banner solo
+    const [soloBannerCompact, setSoloBannerCompact] = useState(false); // NOUVEAU: mode compact (dans hall of fame)
+    
+    // NOUVEAU : Valeurs animées pour le morphing fluide du banner solo
+    const soloBannerWidth = useRef(new Animated.Value(1)).current; // 1 = 100%, 0 = 0%
+    const soloBannerHeight = useRef(new Animated.Value(80)).current; // Hauteur en pixels
+    const soloBannerOpacity = useRef(new Animated.Value(1)).current;
+    const soloBannerTranslateX = useRef(new Animated.Value(0)).current; // Position X (glissement)
+    const compactButtonOpacity = useRef(new Animated.Value(0)).current; // Opacité du bouton compact
+    const compactButtonScale = useRef(new Animated.Value(0.8)).current; // Scale du bouton compact
     
     // NOUVEAU : Compteurs d'éléments non vus
     const [unseenBadgesCount, setUnseenBadgesCount] = useState(0);
@@ -292,28 +303,104 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
         return unsubscribe;
     }, [navigation, user, loading, loadModules]); 
     
-    // NOUVEAU: Afficher la mascotte temporairement au chargement
+    // NOUVEAU: Afficher la mascotte + solo banner temporairement au chargement
     useEffect(() => {
         if (!loading && modules.length > 0) {
             setShowMascot(true);
+            setShowSoloBanner(true);
+            setSoloBannerCompact(false);
             setMascotAnimation('fadeInDown');
             
-            // Commencer le fade out après 2,5 secondes
+            // Reset des valeurs animées
+            soloBannerWidth.setValue(1);
+            soloBannerHeight.setValue(80);
+            soloBannerOpacity.setValue(0); // Start invisible
+            soloBannerTranslateX.setValue(0);
+            compactButtonOpacity.setValue(0);
+            compactButtonScale.setValue(0.8);
+            
+            // Animer l'apparition du banner (fade in rapide)
+            Animated.timing(soloBannerOpacity, {
+                toValue: 1,
+                duration: 400,
+                useNativeDriver: false,
+            }).start();
+            
+            // Commencer le fade out de la mascotte après 2,5 secondes
             const fadeOutTimer = setTimeout(() => {
                 setMascotAnimation('fadeOutUp');
             }, 2500);
             
-            // Masquer complètement après 3 secondes (500ms pour l'animation)
-            const hideTimer = setTimeout(() => {
+            // Masquer la mascotte après 3 secondes
+            const hideMascotTimer = setTimeout(() => {
                 setShowMascot(false);
             }, 3000);
             
+            // 🎨 NOUVEAU : Animation de morphing fluide du solo banner (si solo)
+            if (isSoloExplorer) {
+                const morphTimer = setTimeout(() => {
+                    // Animation parallèle de tous les paramètres pour un morphing fluide
+                    // TOUT en useNativeDriver: false pour éviter les conflits
+                    Animated.parallel([
+                        // Réduire la largeur progressivement
+                        Animated.timing(soloBannerWidth, {
+                            toValue: 0, // Complètement réduit
+                            duration: 600,
+                            useNativeDriver: false,
+                        }),
+                        // Réduire la hauteur
+                        Animated.timing(soloBannerHeight, {
+                            toValue: 0, // Complètement réduit
+                            duration: 600,
+                            useNativeDriver: false,
+                        }),
+                        // Fade out progressif
+                        Animated.timing(soloBannerOpacity, {
+                            toValue: 0,
+                            duration: 500,
+                            useNativeDriver: false,
+                        }),
+                        // Glisser vers la droite
+                        Animated.timing(soloBannerTranslateX, {
+                            toValue: 100, // Glisse de 100px vers la droite
+                            duration: 600,
+                            useNativeDriver: false,
+                        }),
+                    ]).start(() => {
+                        // Callback après animation du banner : activer le mode compact
+                        setShowSoloBanner(false);
+                        setSoloBannerCompact(true);
+                        
+                        // Animer l'apparition du bouton compact (scale + fade in)
+                        Animated.parallel([
+                            Animated.timing(compactButtonOpacity, {
+                                toValue: 1,
+                                duration: 400,
+                                useNativeDriver: false,
+                            }),
+                            Animated.spring(compactButtonScale, {
+                                toValue: 1,
+                                tension: 100,
+                                friction: 8,
+                                useNativeDriver: false,
+                            }),
+                        ]).start();
+                    });
+                }, 2500); // Commence après 2,5 secondes
+            
             return () => {
                 clearTimeout(fadeOutTimer);
-                clearTimeout(hideTimer);
-            };
+                    clearTimeout(hideMascotTimer);
+                    clearTimeout(morphTimer);
+                };
+            } else {
+                return () => {
+                    clearTimeout(fadeOutTimer);
+                    clearTimeout(hideMascotTimer);
+                };
+            }
         }
-    }, [loading, modules.length]); 
+    }, [loading, modules.length, isSoloExplorer]); 
 
     if (loading) {
         return (
@@ -336,129 +423,292 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
     };
 
     return (
-        <SafeAreaView style={styles.safeArea}>
+        <View style={{ flex: 1, backgroundColor: ApexTheme2025.colors.background }}>
+            <LinearGradient
+                colors={ApexTheme2025.gradients.sky}
+                start={ApexTheme2025.gradients.start}
+                end={ApexTheme2025.gradients.end}
+                style={{ flex: 1 }}
+            >
+                <SafeAreaView style={styles.safeArea} edges={['top']}>
             <ScrollView contentContainerStyle={styles.scrollContent}>
                 <View style={styles.container}>
-                    {/* Header CUSTOM complet avec tous les éléments */}
-                    <View style={styles.customHeader}>
-                        {/* Ligne du haut : 3 mini-boutons à gauche + Langue/Déco à droite */}
-                        <View style={styles.headerTop}>
-                            <View style={styles.miniCircularButtons}>
+                            {/* NOUVEAU HEADER PREMIUM 2025 - COMPACT */}
+                            <View style={{
+                                backgroundColor: 'rgba(255, 255, 255, 0.95)',
+                                borderRadius: getBorderRadius(16, deviceType),
+                                padding: getSpacing(isPhone ? 12 : 10, deviceType),
+                                marginBottom: getSpacing(isPhone ? 16 : 12, deviceType),
+                                ...ApexTheme2025.shadows.md,
+                            }}>
+                                {/* Row unique: Avatar + Stats + Actions */}
+                                <View style={{
+                                    flexDirection: 'row',
+                                    alignItems: 'center',
+                                    justifyContent: 'space-between',
+                                    gap: 8,
+                                }}>
+                                    {/* Avatar + Name (compact) */}
+                                    <View style={{ flexDirection: 'row', alignItems: 'center', flex: 0 }}>
+                                        <Image 
+                                            source={require('../assets/explorer-mascot.png')}
+                                            style={{
+                                                width: getFontSize(isPhone ? 44 : 40, deviceType),
+                                                height: getFontSize(isPhone ? 44 : 40, deviceType),
+                                                resizeMode: 'contain',
+                                                marginRight: 8,
+                                            }}
+                                        />
+                                        <View>
+                                            <Text style={{
+                                                fontSize: getFontSize(isPhone ? 10 : 9, deviceType),
+                                                color: ApexTheme2025.colors.gray500,
+                                            }}>
+                                                {t('dashboard.greeting')}
+                                            </Text>
+                                            <Text style={{
+                                                fontSize: getFontSize(isPhone ? 14 : 13, deviceType),
+                                                fontWeight: '700',
+                                                color: ApexTheme2025.colors.gray900,
+                                            }} numberOfLines={1}>
+                                                {userName}
+                                            </Text>
+                                        </View>
+                                    </View>
+
+                                    {/* Stats compactes */}
+                                    <View style={{ flexDirection: 'row', gap: 6, flex: 1, justifyContent: 'center' }}>
+                                        {/* XP */}
+                                        <View style={{
+                                            backgroundColor: ApexTheme2025.colors.primary + '20',
+                                            borderRadius: getBorderRadius(10, deviceType),
+                                            paddingHorizontal: 8,
+                                            paddingVertical: 4,
+                                            alignItems: 'center',
+                                        }}>
+                                            <Text style={{
+                                                fontSize: getFontSize(isPhone ? 16 : 14, deviceType),
+                                                fontWeight: '800',
+                                                color: ApexTheme2025.colors.primary,
+                                            }}>
+                                                {totalXP}
+                                            </Text>
+                                            <Text style={{
+                                                fontSize: getFontSize(9, deviceType),
+                                                color: ApexTheme2025.colors.gray600,
+                                                fontWeight: '600',
+                                            }}>
+                                                XP
+                                            </Text>
+                                        </View>
+
+                                        {/* Badges */}
                                 <TouchableOpacity 
-                                    style={styles.miniCircularButton}
                                     onPress={async () => {
-                                        // Marquer comme vu et naviguer
                                         if (user?.id) {
                                             await updateLastSeenTimestamp(user.id, 'badges');
                                             setUnseenBadgesCount(0);
                                         }
                                         navigation.navigate('Badges' as never);
                                     }}
-                                    activeOpacity={0.7}
-                                >
-                                    <Text style={styles.miniCircularIcon}>🏆</Text>
+                                            style={{
+                                                backgroundColor: ApexTheme2025.colors.warning + '15',
+                                                borderRadius: getBorderRadius(10, deviceType),
+                                                paddingHorizontal: 8,
+                                                paddingVertical: 4,
+                                                alignItems: 'center',
+                                                position: 'relative',
+                                            }}
+                                        >
+                                            <Text style={{ fontSize: getFontSize(isPhone ? 18 : 16, deviceType) }}>
+                                                🏆
+                                            </Text>
                                     {unseenBadgesCount > 0 && (
-                                        <View style={styles.miniCircularBadge}>
-                                            <Text style={styles.miniCircularBadgeText}>{unseenBadgesCount}</Text>
+                                                <View style={{
+                                                    position: 'absolute',
+                                                    top: -2,
+                                                    right: -2,
+                                                    backgroundColor: ApexTheme2025.colors.accent,
+                                                    borderRadius: 8,
+                                                    minWidth: 14,
+                                                    height: 14,
+                                                    justifyContent: 'center',
+                                                    alignItems: 'center',
+                                                    paddingHorizontal: 3,
+                                                }}>
+                                                    <Text style={{
+                                                        fontSize: 8,
+                                                        fontWeight: '700',
+                                                        color: '#FFFFFF',
+                                                    }}>
+                                                        {unseenBadgesCount}
+                                                    </Text>
                                         </View>
                                     )}
                                 </TouchableOpacity>
                                 
-                                <TouchableOpacity 
-                                    style={styles.miniCircularButton}
-                                    onPress={() => navigation.navigate('HallOfFame' as never)}
-                                    activeOpacity={0.7}
-                                >
-                                    <Text style={styles.miniCircularIcon}>👑</Text>
-                                </TouchableOpacity>
-                                
-                                <TouchableOpacity 
-                                    style={styles.miniCircularButton}
-                                    onPress={async () => {
-                                        // Marquer comme vu et naviguer
-                                        if (user?.id) {
-                                            await updateLastSeenTimestamp(user.id, 'speed_drill_stats');
-                                            setUnseenSpeedDrillCount(0);
-                                        }
-                                        navigation.navigate('SpeedDrillStats' as never);
-                                    }}
-                                    activeOpacity={0.7}
-                                >
-                                    <Text style={styles.miniCircularIcon}>⚡</Text>
-                                    {unseenSpeedDrillCount > 0 && (
-                                        <View style={styles.miniCircularBadge}>
-                                            <Text style={styles.miniCircularBadgeText}>{unseenSpeedDrillCount}</Text>
+                                        {/* Streak */}
+                                        {streak && streak.currentStreak > 0 && (
+                                            <View style={{
+                                                backgroundColor: ApexTheme2025.colors.accent + '15',
+                                                borderRadius: getBorderRadius(10, deviceType),
+                                                paddingHorizontal: 8,
+                                                paddingVertical: 4,
+                                                alignItems: 'center',
+                                            }}>
+                                                <Text style={{
+                                                    fontSize: getFontSize(isPhone ? 16 : 14, deviceType),
+                                                    fontWeight: '800',
+                                                    color: ApexTheme2025.colors.accent,
+                                                }}>
+                                                    {streak.currentStreak}🔥
+                                                </Text>
                                         </View>
                                     )}
-                                </TouchableOpacity>
                             </View>
                             
-                            <View style={styles.headerTopRight}>
+                                    {/* Actions (déco seulement) */}
+                                    <View style={{ flexDirection: 'row', gap: 4 }}>
                                 <TouchableOpacity 
-                                    onPress={() => {
-                                        const currentLang = i18n.language.substring(0, 2);
-                                        const nextLang = currentLang === 'fr' ? 'en' : 'fr';
-                                        i18n.changeLanguage(nextLang);
-                                    }}
-                                    style={styles.headerIconButton}
-                                >
-                                    <Text style={styles.headerIcon}>🌐</Text>
-                                </TouchableOpacity>
-                                
-                                <TouchableOpacity 
-                                    onPress={logout} 
-                                    style={styles.headerIconButton}
-                                >
-                                    <Text style={styles.headerIcon}>🚪</Text>
+                                            onPress={logout}
+                                            style={{
+                                                width: 32,
+                                                height: 32,
+                                                borderRadius: 16,
+                                                backgroundColor: ApexTheme2025.colors.gray100,
+                                                justifyContent: 'center',
+                                                alignItems: 'center',
+                                            }}
+                                        >
+                                            <Text style={{ fontSize: 14 }}>🚪</Text>
                                 </TouchableOpacity>
                             </View>
                         </View>
-                        
-                        {/* Ligne du bas : Bonjour + XP + Streak */}
-                        <View style={styles.headerBottom}>
-                            <Text style={styles.greetingText}>👋 {t('dashboard.greeting')} {userName}</Text>
-                            
-                            <View style={styles.headerBottomRight}>
-                            <View style={styles.xpBadge}>
-                                <Text style={styles.xpValue}>{totalXP}</Text>
-                                <Text style={styles.xpLabel}>XP</Text>
                             </View>
                                 
-                                {streak && streak.currentStreak > 0 && (
-                                    <View style={styles.inlineStreak}>
-                                        <Text style={styles.streakEmoji}>🔥</Text>
-                                        <Text style={styles.streakText}>
-                                            {streak.currentStreak} {streak.currentStreak > 1 ? t('dashboard.days') : t('dashboard.day')}
+                            {/* MINI BANNIÈRE HALL OF FAME (avec bouton inviter si solo + compact) */}
+                            <View style={{
+                                backgroundColor: 'rgba(255, 215, 0, 0.15)',
+                                borderRadius: getBorderRadius(12, deviceType),
+                                padding: getSpacing(isPhone ? 10 : 8, deviceType),
+                                marginBottom: getSpacing(isPhone ? 16 : 12, deviceType),
+                                borderWidth: 1,
+                                borderColor: 'rgba(255, 215, 0, 0.3)',
+                                flexDirection: 'row',
+                                alignItems: 'center',
+                                justifyContent: 'space-between',
+                            }}>
+                                <TouchableOpacity
+                                    onPress={() => navigation.navigate('HallOfFame' as never)}
+                                    activeOpacity={0.8}
+                                    style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 8 }}
+                                >
+                                    <Text style={{ fontSize: isPhone ? 24 : 20 }}>👑</Text>
+                                    <View style={{ flex: 1 }}>
+                                        <Text style={{
+                                            fontSize: getFontSize(isPhone ? 13 : 12, deviceType),
+                                            fontWeight: '700',
+                                            color: ApexTheme2025.colors.gray900,
+                                        }}>
+                                            Hall of Fame
+                                        </Text>
+                                        <Text style={{
+                                            fontSize: getFontSize(isPhone ? 11 : 10, deviceType),
+                                            color: ApexTheme2025.colors.gray600,
+                                        }}>
+                                            {totalXP} XP • Voir le classement
                                         </Text>
                                     </View>
+                                    <Text style={{ fontSize: 18, color: ApexTheme2025.colors.gray400 }}>›</Text>
+                                </TouchableOpacity>
+                                
+                                {/* Bouton Inviter (mode compact) - apparaît avec spring animation */}
+                                {isSoloExplorer && soloBannerCompact && (
+                                    <Animated.View 
+                                        style={{
+                                            opacity: compactButtonOpacity,
+                                            transform: [{ scale: compactButtonScale }],
+                                        }}
+                                    >
+                                        <TouchableOpacity
+                                            onPress={() => Alert.alert(
+                                                t('dashboard.invite_mentor_title'),
+                                                t('dashboard.invite_mentor_message', { username: userName, pin: userPin }),
+                                                [{ text: "OK" }]
+                                            )}
+                                            style={{
+                                                backgroundColor: ApexTheme2025.colors.primary + '15', // Bleu pastel transparent
+                                                borderRadius: getBorderRadius(10, deviceType),
+                                                paddingHorizontal: 10,
+                                                paddingVertical: 5,
+                                                marginLeft: 8,
+                                            }}
+                                        >
+                                            <Text style={{
+                                                fontSize: getFontSize(11, deviceType),
+                                                fontWeight: '700',
+                                                color: ApexTheme2025.colors.primary, // Bleu vif pour le texte
+                                            }}>
+                                                🤝 Inviter
+                                            </Text>
+                                        </TouchableOpacity>
+                                    </Animated.View>
                                 )}
-                            </View>
-                        </View>
                     </View>
                     
-                    {/* Mascotte temporaire qui apparaît/disparaît */}
+                    {/* Mascotte temporaire qui apparaît/disparaît - NOTRE MASCOTTE EXPLORER */}
                     {showMascot && (
                         <Animatable.View 
                             animation={mascotAnimation}
                             duration={500}
                             style={styles.mascotTemporary}
                         >
-                            <Mascot 
-                                mood={mascotMessage.mood}
-                                message={mascotMessage.message}
-                                size="small"
-                                showBubble={true}
-                                animated={false}
-                            />
+                            <View style={{
+                                backgroundColor: 'white',
+                                borderRadius: 20,
+                                padding: 16,
+                                ...PremiumTheme.shadows.small,
+                                maxWidth: 280,
+                            }}>
+                                <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 8 }}>
+                                    <Image 
+                                        source={require('../assets/explorer-mascot.png')}
+                                        style={{ 
+                                            width: 50, 
+                                            height: 50,
+                                            marginRight: 12,
+                                        }}
+                                        resizeMode="contain"
+                                    />
+                                    <Text style={{ 
+                                        fontSize: 14, 
+                                        fontWeight: '600',
+                                        color: ApexTheme2025.colors.gray900,
+                                        flex: 1,
+                                    }}>
+                                        {mascotMessage.message}
+                                    </Text>
+                                </View>
+                            </View>
                         </Animatable.View>
                     )}
                     
-                    {/* Banner "Inviter un mentor" pour explorateurs solo */}
-                    {isSoloExplorer && (
-                        <Animatable.View 
-                            animation="fadeInDown" 
-                            delay={300}
-                            style={styles.inviteMentorBanner}
+                    {/* Banner "Inviter un mentor" pour explorateurs solo - Morphing fluide */}
+                    {isSoloExplorer && showSoloBanner && (
+                        <Animated.View 
+                            style={[
+                                styles.inviteMentorBanner,
+                                {
+                                    width: soloBannerWidth.interpolate({
+                                        inputRange: [0, 1],
+                                        outputRange: ['0%', '100%'],
+                                    }),
+                                    height: soloBannerHeight,
+                                    opacity: soloBannerOpacity,
+                                    transform: [{ translateX: soloBannerTranslateX }],
+                                    overflow: 'hidden', // Important pour le morphing
+                                },
+                            ]}
                         >
                             <View style={styles.inviteBannerContent}>
                                 <View style={styles.inviteBannerLeft}>
@@ -479,7 +729,7 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                     <Text style={styles.inviteButtonText}>{t('dashboard.learn_more')}</Text>
                                 </TouchableOpacity>
                             </View>
-                        </Animatable.View>
+                        </Animated.View>
                     )}
 
                     {/* SECTION SPEED DRILLS ET DAILY CHALLENGE */}
@@ -496,12 +746,7 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                 end={PremiumTheme.gradients.speedDrill.end}
                                 style={styles.challengeGradient}
                             >
-                                <Text style={styles.challengeButtonText}>{t('speed_drills.button')}</Text>
-                                {speedDrillStats && speedDrillStats.totalSessions > 0 && (
-                                    <Text style={styles.challengeStats}>
-                                        Best: {speedDrillStats.bestScore}/10 {t('global.in')} {speedDrillStats.bestTime}s
-                                    </Text>
-                                )}
+                                <Text style={styles.challengeButtonText}>Speed Challenges</Text>
                             </LinearGradient>
                         </TouchableOpacity>
 
@@ -525,15 +770,25 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                         </TouchableOpacity>
                     </Animatable.View>
 
-                    <View style={styles.sectionHeader}>
-                        <View>
-                            <Text style={styles.sectionTitle}>🎯 {t('global.continue')}</Text>
-                            <Text style={styles.sectionSubtitle}>
+                    {/* Section Modules - Simple et claire */}
+                    <View style={{ 
+                        marginTop: 16,
+                        marginBottom: 16,
+                    }}>
+                        <Text style={{ 
+                            fontSize: 18, 
+                            fontWeight: '700', 
+                            color: ApexTheme2025.colors.gray900,
+                            marginBottom: 8,
+                        }}>
+                            🚀 {t('global.continue')}
+                        </Text>
+                        <Text style={{ 
+                            fontSize: 13, 
+                            color: ApexTheme2025.colors.gray600,
+                        }}>
                                 {modules.filter(m => m.completionRate === 1).length} {modules.filter(m => m.completionRate === 1).length > 1 ? t('dashboard.completed_plural') : t('dashboard.completed')} • {modules.filter(m => m.isUnlocked && m.completionRate < 1).length} {t('dashboard.in_progress')}
                             </Text>
-                        </View>
-                        {/* Badge de compteur réduit et discret */}
-                        <Text style={styles.modulesCountSmall}>{modules.length}</Text>
                     </View>
                     
                     {/* Affichage des modules par blocs thématiques avec SÉPARATEURS VISUELS */}
@@ -596,6 +851,8 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                 />
             )}
         </SafeAreaView>
+        </LinearGradient>
+        </View>
     );
 };
 

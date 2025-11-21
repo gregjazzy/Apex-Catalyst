@@ -40,6 +40,8 @@
         "projectId": "c3126ce9-82cc-48bd-b0a9-99714648d1de"
       }
     },
-    "plugins": []
+    "plugins": [
+      "expo-font"
+    ]
   }
 }

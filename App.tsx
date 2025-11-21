@@ -204,6 +204,7 @@ const AppContent: React.FC = () => {
             component={SpeedDrillStatsScreen as any}
             options={{ 
               headerShown: false,
+              presentation: 'fullScreenModal',
               animation: 'slide_from_right',
             }}
           />

@@ -1,7 +1,7 @@
 // /screens/SpeedDrillScreen.tsx
 
 import React, { useState, useEffect, useCallback } from 'react';
-import { View, Text, StyleSheet, Platform, Dimensions, TextInput, ScrollView, TouchableOpacity, Alert } from 'react-native';
+import { View, Text, StyleSheet, Platform, Dimensions, TextInput, ScrollView, TouchableOpacity, Alert, Image } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -239,6 +239,10 @@ const SpeedDrillScreen: React.FC<SpeedDrillScreenProps> = ({ navigation }) => {
                 });
                 
                 console.log("Session Speed Drill sauvegardée avec succès");
+                
+                // NOUVEAU : Recharger les stats après la sauvegarde
+                const updatedStats = await fetchSpeedDrillStats(user.id);
+                setStats(updatedStats);
             } catch (error) {
                 console.error("Erreur lors de la sauvegarde de la session:", error);
                 // Ne pas bloquer l'utilisateur si la sauvegarde échoue
@@ -302,7 +306,27 @@ const SpeedDrillScreen: React.FC<SpeedDrillScreenProps> = ({ navigation }) => {
     // Configuration du header
     React.useLayoutEffect(() => {
         navigation.setOptions({
-            headerTitle: t('speed_drills.title'),
+            headerTitle: () => (
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                    <View style={{ 
+                        width: 32, 
+                        height: 32, 
+                        borderRadius: 16,
+                        backgroundColor: 'rgba(99, 102, 241, 0.1)',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                    }}>
+                        <Text style={{ fontSize: 18 }}>🎯</Text>
+                    </View>
+                    <Text style={{ 
+                        fontSize: 17, 
+                        fontWeight: '600',
+                        color: PremiumTheme.colors.darkGray 
+                    }}>
+                        {t('speed_drills.title')}
+                    </Text>
+                </View>
+            ),
             headerShown: true,
             headerLeft: () => (
                 <TouchableOpacity 
@@ -314,6 +338,23 @@ const SpeedDrillScreen: React.FC<SpeedDrillScreenProps> = ({ navigation }) => {
                     </Text>
                 </TouchableOpacity>
             ),
+            headerRight: () => (
+                <TouchableOpacity 
+                    onPress={() => navigation.navigate('SpeedDrillStats')}
+                    style={{ 
+                        marginRight: 15,
+                        width: 36,
+                        height: 36,
+                        borderRadius: 18,
+                        backgroundColor: 'rgba(0, 0, 0, 0.05)',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                    }}
+                    activeOpacity={0.7}
+                >
+                    <Text style={{ fontSize: 18 }}>📊</Text>
+                </TouchableOpacity>
+            ),
         });
     }, [navigation, t]);
 
@@ -323,54 +364,139 @@ const SpeedDrillScreen: React.FC<SpeedDrillScreenProps> = ({ navigation }) => {
         
         return (
             <SafeAreaView style={styles.safeArea}>
-                <ScrollView contentContainerStyle={styles.scrollContent}>
+                <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
                     <View style={styles.container}>
-                        {/* Mascotte pour le Speed Drill */}
-                        <Mascot 
-                            mood={setupMessage.mood}
-                            message={setupMessage.message}
-                            size="medium"
-                            showBubble={true}
-                            animated={true}
-                        />
-                        
-                        <Text style={styles.header}>{t('speed_drills.title')}</Text>
-                        <Text style={styles.description}>{t('speed_drills.description')}</Text>
+                        {/* Hero Section avec Mascotte */}
+                        <Animatable.View animation="fadeInDown" duration={600} style={{ 
+                            alignItems: 'center', 
+                            marginBottom: 24,
+                            paddingTop: 8,
+                        }}>
+                            <Animatable.View animation="bounceIn" delay={200} duration={800}>
+                                <View style={{
+                                    width: 100,
+                                    height: 100,
+                                    borderRadius: 50,
+                                    backgroundColor: 'rgba(99, 102, 241, 0.08)',
+                                    justifyContent: 'center',
+                                    alignItems: 'center',
+                                    marginBottom: 16,
+                                    ...PremiumTheme.shadows.sm,
+                                }}>
+                                    <Image
+                                        source={require('../assets/explorer-mascot.png')}
+                                        style={{
+                                            width: 80,
+                                            height: 80,
+                                            resizeMode: 'contain',
+                                        }}
+                                    />
+                                </View>
+                            </Animatable.View>
+                            
+                            <Text style={{ 
+                                fontSize: 15, 
+                                color: PremiumTheme.colors.gray,
+                                textAlign: 'center',
+                                lineHeight: 22,
+                                paddingHorizontal: 20,
+                            }}>
+                                {t('speed_drills.description')}
+                            </Text>
+                        </Animatable.View>
 
-                        {/* Sélection du niveau */}
-                        <Text style={styles.sectionTitle}>{t('speed_drills.level')}</Text>
-                        <View style={styles.buttonGroup}>
-                            {(['easy', 'medium', 'hard'] as DifficultyLevel[]).map((level) => (
-                                <TouchableOpacity
-                                    key={level}
-                                    style={[styles.optionButton, difficulty === level && styles.optionButtonSelected]}
-                                    onPress={() => setDifficulty(level)}
-                                >
-                                    <Text style={[styles.optionButtonText, difficulty === level && styles.optionButtonTextSelected]}>
-                                        {t(`speed_drills.${level}`)}
-                                    </Text>
-                                </TouchableOpacity>
-                            ))}
+                        {/* Section Difficulty */}
+                        <View style={{ marginBottom: 24 }}>
+                            <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 12 }}>
+                                <Text style={{ fontSize: 18, marginRight: 8 }}>🎯</Text>
+                                <Text style={{ fontSize: 16, fontWeight: '700', color: PremiumTheme.colors.darkGray }}>
+                                    {t('speed_drills.level')}
+                                </Text>
+                            </View>
+                            
+                            <View style={styles.buttonGroup}>
+                                {(['easy', 'medium', 'hard'] as DifficultyLevel[]).map((level) => (
+                                    <TouchableOpacity
+                                        key={level}
+                                        style={[
+                                            styles.optionButton, 
+                                            difficulty === level && {
+                                                backgroundColor: PremiumTheme.colors.primary,
+                                                borderColor: PremiumTheme.colors.primary,
+                                            }
+                                        ]}
+                                        onPress={() => setDifficulty(level)}
+                                        activeOpacity={0.7}
+                                    >
+                                        <Text style={[
+                                            styles.optionButtonText, 
+                                            difficulty === level && { color: '#FFFFFF', fontWeight: '700' }
+                                        ]}>
+                                            {t(`speed_drills.${level}`)}
+                                        </Text>
+                                    </TouchableOpacity>
+                                ))}
+                            </View>
                         </View>
 
-                        {/* Sélection de l'opération */}
-                        <Text style={styles.sectionTitle}>{t('speed_drills.type_math')}</Text>
-                        <View style={styles.buttonGroup}>
-                            {(['multiplication', 'division', 'addition', 'subtraction'] as OperationType[]).map((type) => (
-                                <TouchableOpacity
-                                    key={type}
-                                    style={[styles.optionButton, operationType === type && styles.optionButtonSelected]}
-                                    onPress={() => setOperationType(type)}
-                                >
-                                    <Text style={[styles.optionButtonText, operationType === type && styles.optionButtonTextSelected]}>
-                                        {t(`speed_drills.${type}`)}
-                                    </Text>
-                                </TouchableOpacity>
-                            ))}
+                        {/* Section Operation Type */}
+                        <View style={{ marginBottom: 24 }}>
+                            <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 12 }}>
+                                <Text style={{ fontSize: 18, marginRight: 8 }}>🔢</Text>
+                                <Text style={{ fontSize: 16, fontWeight: '700', color: PremiumTheme.colors.darkGray }}>
+                                    {t('speed_drills.type_math')}
+                                </Text>
+                            </View>
+                            
+                            <View style={[styles.buttonGroup, { flexWrap: 'wrap' }]}>
+                                {(['multiplication', 'division', 'addition', 'subtraction'] as OperationType[]).map((type) => (
+                                    <TouchableOpacity
+                                        key={type}
+                                        style={[
+                                            styles.optionButton, 
+                                            operationType === type && {
+                                                backgroundColor: PremiumTheme.colors.primary,
+                                                borderColor: PremiumTheme.colors.primary,
+                                            }
+                                        ]}
+                                        onPress={() => setOperationType(type)}
+                                        activeOpacity={0.7}
+                                    >
+                                        <Text style={[
+                                            styles.optionButtonText, 
+                                            operationType === type && { color: '#FFFFFF', fontWeight: '700' }
+                                        ]}>
+                                            {t(`speed_drills.${type}`)}
+                                        </Text>
+                                    </TouchableOpacity>
+                                ))}
+                            </View>
                         </View>
 
-                        <TouchableOpacity style={styles.startButton} onPress={startGame}>
-                            <Text style={styles.startButtonText}>{t('speed_drills.start_button')}</Text>
+                        {/* Bouton Start avec gradient BLEU */}
+                        <TouchableOpacity 
+                            onPress={startGame}
+                            activeOpacity={0.8}
+                        >
+                            <LinearGradient
+                                colors={['#6366F1', '#8B5CF6']}
+                                start={{ x: 0, y: 0 }}
+                                end={{ x: 1, y: 1 }}
+                                style={{
+                                    paddingVertical: 18,
+                                    borderRadius: 16,
+                                    alignItems: 'center',
+                                    ...PremiumTheme.shadows.md,
+                                }}
+                            >
+                                <Text style={{ 
+                                    fontSize: 18,
+                                    fontWeight: '700',
+                                    color: '#FFFFFF',
+                                }}>
+                                    ⚡ {t('speed_drills.start_button')}
+                                </Text>
+                            </LinearGradient>
                         </TouchableOpacity>
                     </View>
                 </ScrollView>

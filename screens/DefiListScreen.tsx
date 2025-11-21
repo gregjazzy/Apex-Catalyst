@@ -1,7 +1,7 @@
 // /screens/DefiListScreen.tsx
 
 import React, { useState, useCallback } from 'react';
-import { View, Text, StyleSheet, Platform, Dimensions, TouchableOpacity, FlatList } from 'react-native';
+import { View, Text, StyleSheet, Platform, Dimensions, TouchableOpacity, FlatList, Image } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -135,11 +135,142 @@ const DefiListScreen: React.FC<DefiListScreenProps> = ({ navigation, route }) =>
         );
     };
 
+    const completedCount = defis.filter(d => d.status === 'completed').length;
+    const totalCount = defis.length;
+    const progressPercent = totalCount > 0 ? (completedCount / totalCount) * 100 : 0;
+    const totalXP = completedCount * 100;
+
     return (
         <SafeAreaView style={styles.safeArea}>
             <View style={styles.container}>
-                {/* Header premium */}
-                {isWeb && (
+                {/* NOUVEAU : Bannière de progression premium */}
+                <Animatable.View animation="fadeInDown" duration={600} style={{ marginTop: -16 }}>
+                    <LinearGradient
+                        colors={
+                            progressPercent === 100 
+                                ? ['#10B981', '#059669'] // Vert si terminé
+                                : ['#6366F1', '#8B5CF6'] // Bleu/violet sinon
+                        }
+                        start={{ x: 0, y: 0 }}
+                        end={{ x: 1, y: 1 }}
+                        style={{
+                            borderRadius: 24,
+                            padding: 20,
+                            paddingLeft: 16,
+                            marginBottom: 24,
+                            overflow: 'hidden',
+                        }}
+                    >
+                        {/* Row principale */}
+                        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+                            {/* Gauche : Mascotte + Titre */}
+                            <View style={{ flexDirection: 'row', alignItems: 'center', flex: 1 }}>
+                                <Animatable.View 
+                                    animation="pulse"
+                                    iterationCount="infinite"
+                                    duration={2000}
+                                >
+                                    <Image
+                                        source={require('../assets/explorer-mascot.png')}
+                                        style={{
+                                            width: 70,
+                                            height: 70,
+                                            resizeMode: 'contain',
+                                            marginRight: 12,
+                                        }}
+                                    />
+                                </Animatable.View>
+                                
+                                <View style={{ flex: 1 }}>
+                                    <Text style={{
+                                        fontSize: 20,
+                                        fontWeight: '800',
+                                        color: '#FFFFFF',
+                                        marginBottom: 4,
+                                    }} numberOfLines={2}>
+                                        {moduleTitle}
+                                    </Text>
+                                    <Text style={{
+                                        fontSize: 13,
+                                        color: 'rgba(255, 255, 255, 0.9)',
+                                        fontWeight: '600',
+                                    }}>
+                                        {progressPercent === 100 
+                                            ? "🏆 Module terminé !" 
+                                            : completedCount === 0
+                                            ? "🚀 Commence maintenant !"
+                                            : `💪 ${completedCount}/${totalCount} défis complétés`}
+                                    </Text>
+                                </View>
+                            </View>
+                            
+                            {/* Droite : Cercle de progression + XP */}
+                            <View style={{ alignItems: 'center', marginLeft: 12 }}>
+                                {/* Cercle de progression */}
+                                <View style={{
+                                    width: 70,
+                                    height: 70,
+                                    borderRadius: 35,
+                                    backgroundColor: 'rgba(255, 255, 255, 0.2)',
+                                    justifyContent: 'center',
+                                    alignItems: 'center',
+                                    borderWidth: 4,
+                                    borderColor: 'rgba(255, 255, 255, 0.4)',
+                                    marginBottom: 8,
+                                }}>
+                                    <Text style={{
+                                        fontSize: 22,
+                                        fontWeight: '900',
+                                        color: '#FFFFFF',
+                                        textAlign: 'center',
+                                        lineHeight: 22,
+                                    }}>
+                                        {Math.round(progressPercent)}%
+                                    </Text>
+                                </View>
+                                
+                                {/* Badge XP */}
+                                <View style={{
+                                    backgroundColor: 'rgba(255, 255, 255, 0.25)',
+                                    borderRadius: 12,
+                                    paddingHorizontal: 10,
+                                    paddingVertical: 4,
+                                }}>
+                                    <Text style={{
+                                        fontSize: 12,
+                                        fontWeight: '700',
+                                        color: '#FFFFFF',
+                                    }}>
+                                        {totalXP} XP
+                                    </Text>
+                                </View>
+                            </View>
+                        </View>
+                        
+                        {/* Barre de progression en bas */}
+                        <View style={{
+                            height: 8,
+                            backgroundColor: 'rgba(255, 255, 255, 0.2)',
+                            borderRadius: 4,
+                            marginTop: 16,
+                            overflow: 'hidden',
+                        }}>
+                            <Animatable.View 
+                                animation="slideInLeft"
+                                duration={1000}
+                                style={{
+                                    width: `${progressPercent}%`,
+                                    height: '100%',
+                                    backgroundColor: '#FFFFFF',
+                                    borderRadius: 4,
+                                }}
+                            />
+                        </View>
+                    </LinearGradient>
+                </Animatable.View>
+                
+                {/* Header premium web (maintenant en dessous de la bannière) */}
+                {isWeb && false && ( // Caché car redondant maintenant
                     <Animatable.View animation="fadeInDown" duration={600}>
                         <Text style={styles.webHeader}>{moduleTitle}</Text>
                     </Animatable.View>
@@ -179,7 +310,8 @@ const styles = StyleSheet.create({
         width: isWeb ? Math.min(width * 0.9, MAX_WIDTH) : '100%',
         alignSelf: 'center',
         backgroundColor: 'transparent',
-        padding: isWeb ? 40 : 20,
+        padding: isWeb ? 40 : 12,
+        paddingTop: 0,
     },
     webHeader: {
         fontSize: PremiumTheme.typography.fontSize.display,
