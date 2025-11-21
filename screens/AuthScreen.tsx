@@ -2,7 +2,7 @@
 // 🎨 Premium Design 2025
 
 import React, { useState, useEffect } from 'react';
-import { View, Text, Button, StyleSheet, Platform, Dimensions, TextInput, Alert, ActivityIndicator, TouchableOpacity, ScrollView, Image } from 'react-native';
+import { View, Text, Button, StyleSheet, Platform, Dimensions, TextInput, Alert, ActivityIndicator, TouchableOpacity, ScrollView, Image, Animated } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
@@ -19,7 +19,10 @@ const MAX_WIDTH = 550;
 const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation }) => {
   const { t, i18n } = useTranslation();
   const { login, signUpMentor, loading } = useAuth();
-  const { deviceType, isTablet, isPhone } = useResponsive();
+  const { deviceType, isTablet, isPhone, isDesktop, width } = useResponsive();
+  
+  // Pour la page d'accueil, on considère iPad et Desktop comme "large screen"
+  const isLargeScreen = isTablet || isDesktop;
   
   // États
   const [step, setStep] = useState<'role_choice' | 'explorer' | 'mentor'>('role_choice');
@@ -30,11 +33,44 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
   const [mentorEmail, setMentorEmail] = useState('');
   const [mentorPassword, setMentorPassword] = useState('');
   const [mentorName, setMentorName] = useState('');
+  
+  // Animation pulsation pour les badges sur iPad
+  const pulseAnim = useState(new Animated.Value(1))[0];
+  
+  useEffect(() => {
+    if (isLargeScreen && step === 'role_choice') {
+      // Animation de pulsation très subtile et lente
+      Animated.loop(
+        Animated.sequence([
+          Animated.timing(pulseAnim, {
+            toValue: 1.02,
+            duration: 2000,
+            useNativeDriver: true,
+          }),
+          Animated.timing(pulseAnim, {
+            toValue: 1,
+            duration: 2000,
+            useNativeDriver: true,
+          }),
+        ])
+      ).start();
+    }
+  }, [isLargeScreen, step, pulseAnim]);
+  
+  // DEBUG: Log pour voir quelle taille est détectée
+  console.log('📱 DEBUG AuthScreen:', { width, isPhone, isTablet, isDesktop, isLargeScreen });
 
   // Configuration du header selon l'étape
   useEffect(() => {
-    if (step === 'explorer' || step === 'mentor') {
+    if (isLargeScreen) {
+      // Sur iPad/Desktop : masquer complètement le header
       navigation.setOptions({
+        headerShown: false,
+      });
+    } else if (step === 'explorer' || step === 'mentor') {
+      // Sur mobile : montrer le bouton back
+      navigation.setOptions({
+        headerShown: true,
         headerLeft: () => (
           <TouchableOpacity 
             onPress={() => setStep('role_choice')}
@@ -52,11 +88,13 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
         ),
       });
     } else {
+      // Sur mobile page d'accueil : header normal
       navigation.setOptions({
+        headerShown: true,
         headerLeft: undefined,
       });
     }
-  }, [step, navigation, t]);
+  }, [step, navigation, t, isLargeScreen]);
 
   // Gestion Explorateur (avec auto-création si nouveau)
   const handleExplorerSubmit = () => {
@@ -104,6 +142,21 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
           locations={[0, 0.3, 0.7, 1]}
           style={{ flex: 1 }}
         >
+          {/* Background image UNIQUEMENT sur iPad */}
+          {isLargeScreen && (
+            <Image 
+              source={require('../assets/auth-background.jpg')}
+              style={{
+                position: 'absolute',
+                width: '100%',
+                height: '102%',
+                top: '-1%',
+                opacity: 0.85,
+                resizeMode: 'cover',
+              }}
+            />
+          )}
+          
       <SafeAreaView style={styles.safeArea}>
             {/* Bouton langue en haut à droite */}
             <TouchableOpacity 
@@ -114,11 +167,11 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
               }}
               style={{
                 position: 'absolute',
-                top: isTablet ? 50 : 40,
-                right: isTablet ? 30 : 20,
-                width: isTablet ? 50 : 44,
-                height: isTablet ? 50 : 44,
-                borderRadius: isTablet ? 25 : 22,
+                top: isLargeScreen ? 50 : 40,
+                right: isLargeScreen ? 30 : 20,
+                width: isLargeScreen ? 50 : 44,
+                height: isLargeScreen ? 50 : 44,
+                borderRadius: isLargeScreen ? 25 : 22,
                 backgroundColor: 'rgba(255, 255, 255, 0.9)',
                 justifyContent: 'center',
                 alignItems: 'center',
@@ -126,126 +179,293 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
                 ...ApexTheme2025.shadows.sm,
               }}
             >
-              <Text style={{ fontSize: isTablet ? 24 : 20 }}>🌐</Text>
+              <Text style={{ fontSize: isLargeScreen ? 24 : 20 }}>🌐</Text>
             </TouchableOpacity>
 
             <ScrollView 
-              contentContainerStyle={[styles.scrollContent]}
+              contentContainerStyle={{
+                flexGrow: 1,
+                paddingHorizontal: isLargeScreen ? 80 : (isWeb ? 40 : 20),
+                paddingTop: isLargeScreen ? 50 : (isWeb ? 80 : 20),
+                paddingBottom: isLargeScreen ? 30 : (isWeb ? 40 : 20),
+                alignItems: 'center',
+                justifyContent: isLargeScreen ? 'flex-start' : 'flex-start',
+                minHeight: isLargeScreen ? '100%' : undefined,
+              }}
               showsVerticalScrollIndicator={false}
             >
-              <View style={styles.container}>
-                <Text style={styles.header}>APEX</Text>
-                <Text style={styles.subtitle}>{t('auth.welcome_title')}</Text>
+              <View style={{
+                width: '100%',
+                maxWidth: isLargeScreen ? 950 : (isWeb ? 600 : MAX_WIDTH),
+                alignItems: 'center',
+              }}>
+                <Text style={{
+                  fontSize: isLargeScreen ? 56 : (isWeb ? 42 : 36),
+                  fontWeight: '900',
+                  color: isLargeScreen ? '#FFFFFF' : '#6366F1',
+                  marginBottom: isLargeScreen ? 12 : 6,
+                  textAlign: 'center',
+                  letterSpacing: 2,
+                  marginTop: isLargeScreen ? 20 : 0,
+                  textShadowColor: isLargeScreen ? 'rgba(0, 0, 0, 0.8)' : 'transparent',
+                  textShadowOffset: isLargeScreen ? { width: 0, height: 3 } : { width: 0, height: 0 },
+                  textShadowRadius: isLargeScreen ? 8 : 0,
+                }}>APEX JUNIOR</Text>
+                <Text style={{
+                  fontSize: isLargeScreen ? 24 : (isWeb ? 18 : 16),
+                  color: isLargeScreen ? '#FFFFFF' : '#6B7280',
+                  marginBottom: isLargeScreen ? 48 : (isWeb ? 48 : 32),
+                  textAlign: 'center',
+                  fontWeight: isLargeScreen ? '600' : '500',
+                  textShadowColor: isLargeScreen ? 'rgba(0, 0, 0, 0.7)' : 'transparent',
+                  textShadowOffset: isLargeScreen ? { width: 1, height: 1 } : { width: 0, height: 0 },
+                  textShadowRadius: isLargeScreen ? 4 : 0,
+                }}>{t('auth.welcome_title')}</Text>
 
-                <View style={styles.roleChoiceContainer}>
-                  <Text style={styles.roleTitle}>{t('auth.who_are_you')}</Text>
-                  
-                  {/* Carte Explorateur avec image */}
+                <View style={{
+                  width: '100%',
+                  maxWidth: isLargeScreen ? 900 : (isWeb ? 500 : 400),
+                }}>
+                  <Text style={{
+                    fontSize: isLargeScreen ? 32 : (isWeb ? 26 : 22),
+                    fontWeight: '800',
+                    color: isLargeScreen ? '#FFFFFF' : '#1F2937',
+                    marginBottom: isLargeScreen ? 40 : (isWeb ? 32 : 20),
+                    textAlign: 'center',
+                    textShadowColor: isLargeScreen ? 'rgba(0, 0, 0, 0.8)' : 'transparent',
+                    textShadowOffset: isLargeScreen ? { width: 0, height: 2 } : { width: 0, height: 0 },
+                    textShadowRadius: isLargeScreen ? 6 : 0,
+                  }}>{t('auth.who_are_you')}</Text>
+                  <View style={{ 
+                    flexDirection: isLargeScreen ? 'row' : 'column',
+                    justifyContent: isLargeScreen ? 'space-between' : 'flex-start',
+                    alignItems: isLargeScreen ? 'flex-end' : 'stretch',
+                    gap: isLargeScreen ? 60 : 0,
+                    width: '100%',
+                    minHeight: isLargeScreen ? 400 : undefined,
+                    paddingHorizontal: isLargeScreen ? '5%' : 0,
+                  }}>
                   <TouchableOpacity 
                     activeOpacity={0.9}
                     onPress={() => setStep('explorer')}
-                    style={{ marginBottom: isTablet ? 24 : 20 }}
+                    style={{ 
+                      marginBottom: isLargeScreen ? 0 : 20,
+                      flex: 1,
+                      alignItems: 'center',
+                      justifyContent: 'flex-end',
+                      paddingBottom: isLargeScreen ? 60 : 0,
+                    }}
                   >
+                    {isLargeScreen ? (
+                      // iPad : Badge glassmorphism avec pulsation
+                      <Animated.View style={{
+                        backgroundColor: 'rgba(118, 75, 162, 0.35)',
+                        borderRadius: 20,
+                        padding: 28,
+                        borderWidth: 3,
+                        borderColor: 'rgba(255, 255, 255, 0.85)',
+                        shadowColor: '#000',
+                        shadowOffset: { width: 0, height: 4 },
+                        shadowOpacity: 0.3,
+                        shadowRadius: 12,
+                        elevation: 8,
+                        transform: [{ scale: pulseAnim }],
+                      }}>
+                        <Text style={{ 
+                          fontSize: 32,
+                          color: '#FFFFFF',
+                          fontWeight: '900',
+                          marginBottom: 8,
+                          textAlign: 'center',
+                          textShadowColor: 'rgba(0, 0, 0, 0.9)',
+                          textShadowOffset: { width: 0, height: 2 },
+                          textShadowRadius: 8,
+                        }}>
+                          {t('auth.explorer_button')}
+                        </Text>
+                        <Text style={{ 
+                          fontSize: 17,
+                          color: '#FFFFFF',
+                          textAlign: 'center',
+                          textShadowColor: 'rgba(0, 0, 0, 0.8)',
+                          textShadowOffset: { width: 0, height: 1 },
+                          textShadowRadius: 6,
+                        }}>
+                          {t('auth.explorer_subtitle')}
+                        </Text>
+                      </Animated.View>
+                    ) : (
+                      // Mobile : Carte classique avec mascotte
                     <View style={[
                       styles.roleButton,
                       {
                         backgroundColor: '#FFFFFF',
-                        borderRadius: getBorderRadius(isTablet ? 24 : 20, deviceType),
-                        padding: getSpacing(isTablet ? 28 : 24, deviceType),
+                          borderRadius: getBorderRadius(20, deviceType),
+                          padding: getSpacing(24, deviceType),
+                          borderWidth: 3,
+                          borderColor: ApexTheme2025.colors.primary + '30',
                         ...ApexTheme2025.shadows.lg,
-                        borderWidth: 2,
-                        borderColor: ApexTheme2025.colors.primary + '20',
                       }
                     ]}>
                       <LinearGradient
-                        colors={['#F0F0FF', '#FFFFFF']}
-                        style={[StyleSheet.absoluteFill, { borderRadius: getBorderRadius(isTablet ? 24 : 20, deviceType) }]}
-                      />
-                      <View style={{ position: 'relative', zIndex: 1, alignItems: 'center' }}>
+                          colors={['#F0F0FF', '#FAFAFE']}
+                          style={[StyleSheet.absoluteFill, { 
+                            borderRadius: getBorderRadius(20, deviceType),
+                            opacity: 0.95,
+                          }]}
+                        />
+                        <View style={{ 
+                          position: 'relative', 
+                          zIndex: 1, 
+                          alignItems: 'center',
+                          justifyContent: 'flex-start',
+                          flex: 1,
+                        }}>
                         <Image 
                           source={require('../assets/explorer-mascot.png')}
                           style={{
-                            width: isTablet ? 120 : 100,
-                            height: isTablet ? 120 : 100,
+                              width: 100,
+                              height: 100,
                             resizeMode: 'contain',
-                            marginBottom: isTablet ? 16 : 12,
+                              marginBottom: 12,
                           }}
                         />
                         <Text style={[styles.roleButtonText, { 
-                          fontSize: getFontSize(isTablet ? 24 : 22, deviceType),
-                          color: ApexTheme2025.colors.gray900,
-                          fontWeight: '700',
-                          marginBottom: isTablet ? 8 : 6,
+                            fontSize: getFontSize(22, deviceType),
+                            color: ApexTheme2025.colors.primary,
+                            fontWeight: '800',
+                            marginBottom: 6,
                         }]}>
                           {t('auth.explorer_title')}
                         </Text>
                         <Text style={[styles.roleButtonSubtext, { 
-                          fontSize: getFontSize(isTablet ? 16 : 14, deviceType),
+                            fontSize: getFontSize(14, deviceType),
                           color: ApexTheme2025.colors.gray600,
                           textAlign: 'center',
-                          lineHeight: isTablet ? 22 : 20,
+                            lineHeight: 20,
+                            paddingHorizontal: 0,
                         }]}>
                           {t('auth.explorer_subtitle')}
                         </Text>
                       </View>
                     </View>
+                    )}
                   </TouchableOpacity>
-
-                  {/* Carte Mentor avec image */}
-            <TouchableOpacity 
+                  <TouchableOpacity 
                     activeOpacity={0.9}
-              onPress={() => setStep('mentor')}
-            >
+                    onPress={() => setStep('mentor')}
+                    style={{ 
+                      flex: 1,
+                      alignItems: 'center',
+                      justifyContent: 'flex-end',
+                      paddingBottom: isLargeScreen ? 60 : 0,
+                    }}
+                  >
+                    {isLargeScreen ? (
+                      // iPad : Badge glassmorphism avec pulsation
+                      <Animated.View style={{
+                        backgroundColor: 'rgba(17, 153, 142, 0.35)',
+                        borderRadius: 20,
+                        padding: 28,
+                        borderWidth: 3,
+                        borderColor: 'rgba(255, 255, 255, 0.85)',
+                        shadowColor: '#000',
+                        shadowOffset: { width: 0, height: 4 },
+                        shadowOpacity: 0.3,
+                        shadowRadius: 12,
+                        elevation: 8,
+                        transform: [{ scale: pulseAnim }],
+                      }}>
+                        <Text style={{ 
+                          fontSize: 32,
+                          color: '#FFFFFF',
+                          fontWeight: '900',
+                          marginBottom: 8,
+                          textAlign: 'center',
+                          textShadowColor: 'rgba(0, 0, 0, 0.9)',
+                          textShadowOffset: { width: 0, height: 2 },
+                          textShadowRadius: 8,
+                        }}>
+                          {t('auth.mentor_button')}
+                        </Text>
+                        <Text style={{ 
+                          fontSize: 17,
+                          color: '#FFFFFF',
+                          textAlign: 'center',
+                          textShadowColor: 'rgba(0, 0, 0, 0.8)',
+                          textShadowOffset: { width: 0, height: 1 },
+                          textShadowRadius: 6,
+                        }}>
+                          {t('auth.mentor_subtitle')}
+                        </Text>
+                      </Animated.View>
+                    ) : (
+                      // Mobile : Carte classique avec mascotte
                     <View style={[
                       styles.roleButton,
                       {
                         backgroundColor: '#FFFFFF',
-                        borderRadius: getBorderRadius(isTablet ? 24 : 20, deviceType),
-                        padding: getSpacing(isTablet ? 28 : 24, deviceType),
+                          borderRadius: getBorderRadius(20, deviceType),
+                          padding: getSpacing(24, deviceType),
+                          borderWidth: 3,
+                          borderColor: ApexTheme2025.colors.success + '30',
                         ...ApexTheme2025.shadows.lg,
-                        borderWidth: 2,
-                        borderColor: ApexTheme2025.colors.success + '20',
                       }
                     ]}>
                       <LinearGradient
-                        colors={['#F0FFF4', '#FFFFFF']}
-                        style={[StyleSheet.absoluteFill, { borderRadius: getBorderRadius(isTablet ? 24 : 20, deviceType) }]}
-                      />
-                      <View style={{ position: 'relative', zIndex: 1, alignItems: 'center' }}>
+                          colors={['#F0FFF4', '#FAFEFE']}
+                          style={[StyleSheet.absoluteFill, { 
+                            borderRadius: getBorderRadius(20, deviceType),
+                            opacity: 0.95,
+                          }]}
+                        />
+                        <View style={{ 
+                          position: 'relative', 
+                          zIndex: 1, 
+                          alignItems: 'center',
+                          justifyContent: 'flex-start',
+                          flex: 1,
+                        }}>
                         <Image 
                           source={require('../assets/mascot-pointing.png')}
                           style={{
-                            width: isTablet ? 120 : 100,
-                            height: isTablet ? 120 : 100,
+                              width: 100,
+                              height: 100,
                             resizeMode: 'contain',
-                            marginBottom: isTablet ? 16 : 12,
+                              marginBottom: 12,
                           }}
                         />
                         <Text style={[styles.roleButtonText, { 
-                          fontSize: getFontSize(isTablet ? 24 : 22, deviceType),
-                          color: ApexTheme2025.colors.gray900,
-                          fontWeight: '700',
-                          marginBottom: isTablet ? 8 : 6,
+                            fontSize: getFontSize(22, deviceType),
+                            color: ApexTheme2025.colors.success,
+                            fontWeight: '800',
+                            marginBottom: 6,
                         }]}>
                           {t('auth.mentor_title')}
                         </Text>
                         <Text style={[styles.roleButtonSubtext, { 
-                          fontSize: getFontSize(isTablet ? 16 : 14, deviceType),
+                            fontSize: getFontSize(14, deviceType),
                           color: ApexTheme2025.colors.gray600,
                           textAlign: 'center',
-                          lineHeight: isTablet ? 22 : 20,
+                            lineHeight: 20,
+                            paddingHorizontal: 0,
                         }]}>
                           {t('auth.mentor_subtitle')}
                         </Text>
                       </View>
                     </View>
+                    )}
             </TouchableOpacity>
+          </View>
           </View>
 
                 <Text style={[styles.footer, { 
-                  color: ApexTheme2025.colors.gray500,
-                  fontSize: getFontSize(isTablet ? 14 : 12, deviceType),
-                  marginTop: getSpacing(isTablet ? 32 : 24, deviceType),
+                  color: isLargeScreen ? '#FFFFFF' : ApexTheme2025.colors.gray500,
+                  fontSize: getFontSize(isLargeScreen ? 14 : 12, deviceType),
+                  marginTop: getSpacing(isLargeScreen ? 24 : 24, deviceType),
+                  textShadowColor: isLargeScreen ? 'rgba(0, 0, 0, 0.7)' : 'transparent',
+                  textShadowOffset: isLargeScreen ? { width: 0, height: 1 } : { width: 0, height: 0 },
+                  textShadowRadius: isLargeScreen ? 4 : 0,
                 }]}>
                   {t('auth.choose_role')}
                 </Text>
@@ -261,44 +481,249 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
   if (step === 'explorer') {
     return (
       <View style={{ flex: 1, backgroundColor: ApexTheme2025.colors.background }}>
+        {/* Background Image - floutée et estompée */}
+        {isLargeScreen && (
+          <View style={{
+            position: 'absolute',
+            width: '100%',
+            height: '100%',
+            overflow: 'hidden',
+          }}>
+            <Image 
+              source={require('../assets/auth-background.jpg')}
+              style={{
+                width: '100%',
+                height: '100%',
+                resizeMode: 'cover',
+                opacity: 0.6,
+              }}
+              blurRadius={8}
+            />
+            {/* Overlay sombre */}
+            <View style={{
+              position: 'absolute',
+              width: '100%',
+              height: '100%',
+              backgroundColor: 'rgba(0, 0, 0, 0.4)',
+            }} />
+          </View>
+        )}
+
         <LinearGradient
-          colors={[
+          colors={isLargeScreen ? ['rgba(0,0,0,0.05)', 'rgba(0,0,0,0.02)'] : [
             '#F0F9FF', // Bleu ciel très pâle
             '#FCE7F3', // Rose très pâle
             '#FEF9C3', // Jaune très pâle
             '#FFFFFF', // Blanc
           ]}
-          locations={[0, 0.3, 0.7, 1]}
+          locations={isLargeScreen ? [0, 1] : [0, 0.3, 0.7, 1]}
           style={{ flex: 1 }}
         >
-      <SafeAreaView style={styles.safeArea}>
+      <SafeAreaView style={[styles.safeArea, { backgroundColor: 'transparent' }]}>
             <ScrollView 
-              contentContainerStyle={[styles.scrollContent, { paddingTop: isTablet ? 40 : 5 }]}
+              contentContainerStyle={[styles.scrollContent, { 
+                paddingTop: isLargeScreen ? 40 : 5,
+                paddingHorizontal: isLargeScreen ? 80 : 20,
+                justifyContent: isLargeScreen ? 'center' : 'flex-start',
+              }]}
               showsVerticalScrollIndicator={false}
             >
-              <View style={[styles.container, { maxWidth: isTablet ? 600 : MAX_WIDTH }]}>
+              {isLargeScreen ? (
+                // iPad : Layout Horizontal Split
+                <View style={{ 
+                  flexDirection: 'row', 
+                  gap: 60,
+                  maxWidth: 1200,
+                  width: '100%',
+                  alignSelf: 'center',
+                  alignItems: 'center',
+                  minHeight: 500,
+                }}>
+                  {/* Partie Gauche : Mascotte + Texte */}
+                  <View style={{ 
+                    flex: 1,
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}>
+                    <Image 
+                      source={require('../assets/explorer-mascot.png')}
+                      style={{
+                        width: 280,
+                        height: 280,
+                        resizeMode: 'contain',
+                        marginBottom: 24,
+                      }}
+                    />
+                    <Text style={{
+                      fontSize: 42,
+                      fontWeight: '900',
+                      color: '#FFFFFF',
+                      marginBottom: 12,
+                      textAlign: 'center',
+                      textShadowColor: 'rgba(0, 0, 0, 0.8)',
+                      textShadowOffset: { width: 0, height: 3 },
+                      textShadowRadius: 8,
+                    }}>
+                      {t('auth.explorer_space')}
+                    </Text>
+                    <Text style={{
+                      fontSize: 20,
+                      color: '#FFFFFF',
+                      textAlign: 'center',
+                      lineHeight: 28,
+                      paddingHorizontal: 20,
+                      textShadowColor: 'rgba(0, 0, 0, 0.7)',
+                      textShadowOffset: { width: 0, height: 2 },
+                      textShadowRadius: 6,
+                    }}>
+                      {t('auth.explorer_instructions')}
+                    </Text>
+                  </View>
 
+                  {/* Partie Droite : Formulaire - DESCENDU */}
+                  <View style={{ 
+                    flex: 1,
+                    maxWidth: 500,
+                    marginTop: 80, // Descendu pour éviter superposition
+                  }}>
+                    <View style={{
+                      backgroundColor: 'rgba(255, 255, 255, 0.98)',
+                      borderRadius: 28,
+                      padding: 40,
+                      ...ApexTheme2025.shadows.xl,
+                      borderWidth: 1,
+                      borderColor: 'rgba(99, 102, 241, 0.15)',
+                      shadowColor: '#000',
+                      shadowOffset: { width: 0, height: 10 },
+                      shadowOpacity: 0.25,
+                      shadowRadius: 20,
+                    }}>
+                      {/* Info text - simple et élégant */}
+                      <Text style={{
+                        fontSize: 14,
+                        color: ApexTheme2025.colors.gray600,
+                        marginBottom: 32,
+                        textAlign: 'center',
+                        lineHeight: 20,
+                      }}>
+                        Déjà inscrit ? Tu seras connecté • Première fois ? Ton compte sera créé
+                      </Text>
+
+                      {/* Name Input */}
+                      <View style={{ marginBottom: 24 }}>
+                        <Text style={{
+                          fontSize: 15,
+                          fontWeight: '600',
+                          color: ApexTheme2025.colors.gray800,
+                          marginBottom: 10,
+                          letterSpacing: 0.3,
+                        }}>
+                          {t('auth.explorer_name_label')}
+                        </Text>
+                        <TextInput
+                          style={{
+                            backgroundColor: '#FFFFFF',
+                            borderRadius: 14,
+                            padding: 18,
+                            fontSize: 17,
+                            color: ApexTheme2025.colors.gray900,
+                            borderWidth: 1.5,
+                            borderColor: ApexTheme2025.colors.gray300,
+                          }}
+                          placeholder={t('auth.explorer_name_placeholder')}
+                          value={explorerName}
+                          onChangeText={setExplorerName}
+                          placeholderTextColor={ApexTheme2025.colors.gray400}
+                          editable={!loading}
+                          autoFocus
+                        />
+                      </View>
+
+                      {/* PIN Input */}
+                      <View style={{ marginBottom: 36 }}>
+                        <Text style={{
+                          fontSize: 15,
+                          fontWeight: '600',
+                          color: ApexTheme2025.colors.gray800,
+                          marginBottom: 10,
+                          letterSpacing: 0.3,
+                        }}>
+                          {t('auth.explorer_pin_label')}
+                        </Text>
+                        <TextInput
+                          style={{
+                            backgroundColor: '#FFFFFF',
+                            borderRadius: 14,
+                            padding: 18,
+                            fontSize: 17,
+                            color: ApexTheme2025.colors.gray900,
+                            borderWidth: 1.5,
+                            borderColor: ApexTheme2025.colors.gray300,
+                          }}
+                          placeholder={t('auth.explorer_pin_placeholder')}
+                          value={explorerPin}
+                          onChangeText={setExplorerPin}
+                          keyboardType="numeric"
+                          maxLength={4}
+                          placeholderTextColor={ApexTheme2025.colors.gray400}
+                          editable={!loading}
+                          secureTextEntry
+                        />
+                      </View>
+
+                      {/* Submit Button */}
+                      <TouchableOpacity
+                        onPress={handleExplorerSubmit}
+                        disabled={loading}
+                        style={{
+                          opacity: loading ? 0.6 : 1,
+                        }}
+                      >
+                        <LinearGradient
+                          colors={ApexTheme2025.gradients.primary}
+                          style={{
+                            borderRadius: 14,
+                            padding: 20,
+                            alignItems: 'center',
+                            ...ApexTheme2025.shadows.colored(ApexTheme2025.colors.primary),
+                          }}
+                        >
+                          <Text style={{
+                            fontSize: 19,
+                            fontWeight: '700',
+                            color: '#FFFFFF',
+                          }}>
+                            {loading ? "Chargement..." : t('auth.explorer_submit')}
+                          </Text>
+                        </LinearGradient>
+                      </TouchableOpacity>
+                    </View>
+                  </View>
+                </View>
+              ) : (
+                // Mobile : Layout Vertical (original)
+                <View style={[styles.container, { maxWidth: MAX_WIDTH }]}>
                 {/* Header */}
-                <View style={{ alignItems: 'center', marginBottom: getSpacing(isTablet ? 28 : 24, deviceType), width: '100%' }}>
+                  <View style={{ alignItems: 'center', marginBottom: getSpacing(24, deviceType), width: '100%' }}>
                   <Image 
                     source={require('../assets/explorer-mascot.png')}
                     style={{
-                      width: isTablet ? 160 : 140,
-                      height: isTablet ? 160 : 140,
+                        width: 140,
+                        height: 140,
                       resizeMode: 'contain',
-                      marginBottom: isTablet ? 16 : 12,
+                        marginBottom: 12,
                     }}
                   />
                   <Text style={{
-                    fontSize: getFontSize(isTablet ? 28 : 26, deviceType),
+                      fontSize: getFontSize(26, deviceType),
                     fontWeight: '800',
                     color: ApexTheme2025.colors.primary,
-                    marginBottom: isTablet ? 8 : 6,
+                      marginBottom: 6,
                   }}>
                     {t('auth.explorer_space')}
                   </Text>
                   <Text style={{
-                    fontSize: getFontSize(isTablet ? 16 : 15, deviceType),
+                      fontSize: getFontSize(15, deviceType),
                     color: ApexTheme2025.colors.gray600,
                     textAlign: 'center',
                     paddingHorizontal: 20,
@@ -310,27 +735,26 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
                 {/* Form Card */}
                 <View style={{
                   backgroundColor: '#FFFFFF',
-                  borderRadius: getBorderRadius(isTablet ? 24 : 20, deviceType),
-                  padding: getSpacing(isTablet ? 32 : 24, deviceType),
+                    borderRadius: getBorderRadius(20, deviceType),
+                    padding: getSpacing(24, deviceType),
                   ...ApexTheme2025.shadows.lg,
                   borderWidth: 2,
                   borderColor: ApexTheme2025.colors.primary + '20',
                   width: '100%',
                 }}>
-                  
                   {/* Info box */}
                   <View style={{
                     backgroundColor: ApexTheme2025.colors.primaryLight + '15',
-                    borderRadius: getBorderRadius(isTablet ? 14 : 12, deviceType),
-                    padding: getSpacing(isTablet ? 16 : 14, deviceType),
-                    marginBottom: getSpacing(isTablet ? 20 : 18, deviceType),
+                      borderRadius: getBorderRadius(12, deviceType),
+                      padding: getSpacing(14, deviceType),
+                      marginBottom: getSpacing(18, deviceType),
                     borderLeftWidth: 4,
                     borderLeftColor: ApexTheme2025.colors.primary,
                   }}>
                     <Text style={{
-                      fontSize: getFontSize(isTablet ? 15 : 14, deviceType),
+                        fontSize: getFontSize(14, deviceType),
                       color: ApexTheme2025.colors.gray700,
-                      lineHeight: isTablet ? 22 : 20,
+                        lineHeight: 20,
                     }}>
                       💡 <Text style={{ fontWeight: '600' }}>{t('auth.explorer_tip_title')}</Text>{'\n\n'}
                       • {t('auth.explorer_tip_returning')}{'\n'}
@@ -339,9 +763,9 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
                   </View>
 
                   {/* Name Input */}
-                  <View style={{ marginBottom: getSpacing(isTablet ? 18 : 16, deviceType) }}>
+                    <View style={{ marginBottom: getSpacing(16, deviceType) }}>
                     <Text style={{
-                      fontSize: getFontSize(isTablet ? 15 : 14, deviceType),
+                        fontSize: getFontSize(14, deviceType),
                       fontWeight: '600',
                       color: ApexTheme2025.colors.gray900,
                       marginBottom: 8,
@@ -351,9 +775,9 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
             <TextInput
                       style={{
                         backgroundColor: ApexTheme2025.colors.gray100,
-                        borderRadius: getBorderRadius(isTablet ? 14 : 12, deviceType),
-                        padding: getSpacing(isTablet ? 16 : 14, deviceType),
-                        fontSize: getFontSize(isTablet ? 17 : 16, deviceType),
+                          borderRadius: getBorderRadius(12, deviceType),
+                          padding: getSpacing(14, deviceType),
+                          fontSize: getFontSize(16, deviceType),
                         color: ApexTheme2025.colors.gray900,
                         borderWidth: 2,
                         borderColor: 'transparent',
@@ -368,9 +792,9 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
                   </View>
 
                   {/* PIN Input */}
-                  <View style={{ marginBottom: getSpacing(isTablet ? 20 : 18, deviceType) }}>
+                    <View style={{ marginBottom: getSpacing(18, deviceType) }}>
                     <Text style={{
-                      fontSize: getFontSize(isTablet ? 15 : 14, deviceType),
+                        fontSize: getFontSize(14, deviceType),
                       fontWeight: '600',
                       color: ApexTheme2025.colors.gray900,
                       marginBottom: 8,
@@ -380,9 +804,9 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
             <TextInput
                       style={{
                         backgroundColor: ApexTheme2025.colors.gray100,
-                        borderRadius: getBorderRadius(isTablet ? 14 : 12, deviceType),
-                        padding: getSpacing(isTablet ? 16 : 14, deviceType),
-                        fontSize: getFontSize(isTablet ? 17 : 16, deviceType),
+                          borderRadius: getBorderRadius(12, deviceType),
+                          padding: getSpacing(14, deviceType),
+                          fontSize: getFontSize(16, deviceType),
                         color: ApexTheme2025.colors.gray900,
                         borderWidth: 2,
                         borderColor: 'transparent',
@@ -408,17 +832,15 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
                   >
                     <LinearGradient
                       colors={ApexTheme2025.gradients.primary}
-                      start={ApexTheme2025.gradients.start}
-                      end={ApexTheme2025.gradients.end}
                       style={{
-                        borderRadius: getBorderRadius(isTablet ? 14 : 12, deviceType),
-                        padding: getSpacing(isTablet ? 18 : 16, deviceType),
+                          borderRadius: getBorderRadius(12, deviceType),
+                          padding: getSpacing(16, deviceType),
                         alignItems: 'center',
                         ...ApexTheme2025.shadows.colored(ApexTheme2025.colors.primary),
                       }}
                     >
                       <Text style={{
-                        fontSize: getFontSize(isTablet ? 18 : 17, deviceType),
+                          fontSize: getFontSize(17, deviceType),
                         fontWeight: '700',
                         color: '#FFFFFF',
                       }}>
@@ -428,6 +850,7 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
                   </TouchableOpacity>
           </View>
         </View>
+              )}
             </ScrollView>
       </SafeAreaView>
         </LinearGradient>
@@ -454,10 +877,10 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
               contentContainerStyle={[styles.scrollContent, { paddingTop: isTablet ? 40 : 8 }]}
               showsVerticalScrollIndicator={false}
             >
-              <View style={[styles.container, { maxWidth: isTablet ? 600 : MAX_WIDTH }]}>
+              <View style={[styles.container, { maxWidth: isLargeScreen ? 600 : MAX_WIDTH }]}>
 
                 {/* Header */}
-                <View style={{ alignItems: 'center', marginBottom: getSpacing(isTablet ? 24 : 16, deviceType), width: '100%' }}>
+                <View style={{ alignItems: 'center', marginBottom: getSpacing(isLargeScreen ? 24 : 16, deviceType), width: '100%' }}>
                   <Image 
                     source={require('../assets/mascot-pointing.png')}
                     style={{
@@ -468,15 +891,15 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
                     }}
                   />
                   <Text style={{
-                    fontSize: getFontSize(isTablet ? 28 : 26, deviceType),
+                    fontSize: getFontSize(isLargeScreen ? 28 : 26, deviceType),
                     fontWeight: '800',
                     color: ApexTheme2025.colors.success,
-                    marginBottom: isTablet ? 8 : 6,
+                    marginBottom: isLargeScreen ? 8 : 6,
                   }}>
                     {t('auth.mentor_space')}
                   </Text>
                   <Text style={{
-                    fontSize: getFontSize(isTablet ? 16 : 15, deviceType),
+                    fontSize: getFontSize(isLargeScreen ? 16 : 15, deviceType),
                     color: ApexTheme2025.colors.gray600,
                     textAlign: 'center',
                     paddingHorizontal: 20,
@@ -491,7 +914,7 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
                   backgroundColor: ApexTheme2025.colors.gray100,
                   borderRadius: getBorderRadius(isTablet ? 14 : 12, deviceType),
                   padding: 4,
-                  marginBottom: getSpacing(isTablet ? 24 : 20, deviceType),
+                  marginBottom: getSpacing(isLargeScreen ? 24 : 20, deviceType),
                   width: '100%',
                 }}>
             <TouchableOpacity 
@@ -499,14 +922,14 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
                     style={{
                       flex: 1,
                       backgroundColor: mentorMode === 'login' ? '#FFFFFF' : 'transparent',
-                      borderRadius: getBorderRadius(isTablet ? 12 : 10, deviceType),
-                      padding: getSpacing(isTablet ? 14 : 12, deviceType),
+                  borderRadius: getBorderRadius(isLargeScreen ? 12 : 10, deviceType),
+                  padding: getSpacing(isLargeScreen ? 14 : 12, deviceType),
                       alignItems: 'center',
                       ...(mentorMode === 'login' ? ApexTheme2025.shadows.sm : {}),
                     }}
                   >
                     <Text style={{
-                      fontSize: getFontSize(isTablet ? 16 : 15, deviceType),
+                      fontSize: getFontSize(isLargeScreen ? 16 : 15, deviceType),
                       fontWeight: mentorMode === 'login' ? '700' : '500',
                       color: mentorMode === 'login' ? ApexTheme2025.colors.success : ApexTheme2025.colors.gray600,
                     }}>
@@ -519,14 +942,14 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
                     style={{
                       flex: 1,
                       backgroundColor: mentorMode === 'signup' ? '#FFFFFF' : 'transparent',
-                      borderRadius: getBorderRadius(isTablet ? 12 : 10, deviceType),
-                      padding: getSpacing(isTablet ? 14 : 12, deviceType),
+                  borderRadius: getBorderRadius(isLargeScreen ? 12 : 10, deviceType),
+                  padding: getSpacing(isLargeScreen ? 14 : 12, deviceType),
                       alignItems: 'center',
                       ...(mentorMode === 'signup' ? ApexTheme2025.shadows.sm : {}),
                     }}
                   >
                     <Text style={{
-                      fontSize: getFontSize(isTablet ? 16 : 15, deviceType),
+                      fontSize: getFontSize(isLargeScreen ? 16 : 15, deviceType),
                       fontWeight: mentorMode === 'signup' ? '700' : '500',
                       color: mentorMode === 'signup' ? ApexTheme2025.colors.success : ApexTheme2025.colors.gray600,
                     }}>
@@ -538,8 +961,8 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
                 {/* Form Card */}
                 <View style={{
                   backgroundColor: '#FFFFFF',
-                  borderRadius: getBorderRadius(isTablet ? 24 : 20, deviceType),
-                  padding: getSpacing(isTablet ? 32 : 24, deviceType),
+                  borderRadius: getBorderRadius(isLargeScreen ? 24 : 20, deviceType),
+                  padding: getSpacing(isLargeScreen ? 32 : 24, deviceType),
                   ...ApexTheme2025.shadows.lg,
                   borderWidth: 2,
                   borderColor: ApexTheme2025.colors.success + '20',
@@ -549,9 +972,9 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
             {mentorMode === 'login' ? (
               // CONNEXION
               <>
-                      <View style={{ marginBottom: getSpacing(isTablet ? 18 : 16, deviceType) }}>
+                      <View style={{ marginBottom: getSpacing(isLargeScreen ? 18 : 16, deviceType) }}>
                         <Text style={{
-                          fontSize: getFontSize(isTablet ? 15 : 14, deviceType),
+                          fontSize: getFontSize(isLargeScreen ? 15 : 14, deviceType),
                           fontWeight: '600',
                           color: ApexTheme2025.colors.gray900,
                           marginBottom: 8,
@@ -563,7 +986,7 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
                             backgroundColor: ApexTheme2025.colors.gray100,
                             borderRadius: getBorderRadius(isTablet ? 14 : 12, deviceType),
                             padding: getSpacing(isTablet ? 16 : 14, deviceType),
-                            fontSize: getFontSize(isTablet ? 17 : 16, deviceType),
+                            fontSize: getFontSize(isLargeScreen ? 17 : 16, deviceType),
                             color: ApexTheme2025.colors.gray900,
                             borderWidth: 2,
                             borderColor: 'transparent',
@@ -581,7 +1004,7 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
 
                       <View style={{ marginBottom: getSpacing(isTablet ? 20 : 18, deviceType) }}>
                         <Text style={{
-                          fontSize: getFontSize(isTablet ? 15 : 14, deviceType),
+                          fontSize: getFontSize(isLargeScreen ? 15 : 14, deviceType),
                           fontWeight: '600',
                           color: ApexTheme2025.colors.gray900,
                           marginBottom: 8,
@@ -593,7 +1016,7 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
                             backgroundColor: ApexTheme2025.colors.gray100,
                             borderRadius: getBorderRadius(isTablet ? 14 : 12, deviceType),
                             padding: getSpacing(isTablet ? 16 : 14, deviceType),
-                            fontSize: getFontSize(isTablet ? 17 : 16, deviceType),
+                            fontSize: getFontSize(isLargeScreen ? 17 : 16, deviceType),
                             color: ApexTheme2025.colors.gray900,
                             borderWidth: 2,
                             borderColor: 'transparent',
@@ -614,17 +1037,15 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
                       >
                         <LinearGradient
                           colors={[ApexTheme2025.colors.success, ApexTheme2025.colors.successDark || ApexTheme2025.colors.success]}
-                          start={ApexTheme2025.gradients.start}
-                          end={ApexTheme2025.gradients.end}
                           style={{
                             borderRadius: getBorderRadius(isTablet ? 14 : 12, deviceType),
-                            padding: getSpacing(isTablet ? 18 : 16, deviceType),
+                            padding: getSpacing(isLargeScreen ? 18 : 16, deviceType),
                             alignItems: 'center',
                             ...ApexTheme2025.shadows.colored(ApexTheme2025.colors.success),
                           }}
                         >
                           <Text style={{
-                            fontSize: getFontSize(isTablet ? 18 : 17, deviceType),
+                            fontSize: getFontSize(isLargeScreen ? 18 : 17, deviceType),
                             fontWeight: '700',
                             color: '#FFFFFF',
                           }}>
@@ -636,9 +1057,9 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
             ) : (
               // INSCRIPTION
               <>
-                      <View style={{ marginBottom: getSpacing(isTablet ? 18 : 16, deviceType) }}>
+                      <View style={{ marginBottom: getSpacing(isLargeScreen ? 18 : 16, deviceType) }}>
                         <Text style={{
-                          fontSize: getFontSize(isTablet ? 15 : 14, deviceType),
+                          fontSize: getFontSize(isLargeScreen ? 15 : 14, deviceType),
                           fontWeight: '600',
                           color: ApexTheme2025.colors.gray900,
                           marginBottom: 8,
@@ -650,7 +1071,7 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
                             backgroundColor: ApexTheme2025.colors.gray100,
                             borderRadius: getBorderRadius(isTablet ? 14 : 12, deviceType),
                             padding: getSpacing(isTablet ? 16 : 14, deviceType),
-                            fontSize: getFontSize(isTablet ? 17 : 16, deviceType),
+                            fontSize: getFontSize(isLargeScreen ? 17 : 16, deviceType),
                             color: ApexTheme2025.colors.gray900,
                             borderWidth: 2,
                             borderColor: 'transparent',
@@ -664,9 +1085,9 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
                 />
                       </View>
 
-                      <View style={{ marginBottom: getSpacing(isTablet ? 18 : 16, deviceType) }}>
+                      <View style={{ marginBottom: getSpacing(isLargeScreen ? 18 : 16, deviceType) }}>
                         <Text style={{
-                          fontSize: getFontSize(isTablet ? 15 : 14, deviceType),
+                          fontSize: getFontSize(isLargeScreen ? 15 : 14, deviceType),
                           fontWeight: '600',
                           color: ApexTheme2025.colors.gray900,
                           marginBottom: 8,
@@ -678,7 +1099,7 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
                             backgroundColor: ApexTheme2025.colors.gray100,
                             borderRadius: getBorderRadius(isTablet ? 14 : 12, deviceType),
                             padding: getSpacing(isTablet ? 16 : 14, deviceType),
-                            fontSize: getFontSize(isTablet ? 17 : 16, deviceType),
+                            fontSize: getFontSize(isLargeScreen ? 17 : 16, deviceType),
                             color: ApexTheme2025.colors.gray900,
                             borderWidth: 2,
                             borderColor: 'transparent',
@@ -695,7 +1116,7 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
 
                       <View style={{ marginBottom: getSpacing(isTablet ? 20 : 18, deviceType) }}>
                         <Text style={{
-                          fontSize: getFontSize(isTablet ? 15 : 14, deviceType),
+                          fontSize: getFontSize(isLargeScreen ? 15 : 14, deviceType),
                           fontWeight: '600',
                           color: ApexTheme2025.colors.gray900,
                           marginBottom: 8,
@@ -707,7 +1128,7 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
                             backgroundColor: ApexTheme2025.colors.gray100,
                             borderRadius: getBorderRadius(isTablet ? 14 : 12, deviceType),
                             padding: getSpacing(isTablet ? 16 : 14, deviceType),
-                            fontSize: getFontSize(isTablet ? 17 : 16, deviceType),
+                            fontSize: getFontSize(isLargeScreen ? 17 : 16, deviceType),
                             color: ApexTheme2025.colors.gray900,
                             borderWidth: 2,
                             borderColor: 'transparent',
@@ -728,17 +1149,15 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
                       >
                         <LinearGradient
                           colors={[ApexTheme2025.colors.success, ApexTheme2025.colors.successDark || ApexTheme2025.colors.success]}
-                          start={ApexTheme2025.gradients.start}
-                          end={ApexTheme2025.gradients.end}
                           style={{
                             borderRadius: getBorderRadius(isTablet ? 14 : 12, deviceType),
-                            padding: getSpacing(isTablet ? 18 : 16, deviceType),
+                            padding: getSpacing(isLargeScreen ? 18 : 16, deviceType),
                             alignItems: 'center',
                             ...ApexTheme2025.shadows.colored(ApexTheme2025.colors.success),
                           }}
                         >
                           <Text style={{
-                            fontSize: getFontSize(isTablet ? 18 : 17, deviceType),
+                            fontSize: getFontSize(isLargeScreen ? 18 : 17, deviceType),
                             fontWeight: '700',
                             color: '#FFFFFF',
                           }}>

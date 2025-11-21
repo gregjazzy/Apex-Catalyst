@@ -19,3 +19,4 @@ echo "- Tape 'p' pour ouvrir sur iPad Pro"
 echo ""
 echo "💡 Astuce: Tu peux ouvrir plusieurs simulateurs en même temps !"
 
+

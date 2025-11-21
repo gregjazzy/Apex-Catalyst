@@ -6,3 +6,4 @@ INSERT INTO daily_challenge_templates (id, titre, instruction, theme, target_cha
 
 
 
+

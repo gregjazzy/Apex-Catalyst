@@ -66,3 +66,4 @@ ALTER TABLE explorers DROP COLUMN IF EXISTS correction_mode;
 */
 
 
+
