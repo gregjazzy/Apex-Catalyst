@@ -655,7 +655,7 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                             fontWeight: '700',
                                             color: ApexTheme2025.colors.primary,
                                         }}>
-                                            🏠 {t('mentor.dashboard')}
+                                            {t('mentor.dashboard')}
                                         </Text>
                                     </View>
 
@@ -860,7 +860,12 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                         marginTop: 16,
                                     }}
                                 >
-                                    <Text style={{ fontSize: 18 }}>🚪</Text>
+                                    <View style={{
+                                        width: 6,
+                                        height: 6,
+                                        borderRadius: 3,
+                                        backgroundColor: ApexTheme2025.colors.gray700,
+                                    }} />
                                     <Text style={{
                                         fontSize: 15,
                                         fontWeight: '600',
@@ -1026,7 +1031,12 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                                 alignItems: 'center',
                                             }}
                                         >
-                                            <Text style={{ fontSize: isLargeScreen ? 18 : 14 }}>🚪</Text>
+                                            <View style={{
+                                                width: isLargeScreen ? 8 : 6,
+                                                height: isLargeScreen ? 8 : 6,
+                                                borderRadius: isLargeScreen ? 4 : 3,
+                                                backgroundColor: ApexTheme2025.colors.gray700,
+                                            }} />
                                 </TouchableOpacity>
                             </View>
                         </View>
@@ -1156,7 +1166,7 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                 marginBottom: 6,
                                 letterSpacing: -0.5,
                             }}>
-                                📊 {t('mentor.dashboard')}
+                                {t('mentor.dashboard')}
                             </Text>
                             <Text style={{
                                 fontSize: 17,

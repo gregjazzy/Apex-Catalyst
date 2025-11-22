@@ -687,20 +687,20 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
     // Calcul de la dernière activité
     const getLastActivity = () => {
       if (!explorer.progress || explorer.progress.length === 0) {
-        return { text: t('mentor.new_explorer'), color: '#3B82F6', timeAgo: t('mentor.new_explorer'), icon: '🆕' };
+        return { text: t('mentor.new_explorer'), color: '#3B82F6', timeAgo: t('mentor.new_explorer'), icon: '●' };
       }
       const lastDate = new Date(Math.max(...explorer.progress.map(p => new Date(p.completedAt).getTime())));
       const hours = Math.floor((Date.now() - lastDate.getTime()) / (1000 * 60 * 60));
       
-      if (hours < 1) return { text: t('mentor.active_now'), color: '#10B981', timeAgo: t('mentor.active_now'), icon: '🟢' };
-      if (hours === 1) return { text: t('mentor.active_recently'), color: '#10B981', timeAgo: i18n.language === 'fr' ? "Il y a 1h" : "1h ago", icon: '🟢' };
-      if (hours < 24) return { text: t('mentor.active_today'), color: '#10B981', timeAgo: i18n.language === 'fr' ? `Il y a ${hours}h` : `${hours}h ago`, icon: '🟢' };
+      if (hours < 1) return { text: t('mentor.active_now'), color: '#10B981', timeAgo: t('mentor.active_now'), icon: '●' };
+      if (hours === 1) return { text: t('mentor.active_recently'), color: '#10B981', timeAgo: i18n.language === 'fr' ? "Il y a 1h" : "1h ago", icon: '●' };
+      if (hours < 24) return { text: t('mentor.active_today'), color: '#10B981', timeAgo: i18n.language === 'fr' ? `Il y a ${hours}h` : `${hours}h ago`, icon: '●' };
       
       const days = Math.floor(hours / 24);
-      if (days === 1) return { text: t('mentor.active_yesterday'), color: '#F59E0B', timeAgo: i18n.language === 'fr' ? "Il y a 1 jour" : "1 day ago", icon: '🟡' };
-      if (days <= 7) return { text: t('mentor.active_days_ago', { days }), color: '#F59E0B', timeAgo: i18n.language === 'fr' ? `Il y a ${days} jours` : `${days} days ago`, icon: '🟡' };
-      if (days <= 30) return { text: t('mentor.inactive_days', { days }), color: '#EF4444', timeAgo: i18n.language === 'fr' ? `Inactif depuis ${days} jours` : `Inactive ${days} days`, icon: '🔴' };
-      return { text: t('mentor.inactive_month'), color: '#DC2626', timeAgo: i18n.language === 'fr' ? `Inactif depuis plus d'un mois` : `Inactive 30+ days`, icon: '⛔' };
+      if (days === 1) return { text: t('mentor.active_yesterday'), color: '#F59E0B', timeAgo: i18n.language === 'fr' ? "Il y a 1 jour" : "1 day ago", icon: '●' };
+      if (days <= 7) return { text: t('mentor.active_days_ago', { days }), color: '#F59E0B', timeAgo: i18n.language === 'fr' ? `Il y a ${days} jours` : `${days} days ago`, icon: '●' };
+      if (days <= 30) return { text: t('mentor.inactive_days', { days }), color: '#EF4444', timeAgo: i18n.language === 'fr' ? `Inactif depuis ${days} jours` : `Inactive ${days} days`, icon: '●' };
+      return { text: t('mentor.inactive_month'), color: '#DC2626', timeAgo: i18n.language === 'fr' ? `Inactif depuis plus d'un mois` : `Inactive 30+ days`, icon: '●' };
     };
     
     // Modules actifs (derniers modules touchés)
@@ -729,17 +729,17 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
         key={explorer.explorer_uuid}
         style={{
           width: '100%',
-          backgroundColor: '#FFFFFF',
-          borderRadius: 16,
+          backgroundColor: 'rgba(255, 255, 255, 0.95)',
+          borderRadius: 20,
           marginBottom: 14,
           overflow: 'hidden',
-          borderWidth: 2,
-          borderColor: '#E5E7EB',
+          borderWidth: 0.5,
+          borderColor: 'rgba(0, 0, 0, 0.06)',
           shadowColor: '#000',
-          shadowOffset: { width: 0, height: 6 },
-          shadowOpacity: 0.12,
-          shadowRadius: 16,
-          elevation: 6,
+          shadowOffset: { width: 0, height: 4 },
+          shadowOpacity: 0.08,
+          shadowRadius: 12,
+          elevation: 4,
           // Cursor pointer pour web
           cursor: 'pointer',
         }}
@@ -766,9 +766,9 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
         <View style={{
           padding: 12,
           paddingBottom: 10,
-          backgroundColor: '#FAFBFC',
-          borderBottomWidth: 1,
-          borderBottomColor: '#F3F4F6',
+          backgroundColor: 'rgba(250, 251, 252, 0.6)',
+          borderBottomWidth: 0.5,
+          borderBottomColor: 'rgba(0, 0, 0, 0.05)',
         }}>
           <View style={{
             flexDirection: 'row',
@@ -813,9 +813,14 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
                 <View style={{
                   flexDirection: 'row',
                   alignItems: 'center',
-                  gap: 4,
+                  gap: 6,
                 }}>
-                  <Text style={{ fontSize: 13 }}>{activity.icon}</Text>
+                  <View style={{
+                    width: 8,
+                    height: 8,
+                    borderRadius: 4,
+                    backgroundColor: activity.color,
+                  }} />
                   <Text style={{
                     fontSize: 13,
                     color: '#6B7280',
@@ -884,24 +889,30 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
           flexDirection: 'row',
           paddingVertical: 10,
           paddingHorizontal: 12,
-          backgroundColor: '#FFFFFF',
-          borderBottomWidth: 1,
-          borderBottomColor: '#F3F4F6',
+          backgroundColor: 'rgba(255, 255, 255, 0.8)',
+          borderBottomWidth: 0.5,
+          borderBottomColor: 'rgba(0, 0, 0, 0.05)',
         }}>
           {/* XP Total */}
           <View style={{ flex: 1, alignItems: 'center' }}>
             <View style={{
               flexDirection: 'row',
               alignItems: 'center',
-              gap: 4,
-              marginBottom: 3,
+              gap: 6,
+              marginBottom: 4,
             }}>
-              <Text style={{ fontSize: 14 }}>⚡</Text>
+              <View style={{
+                width: 8,
+                height: 8,
+                borderRadius: 4,
+                backgroundColor: '#F59E0B',
+              }} />
               <Text style={{
                 fontSize: 11,
                 color: '#9CA3AF',
                 fontWeight: '700',
                 textTransform: 'uppercase',
+                letterSpacing: 0.5,
               }}>
                 {t('mentor.xp_label')}
               </Text>
@@ -922,15 +933,21 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
             <View style={{
               flexDirection: 'row',
               alignItems: 'center',
-              gap: 4,
-              marginBottom: 3,
+              gap: 6,
+              marginBottom: 4,
             }}>
-              <Text style={{ fontSize: 14 }}>✅</Text>
+              <View style={{
+                width: 8,
+                height: 8,
+                borderRadius: 4,
+                backgroundColor: '#10B981',
+              }} />
               <Text style={{
                 fontSize: 11,
                 color: '#9CA3AF',
                 fontWeight: '700',
                 textTransform: 'uppercase',
+                letterSpacing: 0.5,
               }}>
                 {t('mentor.challenges_label')}
               </Text>
@@ -951,15 +968,21 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
             <View style={{
               flexDirection: 'row',
               alignItems: 'center',
-              gap: 4,
-              marginBottom: 3,
+              gap: 6,
+              marginBottom: 4,
             }}>
-              <Text style={{ fontSize: 14 }}>📈</Text>
+              <View style={{
+                width: 8,
+                height: 8,
+                borderRadius: 4,
+                backgroundColor: '#3B82F6',
+              }} />
               <Text style={{
                 fontSize: 11,
                 color: '#9CA3AF',
                 fontWeight: '700',
                 textTransform: 'uppercase',
+                letterSpacing: 0.5,
               }}>
                 {t('mentor.progress_label')}
               </Text>
@@ -978,10 +1001,10 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
         {lastChallenge && (
           <View style={{
             padding: 12,
-            backgroundColor: '#F9FAFB',
-            borderTopWidth: 1,
-            borderBottomWidth: 1,
-            borderColor: '#E5E7EB',
+            backgroundColor: 'rgba(249, 250, 251, 0.7)',
+            borderTopWidth: 0.5,
+            borderBottomWidth: 0.5,
+            borderColor: 'rgba(0, 0, 0, 0.05)',
           }}>
             <Text style={{
               fontSize: 11,
@@ -991,7 +1014,7 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
               letterSpacing: 0.8,
               marginBottom: 6,
             }}>
-              🎯 {t('mentor.last_activity')}
+              {t('mentor.last_activity')}
             </Text>
             <View style={{
               flexDirection: 'row',
@@ -1053,7 +1076,7 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
                 letterSpacing: 0.8,
                 marginBottom: 6,
               }}>
-                📚 {t('mentor.active_modules')}
+                {t('mentor.active_modules')}
               </Text>
               <View style={{
                 flexDirection: 'row',
@@ -1090,9 +1113,9 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
         <View style={{
           padding: 10,
           paddingTop: 8,
-          backgroundColor: '#FAFBFC',
-          borderTopWidth: 1,
-          borderTopColor: '#F3F4F6',
+          backgroundColor: 'rgba(250, 251, 252, 0.6)',
+          borderTopWidth: 0.5,
+          borderTopColor: 'rgba(0, 0, 0, 0.05)',
           gap: 8,
         }}>
           {/* Bouton "Évaluer" si soumissions en attente */}
@@ -1100,13 +1123,13 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
             <TouchableOpacity 
               style={{
                 backgroundColor: '#F59E0B',
-                borderRadius: 10,
+                borderRadius: 12,
                 paddingVertical: 10,
                 alignItems: 'center',
                 shadowColor: '#F59E0B',
                 shadowOffset: { width: 0, height: 2 },
-                shadowOpacity: 0.25,
-                shadowRadius: 4,
+                shadowOpacity: 0.2,
+                shadowRadius: 6,
                 elevation: 3,
               }}
               onPress={() => {
@@ -1125,7 +1148,7 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
                 fontWeight: '900',
                 color: '#FFFFFF',
               }}>
-                ⚡ {t('mentor.evaluate_challenges', { count: pendingCount, plural: pendingCount > 1 ? 's' : '' })}
+                {t('mentor.evaluate_challenges', { count: pendingCount, plural: pendingCount > 1 ? 's' : '' })}
               </Text>
             </TouchableOpacity>
           )}
@@ -1133,17 +1156,17 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
           {/* Bouton "Voir le profil complet" */}
           <TouchableOpacity
             style={{
-              backgroundColor: pendingCount > 0 ? '#FFFFFF' : '#10B981',
-              borderRadius: 10,
+              backgroundColor: pendingCount > 0 ? 'rgba(255, 255, 255, 0.8)' : '#10B981',
+              borderRadius: 12,
               paddingVertical: 10,
               alignItems: 'center',
-              borderWidth: pendingCount > 0 ? 2 : 0,
-              borderColor: pendingCount > 0 ? '#E5E7EB' : 'transparent',
+              borderWidth: pendingCount > 0 ? 0.5 : 0,
+              borderColor: pendingCount > 0 ? 'rgba(0, 0, 0, 0.1)' : 'transparent',
               shadowColor: pendingCount > 0 ? '#000' : '#10B981',
-              shadowOffset: { width: 0, height: pendingCount > 0 ? 2 : 4 },
-              shadowOpacity: pendingCount > 0 ? 0.05 : 0.3,
-              shadowRadius: 8,
-              elevation: pendingCount > 0 ? 2 : 4,
+              shadowOffset: { width: 0, height: pendingCount > 0 ? 1 : 2 },
+              shadowOpacity: pendingCount > 0 ? 0.04 : 0.2,
+              shadowRadius: pendingCount > 0 ? 4 : 6,
+              elevation: pendingCount > 0 ? 1 : 3,
             }}
             onPress={() => navigation.navigate('AdvancedSettings', {
               explorerId: explorer.explorer_uuid,
@@ -1157,7 +1180,7 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
               fontWeight: '700',
               color: pendingCount > 0 ? '#6B7280' : '#FFFFFF',
             }}>
-              📋 {t('mentor.manage_profile')}
+              {t('mentor.manage_profile')}
             </Text>
           </TouchableOpacity>
           </View>
@@ -1358,7 +1381,12 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
                     justifyContent: 'center',
                     alignItems: 'center',
                   }}>
-                    <Text style={{ fontSize: 16 }}>👥</Text>
+                    <View style={{
+                      width: 12,
+                      height: 12,
+                      borderRadius: 6,
+                      backgroundColor: '#FFFFFF',
+                    }} />
                   </View>
                   <Text style={{
                     fontSize: 13,
@@ -1393,7 +1421,12 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
                     justifyContent: 'center',
                     alignItems: 'center',
                   }}>
-                    <Text style={{ fontSize: 16 }}>⚡</Text>
+                    <View style={{
+                      width: 12,
+                      height: 12,
+                      borderRadius: 6,
+                      backgroundColor: '#FFFFFF',
+                    }} />
                   </View>
                   <Text style={{
                     fontSize: 13,
@@ -1429,7 +1462,12 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
                 }}
                 activeOpacity={0.8}
               >
-                <Text style={{ fontSize: 18 }}>📊</Text>
+                <View style={{
+                  width: 8,
+                  height: 8,
+                  borderRadius: 4,
+                  backgroundColor: '#FFFFFF',
+                }} />
                 <Text style={{
                   fontSize: 15,
                   fontWeight: '700',
@@ -1555,7 +1593,12 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
                   elevation: 6,
                 }}
               >
-                <Text style={{ fontSize: 18 }}>🚪</Text>
+                <View style={{
+                  width: 6,
+                  height: 6,
+                  borderRadius: 3,
+                  backgroundColor: '#FFFFFF',
+                }} />
                 <Text style={{
                   fontSize: 15,
                   fontWeight: '800',
