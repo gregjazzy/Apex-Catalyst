@@ -9,6 +9,7 @@ import * as Animatable from 'react-native-animatable';
 import { useTranslation } from 'react-i18next';
 import { useFocusEffect } from '@react-navigation/native';
 import { useAuth } from '../hooks/useAuth';
+import { useResponsive } from '../hooks/useResponsive';
 import { DiscussionModal } from '../components/DiscussionModal';
 import { ExplorerCreationModal } from '../components/ExplorerCreationModal';
 import { MentorEvaluationModal } from '../components/MentorEvaluationModal';
@@ -32,6 +33,7 @@ interface ExplorerProfileWithProgress extends ExplorerProfile {
 const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = ({ navigation }) => {
   const { t, i18n } = useTranslation();
   const { user, logout } = useAuth();
+  const { isLargeScreen } = useResponsive();
   const [explorersWithProgress, setExplorersWithProgress] = useState<ExplorerProfileWithProgress[]>([]);
   const [loading, setLoading] = useState(true);
   const [isCreationModalVisible, setIsCreationModalVisible] = useState(false);
@@ -651,6 +653,179 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
   const mentorName = user?.user_metadata?.name || 'Mentor Apex';
   
   // Composant Header pour le FlatList (KPIs + Tabs)
+  const renderExplorerCardIpad = (explorer: ExplorerProfileWithProgress) => {
+    const pendingCount = explorer.progress.filter(p => p.evaluationStatus === 'SOUMIS').length;
+    const validatedCount = explorer.progress.filter(p => 
+      p.evaluationStatus === 'VALIDE' || p.evaluationStatus === 'COMPLETION_IMMEDIATE'
+    ).length;
+    const totalProgress = explorer.progress.length;
+    
+    // Calcul de la dernière activité
+    const getLastActivity = () => {
+      if (!explorer.progress || explorer.progress.length === 0) return "Aucune activité";
+      const lastDate = new Date(Math.max(...explorer.progress.map(p => new Date(p.completedAt).getTime())));
+      const days = Math.floor((Date.now() - lastDate.getTime()) / (1000 * 60 * 60 * 24));
+      if (days === 0) return "🟢 Actif aujourd'hui";
+      if (days === 1) return "🟡 Actif il y a 1 jour";
+      if (days <= 3) return `🟡 Actif il y a ${days} jours`;
+      return `🔴 Actif il y a ${days} jours`;
+    };
+    
+    const progressPercent = totalProgress > 0 ? Math.round((validatedCount / totalProgress) * 100) : 0;
+    
+    return (
+      <TouchableOpacity
+        key={explorer.explorer_uuid}
+        style={{
+          width: 'calc(50% - 10px)', // 2 colonnes avec gap de 20px
+          minWidth: '48%',
+          backgroundColor: '#FFFFFF',
+          borderRadius: 20,
+          padding: 24,
+          marginBottom: 0,
+          borderWidth: 1,
+          borderColor: 'rgba(0, 0, 0, 0.06)',
+          shadowColor: '#000',
+          shadowOffset: { width: 0, height: 4 },
+          shadowOpacity: 0.08,
+          shadowRadius: 12,
+          elevation: 4,
+        }}
+        onPress={() => navigation.navigate('AdvancedSettings', {
+          explorerId: explorer.explorer_uuid,
+          explorerName: explorer.name,
+          hasQuestionnaire: explorer.hasParentQuestionnaire,
+        })}
+        activeOpacity={0.8}
+      >
+        {/* Header : Nom + Badge Soumissions */}
+        <View style={{
+          flexDirection: 'row',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          marginBottom: 16,
+        }}>
+          <Text style={{
+            fontSize: 20,
+            fontWeight: '800',
+            color: '#1F2937',
+            flex: 1,
+          }} numberOfLines={1}>
+            {explorer.name}
+          </Text>
+          {pendingCount > 0 && (
+            <View style={{
+              backgroundColor: '#FEF3C7',
+              borderRadius: 12,
+              paddingHorizontal: 12,
+              paddingVertical: 6,
+              borderWidth: 2,
+              borderColor: '#F59E0B',
+            }}>
+              <Text style={{
+                fontSize: 14,
+                fontWeight: '700',
+                color: '#F59E0B',
+              }}>
+                🔴 {pendingCount}
+              </Text>
+            </View>
+          )}
+        </View>
+
+        {/* Badge dernière activité */}
+        <Text style={{
+          fontSize: 13,
+          color: '#6B7280',
+          marginBottom: 16,
+          fontWeight: '500',
+        }}>
+          {getLastActivity()}
+        </Text>
+
+        {/* Barre de progression XP */}
+        <View style={{ marginBottom: 20 }}>
+          <View style={{
+            flexDirection: 'row',
+            justifyContent: 'space-between',
+            marginBottom: 8,
+          }}>
+            <Text style={{ fontSize: 13, color: '#6B7280', fontWeight: '600' }}>
+              Progression
+            </Text>
+            <Text style={{ fontSize: 13, color: '#10B981', fontWeight: '700' }}>
+              {progressPercent}%
+            </Text>
+          </View>
+          <View style={{
+            height: 8,
+            backgroundColor: '#F3F4F6',
+            borderRadius: 4,
+            overflow: 'hidden',
+          }}>
+            <View style={{
+              height: '100%',
+              width: `${progressPercent}%`,
+              backgroundColor: '#10B981',
+              borderRadius: 4,
+            }} />
+          </View>
+        </View>
+
+        {/* Stats Rapides */}
+        <View style={{
+          flexDirection: 'row',
+          justifyContent: 'space-around',
+          paddingTop: 16,
+          borderTopWidth: 1,
+          borderTopColor: '#F3F4F6',
+        }}>
+          <View style={{ alignItems: 'center' }}>
+            <Text style={{ fontSize: 12, color: '#9CA3AF', marginBottom: 4, fontWeight: '500' }}>
+              PIN
+            </Text>
+            <Text style={{ fontSize: 18, fontWeight: '800', color: '#4F46E5' }}>
+              {explorer.pin_code}
+            </Text>
+          </View>
+          <View style={{ alignItems: 'center' }}>
+            <Text style={{ fontSize: 12, color: '#9CA3AF', marginBottom: 4, fontWeight: '500' }}>
+              XP
+            </Text>
+            <Text style={{ fontSize: 18, fontWeight: '800', color: '#F59E0B' }}>
+              {explorer.xp_total}
+            </Text>
+          </View>
+          <View style={{ alignItems: 'center' }}>
+            <Text style={{ fontSize: 12, color: '#9CA3AF', marginBottom: 4, fontWeight: '500' }}>
+              Validés
+            </Text>
+            <Text style={{ fontSize: 18, fontWeight: '800', color: '#10B981' }}>
+              {validatedCount}
+            </Text>
+          </View>
+        </View>
+
+        {/* Bouton d'action visuel */}
+        <View style={{
+          marginTop: 16,
+          paddingTop: 16,
+          borderTopWidth: 1,
+          borderTopColor: '#F3F4F6',
+          alignItems: 'center',
+        }}>
+          <Text style={{
+            fontSize: 14,
+            color: '#10B981',
+            fontWeight: '700',
+          }}>
+            👁️ Voir les détails →
+          </Text>
+        </View>
+      </TouchableOpacity>
+    );
+  };
+
   const renderListHeader = () => (
     <>
       {/* NOUVEAU : Section KPIs Premium pour parents */}
@@ -752,6 +927,31 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
 
   return (
     <SafeAreaView style={styles.safeArea}>
+      {isLargeScreen ? (
+        // ========== VERSION iPad ==========
+        <ScrollView style={[styles.container, { maxWidth: 1400 }]} showsVerticalScrollIndicator={false}>
+          {/* Header avec KPIs */}
+          {renderListHeader()}
+
+          {/* Liste des explorateurs en 2 colonnes */}
+          <View style={{
+            flexDirection: 'row',
+            flexWrap: 'wrap',
+            gap: 20,
+            marginBottom: 40,
+          }}>
+            {explorersWithProgress.length > 0 ? (
+              explorersWithProgress.map(explorer => renderExplorerCardIpad(explorer))
+            ) : (
+              <Text style={styles.mobileExplorersListEmpty}>
+                {t('mentor.no_explorers')}
+              </Text>
+            )}
+          </View>
+        </ScrollView>
+      ) : (
+        // ========== VERSION MOBILE (inchangé) ==========
+        <>
       {/* Si un explorateur est sélectionné → afficher ses détails plein écran */}
       {selectedExplorer ? (
         renderMobileExplorerDetails()
@@ -772,6 +972,8 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
             )}
           </View>
         </ScrollView>
+      )}
+        </>
       )}
       
       <ExplorerCreationModal
