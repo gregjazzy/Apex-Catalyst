@@ -30,10 +30,11 @@ interface ExplorerProfileWithProgress extends ExplorerProfile {
     loadingChallenges?: boolean;
 }
 
-const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = ({ navigation }) => {
+const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = ({ navigation, route }) => {
   const { t, i18n } = useTranslation();
   const { user, logout } = useAuth();
-  const { isLargeScreen } = useResponsive();
+  const { isTablet, isDesktop } = useResponsive();
+  const isLargeScreen = isTablet || isDesktop;
   const [explorersWithProgress, setExplorersWithProgress] = useState<ExplorerProfileWithProgress[]>([]);
   const [loading, setLoading] = useState(true);
   const [isCreationModalVisible, setIsCreationModalVisible] = useState(false);
@@ -126,14 +127,29 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
     }
   }, [user, loadExplorers]);
 
-  // Recharger les données à chaque fois que l'écran devient focus
+  // Recharger les données UNIQUEMENT si shouldRefresh est true
   useFocusEffect(
     useCallback(() => {
-      if (user) {
+      if (user && route.params?.shouldRefresh) {
+        console.log('🔄 Rechargement des données (shouldRefresh=true)');
         loadExplorers();
+        // Reset le flag après rechargement
+        navigation.setParams({ shouldRefresh: undefined });
       }
-    }, [user, loadExplorers])
+    }, [user, loadExplorers, route.params?.shouldRefresh, navigation])
   );
+  
+  // Écouter les retours depuis AdvancedSettings
+  useEffect(() => {
+    const unsubscribe = navigation.addListener('focus', () => {
+      // Si on revient avec shouldRefresh, on a déjà rechargé via useFocusEffect
+      if (!route.params?.shouldRefresh) {
+        console.log('↩️ Retour sans rechargement');
+      }
+    });
+    
+    return unsubscribe;
+  }, [navigation, route.params]);
 
   // Forcer le re-render quand la langue change
   useEffect(() => {
@@ -210,7 +226,9 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
   const handleCloseEvaluation = (shouldRefresh?: boolean) => {
     setIsEvaluationModalVisible(false);
     setCurrentProgressItem(null);
+    // Le modal est dans le même écran, donc on recharge immédiatement si nécessaire
     if (shouldRefresh) {
+      console.log('🔄 Rechargement après évaluation dans le modal');
       loadExplorers();
     }
   };
@@ -652,6 +670,12 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
 
   const mentorName = user?.user_metadata?.name || 'Mentor Apex';
   
+  // Fonction pour changer la langue
+  const handleLanguageToggle = () => {
+    const newLang = i18n.language === 'fr' ? 'en' : 'fr';
+    i18n.changeLanguage(newLang);
+  };
+  
   // Composant Header pour le FlatList (KPIs + Tabs)
   const renderExplorerCardIpad = (explorer: ExplorerProfileWithProgress) => {
     const pendingCount = explorer.progress.filter(p => p.evaluationStatus === 'SOUMIS').length;
@@ -662,293 +686,964 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
     
     // Calcul de la dernière activité
     const getLastActivity = () => {
-      if (!explorer.progress || explorer.progress.length === 0) return "Aucune activité";
+      if (!explorer.progress || explorer.progress.length === 0) {
+        return { text: t('mentor.new_explorer'), color: '#3B82F6', timeAgo: t('mentor.new_explorer'), icon: '🆕' };
+      }
       const lastDate = new Date(Math.max(...explorer.progress.map(p => new Date(p.completedAt).getTime())));
-      const days = Math.floor((Date.now() - lastDate.getTime()) / (1000 * 60 * 60 * 24));
-      if (days === 0) return "🟢 Actif aujourd'hui";
-      if (days === 1) return "🟡 Actif il y a 1 jour";
-      if (days <= 3) return `🟡 Actif il y a ${days} jours`;
-      return `🔴 Actif il y a ${days} jours`;
+      const hours = Math.floor((Date.now() - lastDate.getTime()) / (1000 * 60 * 60));
+      
+      if (hours < 1) return { text: t('mentor.active_now'), color: '#10B981', timeAgo: t('mentor.active_now'), icon: '🟢' };
+      if (hours === 1) return { text: t('mentor.active_recently'), color: '#10B981', timeAgo: i18n.language === 'fr' ? "Il y a 1h" : "1h ago", icon: '🟢' };
+      if (hours < 24) return { text: t('mentor.active_today'), color: '#10B981', timeAgo: i18n.language === 'fr' ? `Il y a ${hours}h` : `${hours}h ago`, icon: '🟢' };
+      
+      const days = Math.floor(hours / 24);
+      if (days === 1) return { text: t('mentor.active_yesterday'), color: '#F59E0B', timeAgo: i18n.language === 'fr' ? "Il y a 1 jour" : "1 day ago", icon: '🟡' };
+      if (days <= 7) return { text: t('mentor.active_days_ago', { days }), color: '#F59E0B', timeAgo: i18n.language === 'fr' ? `Il y a ${days} jours` : `${days} days ago`, icon: '🟡' };
+      if (days <= 30) return { text: t('mentor.inactive_days', { days }), color: '#EF4444', timeAgo: i18n.language === 'fr' ? `Inactif depuis ${days} jours` : `Inactive ${days} days`, icon: '🔴' };
+      return { text: t('mentor.inactive_month'), color: '#DC2626', timeAgo: i18n.language === 'fr' ? `Inactif depuis plus d'un mois` : `Inactive 30+ days`, icon: '⛔' };
+    };
+    
+    // Modules actifs (derniers modules touchés)
+    const getActiveModules = () => {
+      if (!explorer.progress || explorer.progress.length === 0) return [];
+      const modules = [...new Set(explorer.progress.map(p => p.moduleId))];
+      return modules.slice(0, 4); // Max 4 modules
+    };
+    
+    // Dernière activité précise
+    const getLastChallenge = () => {
+      if (!explorer.progress || explorer.progress.length === 0) return null;
+      const sorted = [...explorer.progress].sort((a, b) => 
+        new Date(b.completedAt).getTime() - new Date(a.completedAt).getTime()
+      );
+      return sorted[0];
     };
     
     const progressPercent = totalProgress > 0 ? Math.round((validatedCount / totalProgress) * 100) : 0;
+    const activity = getLastActivity();
+    const activeModules = getActiveModules();
+    const lastChallenge = getLastChallenge();
     
     return (
       <TouchableOpacity
         key={explorer.explorer_uuid}
         style={{
-          width: 'calc(50% - 10px)', // 2 colonnes avec gap de 20px
-          minWidth: '48%',
+          width: '100%',
           backgroundColor: '#FFFFFF',
-          borderRadius: 20,
-          padding: 24,
-          marginBottom: 0,
-          borderWidth: 1,
-          borderColor: 'rgba(0, 0, 0, 0.06)',
+          borderRadius: 16,
+          marginBottom: 14,
+          overflow: 'hidden',
+          borderWidth: 2,
+          borderColor: '#E5E7EB',
           shadowColor: '#000',
-          shadowOffset: { width: 0, height: 4 },
-          shadowOpacity: 0.08,
-          shadowRadius: 12,
-          elevation: 4,
+          shadowOffset: { width: 0, height: 6 },
+          shadowOpacity: 0.12,
+          shadowRadius: 16,
+          elevation: 6,
+          // Cursor pointer pour web
+          cursor: 'pointer',
         }}
-        onPress={() => navigation.navigate('AdvancedSettings', {
-          explorerId: explorer.explorer_uuid,
-          explorerName: explorer.name,
-          hasQuestionnaire: explorer.hasParentQuestionnaire,
-        })}
-        activeOpacity={0.8}
+        onPress={() => {
+          // Clic sur la carte = Voir les défis (mode evaluate)
+          navigation.navigate('AdvancedSettings', {
+            explorerId: explorer.explorer_uuid,
+            explorerName: explorer.name,
+            hasQuestionnaire: explorer.hasParentQuestionnaire,
+            mode: 'evaluate', // Mode évaluation : défis + défis quotidiens
+          });
+        }}
+        activeOpacity={0.85}
       >
-        {/* Header : Nom + Badge Soumissions */}
+        {/* Bande colorée en haut */}
+            <LinearGradient
+          colors={pendingCount > 0 ? ['#F59E0B', '#F97316'] : ['#10B981', '#059669']}
+              start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 0 }}
+          style={{ height: 6 }}
+        />
+        
+        {/* SECTION 1: EN-TÊTE - Avatar + Nom + Status + Badge */}
         <View style={{
-          flexDirection: 'row',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          marginBottom: 16,
+          padding: 12,
+          paddingBottom: 10,
+          backgroundColor: '#FAFBFC',
+          borderBottomWidth: 1,
+          borderBottomColor: '#F3F4F6',
         }}>
-          <Text style={{
-            fontSize: 20,
-            fontWeight: '800',
-            color: '#1F2937',
-            flex: 1,
-          }} numberOfLines={1}>
-            {explorer.name}
-          </Text>
-          {pendingCount > 0 && (
-            <View style={{
-              backgroundColor: '#FEF3C7',
-              borderRadius: 12,
-              paddingHorizontal: 12,
-              paddingVertical: 6,
-              borderWidth: 2,
-              borderColor: '#F59E0B',
-            }}>
-              <Text style={{
-                fontSize: 14,
-                fontWeight: '700',
-                color: '#F59E0B',
-              }}>
-                🔴 {pendingCount}
-              </Text>
-            </View>
-          )}
-        </View>
-
-        {/* Badge dernière activité */}
-        <Text style={{
-          fontSize: 13,
-          color: '#6B7280',
-          marginBottom: 16,
-          fontWeight: '500',
-        }}>
-          {getLastActivity()}
-        </Text>
-
-        {/* Barre de progression XP */}
-        <View style={{ marginBottom: 20 }}>
           <View style={{
             flexDirection: 'row',
+            alignItems: 'center',
             justifyContent: 'space-between',
-            marginBottom: 8,
           }}>
-            <Text style={{ fontSize: 13, color: '#6B7280', fontWeight: '600' }}>
-              Progression
+            {/* Avatar + Nom + Status */}
+            <View style={{ flexDirection: 'row', alignItems: 'center', flex: 1 }}>
+              <View style={{
+                width: 38,
+                height: 38,
+                borderRadius: 19,
+                backgroundColor: pendingCount > 0 ? '#FED7AA' : '#A7F3D0',
+                justifyContent: 'center',
+                alignItems: 'center',
+                marginRight: 10,
+                borderWidth: 2,
+                borderColor: '#FFFFFF',
+                shadowColor: '#000',
+                shadowOffset: { width: 0, height: 1 },
+                shadowOpacity: 0.08,
+                shadowRadius: 3,
+              }}>
+                <Text style={{
+                  fontSize: 15,
+                  fontWeight: '900',
+                  color: pendingCount > 0 ? '#EA580C' : '#047857',
+                }}>
+                  {explorer.name.substring(0, 2).toUpperCase()}
+                </Text>
+          </View>
+          
+              <View style={{ flex: 1 }}>
+                <Text style={{
+                  fontSize: 19,
+                  fontWeight: '900',
+                  color: '#1F2937',
+                  marginBottom: 3,
+                }} numberOfLines={1}>
+                  {explorer.name}
+                </Text>
+                <View style={{
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  gap: 4,
+                }}>
+                  <Text style={{ fontSize: 13 }}>{activity.icon}</Text>
+                  <Text style={{
+                    fontSize: 13,
+                    color: '#6B7280',
+                    fontWeight: '600',
+                  }}>
+                    {activity.timeAgo}
+                  </Text>
+                </View>
+              </View>
+          </View>
+          
+            {/* Badge urgent "X À ÉVALUER" - Cliquable */}
+            {pendingCount.length > 0 && (
+              <TouchableOpacity
+                style={{
+                  backgroundColor: '#F59E0B',
+                  borderRadius: 8,
+                  paddingHorizontal: 10,
+                  paddingVertical: 6,
+                  shadowColor: '#F59E0B',
+                  shadowOffset: { width: 0, height: 2 },
+                  shadowOpacity: 0.25,
+                  shadowRadius: 4,
+                  alignItems: 'center',
+                }}
+                onPress={() => {
+                  // Même logique que le gros bouton : ouvrir le modal avec le premier défi en attente
+                  const firstPending = pendingCount[0];
+                  if (firstPending) {
+                    const defiKey = `${firstPending.moduleId.toLowerCase()}.${firstPending.defiId}`;
+                    const content = t(defiKey, { returnObjects: true }) as any;
+                    
+                    setCurrentDefiContent(content);
+                    setCurrentProgressItem(firstPending);
+                    const defiTitle = `${firstPending.moduleId.toUpperCase()}/${firstPending.defiId.toUpperCase().replace('DEFI', 'D')}`;
+                    setCurrentDefiTitle(defiTitle);
+                    setIsEvaluationModalVisible(true);
+                  }
+                }}
+                activeOpacity={0.7}
+              >
+                <Text style={{
+                  fontSize: 17,
+                  fontWeight: '900',
+                  color: '#FFFFFF',
+                  lineHeight: 19,
+                }}>
+                  {pendingCount.length}
+                </Text>
+                <Text style={{
+                  fontSize: 10,
+                  fontWeight: '800',
+                  color: '#FFFFFF',
+                  textTransform: 'uppercase',
+                  letterSpacing: 0.3,
+                }}>
+                  À évaluer
+                </Text>
+              </TouchableOpacity>
+            )}
+          </View>
+          </View>
+          
+        {/* SECTION 2: STATISTIQUES CLÉS (KPI en ligne) */}
+        <View style={{
+          flexDirection: 'row',
+          paddingVertical: 10,
+          paddingHorizontal: 12,
+          backgroundColor: '#FFFFFF',
+          borderBottomWidth: 1,
+          borderBottomColor: '#F3F4F6',
+        }}>
+          {/* XP Total */}
+          <View style={{ flex: 1, alignItems: 'center' }}>
+            <View style={{
+              flexDirection: 'row',
+              alignItems: 'center',
+              gap: 4,
+              marginBottom: 3,
+            }}>
+              <Text style={{ fontSize: 14 }}>⚡</Text>
+              <Text style={{
+                fontSize: 11,
+                color: '#9CA3AF',
+                fontWeight: '700',
+                textTransform: 'uppercase',
+              }}>
+                {t('mentor.xp_label')}
+              </Text>
+          </View>
+            <Text style={{
+              fontSize: 20,
+              fontWeight: '900',
+              color: '#F59E0B',
+            }}>
+              {explorer.xp_total}
             </Text>
-            <Text style={{ fontSize: 13, color: '#10B981', fontWeight: '700' }}>
+        </View>
+        
+          <View style={{ width: 1, backgroundColor: '#E5E7EB' }} />
+
+          {/* Défis Validés / Total */}
+          <View style={{ flex: 1, alignItems: 'center' }}>
+            <View style={{
+              flexDirection: 'row',
+              alignItems: 'center',
+              gap: 4,
+              marginBottom: 3,
+            }}>
+              <Text style={{ fontSize: 14 }}>✅</Text>
+              <Text style={{
+                fontSize: 11,
+                color: '#9CA3AF',
+                fontWeight: '700',
+                textTransform: 'uppercase',
+              }}>
+                {t('mentor.challenges_label')}
+              </Text>
+            </View>
+            <Text style={{
+              fontSize: 20,
+              fontWeight: '900',
+              color: '#10B981',
+            }}>
+              {validatedCount}<Text style={{ fontSize: 14, color: '#9CA3AF' }}>/{totalProgress}</Text>
+            </Text>
+          </View>
+
+          <View style={{ width: 1, backgroundColor: '#E5E7EB' }} />
+
+          {/* Progression Globale */}
+          <View style={{ flex: 1, alignItems: 'center' }}>
+            <View style={{
+              flexDirection: 'row',
+              alignItems: 'center',
+              gap: 4,
+              marginBottom: 3,
+            }}>
+              <Text style={{ fontSize: 14 }}>📈</Text>
+              <Text style={{
+                fontSize: 11,
+                color: '#9CA3AF',
+                fontWeight: '700',
+                textTransform: 'uppercase',
+              }}>
+                {t('mentor.progress_label')}
+              </Text>
+            </View>
+            <Text style={{
+              fontSize: 20,
+              fontWeight: '900',
+              color: '#3B82F6',
+            }}>
               {progressPercent}%
             </Text>
           </View>
+        </View>
+
+        {/* SECTION 3: Dernière Activité */}
+        {lastChallenge && (
           <View style={{
-            height: 8,
-            backgroundColor: '#F3F4F6',
-            borderRadius: 4,
-            overflow: 'hidden',
+            padding: 12,
+            backgroundColor: '#F9FAFB',
+            borderTopWidth: 1,
+            borderBottomWidth: 1,
+            borderColor: '#E5E7EB',
           }}>
+            <Text style={{
+              fontSize: 11,
+              color: '#9CA3AF',
+              fontWeight: '700',
+              textTransform: 'uppercase',
+              letterSpacing: 0.8,
+              marginBottom: 6,
+            }}>
+              🎯 {t('mentor.last_activity')}
+            </Text>
             <View style={{
-              height: '100%',
-              width: `${progressPercent}%`,
-              backgroundColor: '#10B981',
-              borderRadius: 4,
-            }} />
+              flexDirection: 'row',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+            }}>
+              <View style={{ flex: 1 }}>
+                <Text style={{
+                  fontSize: 14,
+                  fontWeight: '800',
+                  color: '#1F2937',
+                  marginBottom: 2,
+                }}>
+                  {lastChallenge.moduleId.toUpperCase()} - {lastChallenge.defiId.replace('defi', 'Défi ').toUpperCase()}
+                </Text>
+                <Text style={{
+                  fontSize: 12,
+                  color: '#6B7280',
+                  fontWeight: '500',
+                }}>
+                  {new Date(lastChallenge.completedAt).toLocaleDateString('fr-FR', {
+                    day: 'numeric',
+                    month: 'short',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                  })}
+                </Text>
+              </View>
+              <View style={{
+                backgroundColor: lastChallenge.evaluationStatus === 'SOUMIS' ? '#FEF3C7' : '#D1FAE5',
+                paddingHorizontal: 10,
+                paddingVertical: 5,
+                borderRadius: 8,
+                borderWidth: 2,
+                borderColor: lastChallenge.evaluationStatus === 'SOUMIS' ? '#F59E0B' : '#10B981',
+              }}>
+                <Text style={{
+                  fontSize: 13,
+                  fontWeight: '800',
+                  color: lastChallenge.evaluationStatus === 'SOUMIS' ? '#F59E0B' : '#10B981',
+                }}>
+                  {lastChallenge.evaluationStatus === 'SOUMIS' ? '⏳ En attente' : '✓ Validé'}
+                </Text>
+              </View>
+            </View>
           </View>
-        </View>
+        )}
 
-        {/* Stats Rapides */}
+        {/* SECTION 3: Modules en cours */}
+        <View style={{ padding: 10, paddingTop: 8 }}>
+          {/* Modules actifs */}
+          {activeModules.length > 0 && (
+            <View style={{ marginBottom: 0 }}>
+              <Text style={{
+                fontSize: 11,
+                color: '#9CA3AF',
+                fontWeight: '700',
+                textTransform: 'uppercase',
+                letterSpacing: 0.8,
+                marginBottom: 6,
+              }}>
+                📚 {t('mentor.active_modules')}
+              </Text>
+              <View style={{
+                flexDirection: 'row',
+                gap: 6,
+                flexWrap: 'wrap',
+              }}>
+                {activeModules.map((moduleId, index) => (
+                  <View
+                    key={index}
+                    style={{
+                      backgroundColor: '#F3F4F6',
+                      borderRadius: 8,
+                      paddingHorizontal: 10,
+                      paddingVertical: 5,
+                      borderWidth: 1,
+                      borderColor: '#E5E7EB',
+                    }}
+                  >
+                    <Text style={{
+                      fontSize: 14,
+                      fontWeight: '700',
+                      color: '#6B7280',
+                    }}>
+                      {moduleId.toUpperCase()}
+                    </Text>
+                  </View>
+                ))}
+              </View>
+            </View>
+          )}
+          </View>
+          
+        {/* SECTION 4: ACTIONS */}
         <View style={{
-          flexDirection: 'row',
-          justifyContent: 'space-around',
-          paddingTop: 16,
+          padding: 10,
+          paddingTop: 8,
+          backgroundColor: '#FAFBFC',
           borderTopWidth: 1,
           borderTopColor: '#F3F4F6',
+          gap: 8,
         }}>
-          <View style={{ alignItems: 'center' }}>
-            <Text style={{ fontSize: 12, color: '#9CA3AF', marginBottom: 4, fontWeight: '500' }}>
-              PIN
+          {/* Bouton "Évaluer" si soumissions en attente */}
+          {pendingCount > 0 && (
+            <TouchableOpacity 
+              style={{
+                backgroundColor: '#F59E0B',
+                borderRadius: 10,
+                paddingVertical: 10,
+                alignItems: 'center',
+                shadowColor: '#F59E0B',
+                shadowOffset: { width: 0, height: 2 },
+                shadowOpacity: 0.25,
+                shadowRadius: 4,
+                elevation: 3,
+              }}
+              onPress={() => {
+                // Aller vers AdvancedSettings en mode "évaluation"
+                navigation.navigate('AdvancedSettings', {
+                  explorerId: explorer.explorer_uuid,
+                  explorerName: explorer.name,
+                  hasQuestionnaire: explorer.hasParentQuestionnaire,
+                  mode: 'evaluate', // Mode évaluation
+                });
+              }}
+              activeOpacity={0.8}
+            >
+              <Text style={{
+                fontSize: 15,
+                fontWeight: '900',
+                color: '#FFFFFF',
+              }}>
+                ⚡ {t('mentor.evaluate_challenges', { count: pendingCount, plural: pendingCount > 1 ? 's' : '' })}
+              </Text>
+            </TouchableOpacity>
+          )}
+          
+          {/* Bouton "Voir le profil complet" */}
+          <TouchableOpacity
+            style={{
+              backgroundColor: pendingCount > 0 ? '#FFFFFF' : '#10B981',
+              borderRadius: 10,
+              paddingVertical: 10,
+              alignItems: 'center',
+              borderWidth: pendingCount > 0 ? 2 : 0,
+              borderColor: pendingCount > 0 ? '#E5E7EB' : 'transparent',
+              shadowColor: pendingCount > 0 ? '#000' : '#10B981',
+              shadowOffset: { width: 0, height: pendingCount > 0 ? 2 : 4 },
+              shadowOpacity: pendingCount > 0 ? 0.05 : 0.3,
+              shadowRadius: 8,
+              elevation: pendingCount > 0 ? 2 : 4,
+            }}
+            onPress={() => navigation.navigate('AdvancedSettings', {
+              explorerId: explorer.explorer_uuid,
+              explorerName: explorer.name,
+              hasQuestionnaire: explorer.hasParentQuestionnaire,
+            })}
+            activeOpacity={0.8}
+          >
+            <Text style={{
+              fontSize: 15,
+              fontWeight: '700',
+              color: pendingCount > 0 ? '#6B7280' : '#FFFFFF',
+            }}>
+              📋 {t('mentor.manage_profile')}
             </Text>
-            <Text style={{ fontSize: 18, fontWeight: '800', color: '#4F46E5' }}>
-              {explorer.pin_code}
-            </Text>
+          </TouchableOpacity>
           </View>
-          <View style={{ alignItems: 'center' }}>
-            <Text style={{ fontSize: 12, color: '#9CA3AF', marginBottom: 4, fontWeight: '500' }}>
-              XP
-            </Text>
-            <Text style={{ fontSize: 18, fontWeight: '800', color: '#F59E0B' }}>
-              {explorer.xp_total}
-            </Text>
-          </View>
-          <View style={{ alignItems: 'center' }}>
-            <Text style={{ fontSize: 12, color: '#9CA3AF', marginBottom: 4, fontWeight: '500' }}>
-              Validés
-            </Text>
-            <Text style={{ fontSize: 18, fontWeight: '800', color: '#10B981' }}>
-              {validatedCount}
-            </Text>
-          </View>
-        </View>
-
-        {/* Bouton d'action visuel */}
-        <View style={{
-          marginTop: 16,
-          paddingTop: 16,
-          borderTopWidth: 1,
-          borderTopColor: '#F3F4F6',
-          alignItems: 'center',
-        }}>
-          <Text style={{
-            fontSize: 14,
-            color: '#10B981',
-            fontWeight: '700',
-          }}>
-            👁️ Voir les détails →
-          </Text>
-        </View>
       </TouchableOpacity>
     );
   };
 
   const renderListHeader = () => (
     <>
-      {/* NOUVEAU : Section KPIs Premium pour parents */}
-      <Animatable.View animation="fadeInDown" duration={600} style={styles.kpiSection}>
-        <Text style={styles.welcomeText}>👋 {t('mentor.hello_mentor')}, {mentorName}</Text>
-        
-        <View style={styles.kpiGrid}>
-          {/* KPI 1 : Explorateurs */}
-          <View style={styles.kpiCard}>
-            <LinearGradient
-              colors={['#4F46E5', '#7C3AED']}
-              start={{ x: 0, y: 0 }}
-              end={{ x: 1, y: 1 }}
-              style={styles.kpiGradient}
-            >
-              <Text style={styles.kpiValue}>{totalExplorers}</Text>
-              <Text style={styles.kpiLabel}>{t('mentor.explorers')}</Text>
-            </LinearGradient>
+      {/* HEADER - Uniquement pour mobile */}
+      {!isLargeScreen && (
+        <View style={{ marginBottom: 24 }}>
+          <Text style={{
+            fontSize: 24,
+            fontWeight: '900',
+            color: '#1F2937',
+            marginBottom: 8,
+          }}>
+            {t('mentor.dashboard')}
+          </Text>
+          <Text style={{
+            fontSize: 14,
+            color: '#6B7280',
+            fontWeight: '500',
+          }}>
+            Suivez la progression de vos explorateurs en temps réel
+          </Text>
+        </View>
+      )}
+
+      {/* Badge soumissions urgent (si nécessaire) - uniquement si pas de sidebar */}
+      {!isLargeScreen && totalPendingCount > 0 && (
+        <View style={{
+          backgroundColor: '#FFFFFF',
+          borderRadius: 16,
+          padding: 16,
+          marginBottom: isLargeScreen ? 32 : 24,
+          borderLeftWidth: 6,
+          borderLeftColor: '#F59E0B',
+          shadowColor: '#000',
+          shadowOffset: { width: 0, height: 2 },
+          shadowOpacity: 0.05,
+          shadowRadius: 8,
+          elevation: 2,
+          flexDirection: 'row',
+          alignItems: 'center',
+          gap: 12,
+        }}>
+          <View style={{
+            width: 40,
+            height: 40,
+            borderRadius: 20,
+            backgroundColor: '#FEF3C7',
+            justifyContent: 'center',
+            alignItems: 'center',
+          }}>
+            <Text style={{ fontSize: 20 }}>⚠️</Text>
           </View>
-          
-          {/* KPI 2 : XP Total */}
-          <View style={styles.kpiCard}>
-            <LinearGradient
-              colors={['#F59E0B', '#F97316']}
-              start={{ x: 0, y: 0 }}
-              end={{ x: 1, y: 1 }}
-              style={styles.kpiGradient}
-            >
-              <Text style={styles.kpiValue}>{totalXP}</Text>
-              <Text style={styles.kpiLabel}>{t('mentor.total_xp')}</Text>
-            </LinearGradient>
-          </View>
-          
-          {/* KPI 3 : Défis validés */}
-          <View style={styles.kpiCard}>
-            <LinearGradient
-              colors={['#10B981', '#059669']}
-              start={{ x: 0, y: 0 }}
-              end={{ x: 1, y: 1 }}
-              style={styles.kpiGradient}
-            >
-              <Text style={styles.kpiValue}>{completedChallenges}</Text>
-              <Text style={styles.kpiLabel}>{t('mentor.validated_challenges')}</Text>
-            </LinearGradient>
-          </View>
-          
-          {/* KPI 4 : Performance Speed Drills */}
-          <View style={styles.kpiCard}>
-            <LinearGradient
-              colors={['#3B82F6', '#2563EB']}
-              start={{ x: 0, y: 0 }}
-              end={{ x: 1, y: 1 }}
-              style={styles.kpiGradient}
-            >
-              <Text style={styles.kpiValue}>{avgAccuracy}%</Text>
-              <Text style={styles.kpiLabel}>{t('mentor.avg_speed_drills')}</Text>
-            </LinearGradient>
+          <Text style={{
+            fontSize: 16,
+            fontWeight: '700',
+            color: '#D97706',
+            flex: 1,
+          }}>
+            {totalPendingCount} soumission{totalPendingCount > 1 ? 's' : ''} en attente d'évaluation
+          </Text>
+          <View style={{
+            backgroundColor: '#F59E0B',
+            paddingHorizontal: 16,
+            paddingVertical: 8,
+            borderRadius: 20,
+          }}>
+            <Text style={{ color: '#FFFFFF', fontWeight: '700', fontSize: 14 }}>
+              Voir →
+            </Text>
           </View>
         </View>
-        
-        {/* Badge "À évaluer" si nécessaire */}
-        {totalPendingCount > 0 && (
-          <Animatable.View animation="pulse" iterationCount="infinite" duration={2000}>
+      )}
+
+      {/* Header section explorateurs - uniquement mobile */}
+      {!isLargeScreen && (
+        <View style={{
+          flexDirection: 'row',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          marginBottom: 20,
+        }}>
+          <Text style={{
+            fontSize: 20,
+            fontWeight: '800',
+            color: '#1F2937',
+          }}>
+            Vos Explorateurs
+          </Text>
             <TouchableOpacity 
-              style={styles.pendingBadge}
-              onPress={() => setFilterStatus('PENDING')}
-            >
-              <Text style={styles.pendingBadgeText}>
-                ⚠️ {t('mentor.status_pending_review', { count: totalPendingCount, plural: totalPendingCount > 1 ? 's' : '' })}
+            onPress={() => setIsCreationModalVisible(true)}
+            style={{
+              backgroundColor: '#10B981',
+              borderRadius: 12,
+              paddingVertical: 12,
+              paddingHorizontal: 20,
+              shadowColor: '#10B981',
+              shadowOffset: { width: 0, height: 4 },
+              shadowOpacity: 0.3,
+              shadowRadius: 8,
+              elevation: 4,
+            }}
+          >
+            <Text style={{
+              fontSize: 15,
+              fontWeight: '700',
+              color: '#FFFFFF',
+            }}>
+              + Ajouter
               </Text>
             </TouchableOpacity>
-          </Animatable.View>
-        )}
-      </Animatable.View>
-
-      {/* Section Gestion des Explorateurs */}
-      <View style={styles.explorerManagement}>
-        <View style={styles.managementHeader}>
-          <Text style={styles.subtitle}>
-            {t('mentor.explorers')}
-          </Text>
-          <TouchableOpacity 
-            style={styles.addButton} 
-            onPress={() => setIsCreationModalVisible(true)}
-          >
-            <LinearGradient
-              colors={PremiumTheme.gradients.primary.colors}
-              start={PremiumTheme.gradients.primary.start}
-              end={PremiumTheme.gradients.primary.end}
-              style={styles.addButtonGradient}
-            >
-              <Text style={styles.addButtonText}>{t('mentor.add_button')}</Text>
-            </LinearGradient>
-          </TouchableOpacity>
         </View>
-      </View>
+      )}
     </>
   );
 
   return (
     <SafeAreaView style={styles.safeArea}>
       {isLargeScreen ? (
-        // ========== VERSION iPad ==========
-        <ScrollView style={[styles.container, { maxWidth: 1400 }]} showsVerticalScrollIndicator={false}>
+        // ========== VERSION iPad PREMIUM avec SIDEBAR ==========
+        <View style={{ flex: 1, backgroundColor: '#F9FAFB' }}>
+          {/* LAYOUT AVEC SIDEBAR */}
+          <View style={{ flex: 1, flexDirection: 'row' }}>
+          {/* SIDEBAR NAVIGATION */}
+          <View style={{
+            width: 260,
+            backgroundColor: 'rgba(255, 255, 255, 0.98)',
+            borderRightWidth: 1,
+            borderRightColor: '#E5E7EB',
+            paddingVertical: 24,
+            paddingHorizontal: 20,
+            shadowColor: '#000',
+            shadowOffset: { width: 2, height: 0 },
+            shadowOpacity: 0.08,
+            shadowRadius: 12,
+            elevation: 4,
+          }}>
+            {/* Header Sidebar avec Avatar */}
+            <View style={{
+              flexDirection: 'row',
+              alignItems: 'center',
+              marginBottom: 32,
+              paddingBottom: 20,
+              borderBottomWidth: 1,
+              borderBottomColor: '#E5E7EB',
+            }}>
+              <View style={{
+                width: 50,
+                height: 50,
+                borderRadius: 25,
+                backgroundColor: '#10B981',
+                justifyContent: 'center',
+                alignItems: 'center',
+                marginRight: 12,
+              }}>
+                <Text style={{ fontSize: 24 }}>🎓</Text>
+              </View>
+              <View style={{ flex: 1 }}>
+                <Text style={{
+                  fontSize: 12,
+                  color: '#6B7280',
+                  marginBottom: 2,
+                }}>
+                  Mentor
+          </Text>
+                <Text style={{
+                  fontSize: 16,
+                  fontWeight: '700',
+                  color: '#1F2937',
+                }} numberOfLines={1}>
+                  {mentorName}
+                </Text>
+              </View>
+            </View>
+
+            {/* Stats compactes */}
+            <View style={{ marginBottom: 32, gap: 12 }}>
+              {/* Explorateurs */}
+              <View style={{
+                backgroundColor: '#EEF2FF',
+                borderRadius: 12,
+                padding: 14,
+                flexDirection: 'row',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+              }}>
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+                  <View style={{
+                    width: 32,
+                    height: 32,
+                    borderRadius: 16,
+                    backgroundColor: '#4F46E5',
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                  }}>
+                    <Text style={{ fontSize: 16 }}>👥</Text>
+                  </View>
+                  <Text style={{
+                    fontSize: 13,
+                    fontWeight: '600',
+                    color: '#6B7280',
+                  }}>{t('mentor.explorers')}</Text>
+                </View>
+                <Text style={{
+                  fontSize: 22,
+                  fontWeight: '900',
+                  color: '#4F46E5',
+                }}>
+                  {totalExplorers}
+                </Text>
+              </View>
+
+              {/* XP Total */}
+              <View style={{
+                backgroundColor: '#FEF3C7',
+                borderRadius: 12,
+                padding: 14,
+                flexDirection: 'row',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+              }}>
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+                  <View style={{
+                    width: 32,
+                    height: 32,
+                    borderRadius: 16,
+                    backgroundColor: '#F59E0B',
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                  }}>
+                    <Text style={{ fontSize: 16 }}>⚡</Text>
+                  </View>
+                  <Text style={{
+                    fontSize: 13,
+                    fontWeight: '600',
+                    color: '#6B7280',
+                  }}>XP Total</Text>
+                </View>
+                <Text style={{
+                  fontSize: 22,
+                  fontWeight: '900',
+                  color: '#F59E0B',
+                }}>
+                  {totalXP}
+                </Text>
+              </View>
+            </View>
+
+            {/* Menu Items */}
+            <View style={{ gap: 8 }}>
+          <TouchableOpacity 
+                style={{
+                  backgroundColor: '#10B981',
+                  borderRadius: 12,
+                  paddingVertical: 14,
+                  paddingHorizontal: 16,
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  gap: 12,
+                  shadowColor: '#10B981',
+                  shadowOffset: { width: 0, height: 4 },
+                  shadowOpacity: 0.3,
+                  shadowRadius: 8,
+                }}
+                activeOpacity={0.8}
+              >
+                <Text style={{ fontSize: 18 }}>📊</Text>
+                <Text style={{
+                  fontSize: 15,
+                  fontWeight: '700',
+                  color: '#FFFFFF',
+                  flex: 1,
+                }}>
+                  Vue d'ensemble
+                </Text>
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                style={{
+                  backgroundColor: '#F9FAFB',
+                  borderRadius: 12,
+                  paddingVertical: 14,
+                  paddingHorizontal: 16,
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  gap: 12,
+                  borderWidth: 1,
+                  borderColor: '#E5E7EB',
+                  opacity: 0.5,
+                }}
+                activeOpacity={0.8}
+                disabled={true}
+              >
+                <Text style={{ fontSize: 18 }}>🏆</Text>
+                <Text style={{
+                  fontSize: 15,
+                  fontWeight: '600',
+                  color: '#6B7280',
+                  flex: 1,
+                }}>
+                  Classement
+                </Text>
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                style={{
+                  backgroundColor: '#F97316',
+                  borderRadius: 12,
+                  paddingVertical: 14,
+                  paddingHorizontal: 16,
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  gap: 12,
+                  shadowColor: '#F97316',
+                  shadowOffset: { width: 0, height: 4 },
+                  shadowOpacity: 0.3,
+                  shadowRadius: 8,
+                  elevation: 4,
+                }}
+                activeOpacity={0.8}
+            onPress={() => setIsCreationModalVisible(true)}
+              >
+                <Text style={{ fontSize: 18 }}>➕</Text>
+                <Text style={{
+                  fontSize: 15,
+                  fontWeight: '700',
+                  color: '#FFFFFF',
+                  flex: 1,
+                }}>
+                  {t('mentor.add_explorer')}
+                </Text>
+              </TouchableOpacity>
+            </View>
+
+            {/* Bouton Déconnexion en bas */}
+            <View style={{ flex: 1 }} />
+            
+            {/* Bouton Langue */}
+            <TouchableOpacity
+              style={{
+                backgroundColor: '#FFFFFF',
+                borderRadius: 14,
+                paddingVertical: 14,
+                paddingHorizontal: 18,
+                flexDirection: 'row',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: 10,
+                borderWidth: 2,
+                borderColor: '#E5E7EB',
+                marginBottom: 14,
+                shadowColor: '#000',
+                shadowOffset: { width: 0, height: 2 },
+                shadowOpacity: 0.05,
+                shadowRadius: 4,
+                elevation: 2,
+              }}
+              onPress={handleLanguageToggle}
+              activeOpacity={0.7}
+            >
+              <Text style={{ fontSize: 18 }}>🌐</Text>
+              <Text style={{
+                fontSize: 15,
+                fontWeight: '700',
+                color: '#374151',
+              }}>
+                {i18n.language === 'fr' ? 'EN' : 'FR'}
+              </Text>
+            </TouchableOpacity>
+            
+            <TouchableOpacity
+              onPress={logout}
+              activeOpacity={0.7}
+          >
+            <LinearGradient
+                colors={['#EF4444', '#DC2626']}
+                start={{ x: 0, y: 0 }}
+                end={{ x: 1, y: 0 }}
+                style={{
+                  borderRadius: 14,
+                  paddingVertical: 14,
+                  paddingHorizontal: 18,
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  gap: 10,
+                  shadowColor: '#EF4444',
+                  shadowOffset: { width: 0, height: 4 },
+                  shadowOpacity: 0.3,
+                  shadowRadius: 8,
+                  elevation: 6,
+                }}
+              >
+                <Text style={{ fontSize: 18 }}>🚪</Text>
+                <Text style={{
+                  fontSize: 15,
+                  fontWeight: '800',
+                  color: '#FFFFFF',
+                  letterSpacing: 0.5,
+                }}>
+                  {t('global.logout')}
+                </Text>
+            </LinearGradient>
+          </TouchableOpacity>
+        </View>
+
+          {/* CONTENU PRINCIPAL */}
+          <ScrollView 
+            style={{ flex: 1 }} 
+            contentContainerStyle={{ 
+              padding: 40,
+              maxWidth: 1200,
+              width: '100%',
+              alignSelf: 'center',
+            }}
+            showsVerticalScrollIndicator={false}
+          >
+          {/* Titre de page iPad */}
+          <View style={{
+            marginBottom: 20,
+            paddingBottom: 16,
+            borderBottomWidth: 1,
+            borderBottomColor: '#E5E7EB',
+          }}>
+            <Text style={{
+              fontSize: 28,
+              fontWeight: '800',
+              color: '#1F2937',
+              marginBottom: 4,
+            }}>
+              {t('mentor.dashboard')}
+            </Text>
+            <Text style={{
+              fontSize: 14,
+              color: '#6B7280',
+              fontWeight: '500',
+            }}>
+              Gérez vos explorateurs et suivez leur progression
+            </Text>
+      </View>
+
           {/* Header avec KPIs */}
           {renderListHeader()}
 
-          {/* Liste des explorateurs en 2 colonnes */}
+          {/* Liste des explorateurs (pleine largeur) */}
           <View style={{
-            flexDirection: 'row',
-            flexWrap: 'wrap',
-            gap: 20,
             marginBottom: 40,
           }}>
             {explorersWithProgress.length > 0 ? (
               explorersWithProgress.map(explorer => renderExplorerCardIpad(explorer))
             ) : (
-              <Text style={styles.mobileExplorersListEmpty}>
-                {t('mentor.no_explorers')}
-              </Text>
+              <View style={{
+                width: '100%',
+                padding: 60,
+                alignItems: 'center',
+                backgroundColor: '#FFFFFF',
+                borderRadius: 20,
+                borderWidth: 1,
+                borderColor: 'rgba(0, 0, 0, 0.06)',
+              }}>
+                <Text style={{
+                  fontSize: 18,
+                  color: '#9CA3AF',
+                  fontWeight: '600',
+                  textAlign: 'center',
+                }}>
+                  {t('mentor.no_explorers')}
+                </Text>
+                <Text style={{
+                  fontSize: 14,
+                  color: '#D1D5DB',
+                  marginTop: 8,
+                  textAlign: 'center',
+                }}>
+                  Cliquez sur "+ Ajouter" pour créer votre premier explorateur
+                </Text>
+              </View>
             )}
           </View>
-        </ScrollView>
+          </ScrollView>
+          </View>
+        </View>
       ) : (
         // ========== VERSION MOBILE (inchangé) ==========
         <>
@@ -1015,13 +1710,13 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
 const styles = StyleSheet.create({
   safeArea: { 
     flex: 1, 
-    backgroundColor: PremiumTheme.colors.lightGray,
+    backgroundColor: '#F9FAFB', // Gris très clair pour iPad premium
   },
   loadingContainer: { 
     flex: 1, 
     justifyContent: 'center', 
     alignItems: 'center', 
-    backgroundColor: PremiumTheme.colors.lightGray,
+    backgroundColor: '#F9FAFB',
   },
   loadingText: { 
     marginTop: PremiumTheme.spacing.sm, 

@@ -273,9 +273,7 @@ const AppContent: React.FC = () => {
             name="Mentor" 
             component={MentorDashboardScreen} 
             options={{ 
-              headerTitle: t('mentor.title'),
-              headerBackVisible: false,
-              headerRight: () => <HeaderRightMentor logout={logout} t={t} />,
+              headerShown: false, // Masqué car on a une sidebar sur iPad
               animation: 'slide_from_bottom',
             }}
           />

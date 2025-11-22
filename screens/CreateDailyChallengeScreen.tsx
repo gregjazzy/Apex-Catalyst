@@ -5,6 +5,8 @@ import { View, Text, StyleSheet, ScrollView, TouchableOpacity, TextInput, Alert,
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useTranslation } from 'react-i18next';
+import { LinearGradient } from 'expo-linear-gradient';
+import { useResponsive } from '../hooks/useResponsive';
 import { createCustomDailyChallenge } from '../services/dataService';
 
 type Props = NativeStackScreenProps<any, 'CreateDailyChallenge'>;
@@ -80,6 +82,8 @@ const DAILY_CHALLENGE_THEMES = [
 const CreateDailyChallengeScreen: React.FC<Props> = ({ navigation, route }) => {
   const { t, i18n } = useTranslation();
   const { explorerName, explorerId } = route.params;
+  const { isTablet, isDesktop } = useResponsive();
+  const isLargeScreen = isTablet || isDesktop;
 
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
@@ -223,11 +227,20 @@ const CreateDailyChallengeScreen: React.FC<Props> = ({ navigation, route }) => {
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
-        {/* Header */}
-        <View style={styles.header}>
-          <Text style={styles.title}>📅 {t('mentor.create_daily_challenge')}</Text>
-          <Text style={styles.subtitle}>{t('mentor.for')} {explorerName}</Text>
-        </View>
+        {/* Header avec gradient */}
+        <LinearGradient
+          colors={['#F59E0B', '#D97706']}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 0 }}
+          style={[styles.headerGradient, isLargeScreen && styles.headerGradientTablet]}
+        >
+          <Text style={[styles.title, isLargeScreen && styles.titleTablet]}>
+            📅 {t('mentor.create_daily_challenge')}
+          </Text>
+          <Text style={[styles.subtitle, isLargeScreen && styles.subtitleTablet]}>
+            {t('mentor.for')} {explorerName}
+          </Text>
+        </LinearGradient>
 
         {/* Info Card */}
         <View style={styles.infoCard}>
@@ -370,24 +383,38 @@ const CreateDailyChallengeScreen: React.FC<Props> = ({ navigation, route }) => {
         </View>
 
         {/* Boutons */}
-        <View style={styles.buttons}>
+        <View style={[styles.buttons, isLargeScreen && styles.buttonsTablet]}>
           <TouchableOpacity
-            style={[styles.button, styles.buttonSecondary]}
+            style={[styles.button, styles.buttonSecondary, isLargeScreen && styles.buttonTablet]}
             onPress={() => navigation.goBack()}
             disabled={isSubmitting}
+            activeOpacity={0.7}
           >
             <Text style={styles.buttonSecondaryText}>{t('global.cancel')}</Text>
           </TouchableOpacity>
           <TouchableOpacity
-            style={[styles.button, styles.buttonPrimary, isSubmitting && styles.buttonDisabled]}
+            style={[styles.button, styles.buttonPrimary, isSubmitting && styles.buttonDisabled, isLargeScreen && styles.buttonTablet]}
             onPress={handleSave}
             disabled={isSubmitting}
+            activeOpacity={0.8}
           >
-            {isSubmitting ? (
-              <ActivityIndicator color="#FFFFFF" />
-            ) : (
-              <Text style={styles.buttonPrimaryText}>{t('global.save')}</Text>
-            )}
+            <LinearGradient
+              colors={isSubmitting ? ['#9CA3AF', '#9CA3AF'] : ['#10B981', '#059669']}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 1, y: 0 }}
+              style={styles.buttonGradient}
+            >
+              {isSubmitting ? (
+                <>
+                  <ActivityIndicator color="#FFFFFF" size="small" style={{ marginRight: 8 }} />
+                  <Text style={styles.buttonPrimaryText}>
+                    {t('global.saving') || 'Enregistrement...'}
+                  </Text>
+                </>
+              ) : (
+                <Text style={styles.buttonPrimaryText}>{t('global.save')}</Text>
+              )}
+            </LinearGradient>
           </TouchableOpacity>
         </View>
       </ScrollView>
@@ -497,22 +524,30 @@ const CreateDailyChallengeScreen: React.FC<Props> = ({ navigation, route }) => {
                 style={[styles.saveButton, isGeneratingAI && styles.saveButtonDisabled]}
                 onPress={handleGenerateWithAI}
                 disabled={isGeneratingAI}
+                activeOpacity={0.8}
               >
-                {isGeneratingAI ? (
-                  <>
-                    <ActivityIndicator size="small" color="#FFFFFF" />
-                    <Text style={styles.saveButtonText}>
-                      {t('mentor.ai_generating') || 'Génération en cours...'}
-                    </Text>
-                  </>
-                ) : (
-                  <>
-                    <Text style={styles.saveButtonIcon}>✨</Text>
-                    <Text style={styles.saveButtonText}>
-                      {t('mentor.ai_generate_challenge') || 'Générer le défi'}
-                    </Text>
-                  </>
-                )}
+                <LinearGradient
+                  colors={isGeneratingAI ? ['#9CA3AF', '#9CA3AF'] : ['#7C3AED', '#6D28D9']}
+                  start={{ x: 0, y: 0 }}
+                  end={{ x: 1, y: 0 }}
+                  style={styles.saveButtonGradient}
+                >
+                  {isGeneratingAI ? (
+                    <>
+                      <ActivityIndicator size="small" color="#FFFFFF" style={{ marginRight: 8 }} />
+                      <Text style={styles.saveButtonText}>
+                        {t('mentor.ai_generating') || 'Génération en cours...'}
+                      </Text>
+                    </>
+                  ) : (
+                    <>
+                      <Text style={styles.saveButtonIcon}>✨</Text>
+                      <Text style={styles.saveButtonText}>
+                        {t('mentor.ai_generate_challenge') || 'Générer le défi'}
+                      </Text>
+                    </>
+                  )}
+                </LinearGradient>
               </TouchableOpacity>
             </ScrollView>
           </View>
@@ -531,18 +566,36 @@ const styles = StyleSheet.create({
     flex: 1,
     padding: 20,
   },
-  header: {
+  headerGradient: {
+    padding: 24,
     marginBottom: 20,
+    borderRadius: 16,
+    shadowColor: '#F59E0B',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.3,
+    shadowRadius: 8,
+    elevation: 6,
+  },
+  headerGradientTablet: {
+    padding: 30,
+    marginBottom: 24,
   },
   title: {
-    fontSize: 24,
-    fontWeight: '700',
-    color: '#1F2937',
-    marginBottom: 4,
+    fontSize: 26,
+    fontWeight: '800',
+    color: '#FFFFFF',
+    marginBottom: 6,
+  },
+  titleTablet: {
+    fontSize: 32,
   },
   subtitle: {
     fontSize: 16,
-    color: '#6B7280',
+    color: 'rgba(255,255,255,0.95)',
+    fontWeight: '500',
+  },
+  subtitleTablet: {
+    fontSize: 18,
   },
   infoCard: {
     flexDirection: 'row',
@@ -810,31 +863,87 @@ const styles = StyleSheet.create({
   },
   button: {
     flex: 1,
-    padding: 16,
-    borderRadius: 12,
-    alignItems: 'center',
   },
   buttonPrimary: {
-    backgroundColor: '#4F46E5',
+    borderRadius: 14,
+    overflow: 'hidden',
+    shadowColor: '#10B981',
+    shadowOffset: { width: 0, y: 4 },
+    shadowOpacity: 0.3,
+    shadowRadius: 8,
+    elevation: 6,
+  },
+  buttonTablet: {
+    paddingVertical: 20,
+  },
+  buttonGradient: {
+    paddingVertical: 18,
+    paddingHorizontal: 24,
+    alignItems: 'center',
+    justifyContent: 'center',
+    flexDirection: 'row',
   },
   buttonPrimaryText: {
-    fontSize: 16,
-    fontWeight: '700',
+    fontSize: 17,
+    fontWeight: '800',
     color: '#FFFFFF',
+    letterSpacing: 0.5,
   },
   buttonDisabled: {
-    backgroundColor: '#9CA3AF',
-    opacity: 0.6,
+    opacity: 0.5,
   },
   buttonSecondary: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#F3F4F6',
     borderWidth: 2,
     borderColor: '#E5E7EB',
+    borderRadius: 14,
+    paddingVertical: 18,
+    paddingHorizontal: 24,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   buttonSecondaryText: {
-    fontSize: 16,
+    fontSize: 17,
     fontWeight: '700',
     color: '#6B7280',
+  },
+  buttons: {
+    flexDirection: 'row',
+    gap: 14,
+    marginTop: 24,
+    marginBottom: 20,
+  },
+  buttonsTablet: {
+    gap: 18,
+  },
+  saveButton: {
+    borderRadius: 14,
+    overflow: 'hidden',
+    shadowColor: '#7C3AED',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.3,
+    shadowRadius: 8,
+    elevation: 6,
+  },
+  saveButtonDisabled: {
+    opacity: 0.5,
+  },
+  saveButtonGradient: {
+    paddingVertical: 16,
+    paddingHorizontal: 24,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  saveButtonIcon: {
+    fontSize: 20,
+    marginRight: 8,
+  },
+  saveButtonText: {
+    fontSize: 16,
+    fontWeight: '800',
+    color: '#FFFFFF',
+    letterSpacing: 0.5,
   },
 });
 

@@ -7,21 +7,54 @@ import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useTranslation } from 'react-i18next';
 import { LinearGradient } from 'expo-linear-gradient';
 import { isAIValidationEnabled, setAIValidationEnabled } from '../services/aiValidatorService';
+import { useResponsive } from '../hooks/useResponsive';
+import { fetchExplorerProgress, ExplorerProgressItem } from '../services/dataService';
+import { MentorEvaluationModal } from '../components/MentorEvaluationModal';
 
 type Props = NativeStackScreenProps<any, 'AdvancedSettings'>;
 
 const AdvancedSettingsScreen: React.FC<Props> = ({ navigation, route }) => {
   const { t } = useTranslation();
-  const { explorerName, explorerId, hasQuestionnaire} = route.params;
+  const { explorerName, explorerId, hasQuestionnaire, mode } = route.params;
+  const { isTablet, isDesktop } = useResponsive();
+  const isLargeScreen = isTablet || isDesktop;
+  const isEvaluateMode = mode === 'evaluate'; // Mode évaluation uniquement
   
   // État pour l'AI validation
   const [aiEnabled, setAiEnabled] = useState(true);
   const [loadingAI, setLoadingAI] = useState(true);
   
+  // État pour les défis (iPad uniquement)
+  const [explorerProgress, setExplorerProgress] = useState<ExplorerProgressItem[]>([]);
+  const [loadingProgress, setLoadingProgress] = useState(true);
+  
+  // States pour le modal d'évaluation
+  const [isEvaluationModalVisible, setIsEvaluationModalVisible] = useState(false);
+  const [currentProgressItem, setCurrentProgressItem] = useState<ExplorerProgressItem | null>(null);
+  const [currentDefiTitle, setCurrentDefiTitle] = useState('');
+  const [currentDefiContent, setCurrentDefiContent] = useState('');
+  
+  // Flag pour savoir si des changements ont été faits
+  const [hasChanges, setHasChanges] = useState(false);
+  
   // Charger le statut AI au montage
   useEffect(() => {
     loadAIStatus();
-  }, [explorerId]);
+    // Charger les défis uniquement en mode évaluation et sur iPad
+    if (isLargeScreen && isEvaluateMode) {
+      loadProgress();
+    }
+  }, [explorerId, isLargeScreen, isEvaluateMode]);
+  
+  // Prévenir le dashboard au démontage si des changements ont été faits
+  useEffect(() => {
+    return () => {
+      if (hasChanges) {
+        // On navigue vers le dashboard avec shouldRefresh
+        navigation.navigate('Mentor', { shouldRefresh: true });
+      }
+    };
+  }, [hasChanges, navigation]);
   
   const loadAIStatus = async () => {
     try {
@@ -31,6 +64,17 @@ const AdvancedSettingsScreen: React.FC<Props> = ({ navigation, route }) => {
       console.error('Erreur chargement statut AI:', error);
     } finally {
       setLoadingAI(false);
+    }
+  };
+  
+  const loadProgress = async () => {
+    try {
+      const progress = await fetchExplorerProgress(explorerId);
+      setExplorerProgress(progress);
+    } catch (error) {
+      console.error('Erreur chargement progression:', error);
+    } finally {
+      setLoadingProgress(false);
     }
   };
   
@@ -56,16 +100,170 @@ const AdvancedSettingsScreen: React.FC<Props> = ({ navigation, route }) => {
       setLoadingAI(false);
     }
   };
+  
+  // Fonction pour ouvrir l'évaluation d'un défi
+  const handleOpenEvaluation = (progress: ExplorerProgressItem) => {
+    console.log('📝 Ouverture évaluation pour:', progress.moduleId + '/' + progress.defiId);
+    
+    // Charger le contenu pédagogique du défi depuis i18n (comme dans MentorDashboardScreen)
+    const defiKey = `${progress.moduleId.toLowerCase()}.${progress.defiId}`;
+    const content = t(defiKey, { returnObjects: true }) as any;
+    
+    setCurrentDefiContent(content);
+    setCurrentProgressItem(progress);
+    const defiTitle = `${progress.moduleId.toUpperCase()}/${progress.defiId.toUpperCase().replace('DEFI', 'D')}`;
+    setCurrentDefiTitle(defiTitle);
+    setIsEvaluationModalVisible(true);
+  };
+  
+  // Fonction pour fermer le modal d'évaluation
+  const handleCloseEvaluation = (shouldRefresh?: boolean) => {
+    setIsEvaluationModalVisible(false);
+    setCurrentProgressItem(null);
+    setCurrentDefiTitle('');
+    setCurrentDefiContent('');
+    
+    // Recharger la progression locale
+    loadProgress();
+    
+    // Si une évaluation a été faite, marquer les changements
+    if (shouldRefresh) {
+      setHasChanges(true);
+    }
+  };
 
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
         {/* Header */}
         <View style={styles.header}>
-          <Text style={styles.title}>✨ {t('mentor.customize_for', { name: explorerName })}</Text>
-          <Text style={styles.subtitle}>{t('mentor.customize_subtitle')}</Text>
+          <Text style={styles.title}>
+            {isEvaluateMode ? `📋 ${t('mentor.challenges_to_evaluate') || 'Défis à évaluer'}` : `✨ ${t('mentor.customize_for', { name: explorerName })}`}
+          </Text>
+          <Text style={styles.subtitle}>
+            {isEvaluateMode 
+              ? `${t('mentor.evaluate_subtitle') || 'Évaluez les défis soumis par'} ${explorerName}` 
+              : t('mentor.customize_subtitle')
+            }
+          </Text>
         </View>
 
+        {/* SECTION DÉFIS À ÉVALUER - UNIQUEMENT iPAD ET MODE ÉVALUATION */}
+        {isLargeScreen && isEvaluateMode && (
+          <View style={styles.challengesSection}>
+            <View style={styles.challengesHeader}>
+              <Text style={styles.challengesSectionTitle}>
+                ⚡ {t('mentor.challenges_to_evaluate') || 'Défis à évaluer'}
+              </Text>
+              {!loadingProgress && (
+                <View style={[
+                  styles.challengesBadge,
+                  { backgroundColor: explorerProgress.filter(p => p.evaluationStatus === 'SOUMIS').length > 0 ? '#FEF3C7' : '#D1FAE5' }
+                ]}>
+                  <Text style={[
+                    styles.challengesBadgeText,
+                    { color: explorerProgress.filter(p => p.evaluationStatus === 'SOUMIS').length > 0 ? '#F59E0B' : '#10B981' }
+                  ]}>
+                    {explorerProgress.filter(p => p.evaluationStatus === 'SOUMIS').length}
+                  </Text>
+                </View>
+              )}
+            </View>
+            
+            {loadingProgress ? (
+              <View style={styles.challengesLoading}>
+                <ActivityIndicator size="large" color="#10B981" />
+              </View>
+            ) : (
+              <>
+                {explorerProgress.filter(p => p.evaluationStatus === 'SOUMIS').length > 0 ? (
+                  <View style={styles.challengesGrid}>
+                    {explorerProgress
+                      .filter(p => p.evaluationStatus === 'SOUMIS')
+                      .sort((a, b) => new Date(a.completedAt).getTime() - new Date(b.completedAt).getTime())
+                      .map((item, index) => {
+                        // Récupérer le titre du défi depuis i18n
+                        const defiKey = `${item.moduleId.toLowerCase()}.${item.defiId}.titre`;
+                        const defiTitle = t(defiKey);
+                        const displayTitle = defiTitle !== defiKey ? defiTitle : `Défi ${item.defiId.replace('defi', '')}`;
+                        const daysAgo = Math.floor((Date.now() - new Date(item.completedAt).getTime()) / (1000 * 60 * 60 * 24));
+                        
+                        return (
+                          <TouchableOpacity
+                            key={item.id || index}
+                            style={styles.challengeCard}
+                            onPress={() => handleOpenEvaluation(item)}
+                            activeOpacity={0.7}
+                          >
+                            <LinearGradient
+                              colors={['#FBBF24', '#F59E0B']}
+                              start={{ x: 0, y: 0 }}
+                              end={{ x: 1, y: 0 }}
+                              style={styles.challengeCardBand}
+                            />
+                            
+                            <View style={styles.challengeCardContent}>
+                              <View style={styles.challengeCardHeader}>
+                                <View style={styles.challengeCardModuleBadge}>
+                                  <Text style={styles.challengeCardModuleText}>
+                                    {item.moduleId.toUpperCase()}
+                                  </Text>
+                                </View>
+                                {daysAgo > 2 && (
+                                  <View style={styles.challengeCardUrgent}>
+                                    <Text style={styles.challengeCardUrgentText}>
+                                      🔥 {daysAgo}j
+                                    </Text>
+                                  </View>
+                                )}
+                              </View>
+
+                              <Text style={styles.challengeCardTitle} numberOfLines={2}>
+                                {displayTitle}
+                              </Text>
+
+                              <View style={styles.challengeCardMeta}>
+                                <Text style={styles.challengeCardMetaLabel}>📅 Soumis</Text>
+                                <Text style={styles.challengeCardMetaValue}>
+                                  {new Date(item.completedAt).toLocaleDateString('fr-FR', {
+                                    day: 'numeric',
+                                    month: 'short',
+                                  })} • {new Date(item.completedAt).toLocaleTimeString('fr-FR', {
+                                    hour: '2-digit',
+                                    minute: '2-digit'
+                                  })}
+                                </Text>
+                              </View>
+
+                              <View style={styles.challengeCardButton}>
+                                <Text style={styles.challengeCardButtonText}>
+                                  ⚡ Évaluer
+                                </Text>
+                              </View>
+                            </View>
+                          </TouchableOpacity>
+                        );
+                      })}
+                  </View>
+                ) : (
+                  <View style={styles.challengesEmpty}>
+                    <Text style={styles.challengesEmptyIcon}>✅</Text>
+                    <Text style={styles.challengesEmptyText}>
+                      Tous les défis sont évalués !
+                    </Text>
+                    <Text style={styles.challengesEmptySubtext}>
+                      Aucun défi en attente d'évaluation pour {explorerName}
+                    </Text>
+                  </View>
+                )}
+              </>
+            )}
+          </View>
+        )}
+
+        {/* OPTIONS DE CONFIGURATION - Cachées en mode évaluation */}
+        {!isEvaluateMode && (
+          <>
         {/* Option 1 : Questionnaire */}
         <TouchableOpacity
           style={styles.optionCard}
@@ -178,7 +376,20 @@ const AdvancedSettingsScreen: React.FC<Props> = ({ navigation, route }) => {
             {t('mentor.advanced_settings_info')}
           </Text>
         </View>
+          </>
+        )}
       </ScrollView>
+      
+      {/* Modal d'évaluation */}
+      {currentProgressItem && (
+        <MentorEvaluationModal
+          isVisible={isEvaluationModalVisible}
+          onClose={handleCloseEvaluation}
+          progressItem={currentProgressItem}
+          defiTitle={currentDefiTitle}
+          defiContent={currentDefiContent}
+        />
+      )}
     </SafeAreaView>
   );
 };
@@ -321,6 +532,152 @@ const styles = StyleSheet.create({
     color: '#6B7280',
     marginBottom: 4,
     lineHeight: 18,
+  },
+  // Styles pour la section des défis (iPad)
+  challengesSection: {
+    backgroundColor: '#FFFFFF',
+    padding: 24,
+    borderRadius: 20,
+    marginBottom: 20,
+    borderWidth: 1,
+    borderColor: 'rgba(0, 0, 0, 0.06)',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.08,
+    shadowRadius: 12,
+    elevation: 4,
+  },
+  challengesHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 20,
+  },
+  challengesSectionTitle: {
+    fontSize: 22,
+    fontWeight: '900',
+    color: '#1F2937',
+  },
+  challengesBadge: {
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 20,
+  },
+  challengesBadgeText: {
+    fontSize: 14,
+    fontWeight: '700',
+  },
+  challengesLoading: {
+    alignItems: 'center',
+    padding: 40,
+  },
+  challengesGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 16,
+  },
+  challengeCard: {
+    width: '48%',
+    backgroundColor: '#FFFFFF',
+    borderRadius: 16,
+    overflow: 'hidden',
+    borderWidth: 1,
+    borderColor: '#E5E7EB',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 8,
+    elevation: 3,
+  },
+  challengeCardBand: {
+    height: 6,
+    width: '100%',
+  },
+  challengeCardContent: {
+    padding: 16,
+  },
+  challengeCardHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 12,
+  },
+  challengeCardModuleBadge: {
+    backgroundColor: '#EEF2FF',
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderRadius: 8,
+  },
+  challengeCardModuleText: {
+    fontSize: 12,
+    fontWeight: '800',
+    color: '#4F46E5',
+  },
+  challengeCardUrgent: {
+    backgroundColor: '#FEE2E2',
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderRadius: 8,
+  },
+  challengeCardUrgentText: {
+    fontSize: 11,
+    fontWeight: '700',
+    color: '#DC2626',
+  },
+  challengeCardTitle: {
+    fontSize: 16,
+    fontWeight: '700',
+    color: '#1F2937',
+    marginBottom: 12,
+    lineHeight: 22,
+  },
+  challengeCardMeta: {
+    marginBottom: 16,
+  },
+  challengeCardMetaLabel: {
+    fontSize: 11,
+    fontWeight: '600',
+    color: '#6B7280',
+    textTransform: 'uppercase',
+    letterSpacing: 0.5,
+    marginBottom: 4,
+  },
+  challengeCardMetaValue: {
+    fontSize: 13,
+    fontWeight: '500',
+    color: '#374151',
+  },
+  challengeCardButton: {
+    backgroundColor: '#F59E0B',
+    paddingVertical: 12,
+    borderRadius: 12,
+    alignItems: 'center',
+  },
+  challengeCardButtonText: {
+    fontSize: 14,
+    fontWeight: '800',
+    color: '#FFFFFF',
+  },
+  challengesEmpty: {
+    padding: 40,
+    alignItems: 'center',
+    backgroundColor: '#F9FAFB',
+    borderRadius: 16,
+  },
+  challengesEmptyIcon: {
+    fontSize: 48,
+    marginBottom: 12,
+  },
+  challengesEmptyText: {
+    fontSize: 18,
+    fontWeight: '700',
+    color: '#10B981',
+    marginBottom: 8,
+  },
+  challengesEmptySubtext: {
+    fontSize: 14,
+    color: '#6B7280',
+    textAlign: 'center',
   },
 });
 

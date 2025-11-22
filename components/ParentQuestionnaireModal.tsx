@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { Modal, View, Text, StyleSheet, ScrollView, TextInput, TouchableOpacity, Alert, ActivityIndicator } from 'react-native';
 import { useTranslation } from 'react-i18next';
+import { LinearGradient } from 'expo-linear-gradient';
+import { useResponsive } from '../hooks/useResponsive';
 import { saveParentQuestionnaire, ChildProfile, getChildProfile } from '../services/dataService';
 
 interface ParentQuestionnaireModalProps {
@@ -19,6 +21,9 @@ const ParentQuestionnaireModal: React.FC<ParentQuestionnaireModalProps> = ({
     onSkip,
 }) => {
     const { t } = useTranslation();
+    const { isTablet, isDesktop } = useResponsive();
+    const isLargeScreen = isTablet || isDesktop;
+    
     const [bestFriend, setBestFriend] = useState('');
     const [favoriteActivity, setFavoriteActivity] = useState('');
     const [favoriteGame, setFavoriteGame] = useState('');
@@ -144,10 +149,19 @@ const ParentQuestionnaireModal: React.FC<ParentQuestionnaireModalProps> = ({
     return (
         <Modal visible={visible} animationType="slide" presentationStyle="pageSheet">
             <View style={styles.container}>
-                <View style={styles.header}>
-                    <Text style={styles.title}>{t('questionnaire.title')} {explorerName}</Text>
-                    <Text style={styles.subtitle}>{t('questionnaire.subtitle')}</Text>
-                </View>
+                <LinearGradient
+                    colors={['#4F46E5', '#6366F1']}
+                    start={{ x: 0, y: 0 }}
+                    end={{ x: 1, y: 0 }}
+                    style={styles.headerGradient}
+                >
+                    <Text style={[styles.title, isLargeScreen && styles.titleTablet]}>
+                        ✨ {t('questionnaire.title')} {explorerName}
+                    </Text>
+                    <Text style={[styles.subtitle, isLargeScreen && styles.subtitleTablet]}>
+                        {t('questionnaire.subtitle')}
+                    </Text>
+                </LinearGradient>
 
                 {loading ? (
                     <View style={styles.loadingContainer}>
@@ -333,17 +347,30 @@ const ParentQuestionnaireModal: React.FC<ParentQuestionnaireModalProps> = ({
                 )}
 
                 <View style={styles.footer}>
-                    <TouchableOpacity style={styles.skipButton} onPress={onSkip}>
+                    <TouchableOpacity 
+                        style={[styles.skipButton, isLargeScreen && styles.skipButtonTablet]} 
+                        onPress={onSkip}
+                        activeOpacity={0.7}
+                    >
                         <Text style={styles.skipButtonText}>{t('questionnaire.skip')}</Text>
                     </TouchableOpacity>
                     <TouchableOpacity
-                        style={[styles.submitButton, submitting && styles.submitButtonDisabled]}
+                        style={[styles.submitButton, submitting && styles.submitButtonDisabled, isLargeScreen && styles.submitButtonTablet]}
                         onPress={handleSubmit}
                         disabled={submitting}
+                        activeOpacity={0.8}
                     >
-                        <Text style={styles.submitButtonText}>
-                            {submitting ? t('questionnaire.submitting') : t('questionnaire.submit')}
-                        </Text>
+                        <LinearGradient
+                            colors={submitting ? ['#9CA3AF', '#9CA3AF'] : ['#10B981', '#059669']}
+                            start={{ x: 0, y: 0 }}
+                            end={{ x: 1, y: 0 }}
+                            style={styles.submitButtonGradient}
+                        >
+                            {submitting && <ActivityIndicator size="small" color="#fff" style={{ marginRight: 8 }} />}
+                            <Text style={styles.submitButtonText}>
+                                {submitting ? t('questionnaire.submitting') : t('questionnaire.submit')}
+                            </Text>
+                        </LinearGradient>
                     </TouchableOpacity>
                 </View>
             </View>
@@ -353,32 +380,152 @@ const ParentQuestionnaireModal: React.FC<ParentQuestionnaireModalProps> = ({
 
 const styles = StyleSheet.create({
     container: { flex: 1, backgroundColor: '#F9FAFB' },
-    header: { padding: 20, backgroundColor: '#fff', borderBottomWidth: 1, borderBottomColor: '#E5E7EB' },
-    title: { fontSize: 24, fontWeight: 'bold', color: '#1F2937' },
-    subtitle: { fontSize: 14, color: '#6B7280', marginTop: 4 },
+    headerGradient: { 
+        padding: 24, 
+        paddingTop: 40,
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 4 },
+        shadowOpacity: 0.2,
+        shadowRadius: 8,
+        elevation: 6,
+    },
+    title: { 
+        fontSize: 26, 
+        fontWeight: '800', 
+        color: '#FFFFFF',
+        marginBottom: 6,
+    },
+    titleTablet: {
+        fontSize: 32,
+    },
+    subtitle: { 
+        fontSize: 15, 
+        color: 'rgba(255,255,255,0.9)', 
+        lineHeight: 22,
+    },
+    subtitleTablet: {
+        fontSize: 17,
+    },
     loadingContainer: { flex: 1, justifyContent: 'center', alignItems: 'center' },
     loadingText: { fontSize: 16, color: '#6B7280', marginTop: 12 },
     scrollView: { flex: 1 },
     scrollContent: { padding: 20, paddingBottom: 40 },
-    section: { marginBottom: 24 },
-    question: { fontSize: 16, fontWeight: '600', color: '#1F2937', marginBottom: 12 },
-    questionSubtext: { fontSize: 13, color: '#6B7280', marginBottom: 12, fontStyle: 'italic' },
-    input: { backgroundColor: '#fff', borderWidth: 1, borderColor: '#E5E7EB', borderRadius: 8, padding: 12, fontSize: 16 },
-    inputSmall: { marginTop: 8 },
-    inputMultiline: { height: 100, textAlignVertical: 'top' },
-    optionsRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-    optionsColumn: { gap: 8 },
-    optionButton: { backgroundColor: '#fff', borderWidth: 1, borderColor: '#E5E7EB', borderRadius: 8, paddingVertical: 8, paddingHorizontal: 12 },
-    optionButtonWide: { backgroundColor: '#fff', borderWidth: 1, borderColor: '#E5E7EB', borderRadius: 8, paddingVertical: 12, paddingHorizontal: 16 },
-    optionSelected: { backgroundColor: '#4F46E5', borderColor: '#4F46E5' },
-    optionText: { fontSize: 14, color: '#1F2937' },
-    optionTextSelected: { color: '#fff', fontWeight: '600' },
-    footer: { flexDirection: 'row', padding: 16, backgroundColor: '#fff', borderTopWidth: 1, borderTopColor: '#E5E7EB', gap: 12 },
-    skipButton: { flex: 1, backgroundColor: '#E5E7EB', borderRadius: 8, padding: 16, alignItems: 'center' },
-    skipButtonText: { fontSize: 16, fontWeight: '600', color: '#6B7280' },
-    submitButton: { flex: 2, backgroundColor: '#4F46E5', borderRadius: 8, padding: 16, alignItems: 'center' },
-    submitButtonDisabled: { backgroundColor: '#9CA3AF' },
-    submitButtonText: { fontSize: 16, fontWeight: 'bold', color: '#fff' },
+    section: { marginBottom: 28 },
+    question: { 
+        fontSize: 17, 
+        fontWeight: '700', 
+        color: '#1F2937', 
+        marginBottom: 14,
+        lineHeight: 24,
+    },
+    questionSubtext: { 
+        fontSize: 14, 
+        color: '#6B7280', 
+        marginBottom: 12, 
+        fontStyle: 'italic',
+        lineHeight: 20,
+    },
+    input: { 
+        backgroundColor: '#fff', 
+        borderWidth: 2, 
+        borderColor: '#E5E7EB', 
+        borderRadius: 12, 
+        padding: 14, 
+        fontSize: 16,
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 1 },
+        shadowOpacity: 0.05,
+        shadowRadius: 2,
+        elevation: 1,
+    },
+    inputSmall: { marginTop: 10 },
+    inputMultiline: { height: 120, textAlignVertical: 'top', lineHeight: 22 },
+    optionsRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
+    optionsColumn: { gap: 10 },
+    optionButton: { 
+        backgroundColor: '#fff', 
+        borderWidth: 2, 
+        borderColor: '#E5E7EB', 
+        borderRadius: 12, 
+        paddingVertical: 10, 
+        paddingHorizontal: 16,
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 1 },
+        shadowOpacity: 0.05,
+        shadowRadius: 2,
+        elevation: 1,
+    },
+    optionButtonWide: { 
+        backgroundColor: '#fff', 
+        borderWidth: 2, 
+        borderColor: '#E5E7EB', 
+        borderRadius: 12, 
+        paddingVertical: 14, 
+        paddingHorizontal: 18,
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 1 },
+        shadowOpacity: 0.05,
+        shadowRadius: 2,
+        elevation: 1,
+    },
+    optionSelected: { 
+        backgroundColor: '#4F46E5', 
+        borderColor: '#4F46E5',
+        shadowColor: '#4F46E5',
+        shadowOpacity: 0.3,
+    },
+    optionText: { fontSize: 15, color: '#1F2937', fontWeight: '500' },
+    optionTextSelected: { color: '#fff', fontWeight: '700' },
+    footer: { 
+        flexDirection: 'row', 
+        padding: 18, 
+        backgroundColor: '#fff', 
+        borderTopWidth: 1, 
+        borderTopColor: '#E5E7EB', 
+        gap: 14,
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: -2 },
+        shadowOpacity: 0.05,
+        shadowRadius: 4,
+        elevation: 4,
+    },
+    skipButton: { 
+        flex: 1, 
+        backgroundColor: '#F3F4F6', 
+        borderRadius: 14, 
+        padding: 18, 
+        alignItems: 'center',
+        borderWidth: 2,
+        borderColor: '#E5E7EB',
+    },
+    skipButtonTablet: {
+        padding: 20,
+    },
+    skipButtonText: { fontSize: 16, fontWeight: '700', color: '#6B7280' },
+    submitButton: { 
+        flex: 2, 
+        borderRadius: 14, 
+        overflow: 'hidden',
+        shadowColor: '#10B981',
+        shadowOffset: { width: 0, height: 4 },
+        shadowOpacity: 0.3,
+        shadowRadius: 8,
+        elevation: 6,
+    },
+    submitButtonTablet: {
+        flex: 2.5,
+    },
+    submitButtonDisabled: { 
+        shadowColor: '#9CA3AF',
+        shadowOpacity: 0.2,
+    },
+    submitButtonGradient: {
+        padding: 18,
+        alignItems: 'center',
+        justifyContent: 'center',
+        flexDirection: 'row',
+    },
+    submitButtonText: { fontSize: 17, fontWeight: '800', color: '#fff', letterSpacing: 0.5 },
 });
 
 export default ParentQuestionnaireModal;

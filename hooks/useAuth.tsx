@@ -100,7 +100,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
              const loggedInUser: UserProfile = { ...data.user, role: 'mentor' } as UserProfile;
              setSession(data.session);
              setUser(loggedInUser);
-             Alert.alert('✅ Connexion réussie', `Bienvenue, Mentor !`);
+             // Pas d'alerte - la navigation se fait automatiquement
           }
       } else if (isExplorerSolo && password) {
           // NOUVEAU: Mode explorateur solo - Essayer connexion puis création
@@ -117,7 +117,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
               } as UserProfile;
               setSession({ ...SIM_SESSION_BASE, user: loggedInUser });
               setUser(loggedInUser);
-              Alert.alert('👋 Re-bonjour !', `Content de te revoir, ${existingExplorer.name}!`);
+              // Pas d'alerte - la navigation se fait automatiquement
           } else {
               // 2. Si connexion échoue, essayer de créer le compte
               const newExplorer = await createSoloExplorer(nameOrEmail, password);
@@ -131,7 +131,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
                   } as UserProfile;
                   setSession({ ...SIM_SESSION_BASE, user: loggedInUser });
                   setUser(loggedInUser);
-                  Alert.alert('🎉 Compte créé !', `Bienvenue, ${newExplorer.name}! Ton aventure commence maintenant.`);
+                  // Pas d'alerte - la navigation se fait automatiquement
               } else {
                   Alert.alert(i18n.t('global.error'), "Impossible de créer le compte. Ce nom est peut-être déjà pris.");
               }
@@ -149,7 +149,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
               } as UserProfile;
               setSession({ ...SIM_SESSION_BASE, user: loggedInUser });
               setUser(loggedInUser);
-              Alert.alert(i18n.t('global.welcome'), `Bienvenue, ${explorerProfile.name}!`);
+              // Pas d'alerte - la navigation se fait automatiquement
           } else {
               Alert.alert(i18n.t('global.error'), "Nom de l'Explorateur ou Code PIN incorrect.");
           }

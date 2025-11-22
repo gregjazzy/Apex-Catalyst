@@ -655,7 +655,7 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                             fontWeight: '700',
                                             color: ApexTheme2025.colors.primary,
                                         }}>
-                                            🏠 Tableau de Bord
+                                            🏠 {t('mentor.dashboard')}
                                         </Text>
                                     </View>
 
@@ -822,7 +822,7 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                                 fontWeight: '600',
                                                 color: ApexTheme2025.colors.gray800,
                                             }}>
-                                                Mes Badges
+                                                {t('badges.my_badges') || 'Mes Badges'}
                                             </Text>
                                         </View>
                                         {unseenBadgesCount > 0 && (
@@ -866,7 +866,7 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                         fontWeight: '600',
                                         color: ApexTheme2025.colors.gray700,
                                     }}>
-                                        Déconnexion
+                                        {t('global.logout')}
                                     </Text>
                                 </TouchableOpacity>
                             </View>
@@ -1156,7 +1156,7 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                 marginBottom: 6,
                                 letterSpacing: -0.5,
                             }}>
-                                📊 Tableau de Bord
+                                📊 {t('mentor.dashboard')}
                             </Text>
                             <Text style={{
                                 fontSize: 17,
@@ -1164,7 +1164,7 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                 fontWeight: '500',
                                 letterSpacing: 0.2,
                             }}>
-                                Bienvenue dans ton espace d'apprentissage
+                                {t('dashboard.welcome_message') || 'Bienvenue dans ton espace d\'apprentissage'}
                             </Text>
                         </View>
                     )}
