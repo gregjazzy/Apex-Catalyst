@@ -18,6 +18,7 @@ import BadgeUnlockModal from '../components/BadgeUnlockModal';
 import { useBadgeUnlock } from '../hooks/useBadgeUnlock';
 import { getMascotMessageForContext, getMascotMessageForXP } from '../utils/mascotMessages';
 import PremiumTheme from '../config/premiumTheme';
+import { Check, Rocket, Trophy, Crown, Zap, Target, Flame, Brain } from 'lucide-react-native';
 
 const { width } = Dimensions.get('window');
 const isWeb = Platform.OS === 'web';
@@ -32,21 +33,48 @@ const BlockSeparator: React.FC<{
 }> = ({ block, moduleCount, completedCount, t }) => {
     const blockTitle = t(block.titleKey);
     
+    // Map des icônes Lucide
+    const getIcon = (iconName: string) => {
+        const iconMap: Record<string, any> = {
+            'Rocket': Rocket,
+            'Brain': Brain,
+            'Crown': Crown,
+            'Target': Target,
+            'Zap': Zap,
+            'Trophy': Trophy,
+        };
+        return iconMap[iconName] || Rocket;
+    };
+    
+    const IconComponent = getIcon(block.icon);
+    
     return (
         <View style={styles.blockSeparator}>
             <View style={styles.separatorContent}>
                 <View style={styles.separatorLeft}>
-                    <Text style={styles.separatorIcon}>{block.icon}</Text>
+                    <View style={{
+                        width: 36,
+                        height: 36,
+                        borderRadius: 18,
+                        backgroundColor: block.color + '15',
+                        borderWidth: 2,
+                        borderColor: block.color + '40',
+                        justifyContent: 'center',
+                        alignItems: 'center',
+                        marginRight: 12,
+                    }}>
+                        <IconComponent size={20} color={block.color} strokeWidth={2.5} />
+                    </View>
                     <Text style={styles.separatorTitle}>{blockTitle}</Text>
-                    {block.isFree && (
-                        <Text style={styles.freeText}>• Gratuit</Text>
-                    )}
                 </View>
                 
                 {/* Compteur de progression */}
                 <View style={styles.separatorRight}>
                     {completedCount === moduleCount ? (
-                        <Text style={styles.separatorCompleted}>✓ {completedCount}/{moduleCount}</Text>
+                        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+                            <Check size={16} color={block.color} strokeWidth={3} />
+                            <Text style={[styles.separatorCompleted, { color: block.color }]}>{completedCount}/{moduleCount}</Text>
+                        </View>
                     ) : (
                         <Text style={styles.separatorCount}>{completedCount}/{moduleCount}</Text>
                     )}
@@ -69,6 +97,12 @@ const ModuleItem: React.FC<{
     const isCompleted = module.defis.every(d => d.status === 'completed') && module.isUnlocked;
     const defisCompletedCount = module.defis.filter(d => d.status === 'completed').length;
     const totalDefisCount = module.defis.length;
+    
+    // Calcul des XP (chaque défi vaut généralement xpValue, par défaut 100)
+    const earnedXP = module.defis
+        .filter(d => d.status === 'completed')
+        .reduce((sum, d) => sum + (d.xpValue || 100), 0);
+    const totalXP = module.defis.reduce((sum, d) => sum + (d.xpValue || 100), 0);
 
     const handlePress = () => {
         if (module.isUnlocked) {
@@ -85,9 +119,9 @@ const ModuleItem: React.FC<{
 
     // Gradients selon le statut - BLEU INDIGO SOBRE pour app premium
     const gradientColors = isCompleted 
-        ? ['#10B981', '#059669'] as const // Vert succès
+        ? ['rgba(16, 185, 129, 0.25)', 'rgba(16, 185, 129, 0.2)'] as const // Vert un peu plus visible
         : module.isUnlocked 
-        ? ['#4F46E5', '#7C3AED'] as const // Bleu indigo élégant (comme avant)
+        ? ['rgba(59, 130, 246, 0.25)', 'rgba(99, 102, 241, 0.2)'] as const // Bleu un peu plus visible
         : ['#F3F4F6', '#E5E7EB'] as const; // Gris neutre
 
     return (
@@ -115,11 +149,18 @@ const ModuleItem: React.FC<{
                 >
                     <View style={styles.cardHeader}>
                         {/* Numéro dynamique basé sur MODULE_DISPLAY_ORDER (voir ⚠️_ARCHITECTURE_MODULES_CRITIQUE_⚠️.md) */}
-                        <Text style={styles.moduleId}>MODULE {index + 1}</Text>
-                        {/* Badge de statut simplifié - juste un emoji discret */}
-                        <Text style={styles.statusEmoji}>
-                            {isCompleted ? '✅' : module.isUnlocked ? '' : '🔒'}
-                            </Text>
+                        <Text style={[
+                            styles.moduleId,
+                            { color: isCompleted ? '#10B981' : module.isUnlocked ? '#3B82F6' : '#9CA3AF' }
+                        ]}>MODULE {index + 1}</Text>
+                        {/* Badge de statut avec icône */}
+                        <View style={styles.statusEmoji}>
+                            {isCompleted ? (
+                                <Check size={16} color="#10B981" strokeWidth={3} />
+                            ) : !module.isUnlocked ? (
+                                <Text style={{ fontSize: 16 }}>🔒</Text>
+                            ) : null}
+                        </View>
                     </View>
                 </LinearGradient>
                 
@@ -132,6 +173,10 @@ const ModuleItem: React.FC<{
                     <View style={styles.moduleFooter}>
                         <Text style={styles.footerText}>
                             {t('defi.completed_count', { completed: defisCompletedCount, total: totalDefisCount })}
+                            <Text style={{ color: '#9CA3AF' }}> • </Text>
+                            <Text style={{ color: '#F59E0B', fontWeight: '600' }}>
+                                {earnedXP}/{totalXP} XP
+                            </Text>
                         </Text>
                         {module.isUnlocked && !isCompleted && (
                             <Text style={styles.ctaText}>{t('dashboard.continue_button')} →</Text>
@@ -354,7 +399,23 @@ const ExplorerDashboardDesktopScreen: React.FC<NativeStackScreenProps<any, 'Expl
                                     }}
                                     activeOpacity={0.7}
                                 >
-                                    <Text style={styles.miniCircularIcon}>🏆</Text>
+                                    <View style={{
+                                        width: 36,
+                                        height: 36,
+                                        borderRadius: 18,
+                                        backgroundColor: 'rgba(16, 185, 129, 0.05)',
+                                        borderWidth: 2,
+                                        borderColor: 'rgba(16, 185, 129, 0.15)',
+                                        justifyContent: 'center',
+                                        alignItems: 'center',
+                                        shadowColor: '#10B981',
+                                        shadowOffset: { width: 0, height: 2 },
+                                        shadowOpacity: 0.12,
+                                        shadowRadius: 3,
+                                        elevation: 2,
+                                    }}>
+                                        <Trophy size={20} color="#10B981" strokeWidth={2.5} />
+                                    </View>
                                     {unseenBadgesCount > 0 && (
                                         <View style={styles.miniCircularBadge}>
                                             <Text style={styles.miniCircularBadgeText}>{unseenBadgesCount}</Text>
@@ -367,7 +428,23 @@ const ExplorerDashboardDesktopScreen: React.FC<NativeStackScreenProps<any, 'Expl
                                     onPress={() => navigation.navigate('HallOfFame' as never)}
                                     activeOpacity={0.7}
                                 >
-                                    <Text style={styles.miniCircularIcon}>👑</Text>
+                                    <View style={{
+                                        width: 36,
+                                        height: 36,
+                                        borderRadius: 18,
+                                        backgroundColor: 'rgba(255, 215, 0, 0.25)',
+                                        borderWidth: 2,
+                                        borderColor: 'rgba(255, 215, 0, 0.4)',
+                                        justifyContent: 'center',
+                                        alignItems: 'center',
+                                        shadowColor: '#FFD700',
+                                        shadowOffset: { width: 0, height: 2 },
+                                        shadowOpacity: 0.12,
+                                        shadowRadius: 3,
+                                        elevation: 2,
+                                    }}>
+                                        <Crown size={20} color="#FFD700" strokeWidth={2} />
+                                    </View>
                                 </TouchableOpacity>
                                 
                                 <TouchableOpacity 
@@ -382,7 +459,23 @@ const ExplorerDashboardDesktopScreen: React.FC<NativeStackScreenProps<any, 'Expl
                                     }}
                                     activeOpacity={0.7}
                                 >
-                                    <Text style={styles.miniCircularIcon}>⚡</Text>
+                                    <View style={{
+                                        width: 36,
+                                        height: 36,
+                                        borderRadius: 18,
+                                        backgroundColor: 'rgba(245, 158, 11, 0.2)',
+                                        borderWidth: 2,
+                                        borderColor: 'rgba(245, 158, 11, 0.4)',
+                                        justifyContent: 'center',
+                                        alignItems: 'center',
+                                        shadowColor: '#F59E0B',
+                                        shadowOffset: { width: 0, height: 2 },
+                                        shadowOpacity: 0.12,
+                                        shadowRadius: 3,
+                                        elevation: 2,
+                                    }}>
+                                        <Zap size={20} color="#F59E0B" strokeWidth={2.5} />
+                                    </View>
                                     {unseenSpeedDrillCount > 0 && (
                                         <View style={styles.miniCircularBadge}>
                                             <Text style={styles.miniCircularBadgeText}>{unseenSpeedDrillCount}</Text>
@@ -424,7 +517,7 @@ const ExplorerDashboardDesktopScreen: React.FC<NativeStackScreenProps<any, 'Expl
                                 
                                 {streak && streak.currentStreak > 0 && (
                                     <View style={styles.inlineStreak}>
-                                        <Text style={styles.streakEmoji}>🔥</Text>
+                                        <Flame size={18} color={PremiumTheme.colors.primary} strokeWidth={2.5} fill={PremiumTheme.colors.primary} />
                                         <Text style={styles.streakText}>
                                             {streak.currentStreak} {streak.currentStreak > 1 ? t('dashboard.days') : t('dashboard.day')}
                                         </Text>
@@ -502,7 +595,10 @@ const ExplorerDashboardDesktopScreen: React.FC<NativeStackScreenProps<any, 'Expl
 
                     <View style={styles.sectionHeader}>
                         <View>
-                            <Text style={styles.sectionTitle}>🎯 {t('global.continue')}</Text>
+                            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+                                <Target size={24} color={PremiumTheme.colors.primary} strokeWidth={2.5} />
+                                <Text style={styles.sectionTitle}>{t('global.continue')}</Text>
+                            </View>
                             <Text style={styles.sectionSubtitle}>
                                 {modules.filter(m => m.completionRate === 1).length} {modules.filter(m => m.completionRate === 1).length > 1 ? t('dashboard.completed_plural') : t('dashboard.completed')} • {modules.filter(m => m.isUnlocked && m.completionRate < 1).length} {t('dashboard.in_progress')}
                             </Text>
@@ -1076,7 +1172,7 @@ const styles = StyleSheet.create({
     },
     ctaText: {
         fontSize: PremiumTheme.typography.fontSize.xs,
-        color: PremiumTheme.colors.primary,
+        color: '#3B82F6',
         fontWeight: PremiumTheme.typography.fontWeight.semibold,
     },
     speedDrillContainer: {

@@ -84,14 +84,15 @@ const DefiListScreen: React.FC<DefiListScreenProps> = ({ navigation, route }) =>
         
         const statusText = t(`defi.${item.status}`); 
         
-        // Gradients selon le statut
+        // Gradients selon le statut - TRANSPARENT comme les cartes de module
         const badgeGradient = isCompleted 
-            ? ['#10B981', '#059669'] as const
+            ? ['rgba(16, 185, 129, 0.25)', 'rgba(16, 185, 129, 0.2)'] as const // Vert transparent
             : isLocked
             ? ['#9CA3AF', '#6B7280'] as const
-            : ['#4F46E5', '#7C3AED'] as const;
+            : ['rgba(59, 130, 246, 0.25)', 'rgba(99, 102, 241, 0.2)'] as const; // Bleu transparent
         
-        const statusColor = isCompleted ? '#10B981' : isLocked ? '#6B7280' : '#4F46E5';
+        const statusColor = isCompleted ? '#10B981' : isLocked ? '#6B7280' : '#3B82F6';
+        const badgeTextColor = isCompleted ? '#10B981' : isLocked ? '#FFFFFF' : '#3B82F6'; // Texte coloré sauf pour locked
         
         return (
             <Animatable.View
@@ -113,7 +114,7 @@ const DefiListScreen: React.FC<DefiListScreenProps> = ({ navigation, route }) =>
                         end={{ x: 1, y: 1 }}
                         style={styles.defiBadge}
                     >
-                        <Text style={styles.defiID}>{item.id.toUpperCase().replace('DEFI', 'D')}</Text>
+                        <Text style={[styles.defiID, { color: badgeTextColor }]}>{item.id.toUpperCase().replace('DEFI', 'D')}</Text>
                     </LinearGradient>
                     
                     <View style={styles.defiContent}>
@@ -121,11 +122,13 @@ const DefiListScreen: React.FC<DefiListScreenProps> = ({ navigation, route }) =>
                         <View style={styles.metaRow}>
                             <View style={[styles.statusBadge, { backgroundColor: `${statusColor}15` }]}>
                                 <Text style={[styles.statusText, { color: statusColor }]}>
-                                    {isCompleted ? '✅ ' : isLocked ? '🔒 ' : '🚀 '}{statusText}
+                                    {statusText}
                                 </Text>
                             </View>
                             {!isLocked && (
-                                <Text style={styles.xpText}>{item.xpValue} XP</Text>
+                                <Text style={styles.xpText}>
+                                    {isCompleted ? item.xpValue : 0}/{item.xpValue} XP
+                                </Text>
                             )}
                         </View>
                     </View>
@@ -151,8 +154,8 @@ const DefiListScreen: React.FC<DefiListScreenProps> = ({ navigation, route }) =>
                     <LinearGradient
                         colors={
                             progressPercent === 100 
-                                ? ['#10B981', '#059669'] // Vert si terminé
-                                : ['#6366F1', '#8B5CF6'] // Bleu/violet sinon
+                                ? ['rgba(16, 185, 129, 0.25)', 'rgba(16, 185, 129, 0.2)'] // Vert transparent cohérent
+                                : ['rgba(59, 130, 246, 0.25)', 'rgba(99, 102, 241, 0.2)'] // Bleu transparent cohérent
                         }
                         start={{ x: 0, y: 0 }}
                         end={{ x: 1, y: 1 }}
@@ -162,6 +165,9 @@ const DefiListScreen: React.FC<DefiListScreenProps> = ({ navigation, route }) =>
                             paddingLeft: 16,
                             marginBottom: 24,
                             overflow: 'hidden',
+                            backgroundColor: '#FFFFFF', // Fond blanc pour permettre la transparence
+                            borderWidth: 2,
+                            borderColor: progressPercent === 100 ? 'rgba(16, 185, 129, 0.3)' : 'rgba(59, 130, 246, 0.3)',
                         }}
                     >
                         {/* Row principale */}
@@ -188,21 +194,21 @@ const DefiListScreen: React.FC<DefiListScreenProps> = ({ navigation, route }) =>
                                     <Text style={{
                                         fontSize: 20,
                                         fontWeight: '800',
-                                        color: '#FFFFFF',
+                                        color: progressPercent === 100 ? '#10B981' : '#3B82F6', // Couleur cohérente
                                         marginBottom: 4,
                                     }} numberOfLines={2}>
                                         {moduleTitle}
                                     </Text>
                                     <Text style={{
                                         fontSize: 13,
-                                        color: 'rgba(255, 255, 255, 0.9)',
+                                        color: progressPercent === 100 ? '#059669' : '#4338CA', // Plus foncé pour lisibilité
                                         fontWeight: '600',
                                     }}>
                                         {progressPercent === 100 
-                                            ? "🏆 Module terminé !" 
+                                            ? "Module terminé !" 
                                             : completedCount === 0
-                                            ? "🚀 Commence maintenant !"
-                                            : `💪 ${completedCount}/${totalCount} défis complétés`}
+                                            ? "Commence maintenant !"
+                                            : `${completedCount}/${totalCount} défis complétés`}
                                     </Text>
                                 </View>
                             </View>
@@ -214,19 +220,20 @@ const DefiListScreen: React.FC<DefiListScreenProps> = ({ navigation, route }) =>
                                     width: 70,
                                     height: 70,
                                     borderRadius: 35,
-                                    backgroundColor: 'rgba(255, 255, 255, 0.2)',
+                                    backgroundColor: progressPercent === 100 ? 'rgba(16, 185, 129, 0.1)' : 'rgba(59, 130, 246, 0.1)',
                                     justifyContent: 'center',
                                     alignItems: 'center',
                                     borderWidth: 4,
-                                    borderColor: 'rgba(255, 255, 255, 0.4)',
+                                    borderColor: progressPercent === 100 ? 'rgba(16, 185, 129, 0.3)' : 'rgba(59, 130, 246, 0.3)',
                                     marginBottom: 8,
                                 }}>
                                     <Text style={{
-                                        fontSize: 22,
-                                        fontWeight: '900',
-                                        color: '#FFFFFF',
+                                        fontSize: 18,
+                                        fontWeight: '800',
+                                        color: progressPercent === 100 ? '#10B981' : '#3B82F6',
                                         textAlign: 'center',
-                                        lineHeight: 22,
+                                        includeFontPadding: false, // Android : supprime le padding par défaut
+                                        textAlignVertical: 'center', // Android : alignement vertical
                                     }}>
                                         {Math.round(progressPercent)}%
                                     </Text>
@@ -234,7 +241,7 @@ const DefiListScreen: React.FC<DefiListScreenProps> = ({ navigation, route }) =>
                                 
                                 {/* Badge XP */}
                                 <View style={{
-                                    backgroundColor: 'rgba(255, 255, 255, 0.25)',
+                                    backgroundColor: progressPercent === 100 ? 'rgba(16, 185, 129, 0.15)' : 'rgba(59, 130, 246, 0.15)',
                                     borderRadius: 12,
                                     paddingHorizontal: 10,
                                     paddingVertical: 4,
@@ -242,7 +249,7 @@ const DefiListScreen: React.FC<DefiListScreenProps> = ({ navigation, route }) =>
                                     <Text style={{
                                         fontSize: 12,
                                         fontWeight: '700',
-                                        color: '#FFFFFF',
+                                        color: progressPercent === 100 ? '#10B981' : '#3B82F6',
                                     }}>
                                         {totalXP} XP
                                     </Text>
@@ -283,12 +290,6 @@ const DefiListScreen: React.FC<DefiListScreenProps> = ({ navigation, route }) =>
                     <Text style={styles.webSubtitle}>
                         {defis.filter(d => d.status === 'completed').length} / {defis.length} complétés
                     </Text>
-                    <View style={styles.xpTotal}>
-                        <Text style={styles.xpTotalValue}>
-                            {defis.filter(d => d.status === 'completed').length * 100} XP
-                        </Text>
-                        <Text style={styles.xpTotalLabel}>gagnés</Text>
-                    </View>
                 </View>
 
                 <FlatList

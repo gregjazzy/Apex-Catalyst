@@ -181,17 +181,17 @@ const styles = StyleSheet.create({
     color: PremiumTheme.colors.darkGray,
   },
   counterBadge: {
-    backgroundColor: PremiumTheme.colors.primary,
+    backgroundColor: '#3B82F6', // Bleu indigo pour cohérence avec le reste de l'app
     paddingHorizontal: PremiumTheme.spacing.md,
     paddingVertical: PremiumTheme.spacing.xs,
     borderRadius: PremiumTheme.borderRadius.large,
     // Ombres cross-platform
     ...(isWeb 
-      ? { boxShadow: '0 2px 8px rgba(0, 0, 0, 0.08)' }
+      ? { boxShadow: '0 2px 8px rgba(59, 130, 246, 0.25)' }
       : {
-          shadowColor: '#000',
+          shadowColor: '#3B82F6',
           shadowOffset: { width: 0, height: 2 },
-          shadowOpacity: 0.08,
+          shadowOpacity: 0.25,
           shadowRadius: 8,
           elevation: 4,
         }

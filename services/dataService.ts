@@ -149,7 +149,7 @@ export const MODULE_BLOCKS: ModuleBlock[] = [
     id: 'discovery',
     titleKey: 'blocks.discovery.title',
     descriptionKey: 'blocks.discovery.description',
-    icon: '🎁',
+    icon: 'Rocket', // Icône Lucide
     color: '#10B981', // Vert
     isFree: true,
     moduleIds: ['m12']
@@ -158,8 +158,8 @@ export const MODULE_BLOCKS: ModuleBlock[] = [
     id: 'ai_future',
     titleKey: 'blocks.ai_future.title',
     descriptionKey: 'blocks.ai_future.description',
-    icon: '🤖',
-    color: '#6366F1', // Indigo
+    icon: 'Brain', // Icône Lucide
+    color: '#3B82F6', // Bleu
     isFree: false,
     moduleIds: ['m14', 'm15', 'm16', 'm17', 'm18', 'm19']
   },
@@ -167,8 +167,8 @@ export const MODULE_BLOCKS: ModuleBlock[] = [
     id: 'leadership',
     titleKey: 'blocks.leadership.title',
     descriptionKey: 'blocks.leadership.description',
-    icon: '💼',
-    color: '#F59E0B', // Amber
+    icon: 'Crown', // Icône Lucide
+    color: '#F59E0B', // Orange
     isFree: false,
     moduleIds: ['m13', 'm5', 'm10', 'm7']
   },
@@ -176,7 +176,7 @@ export const MODULE_BLOCKS: ModuleBlock[] = [
     id: 'strategy',
     titleKey: 'blocks.strategy.title',
     descriptionKey: 'blocks.strategy.description',
-    icon: '🧠',
+    icon: 'Target', // Icône Lucide
     color: '#8B5CF6', // Violet
     isFree: false,
     moduleIds: ['m1', 'm4', 'm2']
@@ -185,7 +185,7 @@ export const MODULE_BLOCKS: ModuleBlock[] = [
     id: 'execution',
     titleKey: 'blocks.execution.title',
     descriptionKey: 'blocks.execution.description',
-    icon: '⚙️',
+    icon: 'Zap', // Icône Lucide
     color: '#06B6D4', // Cyan
     isFree: false,
     moduleIds: ['m3', 'm8', 'm6']
@@ -194,7 +194,7 @@ export const MODULE_BLOCKS: ModuleBlock[] = [
     id: 'excellence',
     titleKey: 'blocks.excellence.title',
     descriptionKey: 'blocks.excellence.description',
-    icon: '🏆',
+    icon: 'Trophy', // Icône Lucide
     color: '#EF4444', // Red
     isFree: false,
     moduleIds: ['m9', 'm11']

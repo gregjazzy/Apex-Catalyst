@@ -9,7 +9,8 @@ import { useTranslation } from 'react-i18next';
 
 // Imports de Configuration, Hooks et Composants
 import i18n from './config/i18n'; 
-import { AuthProvider, useAuth } from './hooks/useAuth'; 
+import { AuthProvider, useAuth } from './hooks/useAuth';
+import { useResponsive } from './hooks/useResponsive';
 import LanguageSwitcher from './components/LanguageSwitcher'; 
 
 // Imports des écrans
@@ -123,6 +124,8 @@ const HeaderRightMentor: React.FC<{ logout: () => void; t: any }> = ({ logout, t
 const AppContent: React.FC = () => {
   const { user, loading, logout } = useAuth();
   const { t, i18n } = useTranslation();
+  const { isTablet, isDesktop } = useResponsive();
+  const isLargeScreen = isTablet || isDesktop;
   const userRole = user?.role; 
 
   if (loading) {
@@ -283,7 +286,7 @@ const AppContent: React.FC = () => {
             options={{ 
               headerTitle: t('mentor.advanced_settings'),
               headerBackVisible: true,
-              headerRight: () => <HeaderRightMentor logout={logout} t={t} />,
+              headerRight: isLargeScreen ? undefined : () => <HeaderRightMentor logout={logout} t={t} />,
               animation: 'slide_from_right',
             }}
           />

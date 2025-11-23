@@ -151,8 +151,14 @@ const DefiContentRenderer: React.FC<DefiContentRendererProps> = ({
                         disabled={validated && isCorrect}
                     >
                         <View style={rendererStyles.optionContent}>
-                            <View style={rendererStyles.optionLetter}>
-                                <Text style={rendererStyles.optionLetterText}>
+                            <View style={[
+                                rendererStyles.optionLetter,
+                                selectedOption === index && rendererStyles.selectedOptionLetter
+                            ]}>
+                                <Text style={[
+                                    rendererStyles.optionLetterText,
+                                    selectedOption === index && rendererStyles.selectedOptionLetterText
+                                ]}>
                                     {String.fromCharCode(65 + index)}
                                 </Text>
                             </View>
@@ -751,7 +757,7 @@ const DefiScreen: React.FC<DefiScreenProps> = ({ navigation, route }) => {
                         <View style={[styles.buttonRow, { flexDirection: 'row', gap: 12 }]}>
                             {defiContent.briefing && (
                                 <TouchableOpacity
-                                    style={[styles.actionButton, { flex: 1 }]}
+                                    style={[styles.actionButton, { flex: 1, backgroundColor: '#3B82F6' }]}
                                     onPress={() => setIsBriefingVisible(true)}
                                 >
                                     <Text style={styles.actionButtonText}>{t('defi.briefing_button')}</Text>
@@ -764,7 +770,7 @@ const DefiScreen: React.FC<DefiScreenProps> = ({ navigation, route }) => {
                                     style={[
                                         styles.actionButton, 
                                         styles.submitButton,
-                                        { flex: 1 },
+                                        { flex: 1, backgroundColor: '#3B82F6' },
                                         (!canSubmit || submitting) && styles.disabledButton
                                     ]}
                                     onPress={handleSubmit}
@@ -889,7 +895,7 @@ const DefiScreen: React.FC<DefiScreenProps> = ({ navigation, route }) => {
                     <View style={styles.buttonRow}>
                         {defiContent.briefing && (
                             <TouchableOpacity
-                                style={styles.actionButton}
+                                style={[styles.actionButton, { backgroundColor: '#3B82F6' }]}
                                 onPress={() => setIsBriefingVisible(true)}
                             >
                                 <Text style={styles.actionButtonText}>{t('defi.briefing_button')}</Text>
@@ -902,6 +908,7 @@ const DefiScreen: React.FC<DefiScreenProps> = ({ navigation, route }) => {
                                 style={[
                                     styles.actionButton, 
                                     styles.submitButton,
+                                    { backgroundColor: '#3B82F6' },
                                     (!canSubmit || submitting) && styles.disabledButton
                                 ]}
                                 onPress={handleSubmit}
@@ -1016,23 +1023,31 @@ const DefiScreen: React.FC<DefiScreenProps> = ({ navigation, route }) => {
 const rendererStyles = StyleSheet.create({
     quizContainer: {
         marginBottom: 30,
-        padding: isWeb ? 20 : 15,
+        padding: isWeb ? 24 : 18,
         backgroundColor: '#F9FAFB',
-        borderRadius: 8,
+        borderRadius: 12,
+        borderWidth: 1,
+        borderColor: '#E5E7EB',
     },
     questionText: {
         fontSize: isWeb ? 20 : 18,
-        fontWeight: '600',
-        marginBottom: 15,
+        fontWeight: '700',
+        marginBottom: 20,
         color: '#1F2937',
+        lineHeight: isWeb ? 28 : 26,
     },
     optionButton: {
-        padding: 12,
-        marginVertical: 5,
-        borderWidth: 1,
-        borderColor: '#D1D5DB',
-        borderRadius: 6,
+        padding: 16,
+        marginVertical: 8,
+        borderWidth: 2,
+        borderColor: '#E5E7EB',
+        borderRadius: 12,
         backgroundColor: 'white',
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.05,
+        shadowRadius: 4,
+        elevation: 2,
     },
     optionContent: {
         flexDirection: 'row',
@@ -1040,15 +1055,15 @@ const rendererStyles = StyleSheet.create({
         gap: 12,
     },
     optionLetter: {
-        width: 28,
-        height: 28,
-        borderRadius: 14,
-        backgroundColor: '#E5E7EB',
+        width: 32,
+        height: 32,
+        borderRadius: 16,
+        backgroundColor: '#F3F4F6',
         justifyContent: 'center',
         alignItems: 'center',
     },
     optionLetterText: {
-        fontSize: 14,
+        fontSize: 15,
         fontWeight: '700',
         color: '#6B7280',
     },
@@ -1057,41 +1072,54 @@ const rendererStyles = StyleSheet.create({
         borderWidth: 2,
         backgroundColor: '#EBF5FF',
     },
+    selectedOptionLetter: {
+        backgroundColor: '#3B82F6',
+    },
+    selectedOptionLetterText: {
+        color: '#FFFFFF',
+    },
     correctOption: {
         backgroundColor: '#D1FAE5',
         borderColor: '#10B981',
-        borderWidth: 3,
+        borderWidth: 2,
     },
     incorrectOption: {
         backgroundColor: '#FEE2E2',
         borderColor: '#EF4444',
-        borderWidth: 3,
+        borderWidth: 2,
     },
     validationArea: {
-        marginTop: 15,
+        marginTop: 20,
         alignItems: 'center',
     },
     validateButtonInternal: {
-        backgroundColor: '#F59E0B',
-        paddingVertical: 12,
-        paddingHorizontal: 30,
-        borderRadius: 8,
+        backgroundColor: '#3B82F6',
+        paddingVertical: 14,
+        paddingHorizontal: 40,
+        borderRadius: 12,
         minWidth: 200,
         alignItems: 'center',
+        shadowColor: '#3B82F6',
+        shadowOffset: { width: 0, height: 4 },
+        shadowOpacity: 0.3,
+        shadowRadius: 8,
+        elevation: 4,
     },
     disabledValidateButton: {
-        backgroundColor: '#9CA3AF',
-        opacity: 0.5,
+        backgroundColor: '#D1D5DB',
+        opacity: 0.6,
+        shadowOpacity: 0,
     },
     validateButtonText: {
         color: '#FFFFFF',
         fontSize: 16,
-        fontWeight: '600',
+        fontWeight: '700',
     },
     optionText: {
-        fontSize: isWeb ? 16 : 14,
+        fontSize: isWeb ? 16 : 15,
         color: '#1F2937',
         flex: 1,
+        lineHeight: 22,
     },
     textInputContainer: {
         marginBottom: 30,
@@ -1099,12 +1127,13 @@ const rendererStyles = StyleSheet.create({
     simpleInput: { 
         minHeight: isWeb ? 200 : 180, 
         borderColor: '#D1D5DB', 
-        borderWidth: 1, 
-        padding: 15, 
-        borderRadius: 8,
+        borderWidth: 2, 
+        padding: 16, 
+        borderRadius: 12,
         backgroundColor: 'white',
-        fontSize: isWeb ? 16 : 14,
+        fontSize: isWeb ? 16 : 15,
         textAlignVertical: 'top',
+        color: '#1F2937',
     },
 });
 
@@ -1118,23 +1147,24 @@ const styles = StyleSheet.create({
   container: {
     width: isWeb ? Math.min(width * 0.9, MAX_WIDTH) : '100%',
     backgroundColor: 'white',
-    borderRadius: isWeb ? 10 : 0,
-    padding: isWeb ? 40 : 20,
-    shadowColor: isWeb ? '#000' : 'transparent',
-    shadowOpacity: isWeb ? 0.1 : 0,
-    shadowRadius: isWeb ? 10 : 0,
-    elevation: isWeb ? 5 : 0,
+    borderRadius: isWeb ? 16 : 12,
+    padding: isWeb ? 40 : 24,
+    shadowColor: '#000',
+    shadowOpacity: isWeb ? 0.08 : 0.04,
+    shadowRadius: isWeb ? 16 : 8,
+    shadowOffset: { width: 0, height: isWeb ? 4 : 2 },
+    elevation: isWeb ? 8 : 4,
   },
   moduleTag: { 
     fontSize: 13, 
     color: '#FFFFFF', 
     fontWeight: '700', 
     marginBottom: 12,
-    backgroundColor: '#6366F1',
+    backgroundColor: '#3B82F6', // Bleu indigo cohérent
     alignSelf: 'flex-start',
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 8,
+    paddingHorizontal: 14,
+    paddingVertical: 7,
+    borderRadius: 20,
   },
   header: { fontSize: isWeb ? 28 : 24, fontWeight: '800', color: '#1F2937', marginBottom: 20 },
   subtitle: { fontSize: isWeb ? 18 : 16, color: '#6B7280', marginBottom: 20 },
@@ -1202,39 +1232,40 @@ const styles = StyleSheet.create({
   },
   buttonRow: { flexDirection: isWeb ? 'row' : 'column', justifyContent: 'space-around', marginTop: 10, marginBottom: 30, paddingHorizontal: isWeb ? '15%' : 0, gap: 10 },
   actionButton: {
-    backgroundColor: '#6366F1',
-    paddingVertical: 14,
-    paddingHorizontal: 20,
+    backgroundColor: '#3B82F6', // Bleu indigo cohérent
+    paddingVertical: 16,
+    paddingHorizontal: 24,
     borderRadius: 12,
     alignItems: 'center',
     justifyContent: 'center',
     marginVertical: 5,
-    minHeight: 52,
-    shadowColor: '#6366F1',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.2,
-    shadowRadius: 4,
-    elevation: 3,
+    minHeight: 54,
+    shadowColor: '#3B82F6',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.25,
+    shadowRadius: 8,
+    elevation: 4,
   },
   submitButton: {
-    backgroundColor: '#10B981',
-    shadowColor: '#10B981',
+    backgroundColor: '#3B82F6', // Bleu indigo cohérent (même couleur pour cohérence)
+    shadowColor: '#3B82F6',
   },
   validateButton: {
-    backgroundColor: '#6366F1',
-    shadowColor: '#6366F1',
+    backgroundColor: '#3B82F6', // Bleu indigo cohérent
+    shadowColor: '#3B82F6',
   },
   disabledButton: {
-    backgroundColor: '#9CA3AF',
-    opacity: 0.6,
+    backgroundColor: '#D1D5DB',
+    opacity: 0.5,
+    shadowOpacity: 0,
   },
   actionButtonText: {
     color: '#FFFFFF',
     fontSize: 16,
-    fontWeight: '600',
+    fontWeight: '700',
   },
   disabledButtonText: {
-    color: '#E5E7EB',
+    color: '#9CA3AF',
   },
   feedbackBox: {
     padding: 15,

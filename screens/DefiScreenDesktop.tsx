@@ -565,11 +565,11 @@ const workStyles = StyleSheet.create({
         fontWeight: '700',
         color: '#6B7280',
     },
-    selectedOption: { borderColor: '#4F46E5', backgroundColor: '#EEF2FF' },
+    selectedOption: { borderColor: '#3B82F6', backgroundColor: '#EEF2FF' },
     correctOption: { borderColor: '#10B981', backgroundColor: '#D1FAE5' },
     optionText: { fontSize: 16, color: '#1F2937', flex: 1 },
     validateButton: {
-        backgroundColor: '#4F46E5',
+        backgroundColor: '#3B82F6', // Bleu indigo cohérent
         padding: 16,
         borderRadius: 12,
         alignItems: 'center',
@@ -624,7 +624,7 @@ const modalStyles = StyleSheet.create({
     lessonTitle: { fontSize: 20, fontWeight: '600', color: '#4F46E5', marginBottom: 15 },
     lessonText: { fontSize: 16, color: '#4B5563', lineHeight: 24 },
     button: {
-        backgroundColor: '#4F46E5',
+        backgroundColor: '#3B82F6', // Bleu indigo cohérent
         padding: 18,
         margin: 20,
         borderRadius: 12,
@@ -700,14 +700,14 @@ const styles = StyleSheet.create({
         borderRadius: 12,
         marginBottom: 16,
         borderLeftWidth: 4,
-        borderLeftColor: '#4F46E5',
+        borderLeftColor: '#3B82F6', // Bleu indigo cohérent
     },
     stepHeader: { flexDirection: 'row', alignItems: 'center', marginBottom: 12 },
     stepNumber: {
         width: 32,
         height: 32,
         borderRadius: 16,
-        backgroundColor: '#4F46E5',
+        backgroundColor: '#3B82F6', // Bleu indigo cohérent
         justifyContent: 'center',
         alignItems: 'center',
         marginRight: 12,
@@ -720,10 +720,10 @@ const styles = StyleSheet.create({
         padding: 24,
         borderRadius: 12,
         borderLeftWidth: 4,
-        borderLeftColor: '#4F46E5',
+        borderLeftColor: '#3B82F6', // Bleu indigo cohérent
         marginTop: 30,
     },
-    lessonTitle: { fontSize: 20, fontWeight: '600', color: '#4F46E5', marginBottom: 12 },
+    lessonTitle: { fontSize: 20, fontWeight: '600', color: '#3B82F6', marginBottom: 12 },
     lessonText: { fontSize: 16, color: '#4B5563', lineHeight: 24 },
     workTitle: { fontSize: 24, fontWeight: 'bold', color: '#1F2937', marginBottom: 20 },
     soloBadge: {
@@ -746,7 +746,7 @@ const styles = StyleSheet.create({
     revisionText: { fontSize: 14, color: '#92400E', lineHeight: 20 },
     submitArea: { marginTop: 30 },
     submitButton: {
-        backgroundColor: '#4F46E5',
+        backgroundColor: '#3B82F6', // Bleu indigo cohérent
         padding: 18,
         borderRadius: 12,
         alignItems: 'center',

@@ -31,7 +31,7 @@ const ProgressBar: React.FC<ProgressBarProps> = ({ progress }) => {
       <View style={styles.track}>
         <Animated.View style={[styles.progressWrapper, { width }]}>
           <LinearGradient
-            colors={progress === 1 ? ['#10B981', '#059669'] : ['#4F46E5', '#7C3AED']}
+            colors={progress === 1 ? ['rgba(16, 185, 129, 0.3)', 'rgba(16, 185, 129, 0.25)'] : ['rgba(59, 130, 246, 0.3)', 'rgba(99, 102, 241, 0.25)']}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 0 }}
             style={styles.progress}

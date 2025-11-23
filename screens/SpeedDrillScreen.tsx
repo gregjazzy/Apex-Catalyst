@@ -765,8 +765,8 @@ const styles = StyleSheet.create({
         backgroundColor: PremiumTheme.colors.white,
     },
     optionButtonSelected: {
-        borderColor: PremiumTheme.colors.orange,
-        backgroundColor: '#FEF3C7',
+        borderColor: '#3B82F6', // Bleu indigo cohérent
+        backgroundColor: '#EBF5FF',
     },
     optionButtonText: {
         fontSize: PremiumTheme.typography.fontSize.base,
@@ -774,20 +774,20 @@ const styles = StyleSheet.create({
         fontWeight: PremiumTheme.typography.fontWeight.semibold,
     },
     optionButtonTextSelected: {
-        color: PremiumTheme.colors.orange,
+        color: '#3B82F6', // Bleu indigo cohérent
         fontWeight: PremiumTheme.typography.fontWeight.bold,
     },
     startButton: {
         marginTop: PremiumTheme.spacing.xxxl,
-        backgroundColor: PremiumTheme.colors.orange,
+        backgroundColor: '#3B82F6', // Bleu indigo cohérent
         paddingVertical: PremiumTheme.spacing.lg,
         borderRadius: PremiumTheme.borderRadius.large,
         alignItems: 'center',
         // Ombres cross-platform
         ...(isWeb 
-            ? { boxShadow: '0 4px 12px rgba(245, 158, 11, 0.3)' }
+            ? { boxShadow: '0 4px 12px rgba(59, 130, 246, 0.3)' }
             : {
-                shadowColor: PremiumTheme.colors.orange,
+                shadowColor: '#3B82F6',
                 shadowOffset: { width: 0, height: 4 },
                 shadowOpacity: 0.3,
                 shadowRadius: 12,
@@ -807,7 +807,7 @@ const styles = StyleSheet.create({
         marginBottom: PremiumTheme.spacing.xl,
     },
     questionBadge: {
-        backgroundColor: PremiumTheme.colors.primary,
+        backgroundColor: '#3B82F6', // Bleu indigo cohérent
         paddingHorizontal: PremiumTheme.spacing.lg,
         paddingVertical: PremiumTheme.spacing.sm,
         borderRadius: PremiumTheme.borderRadius.full,

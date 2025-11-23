@@ -82,14 +82,15 @@ const DefiListDesktopScreen: React.FC<DefiListScreenProps> = ({ navigation, rout
         
         const statusText = t(`defi.${item.status}`); 
         
-        // Gradients selon le statut
+        // Gradients selon le statut - TRANSPARENT comme les cartes de module
         const badgeGradient = isCompleted 
-            ? ['#10B981', '#059669'] as const
+            ? ['rgba(16, 185, 129, 0.25)', 'rgba(16, 185, 129, 0.2)'] as const // Vert transparent
             : isLocked
             ? ['#9CA3AF', '#6B7280'] as const
-            : ['#4F46E5', '#7C3AED'] as const;
+            : ['rgba(59, 130, 246, 0.25)', 'rgba(99, 102, 241, 0.2)'] as const; // Bleu transparent
         
-        const statusColor = isCompleted ? '#10B981' : isLocked ? '#6B7280' : '#4F46E5';
+        const statusColor = isCompleted ? '#10B981' : isLocked ? '#6B7280' : '#3B82F6';
+        const badgeTextColor = isCompleted ? '#10B981' : isLocked ? '#FFFFFF' : '#3B82F6'; // Texte coloré sauf pour locked
         
         return (
             <Animatable.View
@@ -110,7 +111,7 @@ const DefiListDesktopScreen: React.FC<DefiListScreenProps> = ({ navigation, rout
                         end={{ x: 1, y: 1 }}
                         style={styles.defiBadge}
                     >
-                        <Text style={styles.defiID}>{item.id.toUpperCase().replace('DEFI', 'D')}</Text>
+                        <Text style={[styles.defiID, { color: badgeTextColor }]}>{item.id.toUpperCase().replace('DEFI', 'D')}</Text>
                     </LinearGradient>
                     
                     <View style={styles.defiContent}>
@@ -118,11 +119,13 @@ const DefiListDesktopScreen: React.FC<DefiListScreenProps> = ({ navigation, rout
                         <View style={styles.metaRow}>
                             <View style={[styles.statusBadge, { backgroundColor: `${statusColor}15` }]}>
                                 <Text style={[styles.statusText, { color: statusColor }]}>
-                                    {isCompleted ? '✅ ' : isLocked ? '🔒 ' : '🚀 '}{statusText}
+                                    {statusText}
                                 </Text>
                             </View>
                             {!isLocked && (
-                                <Text style={styles.xpText}>{item.xpValue} XP</Text>
+                                <Text style={styles.xpText}>
+                                    {isCompleted ? item.xpValue : 0}/{item.xpValue} XP
+                                </Text>
                             )}
                         </View>
                     </View>
@@ -158,12 +161,6 @@ const DefiListDesktopScreen: React.FC<DefiListScreenProps> = ({ navigation, rout
                     <Text style={styles.webSubtitle}>
                         {defis.filter(d => d.status === 'completed').length} / {defis.length} complétés
                     </Text>
-                    <View style={styles.xpTotal}>
-                        <Text style={styles.xpTotalValue}>
-                            {defis.filter(d => d.status === 'completed').length * 100} XP
-                        </Text>
-                        <Text style={styles.xpTotalLabel}>gagnés</Text>
-                    </View>
                 </View>
 
                 <FlatList

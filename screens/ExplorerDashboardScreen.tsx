@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
-import { View, Text, StyleSheet, Platform, Dimensions, ScrollView, TouchableOpacity, ActivityIndicator, Alert, Image, Animated } from 'react-native';
+import { View, Text, StyleSheet, Platform, Dimensions, ScrollView, TouchableOpacity, ActivityIndicator, Alert, Image, Animated, LayoutAnimation, UIManager } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -18,6 +18,8 @@ import BadgeUnlockModal from '../components/BadgeUnlockModal';
 import { useBadgeUnlock } from '../hooks/useBadgeUnlock';
 import { getMascotMessageForContext, getMascotMessageForXP } from '../utils/mascotMessages';
 import PremiumTheme from '../config/premiumTheme';
+import { CollapsibleSidebar } from '../components/CollapsibleSidebar';
+import { Check, Rocket, Trophy, Crown, Zap, Target, Flame, Award, Brain } from 'lucide-react-native';
 
 const { width } = Dimensions.get('window');
 const isWeb = Platform.OS === 'web';
@@ -32,21 +34,48 @@ const BlockSeparator: React.FC<{
 }> = ({ block, moduleCount, completedCount, t }) => {
     const blockTitle = t(block.titleKey);
     
+    // Map des icônes Lucide
+    const getIcon = (iconName: string) => {
+        const iconMap: Record<string, any> = {
+            'Rocket': Rocket,
+            'Brain': Brain,
+            'Crown': Crown,
+            'Target': Target,
+            'Zap': Zap,
+            'Trophy': Trophy,
+        };
+        return iconMap[iconName] || Rocket;
+    };
+    
+    const IconComponent = getIcon(block.icon);
+    
     return (
         <View style={styles.blockSeparator}>
             <View style={styles.separatorContent}>
                 <View style={styles.separatorLeft}>
-                    <Text style={styles.separatorIcon}>{block.icon}</Text>
+                    <View style={{
+                        width: 36,
+                        height: 36,
+                        borderRadius: 18,
+                        backgroundColor: block.color + '15',
+                        borderWidth: 2,
+                        borderColor: block.color + '40',
+                        justifyContent: 'center',
+                        alignItems: 'center',
+                        marginRight: 12,
+                    }}>
+                        <IconComponent size={20} color={block.color} strokeWidth={2.5} />
+                    </View>
                     <Text style={styles.separatorTitle}>{blockTitle}</Text>
-                    {block.isFree && (
-                        <Text style={styles.freeText}>• Gratuit</Text>
-                    )}
                 </View>
                 
                 {/* Compteur de progression */}
                 <View style={styles.separatorRight}>
                     {completedCount === moduleCount ? (
-                        <Text style={styles.separatorCompleted}>✓ {completedCount}/{moduleCount}</Text>
+                        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+                            <Check size={16} color={block.color} strokeWidth={3} />
+                            <Text style={[styles.separatorCompleted, { color: block.color }]}>{completedCount}/{moduleCount}</Text>
+                        </View>
                     ) : (
                         <Text style={styles.separatorCount}>{completedCount}/{moduleCount}</Text>
                     )}
@@ -65,11 +94,19 @@ const ModuleItem: React.FC<{
     isLargeScreen?: boolean;
 }> = ({ module, navigation, t, index, isLargeScreen = false }) => {
     const [hovered, setHovered] = useState(false);
+    const { width, height } = Dimensions.get('window');
+    const isLandscape = width > height;
     
     // Détermination simple du statut (pour l'affichage)
     const isCompleted = module.defis.every(d => d.status === 'completed') && module.isUnlocked;
     const defisCompletedCount = module.defis.filter(d => d.status === 'completed').length;
     const totalDefisCount = module.defis.length;
+    
+    // Calcul des XP (chaque défi vaut généralement xpValue, par défaut 100)
+    const earnedXP = module.defis
+        .filter(d => d.status === 'completed')
+        .reduce((sum, d) => sum + (d.xpValue || 100), 0);
+    const totalXP = module.defis.reduce((sum, d) => sum + (d.xpValue || 100), 0);
 
     const handlePress = () => {
         if (module.isUnlocked) {
@@ -84,11 +121,11 @@ const ModuleItem: React.FC<{
         }
     };
 
-    // Gradients selon le statut - BLEU INDIGO SOBRE pour app premium
+    // Gradients selon le statut - LÉGÈREMENT PLUS VISIBLE
     const gradientColors = isCompleted 
-        ? ['#10B981', '#059669'] as const // Vert succès
+        ? ['rgba(16, 185, 129, 0.25)', 'rgba(16, 185, 129, 0.2)'] as const // Vert un peu plus visible
         : module.isUnlocked 
-        ? ['#4F46E5', '#7C3AED'] as const // Bleu indigo élégant (comme avant)
+        ? ['rgba(59, 130, 246, 0.25)', 'rgba(99, 102, 241, 0.2)'] as const // Bleu un peu plus visible
         : ['#F3F4F6', '#E5E7EB'] as const; // Gris neutre
 
     return (
@@ -103,6 +140,9 @@ const ModuleItem: React.FC<{
                     styles.moduleCard, 
                     !module.isUnlocked && styles.lockedCard,
                     isWeb && hovered && module.isUnlocked && styles.moduleCardHovered,
+                    isLargeScreen && isLandscape && { height: 280 }, // Hauteur fixe pour iPad horizontal
+                    isLargeScreen && !isLandscape && { height: 'auto' }, // Hauteur auto pour iPad vertical
+                    { width: '100%' }, // Prend toute la largeur du conteneur Animated.View
                 ]} 
                 onPress={handlePress} 
                 disabled={!module.isUnlocked}
@@ -113,9 +153,9 @@ const ModuleItem: React.FC<{
                     <View style={{
                         height: 6,
                         backgroundColor: isCompleted 
-                            ? '#10B981' // Vert succès
+                            ? 'rgba(16, 185, 129, 0.25)' // Vert un peu plus visible
                             : module.isUnlocked 
-                            ? '#4F46E5' // Bleu indigo
+                            ? 'rgba(59, 130, 246, 0.25)' // Bleu un peu plus visible
                             : '#E5E7EB', // Gris neutre
                         borderTopLeftRadius: PremiumTheme.borderRadius.large,
                         borderTopRightRadius: PremiumTheme.borderRadius.large,
@@ -129,11 +169,18 @@ const ModuleItem: React.FC<{
                     >
                         <View style={styles.cardHeader}>
                             {/* Numéro dynamique basé sur MODULE_DISPLAY_ORDER (voir ⚠️_ARCHITECTURE_MODULES_CRITIQUE_⚠️.md) */}
-                            <Text style={styles.moduleId}>MODULE {index + 1}</Text>
-                            {/* Badge de statut simplifié - juste un emoji discret */}
-                            <Text style={styles.statusEmoji}>
-                                {isCompleted ? '✅' : module.isUnlocked ? '' : '🔒'}
-                            </Text>
+                            <Text style={[
+                                styles.moduleId,
+                                { color: isCompleted ? '#10B981' : module.isUnlocked ? '#3B82F6' : '#9CA3AF' }
+                            ]}>MODULE {index + 1}</Text>
+                            {/* Badge de statut avec icône */}
+                            <View style={styles.statusEmoji}>
+                                {isCompleted ? (
+                                    <Check size={16} color="#10B981" strokeWidth={3} />
+                                ) : !module.isUnlocked ? (
+                                    <Text style={{ fontSize: 16 }}>🔒</Text>
+                                ) : null}
+                            </View>
                         </View>
                     </LinearGradient>
                 )}
@@ -156,16 +203,20 @@ const ModuleItem: React.FC<{
                                 color: isCompleted 
                                     ? '#10B981'
                                     : module.isUnlocked 
-                                    ? '#4F46E5'
+                                    ? '#3B82F6'
                                     : '#9CA3AF',
                                 letterSpacing: 0.8,
                                 textTransform: 'uppercase',
                             }}>
                                 MODULE {index + 1}
                             </Text>
-                            <Text style={{ fontSize: 18 }}>
-                                {isCompleted ? '✅' : module.isUnlocked ? '' : '🔒'}
-                            </Text>
+                            <View style={{ fontSize: 18 }}>
+                                {isCompleted ? (
+                                    <Check size={18} color="#10B981" strokeWidth={3} />
+                                ) : !module.isUnlocked ? (
+                                    <Text style={{ fontSize: 18 }}>🔒</Text>
+                                ) : null}
+                            </View>
                         </View>
                     )}
                     
@@ -196,6 +247,7 @@ const ModuleItem: React.FC<{
                     
                     <ProgressBar progress={module.completionRate} />
                     
+                    {/* Footer */}
                     <View style={[
                         styles.moduleFooter,
                         isLargeScreen && { marginTop: 14, paddingTop: 14 }
@@ -205,12 +257,16 @@ const ModuleItem: React.FC<{
                             isLargeScreen && { fontSize: 12, fontWeight: '500' }
                         ]}>
                             {t('defi.completed_count', { completed: defisCompletedCount, total: totalDefisCount })}
+                            <Text style={{ color: '#9CA3AF' }}> • </Text>
+                            <Text style={{ color: '#F59E0B', fontWeight: '600' }}>
+                                {earnedXP}/{totalXP} XP
                         </Text>
-                        {module.isUnlocked && !isCompleted && (
+                        </Text>
+                        {module.isUnlocked && !isCompleted ? (
                             isLargeScreen ? (
-                                // Version Premium iPad : Bouton pill coloré pleine largeur
+                                // Version Premium iPad : Bouton sans bordure (plus propre)
                                 <View style={{
-                                    backgroundColor: ApexTheme2025.colors.primary,
+                                    backgroundColor: 'rgba(59, 130, 246, 0.1)',
                                     borderRadius: 10,
                                     paddingVertical: 10,
                                     flexDirection: 'row',
@@ -219,16 +275,11 @@ const ModuleItem: React.FC<{
                                     gap: 6,
                                     marginTop: 12,
                                     width: '100%',
-                                    shadowColor: ApexTheme2025.colors.primary,
-                                    shadowOffset: { width: 0, height: 2 },
-                                    shadowOpacity: 0.25,
-                                    shadowRadius: 4,
-                                    elevation: 3,
                                 }}>
                                     <Text style={{
                                         fontSize: 14,
                                         fontWeight: '700',
-                                        color: '#FFFFFF',
+                                        color: '#3B82F6',
                                         letterSpacing: 0.3,
                                     }}>
                                         {t('dashboard.continue_button')}
@@ -236,13 +287,16 @@ const ModuleItem: React.FC<{
                                     <Text style={{
                                         fontSize: 15,
                                         fontWeight: '700',
-                                        color: '#FFFFFF',
+                                        color: '#3B82F6',
                                     }}>→</Text>
                                 </View>
                             ) : (
                                 // Version mobile : simple texte
                                 <Text style={styles.ctaText}>{t('dashboard.continue_button')} →</Text>
                             )
+                        ) : (
+                            // Espace équivalent pour les modules complétés (pour égaliser les hauteurs sur iPad)
+                            isLargeScreen && <View style={{ height: 52 }} />
                         )}
                     </View>
                 </View>
@@ -268,6 +322,11 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
     const [showSoloBanner, setShowSoloBanner] = useState(true); // NOUVEAU: contrôle du banner solo
     const [soloBannerCompact, setSoloBannerCompact] = useState(false); // NOUVEAU: mode compact (dans hall of fame)
     
+    // Activer LayoutAnimation sur Android
+    if (Platform.OS === 'android' && UIManager.setLayoutAnimationEnabledExperimental) {
+        UIManager.setLayoutAnimationEnabledExperimental(true);
+    }
+    
     // NOUVEAU : Valeurs animées pour le morphing fluide du banner solo
     const soloBannerWidth = useRef(new Animated.Value(1)).current; // 1 = 100%, 0 = 0%
     const soloBannerHeight = useRef(new Animated.Value(80)).current; // Hauteur en pixels
@@ -280,6 +339,12 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
     const [unseenBadgesCount, setUnseenBadgesCount] = useState(0);
     const [unseenSpeedDrillCount, setUnseenSpeedDrillCount] = useState(0);
     const [userPin, setUserPin] = useState<string>(''); // PIN pour inviter un mentor
+    
+    // NOUVEAU : Sidebar repliable avec détection d'orientation
+    const [dimensions, setDimensions] = useState(Dimensions.get('window'));
+    const isPortrait = dimensions.height > dimensions.width;
+    const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(isPortrait); // Replié en portrait par défaut
+    const sidebarWidth = useRef(new Animated.Value(isPortrait ? 70 : 240)).current;
     
     // Calculer le meilleur temps Speed Drill
     const bestSpeedTime = speedDrillStats?.bestTime || null;
@@ -294,6 +359,38 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
         }
         closeBadgeModal();
     }, [unlockedBadge, user?.id, closeBadgeModal]);
+    
+    // Écouter les changements d'orientation pour adapter le sidebar
+    useEffect(() => {
+        const subscription = Dimensions.addEventListener('change', ({ window }) => {
+            setDimensions(window);
+            const newIsPortrait = window.height > window.width;
+            // En paysage, déployer automatiquement
+            if (!newIsPortrait && isSidebarCollapsed) {
+                setIsSidebarCollapsed(false);
+            }
+        });
+        
+        return () => subscription?.remove();
+    }, [isSidebarCollapsed]);
+    
+    // Animation du sidebar avec LayoutAnimation pour un rendu plus fluide
+    useEffect(() => {
+        // Configurer l'animation native du layout
+        LayoutAnimation.configureNext({
+            duration: 250,
+            update: {
+                type: LayoutAnimation.Types.easeInEaseOut,
+                property: LayoutAnimation.Properties.scaleXY,
+            },
+        });
+        
+        Animated.timing(sidebarWidth, {
+            toValue: isSidebarCollapsed ? 70 : 240,
+            duration: 250,
+            useNativeDriver: false,
+        }).start();
+    }, [isSidebarCollapsed, sidebarWidth]);
 
     const loadModules = useCallback(async () => {
         setLoading(true);
@@ -544,337 +641,27 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                     <View style={{ flex: 1, flexDirection: isLargeScreen ? 'row' : 'column' }}>
                         {/* SIDEBAR NAVIGATION - UNIQUEMENT IPAD */}
                         {isLargeScreen && (
-                            <View style={{
-                                width: 240,
-                                backgroundColor: 'rgba(255, 255, 255, 0.98)',
-                                borderRightWidth: 1,
-                                borderRightColor: ApexTheme2025.colors.gray200,
-                                paddingVertical: 20,
-                                paddingHorizontal: 16,
-                                ...ApexTheme2025.shadows.md,
-                            }}>
-                                {/* Header Sidebar avec Avatar */}
-                                <View style={{
-                                    flexDirection: 'row',
-                                    alignItems: 'center',
-                                    marginBottom: 32,
-                                    paddingBottom: 20,
-                                    borderBottomWidth: 1,
-                                    borderBottomColor: ApexTheme2025.colors.gray200,
-                                }}>
-                                    <Image 
-                                        source={require('../assets/explorer-mascot.png')}
-                                        style={{
-                                            width: 50,
-                                            height: 50,
-                                            resizeMode: 'contain',
-                                            marginRight: 12,
-                                        }}
-                                    />
-                                    <View style={{ flex: 1 }}>
-                                        <Text style={{
-                                            fontSize: 12,
-                                            color: ApexTheme2025.colors.gray500,
-                                            marginBottom: 2,
-                                        }}>
-                                            {t('dashboard.greeting')}
-                                        </Text>
-                                        <Text style={{
-                                            fontSize: 16,
-                                            fontWeight: '700',
-                                            color: ApexTheme2025.colors.gray900,
-                                        }} numberOfLines={1}>
-                                            {userName}
-                                        </Text>
-                                    </View>
-                                </View>
-
-                                {/* Stats compactes en colonne */}
-                                <View style={{ marginBottom: 32, gap: 12 }}>
-                                    {/* XP */}
-                                    <View style={{
-                                        backgroundColor: ApexTheme2025.colors.primary + '15',
-                                        borderRadius: 12,
-                                        padding: 12,
-                                        flexDirection: 'row',
-                                        alignItems: 'center',
-                                        justifyContent: 'space-between',
-                                    }}>
-                                        <Text style={{
-                                            fontSize: 13,
-                                            fontWeight: '600',
-                                            color: ApexTheme2025.colors.gray700,
-                                        }}>XP Total</Text>
-                                        <Text style={{
-                                            fontSize: 20,
-                                            fontWeight: '800',
-                                            color: ApexTheme2025.colors.primary,
-                                        }}>
-                                            {totalXP}
-                                        </Text>
-                                    </View>
-
-                                    {/* Streak */}
-                                    {streak && streak.currentStreak > 0 && (
-                                        <View style={{
-                                            backgroundColor: ApexTheme2025.colors.accent + '15',
-                                            borderRadius: 12,
-                                            padding: 12,
-                                            flexDirection: 'row',
-                                            alignItems: 'center',
-                                            justifyContent: 'space-between',
-                                        }}>
-                                            <Text style={{
-                                                fontSize: 13,
-                                                fontWeight: '600',
-                                                color: ApexTheme2025.colors.gray700,
-                                            }}>Série</Text>
-                                            <Text style={{
-                                                fontSize: 20,
-                                                fontWeight: '800',
-                                                color: ApexTheme2025.colors.accent,
-                                            }}>
-                                                {streak.currentStreak}🔥
-                                            </Text>
-                                        </View>
-                                    )}
-                                </View>
-
-                                {/* Menu Items */}
-                                <View style={{ flex: 1, gap: 8 }}>
-                                    {/* Tableau de Bord - Active */}
-                                    <View style={{
-                                        backgroundColor: ApexTheme2025.colors.primary + '15',
-                                        borderRadius: 12,
-                                        padding: 14,
-                                        borderLeftWidth: 4,
-                                        borderLeftColor: ApexTheme2025.colors.primary,
-                                    }}>
-                                        <Text style={{
-                                            fontSize: 16,
-                                            fontWeight: '700',
-                                            color: ApexTheme2025.colors.primary,
-                                        }}>
-                                            {t('mentor.dashboard')}
-                                        </Text>
-                                    </View>
-
-                                    {/* SECTION DÉFIS QUOTIDIENS */}
-                                    <View style={{
-                                        marginTop: 8,
-                                        marginBottom: 4,
-                                        backgroundColor: 'rgba(0, 0, 0, 0.02)',
-                                        borderRadius: 12,
-                                        padding: 12,
-                                    }}>
-                                        <Text style={{
-                                            fontSize: 12,
-                                            fontWeight: '700',
-                                            color: ApexTheme2025.colors.gray500,
-                                            textTransform: 'uppercase',
-                                            letterSpacing: 0.5,
-                                            marginBottom: 12,
-                                            paddingHorizontal: 4,
-                                        }}>
-                                            Activités Quotidiennes
-                                        </Text>
-
-                                        {/* Speed Challenges */}
-                                        <TouchableOpacity
-                                            onPress={handleGoToSpeedDrills}
-                                            style={{
-                                                borderRadius: 10,
-                                                overflow: 'hidden',
-                                                marginBottom: 8,
-                                                backgroundColor: '#FFFFFF',
-                                            }}
-                                        >
-                                            <View style={{
-                                                padding: 12,
-                                                flexDirection: 'row',
-                                                alignItems: 'center',
-                                                gap: 10,
-                                            }}>
-                                                <View style={{
-                                                    width: 36,
-                                                    height: 36,
-                                                    borderRadius: 18,
-                                                    backgroundColor: 'rgba(245, 158, 11, 0.15)',
-                                                    justifyContent: 'center',
-                                                    alignItems: 'center',
-                                                }}>
-                                                    <Text style={{ fontSize: 18 }}>⚡</Text>
-                                                </View>
-                                                <Text style={{
-                                                    fontSize: 15,
-                                                    fontWeight: '600',
-                                                    color: ApexTheme2025.colors.gray800,
-                                                    flex: 1,
-                                                }}>
-                                                    Speed Challenges
-                                                </Text>
-                                                <Text style={{ fontSize: 16, color: ApexTheme2025.colors.gray400 }}>›</Text>
-                                            </View>
-                                        </TouchableOpacity>
-
-                                        {/* Défi Quotidien */}
-                                        <TouchableOpacity
-                                            onPress={() => navigation.navigate('DailyChallenge')}
-                                            style={{
-                                                borderRadius: 10,
-                                                overflow: 'hidden',
-                                                backgroundColor: '#FFFFFF',
-                                            }}
-                                        >
-                                            <View style={{
-                                                padding: 12,
-                                                flexDirection: 'row',
-                                                alignItems: 'center',
-                                                gap: 10,
-                                            }}>
-                                                <View style={{
-                                                    width: 36,
-                                                    height: 36,
-                                                    borderRadius: 18,
-                                                    backgroundColor: 'rgba(239, 68, 68, 0.15)',
-                                                    justifyContent: 'center',
-                                                    alignItems: 'center',
-                                                }}>
-                                                    <Text style={{ fontSize: 18 }}>🎯</Text>
-                                                </View>
-                                                <View style={{ flex: 1 }}>
-                                                    <Text style={{
-                                                        fontSize: 15,
-                                                        fontWeight: '600',
-                                                        color: ApexTheme2025.colors.gray800,
-                                                    }}>
-                                                        {t('daily_challenge.title')}
-                                                    </Text>
-                                                    <Text style={{
-                                                        fontSize: 11,
-                                                        color: ApexTheme2025.colors.gray600,
-                                                        marginTop: 2,
-                                                        fontWeight: '500',
-                                                    }}>
-                                                        {t('daily_challenge.new_challenge')}
-                                                    </Text>
-                                                </View>
-                                                <Text style={{ fontSize: 16, color: ApexTheme2025.colors.gray400 }}>›</Text>
-                                            </View>
-                                        </TouchableOpacity>
-                                    </View>
-
-                                    {/* SÉPARATEUR */}
-                                    <View style={{
-                                        height: 1,
-                                        backgroundColor: ApexTheme2025.colors.gray200,
-                                        marginVertical: 12,
-                                    }} />
-
-                                    {/* Hall of Fame */}
-                                    <TouchableOpacity
-                                        onPress={() => navigation.navigate('HallOfFame' as never)}
-                                        style={{
-                                            backgroundColor: 'rgba(255, 215, 0, 0.1)',
-                                            borderRadius: 12,
-                                            padding: 14,
-                                            flexDirection: 'row',
-                                            alignItems: 'center',
-                                            justifyContent: 'space-between',
-                                        }}
-                                    >
-                                        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-                                            <Text style={{ fontSize: 20 }}>👑</Text>
-                                            <Text style={{
-                                                fontSize: 15,
-                                                fontWeight: '600',
-                                                color: ApexTheme2025.colors.gray800,
-                                            }}>
-                                                Hall of Fame
-                                            </Text>
-                                        </View>
-                                        <Text style={{ fontSize: 16, color: ApexTheme2025.colors.gray400 }}>›</Text>
-                                    </TouchableOpacity>
-
-                                    {/* Badges */}
-                                    <TouchableOpacity
-                                        onPress={async () => {
+                            <CollapsibleSidebar
+                                isCollapsed={isSidebarCollapsed}
+                                onToggle={() => setIsSidebarCollapsed(!isSidebarCollapsed)}
+                                sidebarWidth={sidebarWidth}
+                                userName={userName}
+                                totalXP={totalXP}
+                                streak={streak}
+                                unseenBadgesCount={unseenBadgesCount}
+                                unseenSpeedDrillCount={unseenSpeedDrillCount}
+                                onNavigateToSpeedDrills={handleGoToSpeedDrills}
+                                onNavigateToDailyChallenge={() => navigation.navigate('DailyChallenge' as never)}
+                                onNavigateToLeaderboard={() => navigation.navigate('Leaderboard' as never)}
+                                onNavigateToBadges={async () => {
                                             if (user?.id) {
                                                 await updateLastSeenTimestamp(user.id, 'badges');
                                                 setUnseenBadgesCount(0);
                                             }
-                                            navigation.navigate('Badges' as never);
-                                        }}
-                                        style={{
-                                            backgroundColor: ApexTheme2025.colors.warning + '10',
-                                            borderRadius: 12,
-                                            padding: 14,
-                                            flexDirection: 'row',
-                                            alignItems: 'center',
-                                            justifyContent: 'space-between',
-                                            position: 'relative',
-                                        }}
-                                    >
-                                        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-                                            <Text style={{ fontSize: 20 }}>⭐</Text>
-                                            <Text style={{
-                                                fontSize: 15,
-                                                fontWeight: '600',
-                                                color: ApexTheme2025.colors.gray800,
-                                            }}>
-                                                {t('badges.my_badges') || 'Mes Badges'}
-                                            </Text>
-                                        </View>
-                                        {unseenBadgesCount > 0 && (
-                                            <View style={{
-                                                backgroundColor: ApexTheme2025.colors.accent,
-                                                borderRadius: 10,
-                                                minWidth: 20,
-                                                height: 20,
-                                                justifyContent: 'center',
-                                                alignItems: 'center',
-                                                paddingHorizontal: 6,
-                                            }}>
-                                                <Text style={{
-                                                    fontSize: 11,
-                                                    fontWeight: '700',
-                                                    color: '#FFFFFF',
-                                                }}>
-                                                    {unseenBadgesCount}
-                                                </Text>
-                                            </View>
-                                        )}
-                                    </TouchableOpacity>
-                                </View>
-
-                                {/* Bouton Déconnexion en bas */}
-                                <TouchableOpacity
-                                    onPress={logout}
-                                    style={{
-                                        backgroundColor: ApexTheme2025.colors.gray100,
-                                        borderRadius: 12,
-                                        padding: 14,
-                                        flexDirection: 'row',
-                                        alignItems: 'center',
-                                        gap: 10,
-                                        marginTop: 16,
-                                    }}
-                                >
-                                    <View style={{
-                                        width: 6,
-                                        height: 6,
-                                        borderRadius: 3,
-                                        backgroundColor: ApexTheme2025.colors.gray700,
-                                    }} />
-                                    <Text style={{
-                                        fontSize: 15,
-                                        fontWeight: '600',
-                                        color: ApexTheme2025.colors.gray700,
-                                    }}>
-                                        {t('global.logout')}
-                                    </Text>
-                                </TouchableOpacity>
-                            </View>
+                                    navigation.navigate('BadgeDisplay' as never);
+                                }}
+                                onLogout={logout}
+                            />
                         )}
 
                         {/* CONTENU PRINCIPAL */}
@@ -963,23 +750,28 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                         navigation.navigate('Badges' as never);
                                     }}
                                             style={{
-                                                backgroundColor: ApexTheme2025.colors.warning + '15',
+                                                backgroundColor: 'rgba(16, 185, 129, 0.05)',
                                                 borderRadius: getBorderRadius(isLargeScreen ? 14 : 10, deviceType),
+                                                borderWidth: 2,
+                                                borderColor: 'rgba(16, 185, 129, 0.15)',
                                                 paddingHorizontal: isLargeScreen ? 14 : 8,
                                                 paddingVertical: isLargeScreen ? 8 : 4,
                                                 alignItems: 'center',
                                                 position: 'relative',
+                                                shadowColor: '#10B981',
+                                                shadowOffset: { width: 0, height: 2 },
+                                                shadowOpacity: 0.12,
+                                                shadowRadius: 3,
+                                                elevation: 2,
                                             }}
                                         >
-                                            <Text style={{ fontSize: getFontSize(isLargeScreen ? 24 : (isPhone ? 18 : 16), deviceType) }}>
-                                                🏆
-                                            </Text>
+                                            <Trophy size={isLargeScreen ? 24 : (isPhone ? 18 : 16)} color="#10B981" strokeWidth={2.5} />
                                     {unseenBadgesCount > 0 && (
                                                 <View style={{
                                                     position: 'absolute',
                                                     top: -2,
                                                     right: -2,
-                                                    backgroundColor: ApexTheme2025.colors.accent,
+                                                    backgroundColor: '#3B82F6', // Bleu indigo cohérent
                                                     borderRadius: isLargeScreen ? 10 : 8,
                                                     minWidth: isLargeScreen ? 18 : 14,
                                                     height: isLargeScreen ? 18 : 14,
@@ -1012,8 +804,9 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                                     fontWeight: '800',
                                                     color: ApexTheme2025.colors.accent,
                                                 }}>
-                                                    {streak.currentStreak}🔥
+                                                    {streak.currentStreak}
                                                 </Text>
+                                            <Flame size={18} color={ApexTheme2025.colors.accent} strokeWidth={2.5} fill={ApexTheme2025.colors.accent} style={{ marginLeft: 4 }} />
                                         </View>
                                     )}
                             </View>
@@ -1059,7 +852,23 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                     activeOpacity={0.8}
                                     style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: isLargeScreen ? 12 : 8 }}
                                 >
-                                    <Text style={{ fontSize: isLargeScreen ? 32 : (isPhone ? 24 : 20) }}>👑</Text>
+                                    <View style={{
+                                        width: isLargeScreen ? 48 : 40,
+                                        height: isLargeScreen ? 48 : 40,
+                                        borderRadius: isLargeScreen ? 24 : 20,
+                                        backgroundColor: 'rgba(255, 215, 0, 0.25)',
+                                        borderWidth: 2,
+                                        borderColor: 'rgba(255, 215, 0, 0.4)',
+                                        justifyContent: 'center',
+                                        alignItems: 'center',
+                                        shadowColor: '#FFD700',
+                                        shadowOffset: { width: 0, height: 2 },
+                                        shadowOpacity: 0.15,
+                                        shadowRadius: 4,
+                                        elevation: 2,
+                                    }}>
+                                        <Crown size={isLargeScreen ? 28 : 22} color="#FFD700" strokeWidth={2} />
+                                    </View>
                                     <View style={{ flex: 1 }}>
                                         <Text style={{
                                             fontSize: getFontSize(isLargeScreen ? 16 : (isPhone ? 13 : 12), deviceType),
@@ -1218,123 +1027,172 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                         </Animated.View>
                     )}
 
-                    {/* SECTION SPEED DRILLS ET DAILY CHALLENGE - MOBILE SEULEMENT */}
-                    {!isLargeScreen && (
-                    <Animatable.View animation="fadeIn" delay={300} style={styles.challengesContainer}>
-                        {/* Speed Drill */}
-                        <TouchableOpacity 
-                            style={styles.challengeButton} 
-                            onPress={handleGoToSpeedDrills}
-                            activeOpacity={0.9}
-                        >
-                            <LinearGradient
-                                colors={PremiumTheme.gradients.speedDrill.colors}
-                                start={PremiumTheme.gradients.speedDrill.start}
-                                end={PremiumTheme.gradients.speedDrill.end}
-                                style={styles.challengeGradient}
-                            >
-                                <Text style={styles.challengeButtonText}>Speed Challenges</Text>
-                            </LinearGradient>
-                        </TouchableOpacity>
-
-                        {/* Daily Challenge */}
-                        <TouchableOpacity 
-                            style={styles.challengeButton} 
-                            onPress={() => navigation.navigate('DailyChallenge')}
-                            activeOpacity={0.9}
-                        >
-                            <LinearGradient
-                                colors={['#F59E0B', '#EF4444']}
-                                start={{ x: 0, y: 0 }}
-                                end={{ x: 1, y: 1 }}
-                                style={styles.challengeGradient}
-                            >
-                                <Text style={styles.challengeButtonText}>{t('daily_challenge.title')}</Text>
-                                <Text style={styles.challengeStats}>
-                                    {t('daily_challenge.new_challenge')}
+                    {/* SECTION ACTIVITÉS QUOTIDIENNES - TOUTES PLATEFORMES */}
+                    <Animatable.View animation="fadeIn" delay={300} style={{ marginBottom: isLargeScreen ? 12 : 24 }}>
+                        {/* Titre de section */}
+                        <Text style={{
+                            fontSize: 18,
+                            fontWeight: '700',
+                            color: ApexTheme2025.colors.gray900,
+                            marginBottom: isLargeScreen ? 12 : 16,
+                            paddingHorizontal: 4,
+                        }}>
+                            Activités Quotidiennes
                                 </Text>
-                            </LinearGradient>
-                        </TouchableOpacity>
-                    </Animatable.View>
-                    )}
-
-                    {/* BADGE RAPPEL DÉFI QUOTIDIEN - IPAD SEULEMENT */}
-                    {isLargeScreen && (
+                        
+                        {/* Cartes côte à côte sur iPad, empilées sur iPhone */}
+                        <View style={{
+                            flexDirection: isLargeScreen ? 'row' : 'column',
+                            gap: 12,
+                        }}>
+                            {/* Speed Challenges */}
                         <TouchableOpacity
-                            onPress={() => navigation.navigate('DailyChallenge')}
-                            activeOpacity={0.8}
                             style={{
+                                    flex: isLargeScreen ? 1 : undefined,
                                 backgroundColor: '#FFFFFF',
                                 borderRadius: 16,
-                                padding: 18,
-                                marginBottom: 24,
+                                    paddingVertical: 24, // Augmenté pour plus de hauteur
+                                    paddingHorizontal: 20,
                                 flexDirection: 'row',
                                 alignItems: 'center',
-                                gap: 14,
-                                borderWidth: 1,
-                                borderColor: 'rgba(239, 68, 68, 0.2)',
-                                shadowColor: '#EF4444',
+                                    gap: 16,
+                                    minHeight: 100, // Hauteur minimum garantie
+                                    shadowColor: '#000',
                                 shadowOffset: { width: 0, height: 2 },
-                                shadowOpacity: 0.12,
+                                    shadowOpacity: 0.08,
                                 shadowRadius: 8,
                                 elevation: 3,
                             }}
+                                onPress={handleGoToSpeedDrills}
+                                activeOpacity={0.7}
                         >
+                                {/* Icône */}
                             <View style={{
-                                width: 52,
-                                height: 52,
-                                borderRadius: 26,
-                                backgroundColor: 'rgba(239, 68, 68, 0.12)',
+                                    width: 56,
+                                    height: 56,
+                                    borderRadius: 28,
+                                    backgroundColor: 'rgba(245, 158, 11, 0.25)',
+                                    borderWidth: 2,
+                                    borderColor: 'rgba(245, 158, 11, 0.4)',
                                 justifyContent: 'center',
                                 alignItems: 'center',
+                                    shadowColor: '#F59E0B',
+                                    shadowOffset: { width: 0, height: 3 },
+                                    shadowOpacity: 0.2,
+                                    shadowRadius: 5,
+                                    elevation: 3,
                             }}>
-                                <Text style={{ fontSize: 28 }}>🎯</Text>
+                                    <Zap size={28} color="#F59E0B" strokeWidth={2.5} />
                             </View>
+                                
+                                {/* Contenu */}
                             <View style={{ flex: 1 }}>
                                 <Text style={{
-                                    fontSize: 17,
+                                        fontSize: 17, // Plus gros
                                     fontWeight: '700',
                                     color: ApexTheme2025.colors.gray900,
-                                    marginBottom: 3,
-                                    letterSpacing: -0.2,
+                                        marginBottom: 5,
                                 }}>
-                                    {t('daily_challenge.title')} disponible !
+                                        Speed Challenges
                                 </Text>
                                 <Text style={{
-                                    fontSize: 14,
+                                        fontSize: 14, // Plus lisible
                                     color: ApexTheme2025.colors.gray600,
-                                    fontWeight: '500',
-                                    letterSpacing: 0.1,
                                 }}>
-                                    Ton défi quotidien t'attend 🚀
+                                        {t('speed_drill.train') || 'Entraîne-toi vite !'}
                                 </Text>
                             </View>
+                                
+                                {/* Badge notification + Flèche */}
+                                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                                    {unseenSpeedDrillCount > 0 && (
                             <View style={{
                                 backgroundColor: '#EF4444',
-                                borderRadius: 12,
-                                paddingHorizontal: 18,
-                                paddingVertical: 10,
-                                shadowColor: '#EF4444',
+                                            borderRadius: 10,
+                                            minWidth: 20,
+                                            height: 20,
+                                            justifyContent: 'center',
+                                            alignItems: 'center',
+                                            paddingHorizontal: 6,
+                                        }}>
+                                            <Text style={{ color: '#fff', fontSize: 11, fontWeight: 'bold' }}>
+                                                {unseenSpeedDrillCount}
+                                            </Text>
+                                        </View>
+                                    )}
+                                    <Text style={{ fontSize: 18, color: ApexTheme2025.colors.gray400 }}>›</Text>
+                                </View>
+                            </TouchableOpacity>
+
+                            {/* Défi Quotidien */}
+                            <TouchableOpacity 
+                                style={{
+                                    flex: isLargeScreen ? 1 : undefined,
+                                    backgroundColor: '#FFFFFF',
+                                    borderRadius: 16,
+                                    paddingVertical: 24, // Augmenté pour plus de hauteur
+                                    paddingHorizontal: 20,
+                                    flexDirection: 'row',
+                                    alignItems: 'center',
+                                    gap: 16,
+                                    minHeight: 100, // Hauteur minimum garantie
+                                    shadowColor: '#000',
                                 shadowOffset: { width: 0, height: 2 },
-                                shadowOpacity: 0.3,
-                                shadowRadius: 4,
-                                elevation: 2,
-                            }}>
-                                <Text style={{
-                                    fontSize: 14,
-                                    fontWeight: '700',
-                                    color: '#FFFFFF',
-                                    letterSpacing: 0.3,
+                                    shadowOpacity: 0.08,
+                                    shadowRadius: 8,
+                                    elevation: 3,
+                                }}
+                                onPress={() => navigation.navigate('DailyChallenge')}
+                                activeOpacity={0.7}
+                            >
+                                {/* Icône */}
+                                <View style={{
+                                    width: 56,
+                                    height: 56,
+                                    borderRadius: 28,
+                                    backgroundColor: 'rgba(59, 130, 246, 0.05)',
+                                    borderWidth: 2,
+                                    borderColor: 'rgba(59, 130, 246, 0.15)',
+                                    justifyContent: 'center',
+                                    alignItems: 'center',
+                                    shadowColor: '#3B82F6',
+                                    shadowOffset: { width: 0, height: 3 },
+                                    shadowOpacity: 0.2,
+                                    shadowRadius: 5,
+                                    elevation: 3,
                                 }}>
-                                    Jouer
+                                    <Target size={28} color="#3B82F6" strokeWidth={2.5} />
+                                </View>
+                                
+                                {/* Contenu */}
+                                <View style={{ flex: 1 }}>
+                                <Text style={{
+                                        fontSize: 17, // Plus gros
+                                    fontWeight: '700',
+                                        color: ApexTheme2025.colors.gray900,
+                                        marginBottom: 5,
+                                    }}>
+                                        {t('daily_challenge.title')}
+                                    </Text>
+                                    <Text style={{
+                                        fontSize: 14, // Plus lisible
+                                        color: ApexTheme2025.colors.gray600,
+                                    }}>
+                                        {t('daily_challenge.new_challenge')}
                                 </Text>
                             </View>
+                                
+                                {/* Flèche */}
+                                <Text style={{ fontSize: 18, color: ApexTheme2025.colors.gray400 }}>›</Text>
                         </TouchableOpacity>
-                    )}
+                        </View>
+                    </Animatable.View>
+
+                    {/* BADGE RAPPEL DÉFI QUOTIDIEN - IPAD SEULEMENT */}
 
                     {/* Section Modules - Simple et claire */}
                     <View style={{ 
-                        marginTop: isLargeScreen ? 28 : 16,
+                        marginTop: isLargeScreen ? 12 : 16,
                         marginBottom: isLargeScreen ? 28 : 16,
                     }}>
                         <Text style={{ 
@@ -1344,7 +1202,16 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                             marginBottom: isLargeScreen ? 10 : 8,
                             letterSpacing: isLargeScreen ? -0.4 : 0,
                         }}>
-                            🚀 {t('global.continue')}
+                            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                                <Rocket size={isLargeScreen ? 20 : 16} color={isLargeScreen ? '#fff' : ApexTheme2025.colors.primary} strokeWidth={2.5} />
+                                <Text style={{
+                                    fontSize: isLargeScreen ? 20 : getFontSize(15, deviceType),
+                                    fontWeight: '700',
+                                    color: isLargeScreen ? '#fff' : ApexTheme2025.colors.primary,
+                                }}>
+                                    {t('global.continue')}
+                                </Text>
+                            </View>
                         </Text>
                         <Text style={{ 
                             fontSize: isLargeScreen ? 17 : 13, 
@@ -1387,15 +1254,44 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                 <View style={styles.moduleGrid}>
                                     {blockModules.map((module, localIndex) => {
                                         const moduleGlobalIndex = globalIndex + localIndex;
+                                        
+                                        // Interpoler la largeur des cartes pour animation fluide
+                                        // Adaptation selon l'orientation
+                                        const animatedCardWidth = isLargeScreen 
+                                            ? sidebarWidth.interpolate({
+                                                inputRange: [70, 240],
+                                                outputRange: isPortrait 
+                                                    ? [
+                                                        dimensions.width - 60 - 70,  // Portrait + sidebar replié : 1 colonne (pleine largeur)
+                                                        dimensions.width - 60 - 240   // Portrait + sidebar déployé : 1 colonne (pleine largeur)
+                                                    ]
+                                                    : [
+                                                        (dimensions.width - 60 - 70 - 12) / 2,  // Landscape + sidebar replié : 2 colonnes avec gap
+                                                        (dimensions.width - 60 - 240 - 12) / 2   // Landscape + sidebar déployé : 2 colonnes avec gap
+                                                    ],
+                                                extrapolate: 'clamp'
+                                            })
+                                            : dimensions.width - 40; // Mobile : pleine largeur moins padding
+                                        
                                         return (
-                                            <ModuleItem 
+                                            <Animated.View
                                                 key={module.id} 
+                                                style={{ 
+                                                    width: animatedCardWidth,
+                                                    marginBottom: isLargeScreen ? 12 : 8,
+                                                    marginRight: isLargeScreen && !isPortrait && localIndex % 2 === 0 ? 12 : 0, // Gap entre colonnes en landscape
+                                                }}
+                                                shouldRasterizeIOS={true}
+                                                renderToHardwareTextureAndroid={true}
+                                            >
+                                                <ModuleItem 
                                                 module={module} 
                                                 navigation={navigation} 
                                                 t={t}
                                                 index={moduleGlobalIndex}
                                                 isLargeScreen={isLargeScreen}
                                             />
+                                            </Animated.View>
                                         );
                                     })}
                                 </View>
@@ -1848,16 +1744,13 @@ const styles = StyleSheet.create({
         flexDirection: (isWeb || width >= 768) ? 'row' : 'column',
         flexWrap: 'wrap',
         justifyContent: 'flex-start',
+        alignItems: (isWeb || width >= 768) ? 'flex-start' : 'flex-start', // Alignement en haut
         marginBottom: PremiumTheme.spacing.xl,
-        gap: (isWeb || width >= 768) ? 12 : PremiumTheme.spacing.sm,
+        // Pas de gap pour éviter les recalculs - géré par marginRight sur les items
     },
     moduleCard: {
-        width: (isWeb && width >= 1024) 
-            ? (1400 - 80) / 3.2
-            : (width >= 768 
-                ? ((width - 60 - 240 - 12) / 2) // iPad : (largeur totale - padding - sidebar - gap) / 2
-                : '100%'
-            ),
+        // La largeur est maintenant contrôlée par Animated.View (voir ModuleItem)
+        // Pas de largeur statique ici pour éviter les conflits d'animation
         backgroundColor: PremiumTheme.colors.white,
         borderRadius: (width >= 768) ? PremiumTheme.borderRadius.large : PremiumTheme.borderRadius.xlarge,
         marginBottom: (width >= 768) ? PremiumTheme.spacing.md : PremiumTheme.spacing.xs,
@@ -1951,7 +1844,7 @@ const styles = StyleSheet.create({
     },
     ctaText: {
         fontSize: PremiumTheme.typography.fontSize.xs,
-        color: PremiumTheme.colors.primary,
+        color: '#3B82F6',
         fontWeight: PremiumTheme.typography.fontWeight.semibold,
     },
     challengesContainer: {

@@ -17,6 +17,14 @@
     "in": "in",
     "earned": "earned"
   },
+  "menu": {
+    "activities_title": "DAILY ACTIVITIES",
+    "speed_challenges_subtitle": "Train fast!",
+    "daily_challenge": "Daily Challenge",
+    "daily_challenge_subtitle": "New challenge available!",
+    "my_badges": "My Badges",
+    "logout": "Logout"
+  },
   "speech": {
     "not_available": "Speech recognition is not available on this device.",
     "permission_denied": "Microphone permission denied. Enable it in settings.",
