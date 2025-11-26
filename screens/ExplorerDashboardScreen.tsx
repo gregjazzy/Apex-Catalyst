@@ -1238,7 +1238,7 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                         color: ApexTheme2025.colors.gray900,
                                         marginBottom: 5,
                                     }}>
-                                        {t('daily_challenge.title')}
+                                        {participateInLiveShow ? t('daily_challenge.show_title') || 'Défi Show' : t('daily_challenge.weekly_title') || 'Défi Hebdo'}
                                     </Text>
                                     <Text style={{
                                         fontSize: 14,
@@ -1247,7 +1247,7 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                         {t('daily_challenge.new_challenge')}
                                     </Text>
                                     
-                                    {/* ✨ NOUVEAU : Toggle Live Show sous le texte */}
+                                    {/* ✨ NOUVEAU : Toggle Défi Show sous le texte */}
                                     <View style={{
                                         flexDirection: 'row',
                                         alignItems: 'center',
@@ -1262,7 +1262,7 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                             color: hasParentPriorityChallenge ? ApexTheme2025.colors.gray400 : ApexTheme2025.colors.gray600,
                                             marginRight: 8,
                                         }}>
-                                            🎬 Live Show
+                                            🎬 Défi Show
                                         </Text>
                                         <Switch
                                             value={participateInLiveShow}
@@ -1274,7 +1274,7 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                             style={{ transform: [{ scaleX: 0.7 }, { scaleY: 0.7 }] }}
                                         />
                                         
-                                        {/* 🔥 NOUVEAU : Décompte si Live Show activé et < 3 jours */}
+                                        {/* 🔥 NOUVEAU : Décompte si Défi Show activé et < 3 jours */}
                                         {(() => {
                                             const today = new Date();
                                             const dayOfWeek = today.getDay(); // 0 = Dimanche
