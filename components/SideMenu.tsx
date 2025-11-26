@@ -43,7 +43,7 @@ export const SideMenu: React.FC<SideMenuProps> = ({ user, onNavigate, onLogout, 
       id: 'hall_of_fame',
       icon: '🏆',
       title: 'Hall of fame',
-      screen: 'Leaderboard',
+      screen: 'HallOfFame',
     },
     {
       id: 'badges',

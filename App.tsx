@@ -188,7 +188,7 @@ const AppContent: React.FC = () => {
             options={{ 
               headerTitle: t('defi.title'),
               headerBackVisible: true,
-              headerRight: () => <HeaderRightExplorer logout={logout} i18n={i18n} />
+              // Pas de boutons langue/déconnexion pendant un exercice pour éviter les distractions
             }}
           />
           <Stack.Screen 
@@ -197,7 +197,7 @@ const AppContent: React.FC = () => {
             options={{ 
               headerTitle: t('speed_drills.title'),
               headerBackVisible: true,
-              headerRight: () => <HeaderRightExplorer logout={logout} i18n={i18n} />,
+              // Pas de boutons langue/déconnexion pendant un exercice pour éviter les distractions
               animation: 'slide_from_bottom',
               presentation: 'modal',
             }}
@@ -235,7 +235,7 @@ const AppContent: React.FC = () => {
             options={{ 
               headerTitle: t('daily_challenge.title'),
               headerBackVisible: true,
-              headerRight: () => <HeaderRightExplorer logout={logout} i18n={i18n} />,
+              // Pas de boutons langue/déconnexion pendant un exercice pour éviter les distractions
               animation: 'slide_from_right',
             }}
           />
@@ -245,7 +245,7 @@ const AppContent: React.FC = () => {
             options={{ 
               headerTitle: t('daily_challenge.report_header'),
               headerBackVisible: true,
-              headerRight: () => <HeaderRightExplorer logout={logout} i18n={i18n} />,
+              // Pas de boutons langue/déconnexion pendant un exercice
               animation: 'slide_from_right',
             }}
           />
@@ -255,7 +255,7 @@ const AppContent: React.FC = () => {
             options={{ 
               headerTitle: t('daily_challenge.ai_feedback'),
               headerBackVisible: false,
-              headerRight: () => <HeaderRightExplorer logout={logout} i18n={i18n} />,
+              // Pas de boutons langue/déconnexion pendant un exercice
               animation: 'slide_from_bottom',
               presentation: 'modal',
             }}

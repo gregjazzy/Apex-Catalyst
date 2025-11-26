@@ -96,6 +96,7 @@ const CreateDailyChallengeScreen: React.FC<Props> = ({ navigation, route }) => {
   const [aiHelperVisible, setAiHelperVisible] = useState(false);
   const [parentIdea, setParentIdea] = useState('');
   const [isGeneratingAI, setIsGeneratingAI] = useState(false);
+  const [isParentPriority, setIsParentPriority] = useState(false); // ✨ NOUVEAU : Flag prioritaire
 
   const handleGenerateWithAI = async () => {
     if (!parentIdea || parentIdea.trim().length < 10) {
@@ -178,6 +179,7 @@ const CreateDailyChallengeScreen: React.FC<Props> = ({ navigation, route }) => {
         leconStrategique: leconStrategique || undefined,
         conseilContinuite: conseilContinuite || undefined,
         impactLongTerme: impacts.length > 0 ? impacts : undefined,
+        isParentPriority, // ✨ NOUVEAU : Passer le flag prioritaire
       });
 
       if (result.success) {
@@ -316,6 +318,36 @@ const CreateDailyChallengeScreen: React.FC<Props> = ({ navigation, route }) => {
               multiline
               numberOfLines={4}
             />
+          </View>
+
+          {/* ✨ NOUVEAU : Marquer comme Prioritaire */}
+          <View style={styles.prioritySection}>
+            <TouchableOpacity
+              style={styles.priorityCheckbox}
+              onPress={() => setIsParentPriority(!isParentPriority)}
+              activeOpacity={0.7}
+            >
+              <View style={[styles.checkbox, isParentPriority && styles.checkboxChecked]}>
+                {isParentPriority && <Text style={styles.checkmark}>✓</Text>}
+              </View>
+              <View style={styles.priorityTextContainer}>
+                <Text style={styles.priorityLabel}>
+                  ⭐ {t('mentor.mark_as_priority') || 'Marquer comme prioritaire'}
+                </Text>
+                <Text style={styles.priorityHelper}>
+                  {t('mentor.mark_as_priority_helper') || 'Ce défi remplacera même le défi Live Show'}
+                </Text>
+              </View>
+            </TouchableOpacity>
+            
+            {isParentPriority && (
+              <View style={styles.priorityWarning}>
+                <Text style={styles.priorityWarningIcon}>⚠️</Text>
+                <Text style={styles.priorityWarningText}>
+                  {t('mentor.priority_warning') || 'Ce défi deviendra le défi prioritaire de votre enfant et remplacera tous les autres défis pendant la semaine.'}
+                </Text>
+              </View>
+            )}
           </View>
 
           {/* Section Pédagogique (ce que verra l'enfant) */}
@@ -855,6 +887,77 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: '#6B7280',
     fontStyle: 'italic',
+  },
+  // ✨ NOUVEAU : Styles pour la section prioritaire
+  prioritySection: {
+    marginBottom: 20,
+    marginTop: 12,
+  },
+  priorityCheckbox: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    backgroundColor: '#FEF3C7',
+    padding: 16,
+    borderRadius: 12,
+    borderWidth: 2,
+    borderColor: '#FCD34D',
+  },
+  checkbox: {
+    width: 28,
+    height: 28,
+    borderWidth: 2,
+    borderColor: '#F59E0B',
+    borderRadius: 6,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#FFFFFF',
+    marginRight: 12,
+    marginTop: 2,
+  },
+  checkboxChecked: {
+    backgroundColor: '#F59E0B',
+    borderColor: '#D97706',
+  },
+  checkmark: {
+    fontSize: 18,
+    fontWeight: '800',
+    color: '#FFFFFF',
+  },
+  priorityTextContainer: {
+    flex: 1,
+  },
+  priorityLabel: {
+    fontSize: 16,
+    fontWeight: '700',
+    color: '#92400E',
+    marginBottom: 4,
+  },
+  priorityHelper: {
+    fontSize: 13,
+    color: '#78350F',
+    lineHeight: 18,
+  },
+  priorityWarning: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    backgroundColor: '#FEE2E2',
+    padding: 14,
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: '#FCA5A5',
+    marginTop: 12,
+  },
+  priorityWarningIcon: {
+    fontSize: 20,
+    marginRight: 10,
+    marginTop: 2,
+  },
+  priorityWarningText: {
+    flex: 1,
+    fontSize: 13,
+    color: '#991B1B',
+    lineHeight: 18,
+    fontWeight: '600',
   },
   buttons: {
     flexDirection: 'row',

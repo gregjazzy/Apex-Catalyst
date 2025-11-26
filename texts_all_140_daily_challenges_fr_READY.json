@@ -1,0 +1,842 @@
+[
+  {
+    "id": "AI-01-FR",
+    "audio_filename": "daily_challenge_ai_01_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, utilise l'ia (chatgpt, gemini, siri...) pour poser une question sur quelque chose que tu apprends. exemples : \"explique la photosynthèse simplement\" \"aide-moi à comprendre cet exercice\" \"donne-moi des idées pour...\". Objectif: L'ia est un outil comme une calculatrice. les gens intelligents utilisent tous les outils disponibles. utiliser l'ia pour apprendre égale être intelligent ! Conseils: Si tu utilises l'ia pour apprendre pendant un semaine, tu apprendras beaucoup plus vite. ia égale turbo d'apprentissage !",
+    "character_count": 541
+  },
+  {
+    "id": "AI-02-FR",
+    "audio_filename": "daily_challenge_ai_02_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, utilise l'ia pour créer quelque chose (une histoire, une image, une idée de chanson, un concept de jeu...). outils : chatgpt pour le texte dall-e/midjourney pour les images n'importe quelle ia créative. Objectif: L'ia est un partenaire créatif. tu as les idées, l'ia aide à les exécuter. ensemble égale pouvoir ! Conseils: Si tu crées avec l'ia pendant un semaine, tu réaliseras que c'est un outil puissant pour tes idées. ia égale amplificateur !",
+    "character_count": 473
+  },
+  {
+    "id": "AI-03-FR",
+    "audio_filename": "daily_challenge_ai_03_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, demande quelque chose à l'ia puis vérifie la réponse sur une autre source (livre, adulte, google...). processus :. un, demande à l'ia. deux, obtiens la réponse. trois, vérifie ailleurs. quatre, compare. Objectif: L'ia peut faire des erreurs. les gens intelligents vérifient. vérifie toujours les informations importantes. pensée critique égale pouvoir ! Conseils: Si tu vérifies les faits pendant un semaine, tu deviendras beaucoup plus critique et intelligent. vérification égale sagesse !",
+    "character_count": 516
+  },
+  {
+    "id": "AI-04-FR",
+    "audio_filename": "daily_challenge_ai_04_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, passe quinze minutes à apprendre à coder (scratch, python, javascript...). ressources : scratch.mit.edu code.org tutoriels youtube. Objectif: Le code est le langage du futur. quinze minutes par jour égale expert en un an. commence maintenant égale énorme avantage ! Conseils: Si tu apprends le code pendant un semaine, tu comprendras comment fonctionne la technologie. code égale super-pouvoir !",
+    "character_count": 421
+  },
+  {
+    "id": "AI-05-FR",
+    "audio_filename": "daily_challenge_ai_05_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, quand tu cherches sur google, utilise des techniques avancées (guillemets, moins, site:...). techniques : \"phrase exacte\" → correspondance exacte mot -exclure → sans le mot site:wikipedia.org → sur un site spécifique. Objectif: Bien chercher égale trouver l'information dix fois plus vite. c'est une compétence qui te servira pour toujours. les maîtres cherchent bien ! Conseils: Si tu cherches efficacement pendant un semaine, tu trouveras n'importe quoi super vite. recherche égale pouvoir !",
+    "character_count": 519
+  },
+  {
+    "id": "AI-06-FR",
+    "audio_filename": "daily_challenge_ai_06_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, essaie d'enseigner quelque chose à l'ia. explique un concept et demande-lui de le répéter. processus : choisis quelque chose que tu connais explique-le à l'ia demande à l'ia de répéter corrige si c'est faux. Objectif: Enseigner quelque chose te fait mieux comprendre. même enseigner à l'ia améliore tes connaissances. enseigner égale maîtriser ! Conseils: Si tu pratiques l'enseignement pendant un semaine, tu comprendras les choses beaucoup mieux. enseigner égale apprentissage profond !",
+    "character_count": 514
+  },
+  {
+    "id": "AI-07-FR",
+    "audio_filename": "daily_challenge_ai_07_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, cherche ton nom sur google. vois ce qui apparaît. demande à tes parents de t'aider à vérifier ton empreinte digitale. Objectif: Tout ce que tu postes en ligne reste pour toujours. vérifier ton empreinte égale savoir ce que les autres voient. conscience égale protection ! Conseils: Si tu surveilles ton empreinte digitale pendant un mois, tu seras beaucoup plus prudent en ligne. conscience égale sécurité !",
+    "character_count": 433
+  },
+  {
+    "id": "AI-08-FR",
+    "audio_filename": "daily_challenge_ai_08_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, vérifie si tes mots de passe sont forts (longs, différents pour chaque site, avec chiffres/symboles). mot de passe fort : 12+ caractères lettres + chiffres + symboles différent pour chaque site utilise un gestionnaire de mots de passe ! Objectif: Mots de passe faibles égale facile à pirater. mots de passe forts égale sécurité. ça prend deux minutes à créer, protège pour toujours ! Conseils: Si tu utilises des mots de passe forts partout, tu ne te feras jamais pirater. sécurité égale paix !",
+    "character_count": 520
+  },
+  {
+    "id": "AI-09-FR",
+    "audio_filename": "daily_challenge_ai_09_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, quand tu vois une information en ligne, demande-toi : \"est-ce vrai ? qui le dit ? quelle est la source ?\" checklist : ✅ qui l'a écrit ? ✅ quelle est la source ? ✅ est-ce que ça semble exagéré ? ✅ puis-je vérifier ailleurs ? Objectif: Internet est plein de mensonges. les gens intelligents vérifient. demande toujours : \"est-ce vraiment vrai ?\" pensée critique égale pouvoir ! Conseils: Si tu vérifies les informations pendant un semaine, tu deviendras beaucoup plus difficile à tromper. sagesse égale vérification !",
+    "character_count": 541
+  },
+  {
+    "id": "AI-10-FR",
+    "audio_filename": "daily_challenge_ai_10_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, vérifie tes paramètres de confidentialité sur une app/réseau (instagram, tiktok, snapchat...). rends-le plus privé ! vérifie : qui peut voir tes posts ? qui peut t'envoyer des messages ? quelles infos sont publiques ? Objectif: Les paramètres par défaut ne sont généralement pas privés. vérifier les paramètres égale te protéger. vie privée égale sécurité ! Conseils: Si tu vérifies tous les paramètres de confidentialité, tu seras beaucoup plus en sécurité en ligne. vie privée égale protection !",
+    "character_count": 523
+  },
+  {
+    "id": "AI-11-FR",
+    "audio_filename": "daily_challenge_ai_11_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, crée quelque chose de digital (une vidéo, un montage, un dessin, un site web...). outils : canva imovie/capcut scratch n'importe quel outil de création. Objectif: Créer est dix fois mieux que consommer. quand tu crées, tu apprends et tu grandis. les créateurs dominent le monde digital ! Conseils: Si tu crées du contenu digital pendant un semaine, tu développeras des compétences précieuses. création égale valeur !",
+    "character_count": 442
+  },
+  {
+    "id": "AI-12-FR",
+    "audio_filename": "daily_challenge_ai_12_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, apprends et utilise trois raccourcis clavier sur ton ordinateur. essentiels : ctrl/cmd + c égale copier ctrl/cmd + v égale coller ctrl/cmd + z égale annuler. Objectif: Les raccourcis te rendent dix fois plus rapide sur ordinateur. les pros utilisent des raccourcis pour tout. vitesse égale pouvoir ! Conseils: Si tu utilises les raccourcis pendant un semaine, ils deviendront automatiques et tu seras super rapide. efficacité égale maîtrise !",
+    "character_count": 468
+  },
+  {
+    "id": "AI-13-FR",
+    "audio_filename": "daily_challenge_ai_13_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, réfléchis et écris : quelle est une chose que l'ia ne peut pas faire mais que toi tu peux ? exemples : ressentir des émotions câliner avoir de l'empathie réelle jouer avec ton ami. Objectif: L'ia est puissante mais tu es unique. tu as des choses que l'ia n'aura jamais. humanité égale irremplaçable ! Conseils: Si tu te rappelles ce qui te rend humain chaque jour, tu utiliseras l'ia avec sagesse. humanité supérieure à l'ia !",
+    "character_count": 452
+  },
+  {
+    "id": "AI-14-FR",
+    "audio_filename": "daily_challenge_ai_14_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, apprends quelque chose de nouveau mais utilise un livre, un humain, ou l'expérience réelle - pas d'écrans ! Objectif: Les écrans sont utiles mais pas tout ! livres, humains, expériences égale aussi puissants. variété égale richesse ! Conseils: Si tu apprends sans écrans parfois, tu développeras plus de façons d'apprendre. diversité égale force !",
+    "character_count": 373
+  },
+  {
+    "id": "AI-15-FR",
+    "audio_filename": "daily_challenge_ai_15_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, organise un dossier sur ton ordinateur/tablette (devoirs, photos, téléchargements...). technique : crée des dossiers clairs renomme les fichiers supprime l'inutile. Objectif: Organisation digitale égale trouver tout rapidement. dix minutes d'organisation égale économiser des heures de recherche ! Conseils: Si tu organises tes fichiers pendant un semaine, tu seras beaucoup plus efficace. organisation égale efficacité !",
+    "character_count": 447
+  },
+  {
+    "id": "COMM-01-FR",
+    "audio_filename": "daily_challenge_comm_01_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, toute la journée, quand quelqu'un te parle (parent, prof, ami), écoute avec attention. montre ton intérêt en le regardant dans les yeux, en hochant la tête, et en le laissant finir avant de répondre. compte jusqu'à trois dans ta tête avant de parler. Objectif: Vraiment écouter les autres est un super-pouvoir. quand tu écoutes avec attention, les gens se sentent importants et respectés. tu as vu aujourd'hui comme ils ont réagi différemment ! ceux qui écoutent bien sont aimés et respectés par tous. Conseils: Si tu continues à écouter avec attention chaque jour pendant un semaine, tu verras des changements incroyables dans tes relations. les gens t'écouteront aussi plus !",
+    "character_count": 703
+  },
+  {
+    "id": "COMM-02-FR",
+    "audio_filename": "daily_challenge_comm_02_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, quand tu parles avec ton ami, pose-lui trois vraies questions sur ce qu'il/elle te raconte. des questions qui montrent que tu es intéressé. exemples de vraies questions : \"pourquoi tu aimes ça ?\" \"comment tu t'es senti ?\" \"c'était quoi le meilleur moment ?\". Objectif: Poser de vraies questions montre aux autres qu'ils sont importants pour toi. tu as découvert des choses sur ton ami que tu ne savais pas ! les gens adorent quand on s'intéresse vraiment à eux. c'est comme ça qu'on crée un vrai lien. Conseils: Si tu poses de vraies questions à tes amis chaque jour pendant un semaine, tu vas découvrir plein de choses sur eux et devenir un meilleur ami. essaie avec d'autres personnes aussi !",
+    "character_count": 720
+  },
+  {
+    "id": "COMM-03-FR",
+    "audio_filename": "daily_challenge_comm_03_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, dis \"merci\" cinq fois à différentes personnes. un vrai merci, en les regardant dans les yeux. exemples : \"merci maman pour le dîner\" \"merci monsieur pour la leçon\" \"merci lucas de m'avoir aidé\". Objectif: Dire merci rend les gens heureux ! quand tu remercies quelqu'un, tu lui montres qu'il est important et que tu apprécies ce qu'il fait pour toi. la gratitude crée des liens forts. tu as vu comme les gens ont souri ? Conseils: Si tu remercies les gens chaque jour pendant un semaine, tu verras comme ils seront gentils en retour. la gratitude attire la gentillesse !",
+    "character_count": 595
+  },
+  {
+    "id": "COMM-04-FR",
+    "audio_filename": "daily_challenge_comm_04_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, si quelqu'un te propose quelque chose que tu ne veux pas faire, dis non poliment. phrases exemples : \"non merci, je préfère...\" \"non, pas aujourd'hui\" \"merci, mais je vais faire autre chose\". Objectif: Dire non, c'est se respecter. tu n'es pas obligé d'accepter tout ! quand tu dis non poliment, tu montres que tu as des limites et les gens te respectent plus, pas moins. ça c'est être fort. Conseils: Si tu t'entraînes à dire non poliment pendant un semaine, ça deviendra plus facile et naturel. tu te sentiras plus fort et libre de faire tes propres choix.",
+    "character_count": 584
+  },
+  {
+    "id": "COMM-05-FR",
+    "audio_filename": "daily_challenge_comm_05_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, demande à quelqu'un (parent, prof, ami) de l'aide pour quelque chose que tu ne comprends pas ou que tu n'arrives pas à faire. exemples : \"papa, tu peux m'expliquer ce problème de maths ?\" \"madame, je ne comprends pas cette consigne\" \"lucas, tu peux m'aider pour...\". Objectif: Demander de l'aide ce n'est pas être faible, c'est être intelligent ! tout le monde a besoin d'aide parfois. ceux qui demandent de l'aide apprennent plus vite et vont plus loin. tu viens de montrer du courage. Conseils: Si tu demandes de l'aide quand tu en as besoin pendant un semaine, tu apprendras beaucoup plus vite et les gens te verront comme courageux et intelligent, pas faible.",
+    "character_count": 689
+  },
+  {
+    "id": "COMM-06-FR",
+    "audio_filename": "daily_challenge_comm_06_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, quand tu as un avis sur quelque chose (un jeu, une activité, un choix), dis ce que toi tu penses clairement. sans être méchant, mais sans rester silencieux non plus. exemple : \"moi je pense que...\" \"mon avis c'est...\" \"je préférerais qu'on...\". Objectif: Ton opinion compte ! quand tu exprimes ton avis clairement et gentiment, tu montres que tu existes et que tu as de la valeur. les gens respectent ceux qui ont des opinions, même si elles sont différentes. Conseils: Si tu exprimes ton avis chaque jour pendant un semaine, tu deviendras plus confiant et les gens commenceront à te demander ce que tu penses.",
+    "character_count": 636
+  },
+  {
+    "id": "COMM-07-FR",
+    "audio_filename": "daily_challenge_comm_07_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, fais un vrai compliment à trois personnes différentes. un compliment sincère sur quelque chose que tu apprécies chez elles. exemples : \"j'aime bien comment tu...\" \"tu es vraiment doué pour...\" \"c'était gentil quand tu...\". Objectif: Les compliments sincères créent de la magie ! quand tu remarques et dis quelque chose de gentil sur quelqu'un, cette personne se sent bien et t'apprécie plus. la gentillesse attire la gentillesse. tu as vu les sourires ? Conseils: Si tu fais des compliments sincères chaque jour pendant un semaine, tu vas créer une atmosphère super positive autour de toi et attirer plein d'amis.",
+    "character_count": 639
+  },
+  {
+    "id": "COMM-08-FR",
+    "audio_filename": "daily_challenge_comm_08_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, présente-toi à quelqu'un que tu ne connais pas (à l'école, au parc, dans une activité). dis simplement \"salut, je m'appelle...\" et pose une question. exemples : \"salut, je m'appelle... et toi ?\" \"tu es dans quelle classe ?\" \"tu aimes ce jeu ?\". Objectif: Faire le premier pas pour rencontrer quelqu'un est un super courage ! la plupart des gens sont contents qu'on vienne leur parler. tous les amis qu'on a, on les a rencontrés un jour pour la première fois. tu viens de montrer que tu es courageux ! Conseils: Si tu te présentes à une nouvelle personne chaque jour pendant un semaine, tu auras plein de nouvelles connaissances et ce sera de plus en plus facile.",
+    "character_count": 688
+  },
+  {
+    "id": "COMM-09-FR",
+    "audio_filename": "daily_challenge_comm_09_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, s'il y a un malentendu ou conflit avec ton ami ou quelqu'un d'autre, parle calmement pour le résoudre. phrase exemple : \"je pense qu'il y a un malentendu. on peut parler ?\" \"je me suis senti triste quand... tu peux expliquer ce qui s'est passé ?\". Objectif: Résoudre les conflits en parlant calmement est une compétence super importante ! au lieu de rester fâché ou d'éviter le problème, tu as pris le courage de parler. c'est comme ça qu'on crée des relations solides et durables. Conseils: Si tu résous les conflits calmement pendant un semaine, tu verras que la plupart des problèmes viennent de malentendus et qu'on peut les régler en parlant.",
+    "character_count": 673
+  },
+  {
+    "id": "COMM-10-FR",
+    "audio_filename": "daily_challenge_comm_10_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, raconte une histoire drôle ou rigolote qui t'est arrivée à ton ami ou à ta famille. quelque chose qui va les faire rire ou sourire. Objectif: Faire rire les gens crée des liens super forts ! quand tu partages des moments drôles, tu crées de la joie autour de toi et les gens adorent être avec toi. l'humour et les histoires rapprochent les gens. Conseils: Si tu partages des histoires amusantes chaque jour pendant un semaine, tu deviendras quelqu'un qu'on aime avoir autour et tu te sentiras plus confiant pour parler.",
+    "character_count": 545
+  },
+  {
+    "id": "COMM-11-FR",
+    "audio_filename": "daily_challenge_comm_11_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, invite ton ami à faire une activité ensemble (jouer, faire du sport, dessiner...). prends l'initiative ! Objectif: Prendre l'initiative d'inviter quelqu'un montre que tu es une personne active qui crée des opportunités ! les gens apprécient qu'on pense à eux et qu'on veuille passer du temps ensemble. c'est toi qui as créé ce moment ! Conseils: Si tu prends l'initiative d'inviter des amis chaque semaine pendant un mois, tu auras une vie sociale super active et beaucoup d'amis qui t'apprécient.",
+    "character_count": 523
+  },
+  {
+    "id": "COMM-12-FR",
+    "audio_filename": "daily_challenge_comm_12_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, appelle ton ami au téléphone au lieu d'envoyer des messages. parle vraiment avec ta voix ! Objectif: Parler vraiment avec sa voix crée une connection beaucoup plus forte que les messages ! tu entends les émotions, tu peux rire ensemble, c'est vivant. les vraies relations se construisent avec de vraies conversations. Conseils: Si tu appelles tes amis au lieu de texter pendant un semaine, tu verras comme vos amitiés deviennent plus profondes et vraies.",
+    "character_count": 480
+  },
+  {
+    "id": "COMM-13-FR",
+    "audio_filename": "daily_challenge_comm_13_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, si tu vois quelqu'un se faire embêter ou critiquer injustement, défends cette personne gentiment mais fermement. exemple : \"ce n'est pas gentil de dire ça\" \"arrête, laisse-le tranquille\". Objectif: Défendre quelqu'un qui en a besoin est un acte de vrai courage ! tu as montré que tu es quelqu'un de bien qui se lève pour ce qui est juste. les gens ont besoin de personnes comme toi dans leur vie. Conseils: Si tu défends les autres quand c'est nécessaire pendant un semaine, tu développeras un courage incroyable et les gens te respecteront énormément.",
+    "character_count": 578
+  },
+  {
+    "id": "COMM-14-FR",
+    "audio_filename": "daily_challenge_comm_14_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, si tu as fait quelque chose de pas gentil ou blessant, va voir la personne et excuse-toi sincèrement. phrase : \"je suis désolé pour... c'était pas gentil de ma part\". Objectif: S'excuser sincèrement quand on a fait une erreur est une grande force ! ça montre que tu es mature et que tu te soucies des autres. les gens respectent énormément ceux qui savent reconnaître leurs erreurs. Conseils: Si tu t'excuses sincèrement quand nécessaire pendant un semaine, tu verras que tes relations deviennent plus fortes et honnêtes.",
+    "character_count": 547
+  },
+  {
+    "id": "COMM-15-FR",
+    "audio_filename": "daily_challenge_comm_15_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, parle à un adulte de confiance (parent, grand-parent, prof) d'une chose qui te préoccupe ou te tracasse. Objectif: Parler de ce qui te préoccupe à un adulte de confiance est super intelligent ! tu n'es pas seul et les adultes ont souvent des solutions ou peuvent t'aider à te sentir mieux. c'est ça demander du soutien quand on en a besoin. Conseils: Si tu parles à un adulte de confiance quand quelque chose te tracasse pendant un semaine, tu te sentiras beaucoup moins seul et stressé.",
+    "character_count": 513
+  },
+  {
+    "id": "CONC-01-FR",
+    "audio_filename": "daily_challenge_conc_01_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, éteins ton téléphone (ou mets-le dans une autre pièce) pendant deux heures complètes. fais autre chose ! idées : joue lis dessine parle avec ta famille. Objectif: Les gens qui fabriquent les téléphones veulent que tu passes du temps dessus pour devenir dépendant du téléphone. quand tu t'éteins, ton cerveau respire et tu te reconnectes à la vraie vie. liberté égale pouvoir ! Conseils: Si tu te déconnectes deux heures par jour pendant un semaine, tu réaliseras combien de temps tu gagnes et comme tu te sens mieux. se déconnecter égale vivre !",
+    "character_count": 571
+  },
+  {
+    "id": "CONC-02-FR",
+    "audio_filename": "daily_challenge_conc_02_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, travaille ou étudie pendant vingt-cinq minutes non-stop. puis prends une pause de cinq minutes. technique : règle un chrono à vingt-cinq min travaille sans interruptions pause cinq min répète ! Objectif: La technique pomodoro est utilisée par les meilleurs élèves et les gens les plus intelligents. vingt-cinq minutes égale concentration maximale. c'est une méthode scientifiquement prouvée ! Conseils: Si tu utilises pomodoro pendant un semaine, tu accompliras trois fois plus en moins de temps. productivité égale technique !",
+    "character_count": 553
+  },
+  {
+    "id": "CONC-03-FR",
+    "audio_filename": "daily_challenge_conc_03_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, quand tu utilises des écrans, utilise une seule app/jeu à la fois. pas de changement ! exemple : si tu joues → seulement jouer si tu regardes → seulement regarder termine avant de changer ! Objectif: Changer constamment détruit ta concentration. se concentrer sur une chose à la fois te fait en profiter plus. mono-tâche égale plaisir ! Conseils: Si tu fais une seule chose à la fois pendant un semaine, tu profiteras plus de ce que tu fais et tu te concentreras mieux. focus égale qualité !",
+    "character_count": 517
+  },
+  {
+    "id": "CONC-04-FR",
+    "audio_filename": "daily_challenge_conc_04_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, assieds-toi tranquillement pendant cinq minutes et concentre-toi sur ta respiration. rien d'autre. technique : assieds-toi confortablement ferme les yeux respire calmement si ton esprit pense à autre chose, reviens à la respiration. Objectif: La méditation est un entraînement pour ton cerveau. cinq minutes par jour égale super concentration. les champions méditent avant de compétitionner ! Conseils: Si tu médites cinq minutes par jour pendant un semaine, tu seras beaucoup plus calme et tu te concentreras mieux. méditation égale super-pouvoir !",
+    "character_count": 575
+  },
+  {
+    "id": "CONC-05-FR",
+    "audio_filename": "daily_challenge_conc_05_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, termine ce que tu fais avant de commencer quelque chose de nouveau. pas d'interruptions ! exemples : termine ton jeu avant de manger termine tes devoirs avant de jouer termine ton dessin avant de regarder. Objectif: Finir avant de commencer est une habitude de gagnant. ton cerveau adore compléter les choses. complétion égale satisfaction ! Conseils: Si tu termines avant de commencer pendant un semaine, tu accompliras beaucoup plus. complétion égale pouvoir !",
+    "character_count": 488
+  },
+  {
+    "id": "CONC-06-FR",
+    "audio_filename": "daily_challenge_conc_06_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, avant de travailler ou jouer, nettoie complètement ton espace de travail. rien sur la table sauf ce dont tu as besoin ! Objectif: Un espace propre égale un esprit clair. quand ton espace de travail est propre, ton cerveau se concentre mieux. c'est un secret de productivité ! Conseils: Si tu nettoies ton espace de travail avant de travailler pendant un semaine, tu te concentreras beaucoup mieux. ordre égale clarté !",
+    "character_count": 444
+  },
+  {
+    "id": "CONC-07-FR",
+    "audio_filename": "daily_challenge_conc_07_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, travaille ou étudie dans le silence complet. pas de musique, pas de tv, pas de sons ! Objectif: Le silence permet à ton cerveau de travailler au maximum. la musique divise ton attention. essaie et vois la différence ! Conseils: Si tu travailles dans le silence pendant un semaine, tu verras que tu te concentres beaucoup mieux. silence égale performance !",
+    "character_count": 381
+  },
+  {
+    "id": "CONC-08-FR",
+    "audio_filename": "daily_challenge_conc_08_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, quand quelqu'un te parle, regarde-le et concentre-toi seulement sur ce qu'il dit. rien d'autre ! Objectif: Se concentrer sur une personne c'est montrer du respect. tu comprends aussi mieux et tu retiens plus. attention égale pouvoir ! Conseils: Si tu te concentres sur les interlocuteurs pendant un semaine, tu comprendras mieux et les gens t'apprécieront. focus égale respect !",
+    "character_count": 404
+  },
+  {
+    "id": "CONC-09-FR",
+    "audio_filename": "daily_challenge_conc_09_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, fais tes devoirs une matière à la fois. termine-en une avant d'en commencer une autre ! ordre :. un, choisis une matière. deux, termine-la complètement. trois, puis passe à la suivante. Objectif: Faire une tâche à la fois te rend cinq fois plus efficace. ton cerveau adore se concentrer sur une chose. c'est le secret des excellents élèves ! Conseils: Si tu fais une tâche à la fois pendant un semaine, tu finiras tes devoirs beaucoup plus vite. focus égale vitesse !",
+    "character_count": 493
+  },
+  {
+    "id": "CONC-10-FR",
+    "audio_filename": "daily_challenge_conc_10_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, avant de commencer une activité, dis à voix haute : \"je vais me concentrer sur ça pendant x minutes.\" exemple : \"je vais me concentrer sur les maths pendant vingt minutes\" \"je vais me concentrer sur ce jeu pendant trente minutes\". Objectif: Annoncer ton intention programme ton cerveau. quand tu le dis, tu t'engages et tu le fais. c'est une technique de champion ! Conseils: Si tu fixes des objectifs de concentration pendant un semaine, tu te concentreras beaucoup mieux. intention égale action !",
+    "character_count": 524
+  },
+  {
+    "id": "CONC-11-FR",
+    "audio_filename": "daily_challenge_conc_11_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, choisis un objet et observe-le pendant deux minutes. remarque tous les détails (couleurs, formes, texture...). Objectif: Observer les détails entraîne ton attention. c'est un exercice de moine. ton muscle de concentration devient plus fort ! Conseils: Si tu pratiques l'observation pendant un semaine, ton attention sera beaucoup plus aiguisée. observation égale concentration !",
+    "character_count": 404
+  },
+  {
+    "id": "CONC-12-FR",
+    "audio_filename": "daily_challenge_conc_12_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, compte de un à cent à voix haute sans faire d'erreurs. si tu fais une erreur, recommence ! Objectif: Compter jusqu'à cent nécessite une concentration totale. c'est un exercice simple mais puissant. ton cerveau apprend à rester concentré ! Conseils: Si tu fais des exercices de concentration pendant un semaine, ta concentration s'améliorera considérablement. pratique égale maîtrise !",
+    "character_count": 410
+  },
+  {
+    "id": "CONC-13-FR",
+    "audio_filename": "daily_challenge_conc_13_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, quand tu lis, lis chaque phrase une seule fois. ne relis pas. concentre-toi au maximum la première fois ! Objectif: Lire sans relire te force à te concentrer au maximum. ton cerveau apprend à se concentrer intensément. c'est de l'entraînement cérébral ! Conseils: Si tu lis avec une concentration maximale pendant un semaine, tu liras plus vite et tu retiendras plus. focus égale efficacité !",
+    "character_count": 418
+  },
+  {
+    "id": "CONC-14-FR",
+    "audio_filename": "daily_challenge_conc_14_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, passe trente minutes en silence total (pas de parole, pas de sons). juste être. ce que tu peux faire : lire dessiner réfléchir observer. Objectif: Le silence est puissant. il calme ton cerveau et te recharge. les grands penseurs recherchent le silence. c'est là que vient la clarté ! Conseils: Si tu pratiques le silence pendant un semaine, tu seras beaucoup plus calme et ton esprit plus clair. silence égale clarté !",
+    "character_count": 444
+  },
+  {
+    "id": "CONC-15-FR",
+    "audio_filename": "daily_challenge_conc_15_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, fais un puzzle, jeu de mémoire ou jeu de concentration pendant au moins quinze minutes. exemples : puzzle memory sudoku cherche les différences. Objectif: Les jeux de concentration entraînent ton cerveau comme le sport entraîne ton corps. ils rendent ton attention plus forte. c'est un entraînement amusant ! Conseils: Si tu joues à des jeux de concentration pendant un semaine, ton focus s'améliorera considérablement. jeux égale entraînement !",
+    "character_count": 471
+  },
+  {
+    "id": "CONF-01-FR",
+    "audio_filename": "daily_challenge_conf_01_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, essaie une chose que tu n'as jamais faite avant (un nouveau jeu, un nouveau sport, une nouvelle activité...). exemples : joue à un jeu que tu ne connais pas essaie un sport que tu n'as jamais fait dessine/peins si tu ne le fais jamais. Objectif: Toutes les personnes géniales ont commencé par essayer quelque chose de nouveau. quand tu essaies de nouvelles choses, tu découvres des pouvoirs que tu ne savais pas que tu avais. le courage est comme un muscle : plus tu l'utilises, plus il devient fort ! Conseils: Si tu essaies quelque chose de nouveau chaque jour pendant un semaine, tu deviendras plus courageux et tu découvriras plein de choses que tu aimes. tu vas te surprendre toi-même !",
+    "character_count": 717
+  },
+  {
+    "id": "CONF-02-FR",
+    "audio_filename": "daily_challenge_conf_02_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, lève ta main au moins deux fois en classe pour répondre ou poser une question. même si tu n'es pas sûr à 100%. Objectif: Lever ta main, c'est montrer du courage. tu n'as pas peur de te tromper et c'est comme ça qu'on apprend plus vite. les profs et les camarades respectent ceux qui osent participer. Conseils: Si tu lèves ta main chaque jour pendant un semaine, ça deviendra naturel et tu te sentiras beaucoup plus à l'aise en classe. participation égale apprentissage !",
+    "character_count": 497
+  },
+  {
+    "id": "CONF-03-FR",
+    "audio_filename": "daily_challenge_conf_03_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, quand quelqu'un te met au défi de faire quelque chose qui n'est pas risqué (un jeu, une course, un pari...), accepte même si tu as peur de perdre. exemple : \"ok, j'accepte ton défi !\" \"on essaie, on verra !\". Objectif: Les gens géniaux acceptent les défis. tu n'es pas obligé de gagner à chaque fois, mais tu dois oser essayer. ceux qui refusent les défis restent dans leur zone de confort et ne grandissent jamais. Conseils: Si tu acceptes les défis pendant un semaine, tu deviendras beaucoup plus courageux et les gens te verront comme quelqu'un d'audacieux et amusant. gagner ou perdre, tu gagnes le respect !",
+    "character_count": 638
+  },
+  {
+    "id": "CONF-04-FR",
+    "audio_filename": "daily_challenge_conf_04_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, fais quelque chose seul que tu demandes habituellement à quelqu'un de t'aider à faire (attacher tes chaussures, préparer ton goûter, résoudre un problème...). Objectif: Quand tu fais les choses toi-même, tu découvres que tu es capable. l'autonomie est un super-pouvoir. chaque fois que tu fais quelque chose seul, tu deviens plus fort et plus confiant. Conseils: Si tu fais plus de choses seul pendant un semaine, tu seras étonné de voir à quel point tu es capable. indépendance égale pouvoir !",
+    "character_count": 520
+  },
+  {
+    "id": "CONF-05-FR",
+    "audio_filename": "daily_challenge_conf_05_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, montre quelque chose que tu as créé (un dessin, une construction, une histoire, un jeu...) à au moins deux personnes. Objectif: Montrer ce que tu crées, c'est montrer tes talents. tu n'es pas obligé d'être parfait pour partager. ceux qui montrent leur travail reçoivent des encouragements et progressent plus vite ! Conseils: Si tu montres tes créations pendant un semaine, tu recevras plein d'encouragements et tu deviendras plus confiant dans tes capacités. partage tes talents !",
+    "character_count": 507
+  },
+  {
+    "id": "CONF-06-FR",
+    "audio_filename": "daily_challenge_conf_06_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, quand ton groupe doit prendre une décision (à quel jeu jouer, où aller...), propose ce que toi tu veux. exemple : \"je propose qu'on joue à...\" \"et si on faisait...\". Objectif: Les leaders sont ceux qui osent proposer des idées. tu n'es pas obligé d'être toujours suivi, mais tu dois oser proposer. ton avis compte autant que celui des autres ! Conseils: Si tu proposes tes idées chaque jour pendant un semaine, tu deviendras un leader naturel et les gens t'écouteront plus. le leadership s'apprend !",
+    "character_count": 525
+  },
+  {
+    "id": "CONF-07-FR",
+    "audio_filename": "daily_challenge_conf_07_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, fais quelque chose devant plusieurs personnes (chante, danse, raconte une blague, présente quelque chose...). même si c'est court ! Objectif: Performer en public, c'est le courage maximum. quand tu oses le faire, tu surmontes ta plus grande peur et plus rien ne peut t'arrêter après. c'est un grand pas ! Conseils: Si tu oses performer en public pendant un semaine, tu deviendras super à l'aise et les gens admireront ton courage. le trac disparaît avec la pratique !",
+    "character_count": 493
+  },
+  {
+    "id": "CONF-08-FR",
+    "audio_filename": "daily_challenge_conf_08_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, quand quelqu'un demande dans quoi tu es bon, dis au moins trois choses que tu fais bien. sans être timide ! exemples : \"je suis bon en dessin\" \"je cours vite\" \"je suis doué pour expliquer les choses\". Objectif: Reconnaître tes forces ce n'est pas se vanter, c'est se connaître. les gens qui connaissent leur valeur attirent le respect. tu as le droit d'être fier de ce que tu fais bien ! Conseils: Si tu reconnais tes forces pendant un semaine, tu deviendras beaucoup plus confiant et les gens te verront comme quelqu'un qui connaît sa valeur. la confiance attire le respect !",
+    "character_count": 602
+  },
+  {
+    "id": "CONF-09-FR",
+    "audio_filename": "daily_challenge_conf_09_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, porte un vêtement ou accessoire que tu aimes vraiment, même si c'est différent ou \"pas cool\". exemples : ce t-shirt avec ton personnage préféré ces chaussures colorées ce chapeau original. Objectif: Assumer ton style c'est assumer qui tu es. les gens qui osent être eux-mêmes attirent de vrais amis. ta singularité est ta force, pas une faiblesse ! Conseils: Si tu assumes ton style pendant un semaine, tu te sentiras plus libre et tu attireras des gens qui t'aiment pour qui tu es. l'authenticité est magnétique !",
+    "character_count": 540
+  },
+  {
+    "id": "CONF-10-FR",
+    "audio_filename": "daily_challenge_conf_10_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, propose de diriger une activité avec tes amis (organiser un jeu, expliquer les règles, diriger une équipe...). exemple : \"je peux être le capitaine si vous voulez\" \"laissez-moi expliquer les règles\". Objectif: Les leaders sont ceux qui prennent des initiatives. quand tu diriges, tu montres que tu es capable et les gens te font confiance. être leader (celui qui conduit les autres) s'apprend en pratiquant ! Conseils: Si tu prends des initiatives pour diriger pendant un semaine, tu deviendras un leader naturel et les gens voudront t'avoir dans leur équipe. les leaders ne naissent pas comme ça.",
+    "character_count": 623
+  },
+  {
+    "id": "CONF-11-FR",
+    "audio_filename": "daily_challenge_conf_11_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, filme-toi en train de faire quelque chose (expliquer quelque chose, montrer un talent, raconter une histoire...) et regarde-toi. Objectif: Se regarder en vidéo est puissant. tu te vois comme les autres te voient et tu réalises que tu es mieux que ce que tu penses ! c'est un outil que les champions utilisent. Conseils: Si tu te filmes pendant un semaine, tu deviendras beaucoup plus à l'aise avec ton image et tu progresseras plus vite. auto-observation égale progrès !",
+    "character_count": 496
+  },
+  {
+    "id": "CONF-12-FR",
+    "audio_filename": "daily_challenge_conf_12_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, quand tu réussis quelque chose (même petit), célèbre-le ! dis \"oui !\" avec un geste de victoire. exemples : devoirs terminés → 👊 \"oui, je l'ai fait !\" gagné un jeu → 🙌 \"je suis le meilleur !\" bonne note → ✌️ \"génial !\". Objectif: Célébrer tes réussites programme ton cerveau pour le succès. quand tu célèbres, tu dis à ton cerveau \"je suis capable !\" et ça te donne envie de réussir encore plus. les champions célèbrent ! Conseils: Si tu célèbres chaque succès pendant un semaine, tu te sentiras beaucoup plus confiant et motivé. le succès attire plus de succès !",
+    "character_count": 589
+  },
+  {
+    "id": "DIV-01-FR",
+    "audio_filename": "daily_challenge_div_01_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, goûte un aliment que tu n'as jamais essayé ou que tu as dit ne pas aimer. Objectif: Essayer de nouvelles choses ouvre des portes. tes goûts changent et tu pourrais découvrir que tu adores ! ouverture égale croissance ! Conseils: Si tu essaies de nouveaux aliments pendant un semaine, tu découvriras plein de choses que tu aimes. ouverture égale richesse !",
+    "character_count": 381
+  },
+  {
+    "id": "DIV-02-FR",
+    "audio_filename": "daily_challenge_div_02_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, lis un livre (ou bd, manga...) pendant au moins quinze minutes. règle un chrono ! Objectif: La lecture développe ton cerveau comme rien d'autre. quinze minutes par jour égale cent livres par an ! c'est une super habitude qui développe ton imagination et ta concentration! Conseils: Si tu lis quinze minutes par jour pendant un semaine, tu aimeras plus et ton cerveau sera plus vif. lecture égale pouvoir !",
+    "character_count": 431
+  },
+  {
+    "id": "DIV-03-FR",
+    "audio_filename": "daily_challenge_div_03_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, bois au moins six verres d'eau. note-les sur papier ! format : 💧💧💧💧💧💧. Objectif: L'eau est le carburant de ton cerveau. quand tu es bien hydraté, tu penses mieux et tu as plus d'énergie. 80% de ton cerveau est de l'eau ! Conseils: Si tu bois assez d'eau pendant un semaine, tu auras plus d'énergie et une meilleure concentration. hydratation égale performance !",
+    "character_count": 387
+  },
+  {
+    "id": "DIV-04-FR",
+    "audio_filename": "daily_challenge_div_04_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, bouge ton corps pendant vingt minutes (cours, saute, danse, sport, joue dehors...). Objectif: Bouger ton corps te donne de l'énergie. l'exercice libère des endorphines (hormones du bonheur). les athlètes réussissent parce qu'ils bougent ! Conseils: Si tu bouges vingt minutes par jour pendant un semaine, tu te sentiras beaucoup plus énergique et heureux. mouvement égale vie !",
+    "character_count": 403
+  },
+  {
+    "id": "DIV-05-FR",
+    "audio_filename": "daily_challenge_div_05_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, apprends une nouvelle chose (un mot, un fait, une technique, une compétence...). exemples : un mot dans une autre langue comment quelque chose fonctionne un tour de magie un fait sur les animaux. Objectif: Apprendre quelque chose de nouveau chaque jour te rend plus intelligent. en un an égale 365 nouvelles choses ! la curiosité est le moteur du succès ! Conseils: Si tu apprends quelque chose de nouveau chaque jour pendant un semaine, ton cerveau sera super vif. apprendre égale grandir !",
+    "character_count": 517
+  },
+  {
+    "id": "DIV-06-FR",
+    "audio_filename": "daily_challenge_div_06_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, réveille-toi à la première alarme. pas de bouton snooze ! technique : mets l'alarme mets le téléphone loin du lit lève-toi immédiatement commence la journée ! Objectif: Le snooze détruit ton matin. se lever du premier coup égale commencer fort. élan matinal égale journée réussie ! Conseils: Si tu te réveilles à la première alarme pendant un semaine, tu auras beaucoup plus d'énergie et des journées productives. discipline égale succès !",
+    "character_count": 465
+  },
+  {
+    "id": "DIV-07-FR",
+    "audio_filename": "daily_challenge_div_07_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, étire ton corps pendant cinq minutes (matin ou soir). étirements de base : bras jambes dos cou. Objectif: Les étirements gardent ton corps flexible et en santé. cinq minutes égale moins de douleurs, meilleure humeur. les athlètes s'étirent ! Conseils: Si tu t'étires chaque jour pendant un semaine, tu te sentiras beaucoup mieux dans ton corps. flexibilité égale santé !",
+    "character_count": 396
+  },
+  {
+    "id": "DIV-08-FR",
+    "audio_filename": "daily_challenge_div_08_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, ne mange aucune sucrerie/bonbon (chocolat, bonbons, biscuits, soda...). alternatives : fruits noix eau repas sains. Objectif: Le sucre est addictif. passer une journée sans montre que tu es plus fort que la tentation. contrôle égale pouvoir ! Conseils: Si tu limites le sucre pendant un semaine, tu auras plus d'énergie et une meilleure santé. santé égale richesse !",
+    "character_count": 392
+  },
+  {
+    "id": "DIV-09-FR",
+    "audio_filename": "daily_challenge_div_09_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, enseigne à quelqu'un (parent, frère/sœur, ami) quelque chose que tu sais faire. exemples : une astuce de jeu comment faire quelque chose une compétence une information. Objectif: Enseigner montre ta valeur et aide les autres. quand tu enseignes, tu apprends mieux. enseigner égale maîtriser ! Conseils: Si tu enseignes régulièrement, tu deviendras un expert et tu gagneras en confiance. enseigner égale influence !",
+    "character_count": 440
+  },
+  {
+    "id": "DIV-10-FR",
+    "audio_filename": "daily_challenge_div_10_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, regarde-toi dans le miroir et fais-toi trois compliments sincères. exemples : \"je suis bon en...\" \"j'aime mon...\" \"je suis fier de...\". Objectif: Se faire des compliments n'est pas arrogant, c'est sain. tu dois t'aimer en premier. amour de soi égale force ! Conseils: Si tu te fais des compliments chaque jour pendant un semaine, ton estime de toi montera en flèche. amour de soi égale fondation !",
+    "character_count": 423
+  },
+  {
+    "id": "DIV-11-FR",
+    "audio_filename": "daily_challenge_div_11_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, écoute une chanson avec toute ton attention. pas de multitâche. juste écouter. processus : choisis une chanson ferme les yeux concentre-toi sur la musique remarque tout. Objectif: Écouter en pleine conscience c'est de la méditation. tu apprécies la musique plus et tu entraînes ta concentration. présence égale richesse ! Conseils: Si tu pratiques la pleine conscience chaque jour, tu profiteras beaucoup plus de la vie. présence égale bonheur !",
+    "character_count": 471
+  },
+  {
+    "id": "DIV-12-FR",
+    "audio_filename": "daily_challenge_div_12_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, écris trois objectifs que tu veux atteindre (cette semaine, ce mois, cette année). format :. un, objectif court terme (cette semaine). deux, objectif moyen terme (ce mois). trois, objectif long terme (cette année). Objectif: Les objectifs te donnent une direction. quand tu les écris, tu as dix fois plus de chances de les atteindre. objectifs égale succès ! Conseils: Si tu fixes des objectifs régulièrement, tu accompliras tellement plus. objectifs égale accomplissement !",
+    "character_count": 500
+  },
+  {
+    "id": "DIV-13-FR",
+    "audio_filename": "daily_challenge_div_13_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, prends une douche froide pendant au moins trente secondes (ou termine ta douche avec trente secondes froid). Objectif: Les douches froides construisent la force mentale. si tu peux faire ça, tu peux tout faire. inconfort égale croissance ! Conseils: Si tu prends des douches froides pendant un semaine, tu deviendras mentalement fort. discipline égale invincibilité !",
+    "character_count": 393
+  },
+  {
+    "id": "DIV-14-FR",
+    "audio_filename": "daily_challenge_div_14_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, écris une liste de dix choses pour lesquelles tu es reconnaissant. exemples : famille santé maison amis nourriture opportunités ... Objectif: La gratitude est la clé du bonheur. quand tu te concentres sur ce que tu as, tu te sens riche. gratitude égale abondance ! Conseils: Si tu pratiques la gratitude chaque jour pendant un semaine, tu deviendras beaucoup plus heureux. gratitude égale bonheur !",
+    "character_count": 424
+  },
+  {
+    "id": "DIV-15-FR",
+    "audio_filename": "daily_challenge_div_15_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, fais un acte de gentillesse pour un inconnu ou une connaissance. exemples : tiens la porte aide à porter quelque chose fais un compliment ramasse quelque chose tombé. Objectif: La gentillesse aléatoire crée des vagues. tu ne sais jamais à quel point tu impactes la journée de quelqu'un. gentillesse égale pouvoir ! Conseils: Si tu fais de la gentillesse aléatoire chaque jour, tu rendras le monde meilleur et tu te sentiras incroyable. gentillesse égale sens !",
+    "character_count": 486
+  },
+  {
+    "id": "DIV-16-FR",
+    "audio_filename": "daily_challenge_div_16_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, fais un acte de gentillesse aléatoire pour un étranger ou une connaissance. exemples : tiens la porte aide à porter quelque chose fais un compliment ramasse quelque chose qui est tombé. Objectif: La gentillesse aléatoire crée des ondes. tu ne sais jamais à quel point tu influences la journée de quelqu'un. gentillesse égale pouvoir ! Conseils: Si tu fais de la gentillesse aléatoire chaque jour, tu rendras le monde meilleur et tu te sentiras incroyable. gentillesse égale sens !",
+    "character_count": 506
+  },
+  {
+    "id": "DIV-17-FR",
+    "audio_filename": "daily_challenge_div_17_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, avant de te coucher, écris ou pense : qu'est-ce qui s'est bien passé aujourd'hui ? qu'ai-je appris ? que vais-je améliorer demain ? réflexion : ce qui s'est bien passé ce que j'ai appris ce que je vais améliorer. Objectif: La réflexion quotidienne est ce que font les gens qui grandissent. quand tu réfléchis, tu apprends de chaque jour. réflexion égale sagesse ! Conseils: Si tu réfléchis chaque soir pendant un semaine, tu progresseras incroyablement vite. réflexion égale accélération !",
+    "character_count": 515
+  },
+  {
+    "id": "EMO-01-FR",
+    "audio_filename": "daily_challenge_emo_01_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, chaque fois que tu ressens une émotion forte (colère, joie, tristesse, peur...), dis à voix haute ce que tu ressens. exemples : \"je me sens en colère parce que...\" \"je me sens heureux parce que...\" \"je me sens triste parce que...\". Objectif: Nommer tes émotions est le premier pas pour les contrôler. quand tu dis \"je suis en colère\", ta colère devient plus petite. c'est une technique de champion ! Conseils: Si tu nommes tes émotions chaque jour pendant un semaine, tu les contrôleras beaucoup mieux et tu te sentiras plus calme. comprendre égale contrôler !",
+    "character_count": 586
+  },
+  {
+    "id": "EMO-02-FR",
+    "audio_filename": "daily_challenge_emo_02_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, quand tu sens la colère ou le stress monter, arrête-toi et respire profondément cinq fois. compte dans ta tête. technique : inspire par le nez (5 secondes) retiens (2 secondes) expire par la bouche (5 secondes) répète cinq fois. Objectif: La respiration profonde est un super-pouvoir. elle dit à ton cerveau \"c'est bon, calme-toi.\" les meilleurs athlètes l'utilisent avant de compétitionner. tu viens d'apprendre une technique de pro ! Conseils: Si tu respires profondément quand tu es stressé pendant un semaine, ça deviendra un réflexe et tu seras beaucoup plus calme. respirer égale contrôler !",
+    "character_count": 623
+  },
+  {
+    "id": "EMO-03-FR",
+    "audio_filename": "daily_challenge_emo_03_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, quand tu as envie de crier ou frapper, attends dix secondes avant de réagir. compte lentement jusqu'à. dix, technique : ressens la colère compte jusqu'à dix lentement puis décide quoi faire. Objectif: Les dix secondes sont magiques. elles laissent ton cerveau penser au lieu de juste réagir. les gens qui attendent avant de réagir sont forts, pas faibles. Conseils: Si tu attends dix secondes avant de réagir pendant un semaine, tu prendras de bien meilleures décisions et tu auras moins de regrets. patience égale pouvoir !",
+    "character_count": 550
+  },
+  {
+    "id": "EMO-04-FR",
+    "audio_filename": "daily_challenge_emo_04_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, écris sur papier (ou tablette) ce que tu ressens quand tu as une émotion forte. écris tout ce qui te vient en tête. exemple : \"je suis en colère parce que lucas a pris mon...\" \"je suis triste parce que...\". Objectif: Écrire tes émotions est puissant. ça les sort de ta tête et elles font moins mal. c'est une technique que les thérapeutes utilisent. tu deviens un expert ! Conseils: Si tu écris tes émotions pendant un semaine, tu te sentiras beaucoup plus léger et tu te comprendras mieux. écrire égale libérer !",
+    "character_count": 539
+  },
+  {
+    "id": "EMO-05-FR",
+    "audio_filename": "daily_challenge_emo_05_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, quand tu ressens une émotion forte, demande-toi : \"qu'est-ce qui m'a fait ressentir ça exactement ?\" exemples : \"je suis en colère parce qu'il a dit...\" \"je suis stressé parce que je dois...\". Objectif: Comprendre ce qui déclenche tes émotions est la clé. quand tu sais, tu peux te préparer ou l'éviter. c'est devenir un expert de toi-même ! Conseils: Si tu identifies tes déclencheurs pendant un semaine, tu anticiperas tes émotions et tu les contrôleras avant qu'elles explosent. connaissance égale pouvoir !",
+    "character_count": 536
+  },
+  {
+    "id": "EMO-06-FR",
+    "audio_filename": "daily_challenge_emo_06_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, parle à quelqu'un de confiance (parent, ami) de ce que tu ressens. sans avoir honte. exemple : \"je me sens triste parce que...\" \"je suis stressé par...\". Objectif: Parler de ses émotions, c'est courageux. quand tu partages, tu te sens plus léger et les gens peuvent t'aider. les gens forts parlent de ce qu'ils ressentent ! Conseils: Si tu parles de tes émotions pendant un semaine, tu te sentiras beaucoup moins seul et les gens te comprendront mieux. partager égale alléger !",
+    "character_count": 503
+  },
+  {
+    "id": "EMO-07-FR",
+    "audio_filename": "daily_challenge_emo_07_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, quand tu te sens stressé ou triste, fais une activité qui te calme (dessiner, écouter de la musique, jouer, sortir dehors...). exemples : dessine écoute ta musique préférée joue à ton jeu préféré sors dehors. Objectif: Avoir des activités qui te calment est essentiel. c'est ta trousse de premiers secours émotionnels. tu viens de découvrir ton outil personnel pour te sentir mieux ! Conseils: Si tu utilises tes activités calmantes pendant un semaine, tu auras des outils puissants pour te sentir mieux à tout moment. soin de soi égale force !",
+    "character_count": 570
+  },
+  {
+    "id": "EMO-08-FR",
+    "audio_filename": "daily_challenge_emo_08_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, quand tu ressens des émotions négatives, dis à voix haute trois choses positives sur toi ou sur ta journée. exemples : \"je suis bon en...\" \"aujourd'hui j'ai réussi à...\" \"j'aime mon...\". Objectif: Les mots positifs changent ton humeur. quand tu dis des choses positives, ton cerveau les croit et tu te sens mieux. c'est une technique scientifiquement prouvée ! Conseils: Si tu dis des choses positives chaque jour pendant un semaine, tu deviendras beaucoup plus optimiste et heureux. positivité égale magnétique !",
+    "character_count": 539
+  },
+  {
+    "id": "EMO-09-FR",
+    "audio_filename": "daily_challenge_emo_09_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, quand tu ressens une émotion (même négative), dis-toi : \"c'est ok de ressentir ça. c'est normal.\" exemples : \"c'est ok d'être triste\" \"c'est normal d'être en colère\" \"j'ai le droit de ressentir ça\". Objectif: Toutes les émotions sont valides. tu as le droit de ressentir ce que tu ressens. quand tu acceptes tes émotions, elles font moins mal. l'acceptation de soi est un super-pouvoir ! Conseils: Si tu acceptes tes émotions pendant un semaine, tu te sentiras beaucoup plus libre et moins coupable. acceptation égale paix !",
+    "character_count": 550
+  },
+  {
+    "id": "EMO-10-FR",
+    "audio_filename": "daily_challenge_emo_10_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, quand tu te sens triste ou stressé, regarde-toi dans le miroir et souris pendant trente secondes. même si c'est forcé ! Objectif: Sourire (même forcé) dit à ton cerveau \"je suis heureux !\" et ton cerveau y croit. ça s'appelle le feedback facial. les champions l'utilisent ! Conseils: Si tu souris à toi-même pendant un semaine, tu te sentiras plus heureux et plus positif. ton sourire est un outil puissant !",
+    "character_count": 434
+  },
+  {
+    "id": "FAM-01-FR",
+    "audio_filename": "daily_challenge_fam_01_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, aide à la maison sans qu'on te le demande (vaisselle, rangement, table, corvées...). exemples : mets/débarrasse la table fais la vaisselle range ta chambre sors les poubelles. Objectif: Aider sans qu'on te le demande montre de la maturité. ta famille t'appréciera et t'aimera plus. contribution égale amour ! Conseils: Si tu aides de façon proactive pendant un semaine, ta famille sera plus heureuse et tu te sentiras valorisé. aider égale appartenance !",
+    "character_count": 480
+  },
+  {
+    "id": "FAM-02-FR",
+    "audio_filename": "daily_challenge_fam_02_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, aie une vraie conversation avec un parent pendant quinze minutes (sur sa journée, sa vie, ses rêves...). questions : \"comment s'est passée ta journée ?\" \"tu faisais quoi à mon âge ?\" \"c'est quoi ton rêve ?\". Objectif: Tes parents ont des vies et des histoires. quand tu demandes, ils se sentent valorisés et vous vous connectez. connexion égale amour ! Conseils: Si tu parles avec tes parents chaque jour pendant un semaine, votre lien sera beaucoup plus fort. communication égale connexion !",
+    "character_count": 518
+  },
+  {
+    "id": "FAM-03-FR",
+    "audio_filename": "daily_challenge_fam_03_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, joue avec ton frère/ta sœur pendant au moins trente minutes. fais quelque chose qu'il/elle veut ! règles : laisse-le/la choisir pas de disputes sois patient amusez-vous ensemble. Objectif: Les frères et sœurs sont tes premiers amis. quand vous jouez ensemble gentiment, vous créez des souvenirs pour toujours. amour fraternel égale spécial ! Conseils: Si tu joues avec tes frères et sœurs régulièrement, votre lien sera incassable. frères et sœurs égale amis pour la vie !",
+    "character_count": 498
+  },
+  {
+    "id": "FAM-04-FR",
+    "audio_filename": "daily_challenge_fam_04_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, mange au moins un repas tous ensemble en famille (pas d'écrans, pas de distractions !). à table : tout le monde présent parlez ensemble partagez votre journée profitez du moment. Objectif: Les repas en famille créent les liens les plus forts. quand vous mangez ensemble et parlez, vous vous connectez profondément. repas égale amour ! Conseils: Si vous mangez ensemble pendant un semaine, votre famille sera beaucoup plus proche et heureuse. ensemble égale fort !",
+    "character_count": 489
+  },
+  {
+    "id": "FAM-05-FR",
+    "audio_filename": "daily_challenge_fam_05_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, dis à au moins un membre de la famille \"je t'aime\" (parent, frère/sœur, grand-parent...). Objectif: Dire \"je t'aime\" est puissant. la famille a besoin de l'entendre. ne suppose pas qu'ils le savent, dis-le leur. mots égale amour ! Conseils: Si tu exprimes ton amour chaque jour pendant un semaine, vos liens familiaux seront incroyablement forts. expression égale connexion !",
+    "character_count": 401
+  },
+  {
+    "id": "FAM-06-FR",
+    "audio_filename": "daily_challenge_fam_06_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, si tu te disputes avec ton frère/ta sœur, fais le premier pas pour faire la paix. actions : dis pardon si nécessaire propose de parler propose de jouer ensemble fais un câlin. Objectif: Faire le premier pas pour faire la paix montre de la force, pas de la faiblesse. les frères et sœurs c'est pour toujours, les disputes sont temporaires ! Conseils: Si tu fais la paix rapidement, tu auras moins de conflits et un amour fraternel plus fort. paix égale force !",
+    "character_count": 485
+  },
+  {
+    "id": "FAM-07-FR",
+    "audio_filename": "daily_challenge_fam_07_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, remercie tes parents pour quelque chose de spécifique qu'ils font pour toi. exemples : \"merci d'avoir cuisiné\" \"merci de m'avoir emmené à...\" \"merci de m'avoir aidé avec...\". Objectif: Les parents font tellement sans demander de remerciements. quand tu les remercies, ils se sentent valorisés. gratitude égale amour ! Conseils: Si tu remercies tes parents chaque jour pendant un semaine, ils seront tellement heureux et votre lien plus fort. gratitude égale bonheur !",
+    "character_count": 493
+  },
+  {
+    "id": "FAM-08-FR",
+    "audio_filename": "daily_challenge_fam_08_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, quand un parent te demande de faire quelque chose, fais-le du premier coup. pas de disputes, pas de \"plus tard\" ! Objectif: Obéir du premier coup montre du respect et de la maturité. ça rend la vie plus facile pour tout le monde. respect égale amour ! Conseils: Si tu obéis du premier coup pendant un semaine, il y aura beaucoup moins de conflits à la maison. coopération égale paix !",
+    "character_count": 410
+  },
+  {
+    "id": "FAM-09-FR",
+    "audio_filename": "daily_challenge_fam_09_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, suggère et organise une soirée jeux en famille (jeu de société, cartes, charades...). ton rôle : suggère l'idée choisis le jeu rassemble tout le monde dirige le jeu. Objectif: Les soirées jeux en famille créent les meilleurs souvenirs. quand tu organises, tu rassembles tout le monde. initiative égale leadership ! Conseils: Si tu organises des activités familiales régulièrement, votre famille sera super proche. initiative égale liens !",
+    "character_count": 464
+  },
+  {
+    "id": "FAM-10-FR",
+    "audio_filename": "daily_challenge_fam_10_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, montre à tes parents quelque chose que tu as créé ou appris (devoirs, dessin, projet, nouvelle compétence...). Objectif: Partager ton travail avec la famille les rend fiers et impliqués dans ta vie. ils veulent voir ! partage égale connexion ! Conseils: Si tu partages ton travail régulièrement, les parents seront plus impliqués et fiers. partage égale liens !",
+    "character_count": 387
+  },
+  {
+    "id": "FAM-11-FR",
+    "audio_filename": "daily_challenge_fam_11_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, si tu n'es pas d'accord avec un parent, explique calmement au lieu de te disputer. technique : \"je comprends mais...\" \"je peux expliquer mon point de vue ?\" reste calme pas de cris. Objectif: Expliquer calmement est cent fois plus efficace que se disputer. les parents écoutent les enfants calmes. maturité égale influence ! Conseils: Si tu communiques calmement pendant un semaine, tu obtiendras ce que tu veux plus souvent. calme égale pouvoir !",
+    "character_count": 473
+  },
+  {
+    "id": "FAM-12-FR",
+    "audio_filename": "daily_challenge_fam_12_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, appelle (ou vidéo-appelle) tes grands-parents. demande-leur des choses sur leur vie ! questions : \"comment allez-vous ?\" \"vous faisiez quoi quand vous étiez jeunes ?\" \"racontez-moi une histoire\". Objectif: Les grands-parents adorent avoir de tes nouvelles. leurs histoires sont des trésors. chaque appel les rend incroyablement heureux ! Conseils: Si tu appelles tes grands-parents chaque semaine, tu auras des histoires incroyables et des liens super forts. connexion égale trésor !",
+    "character_count": 509
+  },
+  {
+    "id": "FAM-13-FR",
+    "audio_filename": "daily_challenge_fam_13_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, fais quelque chose de gentil pour surprendre ta famille (dessine une carte, nettoie sans qu'on te le demande, prépare le petit déjeuner...). idées : dessine une carte prépare le petit déjeuner nettoie sans qu'on te le demande prépare une surprise. Objectif: Les surprises montrent que tu penses à la famille. les petits gestes créent de grands sentiments. générosité égale amour ! Conseils: Si tu surprends la famille régulièrement, ta maison sera remplie d'amour. surprises égale bonheur !",
+    "character_count": 516
+  },
+  {
+    "id": "FAM-14-FR",
+    "audio_filename": "daily_challenge_fam_14_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, partage avec un parent ce que tu ressens à propos de quelque chose (heureux, triste, inquiet, excité...). exemples : \"je me sens triste parce que...\" \"je suis inquiet à propos de...\" \"je suis excité car...\". Objectif: Partager tes sentiments crée de la proximité. les parents veulent savoir comment tu te sens. vulnérabilité égale connexion ! Conseils: Si tu partages tes sentiments régulièrement, ta famille te comprendra mieux et te soutiendra plus. expression égale amour !",
+    "character_count": 502
+  },
+  {
+    "id": "FAM-15-FR",
+    "audio_filename": "daily_challenge_fam_15_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, écris une petite lettre (ou note) à un membre de ta famille pour lui dire pourquoi tu l'aimes. Objectif: Les lettres écrites sont des trésors pour toujours. quand tu écris pourquoi tu aimes quelqu'un, ils le gardent toujours. mots écrits égale amour éternel ! Conseils: Si tu écris des lettres d'amour à ta famille, ils les garderont pour toujours et vous serez incroyablement proches. écrire égale immortaliser !",
+    "character_count": 439
+  },
+  {
+    "id": "ORG-01-FR",
+    "audio_filename": "daily_challenge_org_01_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, écris sur papier (ou tablette) trois choses que tu veux faire aujourd'hui. par ordre de priorité. exemple :. un, finir les devoirs. deux, jouer à ton jeu préféré. trois, appeler ton ami. Objectif: Planifier sa journée, c'est ce que font les gens à succès. quand tu écris ce que tu veux faire, tu fais trois fois plus de choses. planifier égale pouvoir ! Conseils: Si tu planifies ta journée pendant un semaine, tu accompliras beaucoup plus et tu te sentiras plus fier. organisation égale efficacité !",
+    "character_count": 526
+  },
+  {
+    "id": "ORG-02-FR",
+    "audio_filename": "daily_challenge_org_02_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, range ta chambre (ou ton espace) pendant exactement dix minutes. mets un minuteur et go ! quoi ranger : jouets/jeux vêtements affaires d'école bureau. Objectif: Un espace rangé égale un esprit rangé. quand tu ranges, tu te sens mieux et tu travailles mieux. dix minutes par jour égale une chambre propre tout le temps ! Conseils: Si tu ranges dix minutes par jour pendant un semaine, ta chambre sera toujours propre et tu te sentiras beaucoup mieux. ordre égale calme !",
+    "character_count": 495
+  },
+  {
+    "id": "ORG-03-FR",
+    "audio_filename": "daily_challenge_org_03_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, prépare ton sac d'école (ou d'activité) la veille au soir. vérifie que tu as tout. checklist : devoirs livres trousse goûter. Objectif: Préparer la veille égale un matin sans stress. tu n'oublies rien et tu commences la journée fort. c'est une habitude de champion ! Conseils: Si tu prépares ton sac la veille pendant un semaine, tes matins seront beaucoup plus calmes et tu n'oublieras rien. préparation égale paix !",
+    "character_count": 443
+  },
+  {
+    "id": "ORG-04-FR",
+    "audio_filename": "daily_challenge_org_04_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, quand tu fais quelque chose, concentre-toi sur une chose à la fois. pas de distractions. exemples : devoirs → seulement devoirs jouer → seulement jouer manger → seulement manger. Objectif: Faire une chose à la fois te rend dix fois plus efficace. ton cerveau fonctionne mieux quand il se concentre. le multitâche est un mythe ! Conseils: Si tu te concentres sur une chose à la fois pendant un semaine, tu accompliras beaucoup plus en moins de temps. focus égale super-pouvoir !",
+    "character_count": 503
+  },
+  {
+    "id": "ORG-05-FR",
+    "audio_filename": "daily_challenge_org_05_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, quand tu fais une activité (jouer, devoirs, écrans...), fixe une limite de temps avant de commencer. exemples : \"je joue pendant trente minutes\" \"je fais mes devoirs pendant vingt minutes\" utilise un minuteur ! Objectif: Fixer des limites, c'est être le patron de ton temps. quand tu fixes un temps, tu le respectes et tu contrôles ta vie. c'est un signe de force ! Conseils: Si tu fixes des limites de temps pendant un semaine, tu contrôleras beaucoup mieux ton temps et tu feras tout ce que tu veux. gestion du temps égale liberté !",
+    "character_count": 560
+  },
+  {
+    "id": "ORG-06-FR",
+    "audio_filename": "daily_challenge_org_06_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, choisis une chose à faire et termine-la complètement avant de commencer autre chose. exemples : finis ton dessin termine ton lego finis tes devoirs. Objectif: Finir ce qu'on commence est une qualité de gagnant. quand tu finis, tu te sens fier et fort. ceux qui finissent réussissent dans la vie ! Conseils: Si tu finis ce que tu commences pendant un semaine, tu te sentiras beaucoup plus fier et tu accompliras plus. terminer égale satisfaction !",
+    "character_count": 472
+  },
+  {
+    "id": "ORG-07-FR",
+    "audio_filename": "daily_challenge_org_07_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, chaque fois que tu utilises quelque chose, remets-le à sa place immédiatement après l'avoir utilisé. exemples : jouets → dans le coffre à jouets vêtements → dans le placard jeu → sur l'étagère. Objectif: Remettre les choses immédiatement égale ne jamais ranger pendant des heures ! c'est la règle des deux secondes. fais-le maintenant et c'est fait. simplicité égale génie ! Conseils: Si tu remets les choses immédiatement pendant un semaine, ça deviendra automatique et ton espace sera toujours rangé. bonnes habitudes égale vie facile !",
+    "character_count": 564
+  },
+  {
+    "id": "ORG-08-FR",
+    "audio_filename": "daily_challenge_org_08_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, écris une liste de 3-5 choses que tu dois faire. coche-les quand c'est fait. format : □ chose un □ chose deux □ chose trois ✅ quand c'est fait ! Objectif: Les listes de tâches sont puissantes. quand tu coches les choses, ton cerveau libère de la dopamine (hormone du bonheur). organisation égale plaisir ! Conseils: Si tu fais des listes de tâches pendant un semaine, tu accompliras beaucoup plus et tu te sentiras satisfait. cocher égale gagner !",
+    "character_count": 473
+  },
+  {
+    "id": "PROB-01-FR",
+    "audio_filename": "daily_challenge_prob_01_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, quand tu as un problème, trouve trois solutions différentes avant d'en choisir une. format exemple : solution un : ... solution deux : ... solution trois : ... Objectif: Les gens intelligents trouvent plusieurs solutions. quand tu cherches trois options, tu découvres souvent la meilleure solution que tu n'aurais jamais trouvée en pensant juste à une. c'est de la créativité ! Conseils: Si tu cherches trois solutions pour chaque problème pendant un semaine, tu deviendras un expert en résolution de problèmes. options multiples égale intelligence !",
+    "character_count": 576
+  },
+  {
+    "id": "PROB-02-FR",
+    "audio_filename": "daily_challenge_prob_02_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, quand tu as un problème difficile, demande conseil à quelqu'un (parent, prof, ami plus âgé...). exemple : \"j'ai un problème avec... tu as des idées ?\" \"comment tu ferais toi ?\". Objectif: Demander conseil est intelligent ! les gens qui réussissent demandent toujours des conseils. tu profites de l'expérience des autres au lieu de refaire leurs erreurs. c'est malin ! Conseils: Si tu demandes conseil quand tu as des problèmes pendant un semaine, tu trouveras des solutions plus vite et tu apprendras énormément. sagesse égale demander !",
+    "character_count": 563
+  },
+  {
+    "id": "PROB-03-FR",
+    "audio_filename": "daily_challenge_prob_03_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, si tu as un gros problème, décompose-le en petits morceaux plus faciles. exemple : gros problème : \"je dois ranger toute ma chambre\" → petit un : ranger le lit → petit deux : ranger le bureau → petit trois : ranger par terre. Objectif: Les gros problèmes deviennent faciles quand tu les divises ! c'est ce que font les gens qui réussissent. chaque petit morceau est simple, et à la fin tout est fait. diviser égale conquérir ! Conseils: Si tu décomposes tes problèmes pendant un semaine, tu verras que rien n'est vraiment trop difficile. stratégie égale succès !",
+    "character_count": 588
+  },
+  {
+    "id": "PROB-04-FR",
+    "audio_filename": "daily_challenge_prob_04_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, si quelque chose ne marche pas, essaie d'une façon différente au lieu d'abandonner. exemple : ça marche pas comme ça → essaie autrement toujours pas → encore autrement continue jusqu'à trouver ! Objectif: La persévérance avec flexibilité, c'est la clé ! faire la même chose encore et encore égale folie. essayer différemment à chaque fois égale génie. tu viens de devenir un scientifique ! Conseils: Si tu essaies différentes façons au lieu d'abandonner pendant un semaine, tu réussiras beaucoup plus de choses. adaptabilité égale réussite !",
+    "character_count": 567
+  },
+  {
+    "id": "PROB-05-FR",
+    "audio_filename": "daily_challenge_prob_05_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, quand tu fais une erreur, demande-toi : \"qu'est-ce que j'ai appris ? comment faire mieux la prochaine fois ?\" exemples : \"j'ai perdu parce que... la prochaine fois je vais...\" \"j'ai raté parce que... maintenant je sais que...\". Objectif: Les erreurs sont des cadeaux ! chaque erreur t'enseigne quelque chose. les gens qui réussissent font plus d'erreurs que les autres, ils apprennent juste plus vite. erreur égale leçon ! Conseils: Si tu apprends de tes erreurs pendant un semaine, tu progresseras super vite et tu auras moins peur d'essayer. échec égale apprentissage !",
+    "character_count": 597
+  },
+  {
+    "id": "PROB-06-FR",
+    "audio_filename": "daily_challenge_prob_06_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, quand tu as un problème, utilise toutes les ressources disponibles (internet, livres, personnes, apps...). exemples : cherche sur youtube demande à un adulte regarde dans un livre utilise une app. Objectif: Les ressources sont partout. les gens intelligents utilisent tous les outils disponibles. tu vis à une époque où tu peux tout apprendre. utilise-le ! Conseils: Si tu utilises toutes les ressources pendant un semaine, tu résoudras les problèmes beaucoup plus vite et tu deviendras super débrouillard. ressources égale pouvoir !",
+    "character_count": 559
+  },
+  {
+    "id": "PROB-07-FR",
+    "audio_filename": "daily_challenge_prob_07_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, quand tu penses avoir une solution, teste-la d'abord en petit avant de tout faire. exemple : tu penses que x va marcher → essaie juste un peu si ça marche → continue ! si ça marche pas → change avant de perdre du temps. Objectif: Tester avant de tout faire, c'est malin ! tu évites de perdre du temps et de l'énergie si ça marche pas. les scientifiques testent toujours. test égale intelligence ! Conseils: Si tu testes tes solutions pendant un semaine, tu éviteras beaucoup d'erreurs et tu seras beaucoup plus efficace. tester égale économiser !",
+    "character_count": 572
+  },
+  {
+    "id": "PROB-08-FR",
+    "audio_filename": "daily_challenge_prob_08_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, quand tu as un problème, respire profondément trois fois avant de réagir ou décider. technique :. un, problème apparaît. deux, respire trois fois profondément trois, puis pense à la solution. Objectif: Le calme est un super-pouvoir pour résoudre les problèmes. quand tu paniques, ton cerveau ne pense pas bien. quand tu es calme, les solutions viennent facilement. calme égale clarté ! Conseils: Si tu restes calme face aux problèmes pendant un semaine, tu les résoudras beaucoup mieux et tu seras moins stressé. respirer égale résoudre !",
+    "character_count": 564
+  },
+  {
+    "id": "SCREEN-01-FR",
+    "audio_filename": "daily_challenge_screen_01_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, éteins les écrans et tous les écrans un heure avant d'aller te coucher. quoi faire à la place : lire parler avec ta famille dessiner préparer le lendemain. Objectif: La lumière bleue des écrans détruit ton sommeil. un heure avant le lit égale sommeil de qualité. sommeil de qualité égale meilleure journée demain ! Conseils: Si tu arrêtes les écrans un heure avant le coucher pendant un semaine, tu dormiras beaucoup mieux et tu auras plus d'énergie. sommeil égale performance !",
+    "character_count": 504
+  },
+  {
+    "id": "SCREEN-02-FR",
+    "audio_filename": "daily_challenge_screen_02_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, ne joue pas du tout à ce jeu. fais autre chose à la place ! alternatives : joue à un jeu différent sors dehors joue avec ton ami fais ton activité préférée. Objectif: Casser une habitude pendant un jour montre que tu es plus fort que le jeu. tu le contrôles, pas l'inverse. ça c'est la liberté ! Conseils: Si tu prends des pauses de ce jeu régulièrement, tu en profiteras plus quand tu joueras et tu auras une vie plus équilibrée. contrôle égale liberté !",
+    "character_count": 481
+  },
+  {
+    "id": "SCREEN-03-FR",
+    "audio_filename": "daily_challenge_screen_03_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, limite les écrans et ton temps d'écran total à deux heures maximum. technique : note l'heure de début note l'heure de fin total égale max 2h. Objectif: Fixer des limites, c'est être le patron de ton temps. deux heures par jour égale quatorze heures par semaine pour les écrans + 100+ heures pour tout le reste ! Conseils: Si tu limites les écrans à deux heures pendant un semaine, tu accompliras tellement plus et tu te sentiras plus équilibré. limites égale liberté !",
+    "character_count": 494
+  },
+  {
+    "id": "SCREEN-04-FR",
+    "audio_filename": "daily_challenge_screen_04_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, mange au moins un repas avec zéro écran (pas de téléphone, pas de tv, pas de tablette). à la place : parle avec ta famille regarde les gens profite de ta nourriture sois présent. Objectif: Manger avec des écrans te rend absent. quand tu manges sans écrans, tu profites plus et tu te connectes aux gens. présence égale vie ! Conseils: Si tu manges sans écrans pendant un semaine, tes liens familiaux seront plus forts et tu profiteras plus des repas. présence égale connexion !",
+    "character_count": 502
+  },
+  {
+    "id": "SCREEN-05-FR",
+    "audio_filename": "daily_challenge_screen_05_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, supprime (ou cache) une app de les écrans qui te fait perdre du temps. critères : quelle app tu utilises le plus ? laquelle t'apporte le moins ? supprime-la pendant un semaine ! Objectif: Supprimer une app tentante, c'est être fort. tu choisis ce qui est bon pour toi plutôt que ce qui est facile. ça c'est la maturité ! Conseils: Si tu supprimes les apps qui font perdre du temps pendant un semaine, tu verras combien de temps tu gagnes et comme tu te sens mieux. moins égale plus !",
+    "character_count": 509
+  },
+  {
+    "id": "SCREEN-06-FR",
+    "audio_filename": "daily_challenge_screen_06_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, passe au moins un heure dehors sans écrans. idées : joue au parc fais du vélo marche sport. Objectif: La nature recharge ton cerveau. un heure dehors égale meilleure humeur, meilleure santé, meilleures idées. les humains ont besoin de nature ! Conseils: Si tu passes un heure dehors chaque jour pendant un semaine, tu te sentiras beaucoup plus heureux et en meilleure santé. nature égale médecine !",
+    "character_count": 424
+  },
+  {
+    "id": "SCREEN-07-FR",
+    "audio_filename": "daily_challenge_screen_07_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, quand tu veux utiliser des écrans, fais une autre activité d'abord pendant quinze minutes. puis décide si tu veux toujours les écrans. alternatives : lire dessiner jouer construire quelque chose. Objectif: Souvent tu prends les écrans par habitude, pas par réel désir. quand tu fais autre chose d'abord, tu réalises que tu n'as pas toujours besoin d'écrans ! Conseils: Si tu essaies des alternatives avant les écrans pendant un semaine, tu découvriras que tu aimes d'autres choses plus. variété égale richesse !",
+    "character_count": 537
+  },
+  {
+    "id": "SCREEN-08-FR",
+    "audio_filename": "daily_challenge_screen_08_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, mets un minuteur avant d'utiliser les écrans. quand ça sonne, arrête immédiatement ! technique : décide de la durée (ex: trente min) mets le minuteur quand ça sonne → stop. Objectif: Utiliser un minuteur te rend conscient du temps. tu décides avant, pas après. ça c'est prendre le contrôle ! Conseils: Si tu utilises des minuteurs pendant un semaine, tu contrôleras beaucoup mieux ton temps d'écran. conscience égale contrôle !",
+    "character_count": 453
+  },
+  {
+    "id": "SCREEN-09-FR",
+    "audio_filename": "daily_challenge_screen_09_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, n'utilise pas les écrans ni d'écrans pendant la première heure après le réveil. routine matinale : se lever se préparer petit déjeuner préparer la journée puis écrans si tu veux. Objectif: Commencer la journée avec les écrans programme ton cerveau pour la distraction. commencer sans égale journée productive. matin égale élan ! Conseils: Si tu sautes les écrans le matin pendant un semaine, tes journées seront beaucoup plus productives. matin égale ton de la journée !",
+    "character_count": 496
+  },
+  {
+    "id": "SCREEN-10-FR",
+    "audio_filename": "daily_challenge_screen_10_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, chaque fois que tu déverrouilles ton téléphone, fais une marque sur papier. compte à la fin ! format : | | | | | | ... total égale ? Objectif: Compter te rend conscient. la plupart des gens déverrouillent 100+ fois par jour sans s'en rendre compte ! la conscience est la première étape du changement ! Conseils: Si tu traces ton utilisation du téléphone pendant un semaine, tu deviendras beaucoup plus conscient et tu l'utiliseras moins. conscience égale changement !",
+    "character_count": 493
+  },
+  {
+    "id": "SCREEN-11-FR",
+    "audio_filename": "daily_challenge_screen_11_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, mets ton téléphone en mode niveaux de gris (noir et blanc). utilise-le toute la journée comme ça ! comment : iphone : réglages > accessibilité > affichage android : paramètres > accessibilité > couleur. Objectif: Les couleurs rendent les apps addictives. en niveaux de gris, elles sont ennuyeuses et tu les utilises moins. c'est un hack de cerveau ! Conseils: Si tu utilises les niveaux de gris pendant un semaine, tu utiliseras ton téléphone beaucoup moins sans effort. ennuyeux égale liberté !",
+    "character_count": 521
+  },
+  {
+    "id": "SCREEN-12-FR",
+    "audio_filename": "daily_challenge_screen_12_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, quand tu fais tes devoirs ou que tu lis, mets ton téléphone dans une autre pièce. pas juste silencieux, loin ! Objectif: Même voir ton téléphone distrait ton cerveau. dans une autre pièce égale dix fois meilleure concentration. distance égale pouvoir ! Conseils: Si tu te sépares de ton téléphone pendant le travail pendant un semaine, ta productivité va exploser. distance égale focus !",
+    "character_count": 413
+  },
+  {
+    "id": "SCREEN-13-FR",
+    "audio_filename": "daily_challenge_screen_13_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, désactive la lecture automatique sur youtube/netflix. choisis consciemment quoi regarder ensuite ! paramètres : youtube : paramètres > lecture automatique netflix : paramètres du compte > lecture. Objectif: La lecture automatique te piège. tu regardes dix vidéos au lieu d'1 ! quand tu choisis, tu reprends le contrôle. choix égale liberté ! Conseils: Si tu désactives la lecture automatique pendant un semaine, tu regarderas beaucoup moins et choisiras mieux. intention égale contrôle !",
+    "character_count": 513
+  },
+  {
+    "id": "SCREEN-14-FR",
+    "audio_filename": "daily_challenge_screen_14_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, désactive toutes les notifications de les écrans et autres apps non essentielles. garde seulement : messages/sms appels alarmes. Objectif: Chaque notification casse ta concentration. sans notifications égale paix mentale et focus. silence égale pouvoir ! Conseils: Si tu désactives les notifications pendant un semaine, tu seras beaucoup plus concentré et paisible. silence égale productivité !",
+    "character_count": 420
+  },
+  {
+    "id": "SCREEN-15-FR",
+    "audio_filename": "daily_challenge_screen_15_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, passe toute une journée sans écrans de divertissement (garde juste pour urgences). alternatives : lis joue dehors vois ton ami fais ton activité préférée crée quelque chose. Objectif: Une journée sans écrans te montre que tu n'en as pas besoin. tu découvres qu'il y a tellement à faire ! c'est libérateur ! Conseils: Si tu fais une journée écran-free chaque semaine pendant un mois, tu te sentiras tellement plus libre et équilibré. vraie vie égale meilleure vie !",
+    "character_count": 490
+  },
+  {
+    "id": "SOC-01-FR",
+    "audio_filename": "daily_challenge_soc_01_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, invite quelqu'un qui est seul à jouer ou travailler avec toi et ton groupe. exemple : \"tu veux jouer avec nous ?\" \"viens nous rejoindre !\". Objectif: Inclure les autres est une qualité de leader. quand tu inclus, tu changes la journée de quelqu'un et tu montres ta grandeur. les gens n'oublient jamais ceux qui les ont inclus ! Conseils: Si tu inclus les gens pendant un semaine, tu te feras plein d'amis et on te verra comme quelqu'un de gentil. inclusion égale impact !",
+    "character_count": 497
+  },
+  {
+    "id": "SOC-02-FR",
+    "audio_filename": "daily_challenge_soc_02_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, si tu vois quelqu'un se faire embêter ou critiquer, défends-le (sans violence). exemples : \"arrête, c'est pas cool\" \"laisse-le tranquille\" \"je trouve pas ça drôle\". Objectif: Défendre les autres, c'est être un héros. ça prend du courage et les gens n'oublient jamais ceux qui les ont défendus. tu viens de montrer que tu es fort ! Conseils: Si tu défends les gens pendant un semaine, tu seras respecté et admiré. courage égale grandeur !",
+    "character_count": 463
+  },
+  {
+    "id": "SOC-03-FR",
+    "audio_filename": "daily_challenge_soc_03_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, partage quelque chose que tu as avec quelqu'un (un goûter, un jouet, ton tour...). exemples : partage ton goûter prête un jouet laisse quelqu'un passer en premier. Objectif: Partager montre que tu penses aux autres. quand tu partages, tu reçois plus en retour. la générosité attire la générosité ! Conseils: Si tu partages pendant un semaine, tu verras les gens partager avec toi aussi. partager égale multiplier !",
+    "character_count": 440
+  },
+  {
+    "id": "SOC-04-FR",
+    "audio_filename": "daily_challenge_soc_04_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, organise une activité avec plusieurs amis (un jeu, un sport, un projet...). exemple : \"qui veut jouer à cache-cache ?\" \"on construit quelque chose ensemble !\". Objectif: Les organisateurs sont des leaders naturels. quand tu organises, tu montres de l'initiative et les gens te suivent. le leadership s'apprend en faisant ! Conseils: Si tu organises des activités pendant un semaine, tu deviendras un leader naturel et les gens voudront être dans ton équipe. initiative égale pouvoir !",
+    "character_count": 510
+  },
+  {
+    "id": "SOC-05-FR",
+    "audio_filename": "daily_challenge_soc_05_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, aide quelqu'un sans qu'il te le demande (faire une corvée, aider pour un travail, porter quelque chose...). exemples : aide à mettre la table aide un camarade de classe porte quelque chose de lourd. Objectif: Aider sans qu'on te le demande, c'est être proactif. tu n'attends pas qu'on te demande, tu vois et tu agis. c'est ce que font les gens géniaux ! Conseils: Si tu aides proactivement pendant un semaine, les gens t'aimeront et t'aideront plus. générosité égale réciprocité !",
+    "character_count": 506
+  },
+  {
+    "id": "SOC-06-FR",
+    "audio_filename": "daily_challenge_soc_06_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, si deux amis se disputent, essaie de faire la paix entre eux. exemple : \"allez, vous êtes amis, parlons-en\" \"je pense qu'il y a un malentendu\". Objectif: Les pacificateurs sont respectés. quand tu aides les gens à se réconcilier, tu montres de la maturité et les gens te font confiance. c'est une qualité rare ! Conseils: Si tu fais la paix pendant un semaine, on te verra comme quelqu'un de sage et digne de confiance. médiation égale respect !",
+    "character_count": 471
+  },
+  {
+    "id": "SOC-07-FR",
+    "audio_filename": "daily_challenge_soc_07_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, souviens-toi et mentionne quelque chose de personnel sur quelqu'un (ce qu'il aime, ce qu'il a fait, ce qu'il a dit...). exemple : \"comment s'est passé ton match ?\" \"tu as fini ton dessin ?\" \"comment va ton chien ?\". Objectif: Se souvenir des détails sur les gens montre qu'ils comptent pour toi. les gens adorent quand tu te souviens de choses sur eux. c'est comme ça qu'on construit des amitiés profondes ! Conseils: Si tu te souviens des détails sur les gens pendant un semaine, tes amitiés deviendront beaucoup plus profondes. attention égale amour !",
+    "character_count": 579
+  },
+  {
+    "id": "SOC-08-FR",
+    "audio_filename": "daily_challenge_soc_08_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, crée un groupe pour quelque chose (un jeu, un projet, un club...) et invite plusieurs personnes. exemple : \"formons une équipe minecraft !\" \"qui veut créer un club de dessin ?\". Objectif: Créer des groupes, c'est ce que font les leaders. tu n'attends pas d'être invité, tu crées. c'est comme ça que les meilleures choses commencent ! Conseils: Si tu crées des groupes pendant un semaine, tu deviendras un leader reconnu et tu auras plein d'amis. création égale leadership !",
+    "character_count": 499
+  },
+  {
+    "id": "SOC-09-FR",
+    "audio_filename": "daily_challenge_soc_09_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, souris sincèrement à cinq personnes différentes que tu croises (camarades, famille, inconnus...). Objectif: Un sourire est puissant. il change l'humeur des gens et te rend accessible. les gens adorent ceux qui sourient. c'est gratuit et magique ! Conseils: Si tu souris aux gens pendant un semaine, tu verras les gens te sourire en retour et être plus gentils. sourire égale aimant !",
+    "character_count": 409
+  },
+  {
+    "id": "SOC-10-FR",
+    "audio_filename": "daily_challenge_soc_10_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, invite ton ami ou quelqu'un d'autre à venir chez toi (pour jouer, travailler, manger...). exemple : \"tu veux venir chez moi samedi ?\" \"tu veux venir jouer ?\". Objectif: Inviter les gens chez toi est un signe de confiance. tu leur ouvres ton monde et ça crée des liens forts. hospitalité égale amitié ! Conseils: Si tu invites les gens chez toi pendant un semaine, tes amitiés deviendront beaucoup plus fortes. ouvrir sa maison égale ouvrir son cœur !",
+    "character_count": 476
+  }
+]

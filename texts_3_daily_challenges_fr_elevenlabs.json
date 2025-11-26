@@ -1,0 +1,23 @@
+[
+  {
+    "id": "AI-01-FR",
+    "titre": "POSE UNE QUESTION À L'IA",
+    "audio_filename": "daily_challenge_ai_01_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, utilise l'IA (ChatGPT, Gemini, Siri...) pour poser une question sur quelque chose que tu apprends. Exemples : \"Explique la photosynthèse simplement\" \"Aide-moi à comprendre cet exercice\" \"Donne-moi des idées pour...\". Objectif: L'IA est un OUTIL comme une calculatrice. Les gens intelligents utilisent tous les outils disponibles. Utiliser l'IA pour apprendre = être intelligent ! Conseils: Si tu utilises l'IA pour apprendre pendant 1 semaine, tu apprendras beaucoup plus vite. IA = turbo d'apprentissage !",
+    "character_count": 532
+  },
+  {
+    "id": "AI-02-FR",
+    "titre": "CRÉE AVEC L'IA",
+    "audio_filename": "daily_challenge_ai_02_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, utilise l'IA pour CRÉER quelque chose (une histoire, une image, une idée de chanson, un concept de jeu...). Outils : ChatGPT pour le texte DALL-E/Midjourney pour les images N'importe quelle IA créative. Objectif: L'IA est un PARTENAIRE CRÉATIF. Tu as les idées, l'IA aide à les exécuter. Ensemble = POUVOIR ! Conseils: Si tu crées avec l'IA pendant 1 semaine, tu réaliseras que c'est un outil puissant pour tes idées. IA = amplificateur !",
+    "character_count": 464
+  },
+  {
+    "id": "AI-03-FR",
+    "titre": "VÉRIFIE L'IA",
+    "audio_filename": "daily_challenge_ai_03_fr.mp3",
+    "text_for_tts": "Instruction: Aujourd'hui, demande quelque chose à l'IA puis VÉRIFIE la réponse sur une autre source (livre, adulte, Google...). Processus : 1. Demande à l'IA 2. Obtiens la réponse 3. Vérifie ailleurs 4. Compare. Objectif: L'IA peut faire des ERREURS. Les gens intelligents vérifient. Vérifie toujours les informations importantes. Pensée critique = pouvoir ! Conseils: Si tu vérifies les faits pendant 1 semaine, tu deviendras beaucoup plus critique et intelligent. Vérification = sagesse !",
+    "character_count": 490
+  }
+]

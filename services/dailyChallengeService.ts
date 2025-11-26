@@ -39,27 +39,74 @@ export interface DailyChallenge {
 }
 
 export async function getTodayDailyChallenge(explorerId: string, language: string = 'fr'): Promise<DailyChallenge | null> {
-    const today = new Date();
-    const dayOfWeek = today.getDay();
+    console.log('🎯 getTodayDailyChallenge - Vérification des 3 niveaux de priorité');
     
-    let challengeDate = new Date(today);
-    
-    if (dayOfWeek === 0) {
-        // Dimanche : utilise aujourd'hui
-    } else if (dayOfWeek >= 1 && dayOfWeek <= 2) {
-        // Lundi ou mardi : utilise le dimanche précédent
-        challengeDate.setDate(today.getDate() - dayOfWeek);
-    } else if (dayOfWeek === 3) {
-        // Mercredi : utilise aujourd'hui
-    } else {
-        // Jeudi à samedi : utilise le mercredi précédent
-        challengeDate.setDate(today.getDate() - (dayOfWeek - 3));
+    // NIVEAU 1️⃣ : DÉFI PERSONNALISÉ DU PARENT MARQUÉ PRIORITAIRE
+    const customPriorityChallenge = await getCustomPriorityChallenge(explorerId, language);
+    if (customPriorityChallenge) {
+        console.log('⭐ Niveau 1 : Défi personnalisé prioritaire du parent détecté');
+        return {
+            ...customPriorityChallenge,
+            isPriority: true,
+            priorityLevel: 1,
+            priorityType: 'custom_parent'
+        } as any;
     }
     
-    const challengeDateStr = challengeDate.toISOString().split('T')[0];
+    // NIVEAU 2️⃣ : DÉFI LIVE SHOW (si l'explorateur participe)
+    const { data: explorerData } = await supabase
+        .from('explorers')
+        .select('participate_in_live_show')
+        .eq('id', explorerId)
+        .single();
+    
+    if (explorerData?.participate_in_live_show) {
+        const { getActivePriorityChallenge } = await import('./priorityChallengeService');
+        const liveShowChallenge = await getActivePriorityChallenge(language as 'fr' | 'en');
+        
+        if (liveShowChallenge) {
+            console.log('🎬 Niveau 2 : Défi Live Show détecté (explorateur participe)');
+            const challenge = await getDailyChallengeByTemplateId(
+                explorerId,
+                liveShowChallenge.templateId,
+                language
+            );
+            
+            if (challenge) {
+                return {
+                    ...challenge,
+                    isPriority: true,
+                    priorityLevel: 2,
+                    priorityType: 'live_show',
+                    showEpisode: liveShowChallenge.showEpisode,
+                    shouldBlink: liveShowChallenge.shouldBlink,
+                    blinkDurationSeconds: liveShowChallenge.blinkDurationSeconds
+                } as any;
+            }
+        }
+    } else {
+        console.log('📅 Explorateur ne participe pas au Live Show, passage au défi normal');
+    }
+    
+    // NIVEAU 3️⃣ : DÉFI QUOTIDIEN NORMAL (1x/semaine, dimanche)
+    console.log('📅 Niveau 3 : Défi quotidien hebdomadaire (dimanche)');
+    
+    // Calculer le dernier dimanche
+    const today = new Date();
+    const dayOfWeek = today.getDay(); // 0 = Dimanche, 1 = Lundi, etc.
+    
+    let lastSunday = new Date(today);
+    if (dayOfWeek === 0) {
+        // Aujourd'hui est dimanche
+    } else {
+        // Remonter au dimanche précédent
+        lastSunday.setDate(today.getDate() - dayOfWeek);
+    }
+    
+    const challengeDateStr = lastSunday.toISOString().split('T')[0];
     
     console.log('📅 Aujourd\'hui:', today.toISOString().split('T')[0], '| Jour:', dayOfWeek);
-    console.log('📅 Date du défi à chercher:', challengeDateStr);
+    console.log('📅 Dimanche de la semaine:', challengeDateStr);
     
     const { data, error } = await supabase
         .from('daily_challenges')
@@ -108,6 +155,91 @@ export async function getTodayDailyChallenge(explorerId: string, language: strin
     
     console.log('⚠️ Template non trouvé, retour des données originales');
     return data;
+}
+
+/**
+ * NIVEAU 1 : Récupère le défi personnalisé du parent marqué comme prioritaire
+ */
+async function getCustomPriorityChallenge(
+    explorerId: string,
+    language: string
+): Promise<DailyChallenge | null> {
+    try {
+        // Chercher un défi custom récent marqué comme prioritaire
+        const { data: customChallenge, error } = await supabase
+            .from('daily_challenges')
+            .select('*')
+            .eq('explorer_id', explorerId)
+            .like('template_id', `custom_${explorerId}_%`)
+            .eq('is_parent_priority', true) // Nouveau champ à ajouter
+            .eq('status', 'pending')
+            .order('created_at', { ascending: false })
+            .limit(1)
+            .maybeSingle();
+        
+        if (error || !customChallenge) {
+            return null;
+        }
+        
+        console.log('⭐ Défi personnalisé prioritaire trouvé:', customChallenge.title);
+        return customChallenge;
+    } catch (error) {
+        console.error('❌ Erreur getCustomPriorityChallenge:', error);
+        return null;
+    }
+}
+
+/**
+ * Helper : Récupère un défi basé sur un template_id spécifique
+ * Utilisé pour les défis prioritaires
+ */
+async function getDailyChallengeByTemplateId(
+    explorerId: string,
+    templateId: string,
+    language: string
+): Promise<DailyChallenge | null> {
+    try {
+        // Récupérer le template
+        const { data: template, error: templateError } = await supabase
+            .from('daily_challenge_templates')
+            .select('*')
+            .eq('id', templateId)
+            .single();
+        
+        if (templateError || !template) {
+            console.error('❌ Template non trouvé:', templateId);
+            return null;
+        }
+        
+        // Créer un défi temporaire pour cet explorateur
+        // Note: Pour un défi prioritaire, on ne le sauvegarde pas forcément dans daily_challenges
+        // On le retourne juste pour affichage
+        return {
+            id: `priority_${explorerId}_${Date.now()}`,
+            explorer_id: explorerId,
+            template_id: templateId,
+            challenge_date: new Date().toISOString().split('T')[0],
+            title: template.titre,
+            description: template.instruction,
+            goal: null,
+            tips: [],
+            lecon_strategique: template.lecon_strategique,
+            conseil_continuite: template.conseil_continuite,
+            impact_long_terme: template.impact_long_terme || [],
+            report_what_did: null,
+            report_how_went: null,
+            report_what_learned: null,
+            self_rating: null,
+            status: 'pending',
+            completed_at: null,
+            xp_earned: template.xp || 50,
+            mentor_validated: false,
+            created_at: new Date().toISOString()
+        } as DailyChallenge;
+    } catch (error) {
+        console.error('❌ Erreur getDailyChallengeByTemplateId:', error);
+        return null;
+    }
 }
 
 export async function getDailyChallenges(explorerId: string, limit: number = 30): Promise<DailyChallenge[]> {

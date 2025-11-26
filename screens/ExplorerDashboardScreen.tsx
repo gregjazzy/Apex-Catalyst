@@ -652,7 +652,7 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                 unseenSpeedDrillCount={unseenSpeedDrillCount}
                                 onNavigateToSpeedDrills={handleGoToSpeedDrills}
                                 onNavigateToDailyChallenge={() => navigation.navigate('DailyChallenge' as never)}
-                                onNavigateToLeaderboard={() => navigation.navigate('Leaderboard' as never)}
+                                onNavigateToLeaderboard={() => navigation.navigate('HallOfFame' as never)}
                                 onNavigateToBadges={async () => {
                                             if (user?.id) {
                                                 await updateLastSeenTimestamp(user.id, 'badges');

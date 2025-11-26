@@ -50,9 +50,13 @@ for match in pattern.finditer(content):
             impact_long_terme = impact_long_terme[0].upper() + impact_long_terme[1:]
 
 
-        # Construire le texte complet pour le TTS (sans ! et ...)
+        # Construire le texte complet pour le TTS avec identifiants clairs
         text_for_tts = (
-            f"{title}. Instructions. {instruction}. Objectif. {lecon_strategique}. Conseils. {conseil_continuite}. Impact à long terme. {impact_long_terme}"
+            f"{title}. "
+            f"[INSTRUCTIONS] {instruction}. "
+            f"[OBJECTIF] {lecon_strategique}. "
+            f"[CONSEILS] {conseil_continuite}. "
+            f"[IMPACT] {impact_long_terme}"
         )
         
         # Remplacer les ponctuations problématiques

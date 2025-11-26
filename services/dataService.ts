@@ -2198,6 +2198,7 @@ export interface CustomDailyChallengeData {
     conseilContinuite?: string;
     impactLongTerme?: string[];
     challengeDate?: string; // Format YYYY-MM-DD
+    isParentPriority?: boolean; // ✨ NOUVEAU : Marquer comme prioritaire (remplace même le Live Show)
 }
 
 /**
@@ -2286,6 +2287,7 @@ export async function createCustomDailyChallenge(data: CustomDailyChallengeData)
                 lecon_strategique: data.leconStrategique || '',
                 conseil_continuite: data.conseilContinuite || '',
                 impact_long_terme: data.impactLongTerme || [],
+                is_parent_priority: data.isParentPriority || false, // ✨ NOUVEAU : Flag prioritaire
             })
             .select('id, challenge_date')
             .single();

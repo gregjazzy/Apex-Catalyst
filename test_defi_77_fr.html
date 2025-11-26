@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Défi #77 - EMO-03-FR</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            line-height: 1.8;
+        }
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        h1 {
+            color: #667eea;
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+        .meta {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #eee;
+        }
+        .audio-player {
+            margin: 30px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            text-align: center;
+        }
+        audio {
+            width: 100%;
+            max-width: 600px;
+            margin: 10px 0;
+        }
+        .text {
+            font-size: 20px;
+            line-height: 2;
+            color: #333;
+            white-space: pre-wrap;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        .play-button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            border-radius: 25px;
+            cursor: pointer;
+            margin: 10px 0;
+        }
+        .play-button:hover {
+            background: #5568d3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 DÉFI #77</h1>
+        <div class="meta">
+            <strong>ID:</strong> EMO-03-FR<br>
+            <strong>Fichier audio:</strong> daily_challenge_emo_03_fr.mp3<br>
+            <strong>Longueur:</strong> 555 caractères
+        </div>
+        
+        <div class="audio-player">
+            <h2>🎧 Audio</h2>
+            <audio id="audioPlayer" controls>
+                <source src="audios_fr_140_CORRECTED/daily_challenge_emo_03_fr.mp3" type="audio/mpeg">
+                Votre navigateur ne supporte pas l'élément audio.
+            </audio>
+            <br>
+            <button class="play-button" onclick="document.getElementById('audioPlayer').play()">▶️ Lire l'audio</button>
+        </div>
+        
+        <h2>📝 Texte lu par la voix</h2>
+        <div class="text">Instruction: Aujourd'hui, quand tu as envie de crier ou frapper, attends dix secondes avant de réagir. compte lentement jusqu'à. dix, technique : ressens la colère . compte jusqu'à dix lentement . puis décide quoi faire. Objectif: Les dix secondes sont magiques. elles laissent ton cerveau penser au lieu de juste réagir. les gens qui attendent avant de réagir sont forts, pas faibles. Conseils: Si tu attends dix secondes avant de réagir pendant une semaine, tu prendras de bien meilleures décisions et tu auras moins de regrets. patience égale pouvoir !</div>
+    </div>
+</body>
+</html>
