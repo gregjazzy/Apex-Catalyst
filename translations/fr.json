@@ -2413,6 +2413,8 @@
   },
   "daily_challenge": {
     "title": "Défi Quotidien",
+    "show_title": "Défi Show",
+    "weekly_title": "Défi Hebdo",
     "subtitle": "Mets en pratique ce que tu apprends !",
     "new_challenge": "Nouveau défi disponible !",
     "no_challenge_title": "Aucun défi aujourd'hui",

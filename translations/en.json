@@ -2408,6 +2408,8 @@
   },
   "daily_challenge": {
     "title": "Challenge of the Day",
+    "show_title": "Challenge Show",
+    "weekly_title": "Weekly Challenge",
     "subtitle": "Put what you learn into practice!",
     "new_challenge": "Daily challenge",
     "no_challenge_title": "No challenge today",
