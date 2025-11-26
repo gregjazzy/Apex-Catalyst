@@ -73,7 +73,7 @@ const AdvancedSettingsScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   };
   
-  // ✨ NOUVEAU : Charger le statut Défi Show
+  // ✨ NOUVEAU : Charger le statut Défi Show (MENTOR)
   const loadDefiShowStatus = async () => {
     try {
       const { data, error } = await supabase
@@ -126,7 +126,7 @@ const AdvancedSettingsScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   };
   
-  // ✨ NOUVEAU : Toggle Défi Show
+  // ✨ NOUVEAU : Toggle Défi Show (MENTOR - a le dernier mot)
   const handleToggleDefiShow = async (value: boolean) => {
     setLoadingDefiShow(true);
     try {
@@ -146,7 +146,7 @@ const AdvancedSettingsScreen: React.FC<Props> = ({ navigation, route }) => {
       Alert.alert(
         t('mentor.settings_updated') || 'Paramètres mis à jour',
         value 
-          ? `${explorerName} recevra les Défis Show`
+          ? `${explorerName} recevra les Défis Show chaque dimanche`
           : `${explorerName} ne recevra plus les Défis Show`
       );
     } catch (error) {

@@ -57,10 +57,12 @@ export async function getTodayDailyChallenge(explorerId: string, language: strin
     const { data: explorerData } = await supabase
         .from('explorers')
         .select('participate_in_live_show')
-        .eq('id', explorerId)
+        .eq('explorer_uuid', explorerId)
         .single();
     
-    if (explorerData?.participate_in_live_show) {
+    const explorerParticipatesInLiveShow = explorerData?.participate_in_live_show ?? true;
+    
+    if (explorerParticipatesInLiveShow) {
         const { getActivePriorityChallenge } = await import('./priorityChallengeService');
         const liveShowChallenge = await getActivePriorityChallenge(language as 'fr' | 'en');
         

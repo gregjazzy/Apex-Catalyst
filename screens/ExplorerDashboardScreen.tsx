@@ -502,15 +502,16 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
             
             setHasParentPriorityChallenge(!!parentPriorityData);
             
-            // Charger la préférence Live Show
+            // Charger les préférences Live Show (explorateur ET mentor)
             const { data, error } = await supabase
                 .from('explorers')
-                .select('participate_in_live_show')
+                .select('explorer_wants_live_show, mentor_allows_live_show')
                 .eq('explorer_uuid', user.id)
                 .single();
 
             if (!error && data) {
-                setParticipateInLiveShow(data.participate_in_live_show ?? true);
+                setParticipateInLiveShow(data.explorer_wants_live_show ?? true);
+                setMentorAllowsLiveShow(data.mentor_allows_live_show ?? true);
             }
         } catch (error) {
             console.error('❌ Erreur chargement préférence Live Show:', error);
@@ -1255,11 +1256,11 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                         paddingTop: 8,
                                         borderTopWidth: 1,
                                         borderTopColor: 'rgba(156, 163, 175, 0.15)',
-                                        opacity: hasParentPriorityChallenge ? 0.4 : 1,
+                                        opacity: (hasParentPriorityChallenge || !isSoloExplorer) ? 0.4 : 1,
                                     }}>
                                         <Text style={{
                                             fontSize: 12,
-                                            color: hasParentPriorityChallenge ? ApexTheme2025.colors.gray400 : ApexTheme2025.colors.gray600,
+                                            color: (hasParentPriorityChallenge || !isSoloExplorer) ? ApexTheme2025.colors.gray400 : ApexTheme2025.colors.gray600,
                                             marginRight: 8,
                                         }}>
                                             🎬 Défi Show
@@ -1267,7 +1268,7 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                         <Switch
                                             value={participateInLiveShow}
                                             onValueChange={handleToggleLiveShow}
-                                            disabled={loadingLiveShow || hasParentPriorityChallenge}
+                                            disabled={loadingLiveShow || hasParentPriorityChallenge || !isSoloExplorer}
                                             trackColor={{ false: '#D1D5DB', true: '#A78BFA' }}
                                             thumbColor={participateInLiveShow ? '#7C3AED' : '#F3F4F6'}
                                             ios_backgroundColor="#D1D5DB"
