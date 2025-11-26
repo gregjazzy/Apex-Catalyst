@@ -724,7 +724,7 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                                 await updateLastSeenTimestamp(user.id, 'badges');
                                                 setUnseenBadgesCount(0);
                                             }
-                                    navigation.navigate('BadgeDisplay' as never);
+                                    navigation.navigate('Badges' as never);
                                 }}
                                 onLogout={logout}
                             />
