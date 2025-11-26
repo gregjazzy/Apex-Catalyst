@@ -1273,6 +1273,27 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                             ios_backgroundColor="#D1D5DB"
                                             style={{ transform: [{ scaleX: 0.7 }, { scaleY: 0.7 }] }}
                                         />
+                                        
+                                        {/* 🔥 NOUVEAU : Décompte si Live Show activé et < 3 jours */}
+                                        {(() => {
+                                            const today = new Date();
+                                            const dayOfWeek = today.getDay(); // 0 = Dimanche
+                                            const daysUntilSunday = dayOfWeek === 0 ? 0 : (7 - dayOfWeek);
+                                            
+                                            if (participateInLiveShow && !hasParentPriorityChallenge && daysUntilSunday <= 3) {
+                                                return (
+                                                    <Text style={{
+                                                        fontSize: 11,
+                                                        color: daysUntilSunday === 0 ? '#EF4444' : '#F59E0B',
+                                                        fontWeight: '700',
+                                                        marginLeft: 'auto',
+                                                    }}>
+                                                        {daysUntilSunday === 0 ? '🔴 Aujourd\'hui' : `🔥 Dans ${daysUntilSunday}j`}
+                                                    </Text>
+                                                );
+                                            }
+                                            return null;
+                                        })()}
                                     </View>
                                 </View>
                                 
