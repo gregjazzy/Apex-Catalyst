@@ -1,7 +1,7 @@
 // screens/DailyChallengeScreen.tsx - Écran du défi quotidien (MOBILE)
 
 import React, { useState, useEffect, useRef } from 'react';
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity, ActivityIndicator, Alert, Animated, Switch } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, ActivityIndicator, Alert, Animated } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -9,7 +9,6 @@ import { useTranslation } from 'react-i18next';
 import { useAuth } from '../hooks/useAuth';
 import { getTodayDailyChallenge, generateDailyChallenge, DailyChallenge } from '../services/dailyChallengeService';
 import { AudioSection } from '../components/AudioSection';
-import { supabase } from '../config/supabase';
 
 type DailyChallengeScreenProps = NativeStackScreenProps<any, 'DailyChallenge'>;
 
@@ -74,8 +73,6 @@ const DailyChallengeScreen: React.FC<DailyChallengeScreenProps> = ({ navigation 
     const { user } = useAuth();
     const [challenge, setChallenge] = useState<DailyChallenge | null>(null);
     const [loading, setLoading] = useState(true);
-    const [participateInLiveShow, setParticipateInLiveShow] = useState(true); // ✨ NOUVEAU
-    const [loadingLiveShow, setLoadingLiveShow] = useState(true); // ✨ NOUVEAU
     
     // Animation pour le clignotement du défi prioritaire
     const blinkAnim = useRef(new Animated.Value(1)).current;
@@ -83,60 +80,7 @@ const DailyChallengeScreen: React.FC<DailyChallengeScreenProps> = ({ navigation 
 
     useEffect(() => {
         loadChallenge();
-        loadLiveShowPreference(); // ✨ NOUVEAU
     }, [user?.id, i18n.language]);
-    
-    // ✨ NOUVEAU : Charger la préférence Live Show
-    const loadLiveShowPreference = async () => {
-        if (!user?.id) {
-            setLoadingLiveShow(false);
-            return;
-        }
-
-        try {
-            const { data, error } = await supabase
-                .from('explorers')
-                .select('participate_in_live_show')
-                .eq('explorer_uuid', user.id)
-                .single();
-
-            if (!error && data) {
-                setParticipateInLiveShow(data.participate_in_live_show ?? true);
-            }
-        } catch (error) {
-            console.error('❌ Erreur chargement préférence Live Show:', error);
-        } finally {
-            setLoadingLiveShow(false);
-        }
-    };
-
-    // ✨ NOUVEAU : Toggle Live Show
-    const handleToggleLiveShow = async (value: boolean) => {
-        if (!user?.id) return;
-
-        try {
-            const { error } = await supabase
-                .from('explorers')
-                .update({ participate_in_live_show: value })
-                .eq('explorer_uuid', user.id);
-
-            if (error) {
-                console.error('❌ Erreur sauvegarde Live Show:', error);
-                Alert.alert(
-                    t('global.error') || 'Erreur',
-                    t('settings.save_error') || 'Impossible de sauvegarder'
-                );
-                return;
-            }
-
-            setParticipateInLiveShow(value);
-            
-            // Recharger le défi car il peut changer
-            await loadChallenge();
-        } catch (error) {
-            console.error('❌ Erreur:', error);
-        }
-    };
     
     // Animation de clignotement pour les défis prioritaires
     useEffect(() => {
@@ -231,33 +175,6 @@ const DailyChallengeScreen: React.FC<DailyChallengeScreenProps> = ({ navigation 
                                 <Text style={styles.priorityBadgeText}>🎬 {showEpisode}</Text>
                             </View>
                         )}
-                    </View>
-
-                    {/* ✨ NOUVEAU : Toggle Live Show */}
-                    <View style={styles.liveShowToggleCard}>
-                        <View style={styles.liveShowToggleRow}>
-                            <View style={styles.liveShowToggleContent}>
-                                <Text style={styles.liveShowToggleIcon}>🎬</Text>
-                                <View style={styles.liveShowToggleTexts}>
-                                    <Text style={styles.liveShowToggleTitle}>
-                                        {t('settings.live_show_title') || 'Live Show'}
-                                    </Text>
-                                    <Text style={styles.liveShowToggleSubtitle}>
-                                        {participateInLiveShow 
-                                            ? (t('settings.live_show_active') || 'Tu reçois les défis Live Show')
-                                            : (t('settings.live_show_inactive') || 'Défis Live Show désactivés')}
-                                    </Text>
-                                </View>
-                            </View>
-                            <Switch
-                                value={participateInLiveShow}
-                                onValueChange={handleToggleLiveShow}
-                                disabled={loadingLiveShow}
-                                trackColor={{ false: '#D1D5DB', true: '#A78BFA' }}
-                                thumbColor={participateInLiveShow ? '#7C3AED' : '#F3F4F6'}
-                                ios_backgroundColor="#D1D5DB"
-                            />
-                        </View>
                     </View>
 
                     {/* Card du défi avec animation si prioritaire */}
@@ -371,48 +288,6 @@ const styles = StyleSheet.create({
         fontSize: 14,
         fontWeight: 'bold',
         color: '#F59E0B',
-    },
-    // ✨ NOUVEAU : Styles pour le toggle Live Show
-    liveShowToggleCard: {
-        backgroundColor: '#FFFFFF',
-        borderRadius: 16,
-        padding: 16,
-        marginBottom: 20,
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.1,
-        shadowRadius: 8,
-        elevation: 3,
-        borderWidth: 1,
-        borderColor: '#E5E7EB',
-    },
-    liveShowToggleRow: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-    },
-    liveShowToggleContent: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        flex: 1,
-        marginRight: 12,
-    },
-    liveShowToggleIcon: {
-        fontSize: 24,
-        marginRight: 12,
-    },
-    liveShowToggleTexts: {
-        flex: 1,
-    },
-    liveShowToggleTitle: {
-        fontSize: 16,
-        fontWeight: '700',
-        color: '#1F2937',
-        marginBottom: 4,
-    },
-    liveShowToggleSubtitle: {
-        fontSize: 13,
-        color: '#6B7280',
     },
     audioButtonContainer: {
         marginLeft: 8,

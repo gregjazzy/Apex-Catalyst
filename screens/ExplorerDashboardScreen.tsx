@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
-import { View, Text, StyleSheet, Platform, Dimensions, ScrollView, TouchableOpacity, ActivityIndicator, Alert, Image, Animated, LayoutAnimation, UIManager } from 'react-native';
+import { View, Text, StyleSheet, Platform, Dimensions, ScrollView, TouchableOpacity, ActivityIndicator, Alert, Image, Animated, LayoutAnimation, UIManager, Switch } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -20,6 +20,7 @@ import { getMascotMessageForContext, getMascotMessageForXP } from '../utils/masc
 import PremiumTheme from '../config/premiumTheme';
 import { CollapsibleSidebar } from '../components/CollapsibleSidebar';
 import { Check, Rocket, Trophy, Crown, Zap, Target, Flame, Award, Brain } from 'lucide-react-native';
+import { supabase } from '../config/supabase';
 
 const { width } = Dimensions.get('window');
 const isWeb = Platform.OS === 'web';
@@ -339,6 +340,8 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
     const [unseenBadgesCount, setUnseenBadgesCount] = useState(0);
     const [unseenSpeedDrillCount, setUnseenSpeedDrillCount] = useState(0);
     const [userPin, setUserPin] = useState<string>(''); // PIN pour inviter un mentor
+    const [participateInLiveShow, setParticipateInLiveShow] = useState(true); // ✨ NOUVEAU : Toggle Live Show
+    const [loadingLiveShow, setLoadingLiveShow] = useState(true); // ✨ NOUVEAU
     
     // NOUVEAU : Sidebar repliable avec détection d'orientation
     const [dimensions, setDimensions] = useState(Dimensions.get('window'));
@@ -479,11 +482,61 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
         }
     }, [user?.id, t, triggerBadgeUnlock]); 
 
+    // ✨ NOUVEAU : Charger la préférence Live Show
+    const loadLiveShowPreference = useCallback(async () => {
+        if (!user?.id) {
+            setLoadingLiveShow(false);
+            return;
+        }
+
+        try {
+            const { data, error } = await supabase
+                .from('explorers')
+                .select('participate_in_live_show')
+                .eq('explorer_uuid', user.id)
+                .single();
+
+            if (!error && data) {
+                setParticipateInLiveShow(data.participate_in_live_show ?? true);
+            }
+        } catch (error) {
+            console.error('❌ Erreur chargement préférence Live Show:', error);
+        } finally {
+            setLoadingLiveShow(false);
+        }
+    }, [user?.id]);
+
+    // ✨ NOUVEAU : Toggle Live Show
+    const handleToggleLiveShow = async (value: boolean) => {
+        if (!user?.id) return;
+
+        try {
+            const { error } = await supabase
+                .from('explorers')
+                .update({ participate_in_live_show: value })
+                .eq('explorer_uuid', user.id);
+
+            if (error) {
+                console.error('❌ Erreur sauvegarde Live Show:', error);
+                Alert.alert(
+                    t('global.error') || 'Erreur',
+                    t('settings.save_error') || 'Impossible de sauvegarder'
+                );
+                return;
+            }
+
+            setParticipateInLiveShow(value);
+        } catch (error) {
+            console.error('❌ Erreur:', error);
+        }
+    };
+
     useEffect(() => {
         if (user) {
             loadModules();
+            loadLiveShowPreference(); // ✨ NOUVEAU : Charger la préférence
         }
-    }, [user, loadModules]);
+    }, [user, loadModules, loadLiveShowPreference]);
 
     // Recharger les modules quand la langue change
     useEffect(() => {
@@ -1166,21 +1219,48 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                 
                                 {/* Contenu */}
                                 <View style={{ flex: 1 }}>
-                                <Text style={{
-                                        fontSize: 17, // Plus gros
-                                    fontWeight: '700',
+                                    <Text style={{
+                                        fontSize: 17,
+                                        fontWeight: '700',
                                         color: ApexTheme2025.colors.gray900,
                                         marginBottom: 5,
                                     }}>
                                         {t('daily_challenge.title')}
                                     </Text>
                                     <Text style={{
-                                        fontSize: 14, // Plus lisible
+                                        fontSize: 14,
                                         color: ApexTheme2025.colors.gray600,
                                     }}>
                                         {t('daily_challenge.new_challenge')}
-                                </Text>
-                            </View>
+                                    </Text>
+                                    
+                                    {/* ✨ NOUVEAU : Toggle Live Show sous le texte */}
+                                    <View style={{
+                                        flexDirection: 'row',
+                                        alignItems: 'center',
+                                        marginTop: 10,
+                                        paddingTop: 8,
+                                        borderTopWidth: 1,
+                                        borderTopColor: 'rgba(156, 163, 175, 0.15)',
+                                    }}>
+                                        <Text style={{
+                                            fontSize: 12,
+                                            color: ApexTheme2025.colors.gray600,
+                                            marginRight: 8,
+                                        }}>
+                                            🎬 Live Show
+                                        </Text>
+                                        <Switch
+                                            value={participateInLiveShow}
+                                            onValueChange={handleToggleLiveShow}
+                                            disabled={loadingLiveShow}
+                                            trackColor={{ false: '#D1D5DB', true: '#A78BFA' }}
+                                            thumbColor={participateInLiveShow ? '#7C3AED' : '#F3F4F6'}
+                                            ios_backgroundColor="#D1D5DB"
+                                            style={{ transform: [{ scaleX: 0.7 }, { scaleY: 0.7 }] }}
+                                        />
+                                    </View>
+                                </View>
                                 
                                 {/* Flèche */}
                                 <Text style={{ fontSize: 18, color: ApexTheme2025.colors.gray400 }}>›</Text>

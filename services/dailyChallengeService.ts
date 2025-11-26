@@ -120,11 +120,68 @@ export async function getTodayDailyChallenge(explorerId: string, language: strin
         return null;
     }
     
+    // ✨ OPTION D : Si aucun défi trouvé pour le dimanche de la semaine
     if (!data) {
-        console.log('⚠️ Aucun défi trouvé pour cette période');
-        return null;
+        console.log('🆕 Aucun défi trouvé pour le dimanche de la semaine');
+        
+        // Cas 1 : Si l'explorateur participe au Live Show → afficher le défi du dimanche PRÉCÉDENT
+        const { data: explorerSettings } = await supabase
+            .from('explorers')
+            .select('participate_in_live_show')
+            .eq('explorer_uuid', explorerId)
+            .single();
+        
+        const participatesInLiveShow = explorerSettings?.participate_in_live_show ?? true;
+        
+        if (participatesInLiveShow) {
+            // Chercher le défi du dimanche PRÉCÉDENT (s'il existe)
+            const previousSunday = new Date(lastSunday);
+            previousSunday.setDate(previousSunday.getDate() - 7);
+            const previousSundayStr = previousSunday.toISOString().split('T')[0];
+            
+            console.log('🎬 Live Show activé → Recherche défi du dimanche précédent:', previousSundayStr);
+            
+            const { data: previousData, error: prevError } = await supabase
+                .from('daily_challenges')
+                .select('*')
+                .eq('explorer_id', explorerId)
+                .eq('challenge_date', previousSundayStr)
+                .maybeSingle();
+            
+            if (previousData && !prevError) {
+                console.log('✅ Défi du dimanche précédent trouvé, on le réutilise');
+                
+                // Récupérer le template dans la bonne langue
+                const templateId = previousData.template_id;
+                const baseTemplateId = templateId.replace('-FR', '').replace('-EN', '');
+                const targetTemplateId = `${baseTemplateId}-${language.toUpperCase()}`;
+                
+                const { data: template } = await supabase
+                    .from('daily_challenge_templates')
+                    .select('titre, instruction, lecon_strategique, conseil_continuite')
+                    .eq('id', targetTemplateId)
+                    .maybeSingle();
+                
+                if (template) {
+                    return {
+                        ...previousData,
+                        title: template.titre,
+                        description: template.instruction,
+                        lecon_strategique: template.lecon_strategique,
+                        conseil_continuite: template.conseil_continuite,
+                    };
+                }
+                
+                return previousData;
+            }
+        }
+        
+        // Cas 2 : Live Show désactivé OU pas de défi précédent → générer un nouveau défi jusqu'au prochain dimanche
+        console.log('📅 Génération d\'un nouveau défi valide jusqu\'au prochain dimanche');
+        return await generateDailyChallenge(explorerId, language, challengeDateStr);
     }
     
+    // Défi trouvé pour le dimanche de la semaine
     const templateId = data.template_id;
     const baseTemplateId = templateId.replace('-FR', '').replace('-EN', '');
     const targetTemplateId = `${baseTemplateId}-${language.toUpperCase()}`;
