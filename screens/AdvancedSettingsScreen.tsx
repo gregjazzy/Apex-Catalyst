@@ -10,6 +10,7 @@ import { isAIValidationEnabled, setAIValidationEnabled } from '../services/aiVal
 import { useResponsive } from '../hooks/useResponsive';
 import { fetchExplorerProgress, ExplorerProgressItem } from '../services/dataService';
 import { MentorEvaluationModal } from '../components/MentorEvaluationModal';
+import { supabase } from '../config/supabase';
 
 type Props = NativeStackScreenProps<any, 'AdvancedSettings'>;
 
@@ -23,6 +24,10 @@ const AdvancedSettingsScreen: React.FC<Props> = ({ navigation, route }) => {
   // État pour l'AI validation
   const [aiEnabled, setAiEnabled] = useState(true);
   const [loadingAI, setLoadingAI] = useState(true);
+  
+  // ✨ NOUVEAU : État pour Défi Show
+  const [defiShowEnabled, setDefiShowEnabled] = useState(true);
+  const [loadingDefiShow, setLoadingDefiShow] = useState(true);
   
   // État pour les défis (iPad uniquement)
   const [explorerProgress, setExplorerProgress] = useState<ExplorerProgressItem[]>([]);
@@ -40,6 +45,7 @@ const AdvancedSettingsScreen: React.FC<Props> = ({ navigation, route }) => {
   // Charger le statut AI au montage
   useEffect(() => {
     loadAIStatus();
+    loadDefiShowStatus(); // ✨ NOUVEAU
     // Charger les défis uniquement en mode évaluation et sur iPad
     if (isLargeScreen && isEvaluateMode) {
       loadProgress();
@@ -64,6 +70,25 @@ const AdvancedSettingsScreen: React.FC<Props> = ({ navigation, route }) => {
       console.error('Erreur chargement statut AI:', error);
     } finally {
       setLoadingAI(false);
+    }
+  };
+  
+  // ✨ NOUVEAU : Charger le statut Défi Show
+  const loadDefiShowStatus = async () => {
+    try {
+      const { data, error } = await supabase
+        .from('explorers')
+        .select('participate_in_live_show')
+        .eq('explorer_uuid', explorerId)
+        .single();
+      
+      if (!error && data) {
+        setDefiShowEnabled(data.participate_in_live_show ?? true);
+      }
+    } catch (error) {
+      console.error('Erreur chargement statut Défi Show:', error);
+    } finally {
+      setLoadingDefiShow(false);
     }
   };
   
@@ -98,6 +123,37 @@ const AdvancedSettingsScreen: React.FC<Props> = ({ navigation, route }) => {
       Alert.alert(t('global.error'), t('mentor.ai_update_error'));
     } finally {
       setLoadingAI(false);
+    }
+  };
+  
+  // ✨ NOUVEAU : Toggle Défi Show
+  const handleToggleDefiShow = async (value: boolean) => {
+    setLoadingDefiShow(true);
+    try {
+      const { error } = await supabase
+        .from('explorers')
+        .update({ participate_in_live_show: value })
+        .eq('explorer_uuid', explorerId);
+      
+      if (error) {
+        console.error('Erreur mise à jour Défi Show:', error);
+        Alert.alert(t('global.error'), 'Impossible de mettre à jour le Défi Show');
+        setLoadingDefiShow(false);
+        return;
+      }
+      
+      setDefiShowEnabled(value);
+      Alert.alert(
+        t('mentor.settings_updated') || 'Paramètres mis à jour',
+        value 
+          ? `${explorerName} recevra les Défis Show`
+          : `${explorerName} ne recevra plus les Défis Show`
+      );
+    } catch (error) {
+      console.error('Erreur toggle Défi Show:', error);
+      Alert.alert(t('global.error'), 'Une erreur est survenue');
+    } finally {
+      setLoadingDefiShow(false);
     }
   };
   
@@ -365,6 +421,51 @@ const AdvancedSettingsScreen: React.FC<Props> = ({ navigation, route }) => {
               <Text style={styles.aiStatItem}>• Feedback immédiat pour l'explorateur</Text>
               <Text style={styles.aiStatItem}>• Personnalisé selon le questionnaire parent</Text>
               <Text style={styles.aiStatItem}>• Vous gardez le contrôle final</Text>
+            </View>
+          )}
+        </View>
+
+        {/* Option 4 : Défi Show */}
+        <View style={styles.optionCard}>
+          <View style={styles.optionHeader}>
+            <View style={[styles.optionIcon, { backgroundColor: '#FEF3C7' }]}>
+              <Text style={styles.optionIconText}>🎬</Text>
+            </View>
+            <View style={styles.optionContent}>
+              <Text style={styles.optionTitle}>
+                {t('mentor.defi_show_title') || 'Défi Show'}
+              </Text>
+              <View style={[styles.newBadge, { backgroundColor: '#FEF3C7' }]}>
+                <Text style={[styles.newBadgeText, { color: '#F59E0B' }]}>
+                  ✨ Hebdo
+                </Text>
+              </View>
+            </View>
+            {loadingDefiShow ? (
+              <ActivityIndicator size="small" color="#F59E0B" />
+            ) : (
+              <Switch
+                value={defiShowEnabled}
+                onValueChange={handleToggleDefiShow}
+                trackColor={{ false: '#D1D5DB', true: '#FCD34D' }}
+                thumbColor={defiShowEnabled ? '#F59E0B' : '#F9FAFB'}
+              />
+            )}
+          </View>
+          <Text style={styles.optionDescription}>
+            {defiShowEnabled 
+              ? (t('mentor.defi_show_enabled_description') || `${explorerName} recevra les Défis Show chaque dimanche : défis spéciaux proposés par l'équipe Apex avec des thèmes hebdomadaires.`)
+              : (t('mentor.defi_show_disabled_description') || `${explorerName} recevra uniquement les défis hebdomadaires classiques. Les Défis Show ne seront pas affichés.`)
+            }
+          </Text>
+          
+          {/* Info Défi Show */}
+          {defiShowEnabled && (
+            <View style={[styles.aiStatsContainer, { backgroundColor: '#FFFBEB', borderColor: '#FCD34D' }]}>
+              <Text style={[styles.aiStatsTitle, { color: '#92400E' }]}>🎬 {t('mentor.defi_show_info') || 'À propos des Défis Show'}</Text>
+              <Text style={[styles.aiStatItem, { color: '#78350F' }]}>• Nouveaux défis chaque dimanche</Text>
+              <Text style={[styles.aiStatItem, { color: '#78350F' }]}>• Thèmes spéciaux et motivants</Text>
+              <Text style={[styles.aiStatItem, { color: '#78350F' }]}>• L'explorateur peut aussi désactiver</Text>
             </View>
           )}
         </View>
