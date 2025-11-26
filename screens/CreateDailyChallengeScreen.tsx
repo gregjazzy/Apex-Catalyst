@@ -332,10 +332,10 @@ const CreateDailyChallengeScreen: React.FC<Props> = ({ navigation, route }) => {
               </View>
               <View style={styles.priorityTextContainer}>
                 <Text style={styles.priorityLabel}>
-                  ⭐ {t('mentor.mark_as_priority') || 'Marquer comme prioritaire'}
+                  ⭐ {t('mentor.mark_as_priority')}
                 </Text>
                 <Text style={styles.priorityHelper}>
-                  {t('mentor.mark_as_priority_helper') || 'Ce défi remplacera même le défi Live Show'}
+                  {t('mentor.mark_as_priority_helper')}
                 </Text>
               </View>
             </TouchableOpacity>
@@ -344,7 +344,7 @@ const CreateDailyChallengeScreen: React.FC<Props> = ({ navigation, route }) => {
               <View style={styles.priorityWarning}>
                 <Text style={styles.priorityWarningIcon}>⚠️</Text>
                 <Text style={styles.priorityWarningText}>
-                  {t('mentor.priority_warning') || 'Ce défi deviendra le défi prioritaire de votre enfant et remplacera tous les autres défis pendant la semaine.'}
+                  {t('mentor.priority_warning')}
                 </Text>
               </View>
             )}

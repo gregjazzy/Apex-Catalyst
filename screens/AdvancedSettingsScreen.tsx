@@ -137,21 +137,21 @@ const AdvancedSettingsScreen: React.FC<Props> = ({ navigation, route }) => {
       
       if (error) {
         console.error('Erreur mise à jour Défi Show:', error);
-        Alert.alert(t('global.error'), 'Impossible de mettre à jour le Défi Show');
+        Alert.alert(t('global.error'), t('mentor.defi_show_update_error'));
         setLoadingDefiShow(false);
         return;
       }
       
       setDefiShowEnabled(value);
       Alert.alert(
-        t('mentor.settings_updated') || 'Paramètres mis à jour',
+        t('mentor.settings_updated'),
         value 
-          ? `${explorerName} recevra les Défis Show chaque dimanche`
-          : `${explorerName} ne recevra plus les Défis Show`
+          ? t('mentor.defi_show_enabled_message', { name: explorerName })
+          : t('mentor.defi_show_disabled_message', { name: explorerName })
       );
     } catch (error) {
       console.error('Erreur toggle Défi Show:', error);
-      Alert.alert(t('global.error'), 'Une erreur est survenue');
+      Alert.alert(t('global.error'), t('mentor.defi_show_update_error'));
     } finally {
       setLoadingDefiShow(false);
     }
@@ -433,7 +433,7 @@ const AdvancedSettingsScreen: React.FC<Props> = ({ navigation, route }) => {
             </View>
             <View style={styles.optionContent}>
               <Text style={styles.optionTitle}>
-                {t('mentor.defi_show_title') || 'Défi Show'}
+                {t('mentor.defi_show_title')}
               </Text>
               <View style={[styles.newBadge, { backgroundColor: '#FEF3C7' }]}>
                 <Text style={[styles.newBadgeText, { color: '#F59E0B' }]}>
@@ -454,18 +454,18 @@ const AdvancedSettingsScreen: React.FC<Props> = ({ navigation, route }) => {
           </View>
           <Text style={styles.optionDescription}>
             {defiShowEnabled 
-              ? (t('mentor.defi_show_enabled_description') || `${explorerName} recevra les Défis Show chaque dimanche : défis spéciaux proposés par l'équipe Apex avec des thèmes hebdomadaires.`)
-              : (t('mentor.defi_show_disabled_description') || `${explorerName} recevra uniquement les défis hebdomadaires classiques. Les Défis Show ne seront pas affichés.`)
+              ? t('mentor.defi_show_enabled_description', { name: explorerName })
+              : t('mentor.defi_show_disabled_description', { name: explorerName })
             }
           </Text>
           
           {/* Info Défi Show */}
           {defiShowEnabled && (
             <View style={[styles.aiStatsContainer, { backgroundColor: '#FFFBEB', borderColor: '#FCD34D' }]}>
-              <Text style={[styles.aiStatsTitle, { color: '#92400E' }]}>🎬 {t('mentor.defi_show_info') || 'À propos des Défis Show'}</Text>
-              <Text style={[styles.aiStatItem, { color: '#78350F' }]}>• Nouveaux défis chaque dimanche</Text>
-              <Text style={[styles.aiStatItem, { color: '#78350F' }]}>• Thèmes spéciaux et motivants</Text>
-              <Text style={[styles.aiStatItem, { color: '#78350F' }]}>• L'explorateur peut aussi désactiver</Text>
+              <Text style={[styles.aiStatsTitle, { color: '#92400E' }]}>🎬 {t('mentor.defi_show_info')}</Text>
+              <Text style={[styles.aiStatItem, { color: '#78350F' }]}>• {t('mentor.defi_show_benefit_1')}</Text>
+              <Text style={[styles.aiStatItem, { color: '#78350F' }]}>• {t('mentor.defi_show_benefit_2')}</Text>
+              <Text style={[styles.aiStatItem, { color: '#78350F' }]}>• {t('mentor.defi_show_benefit_3')}</Text>
             </View>
           )}
         </View>
