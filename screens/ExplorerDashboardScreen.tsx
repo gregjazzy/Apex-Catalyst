@@ -199,7 +199,7 @@ const ModuleItem: React.FC<{
                             marginBottom: 8,
                         }}>
                             <Text style={{
-                                fontSize: 12,
+                                fontSize: 13, // Augmenté de 12 à 13
                                 fontWeight: '700',
                                 color: isCompleted 
                                     ? '#10B981'
@@ -224,20 +224,20 @@ const ModuleItem: React.FC<{
                     <Text style={[
                         styles.cardTitle,
                         isLargeScreen && { 
-                            fontSize: 18, 
+                            fontSize: 20, // Augmenté de 18 à 20
                             marginBottom: 10, 
                             fontWeight: '700',
                             color: ApexTheme2025.colors.gray900,
-                            lineHeight: 24,
+                            lineHeight: 26, // Augmenté de 24 à 26
                         }
                     ]}>{module.title}</Text>
                     
                     {/* Description optimisée pour iPad : plus aérée */}
                     {isLargeScreen ? (
                         <Text style={{
-                            fontSize: 15, // Augmenté de 13 à 15
+                            fontSize: 16, // Augmenté de 15 à 16
                             color: ApexTheme2025.colors.gray600,
-                            lineHeight: 21, // Augmenté de 19 à 21
+                            lineHeight: 23, // Augmenté de 21 à 23
                             marginBottom: 14,
                         }} numberOfLines={3}>
                             {module.description}
@@ -1219,18 +1219,19 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                 {/* Contenu */}
                                 <View style={{ flex: 1 }}>
                                     <Text style={{
-                                        fontSize: 19, // Augmenté de 17 à 19
-                                        fontWeight: '700',
-                                        color: ApexTheme2025.colors.gray900,
+                                        fontSize: 16, // Texte principal (ancien sous-titre)
+                                        color: ApexTheme2025.colors.gray600,
                                         marginBottom: 5,
                                     }}>
-                                        {participateInLiveShow ? t('daily_challenge.show_title') || 'Défi Show' : t('daily_challenge.weekly_title') || 'Défi Hebdo'}
+                                        {t('daily_challenge.new_challenge')}
                                     </Text>
                                     <Text style={{
-                                        fontSize: 16, // Augmenté de 14 à 16
-                                        color: ApexTheme2025.colors.gray600,
+                                        fontSize: 19, // Titre secondaire (ancien titre)
+                                        fontWeight: '700',
+                                        color: ApexTheme2025.colors.gray900,
+                                        marginBottom: 0,
                                     }}>
-                                        {t('daily_challenge.new_challenge')}
+                                        {participateInLiveShow ? t('daily_challenge.show_title') || 'Défi Show' : t('daily_challenge.weekly_title') || 'Défi Hebdo'}
                                     </Text>
                                     
                                     {/* ✨ NOUVEAU : Toggle Défi Show sous le texte */}
