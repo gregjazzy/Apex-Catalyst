@@ -1303,16 +1303,13 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                             marginBottom: isLargeScreen ? 10 : 8,
                             letterSpacing: isLargeScreen ? -0.4 : 0,
                         }}>
-                            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-                                <Rocket size={isLargeScreen ? 20 : 16} color={isLargeScreen ? '#fff' : ApexTheme2025.colors.primary} strokeWidth={2.5} />
-                                <Text style={{
-                                    fontSize: isLargeScreen ? 20 : getFontSize(15, deviceType),
-                                    fontWeight: '700',
-                                    color: isLargeScreen ? '#fff' : ApexTheme2025.colors.primary,
-                                }}>
-                                    {t('global.continue')}
-                                </Text>
-                            </View>
+                            <Text style={{
+                                fontSize: isLargeScreen ? 20 : getFontSize(15, deviceType),
+                                fontWeight: '700',
+                                color: '#000000',
+                            }}>
+                                {t('global.continue')}
+                            </Text>
                         </Text>
                         <Text style={{ 
                             fontSize: isLargeScreen ? 17 : 13, 

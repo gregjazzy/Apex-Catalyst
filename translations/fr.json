@@ -1172,7 +1172,10 @@
     "challenge_plural": "défis",
     "awaiting_evaluation": "en attente d'évaluation",
     "advanced_settings": "Réglages avancés",
-    "settings": "Réglages",
+    "settings": {
+      "title": "Réglages",
+      "save_error": "Impossible de sauvegarder"
+    },
     "customize": "Personnaliser",
     "customize_for": "Personnaliser pour {{name}}",
     "customize_subtitle": "Adaptez l'expérience à votre enfant",

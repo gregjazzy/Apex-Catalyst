@@ -289,6 +289,7 @@ const AppContent: React.FC = () => {
             options={{ 
               headerTitle: t('daily_challenge.title'),
               headerBackVisible: true,
+              headerLeft: undefined, // Désactive le bouton custom, garde uniquement la flèche native iOS
               // Pas de boutons langue/déconnexion pendant un exercice pour éviter les distractions
               animation: 'slide_from_right',
             }}
