@@ -14,6 +14,21 @@ export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
     persistSession: true,
     detectSessionInUrl: false,
   },
+  global: {
+    fetch: (url, options = {}) => {
+      return fetch(url, options).catch((error) => {
+        // Ignorer silencieusement les erreurs de refresh token au démarrage
+        if (error.message?.includes('Refresh Token')) {
+          console.log('Session expired or not found - ignoring');
+          return new Response(JSON.stringify({ error: { message: 'Session expired' } }), {
+            status: 401,
+            headers: { 'Content-Type': 'application/json' }
+          });
+        }
+        throw error;
+      });
+    }
+  }
 });
 
 
