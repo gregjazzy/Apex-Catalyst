@@ -2348,6 +2348,7 @@
   },
   "speed_drills": {
     "title": "Zone d'Entraînement",
+    "train": "Entraîne-toi vite !",
     "button": "⚡ Défis de Vitesse",
     "description": "Améliore ta vitesse de calcul ! 10 questions en 60 secondes.",
     "start_button": "Lancer la Session",
