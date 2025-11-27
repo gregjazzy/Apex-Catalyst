@@ -1950,7 +1950,7 @@ export const getCurrentUserHallOfFameStats = async (userId: string) => {
 /**
  * Récupérer le timestamp de la dernière visite d'une section
  */
-export const getLastSeenTimestamp = async (userId: string, section: 'badges' | 'hall_of_fame' | 'speed_drill_stats'): Promise<string | null> => {
+export const getLastSeenTimestamp = async (userId: string, section: 'badges' | 'hall_of_fame' | 'speed_drill_stats' | string): Promise<string | null> => {
     try {
         const { data, error } = await supabase
             .from('user_last_seen')
@@ -1974,7 +1974,7 @@ export const getLastSeenTimestamp = async (userId: string, section: 'badges' | '
 /**
  * Mettre à jour le timestamp de la dernière visite
  */
-export const updateLastSeenTimestamp = async (userId: string, section: 'badges' | 'hall_of_fame' | 'speed_drill_stats'): Promise<void> => {
+export const updateLastSeenTimestamp = async (userId: string, section: 'badges' | 'hall_of_fame' | 'speed_drill_stats' | string): Promise<void> => {
     try {
         const { error } = await supabase
             .from('user_last_seen')
@@ -2171,6 +2171,38 @@ export const getUnseenSpeedDrillCount = async (userId: string): Promise<number> 
             
             return count || 0;
         }
+
+/**
+ * Vérifier si le défi quotidien d'aujourd'hui est "nouveau" (jamais vu)
+ */
+export const isDailyChallengeNew = async (userId: string): Promise<boolean> => {
+    try {
+        const today = new Date();
+        const dateStr = today.toISOString().split('T')[0]; // Format: YYYY-MM-DD
+        const section = `daily_challenge_${dateStr}`;
+        
+        const lastSeen = await getLastSeenTimestamp(userId, section);
+        return lastSeen === null; // Nouveau si jamais vu
+    } catch (error) {
+        console.error('Erreur isDailyChallengeNew:', error);
+        return false;
+    }
+};
+
+/**
+ * Marquer le défi quotidien comme vu
+ */
+export const markDailyChallengeAsSeen = async (userId: string): Promise<void> => {
+    try {
+        const today = new Date();
+        const dateStr = today.toISOString().split('T')[0]; // Format: YYYY-MM-DD
+        const section = `daily_challenge_${dateStr}`;
+        
+        await updateLastSeenTimestamp(userId, section);
+    } catch (error) {
+        console.error('Erreur markDailyChallengeAsSeen:', error);
+    }
+};
         
         // Compter les sessions depuis la dernière visite
         const { count, error } = await supabase
