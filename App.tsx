@@ -338,7 +338,8 @@ const AppContent: React.FC = () => {
                 <TouchableOpacity 
                   onPress={logout}
                   style={{ 
-                    marginRight: 16,
+                    marginRight: 0,
+                    paddingRight: 8,
                     paddingVertical: 6,
                     paddingHorizontal: 10,
                   }}

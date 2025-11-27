@@ -155,6 +155,86 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
   useEffect(() => {
   }, [i18n.language]);
 
+  // Gérer le header selon l'état sélectionné (mobile uniquement)
+  useEffect(() => {
+    if (isLargeScreen) return; // Pas de header sur iPad
+    
+    if (selectedExplorerId && selectedExplorer) {
+      // Header pour page de détails explorateur
+      navigation.setOptions({
+        headerShown: true,
+        headerTitle: '',
+        headerBackVisible: false,
+        headerTransparent: false,
+        headerStyle: {
+          backgroundColor: '#FFFFFF',
+        },
+        headerLeft: () => (
+          <TouchableOpacity 
+            onPress={handleBackToList}
+            style={{ 
+              marginLeft: 4,
+              paddingHorizontal: 8,
+              paddingVertical: 8,
+              backgroundColor: 'transparent',
+            }}
+            activeOpacity={0.6}
+          >
+            <Text style={{ fontSize: 44, color: '#000000', fontWeight: '400', marginTop: -17 }}>‹</Text>
+          </TouchableOpacity>
+        ),
+        headerRight: () => (
+          <TouchableOpacity
+            style={{
+              marginRight: 16,
+              backgroundColor: '#6366F1',
+              paddingHorizontal: 16,
+              paddingVertical: 10,
+              borderRadius: 12,
+              shadowColor: '#6366F1',
+              shadowOffset: { width: 0, height: 2 },
+              shadowOpacity: 0.2,
+              shadowRadius: 4,
+            }}
+            onPress={() => {
+              navigation.navigate('AdvancedSettings', {
+                explorerId: selectedExplorer.explorer_uuid,
+                explorerName: selectedExplorer.name,
+                hasQuestionnaire: selectedExplorer.hasParentQuestionnaire,
+              });
+            }}
+          >
+            <Text style={{ fontSize: 13, fontWeight: '700', color: '#FFFFFF' }}>
+              ✨ {t('mentor.customize')}
+            </Text>
+          </TouchableOpacity>
+        ),
+      });
+    } else {
+      // Header pour page liste (dashboard principal)
+      navigation.setOptions({
+        headerShown: true,
+        headerTitle: '',
+        headerBackVisible: false,
+        headerLeft: undefined,
+        headerRight: () => (
+          <TouchableOpacity
+            onPress={logout}
+            style={{
+              marginRight: 0,
+              paddingRight: 4,
+            }}
+            activeOpacity={0.7}
+          >
+            <Text style={{ fontSize: 14, fontWeight: '600', color: '#000000' }}>
+              Déconnexion
+            </Text>
+          </TouchableOpacity>
+        ),
+      });
+    }
+  }, [selectedExplorerId, selectedExplorer, navigation, t, isLargeScreen]);
+
   // Calculer le nombre total de soumissions en attente
   const totalPendingCount = useMemo(() => {
     return explorersWithProgress.reduce((total, explorer) => {
@@ -265,26 +345,6 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
 
     return (
       <ScrollView style={styles.mobileDetailsContainer} showsVerticalScrollIndicator={false}>
-        {/* Header avec bouton retour */}
-        <View style={styles.mobileDetailsHeader}>
-          <TouchableOpacity onPress={handleBackToList} style={styles.mobileBackButton}>
-            <Text style={styles.mobileBackButtonIcon}>←</Text>
-            <Text style={styles.mobileBackButtonText}>{t('global.back')}</Text>
-          </TouchableOpacity>
-          <TouchableOpacity
-            style={styles.mobileAdvancedSettingsButton}
-            onPress={() => {
-              navigation.navigate('AdvancedSettings', {
-                explorerId: selectedExplorer.explorer_uuid,
-                explorerName: selectedExplorer.name,
-                hasQuestionnaire: selectedExplorer.hasParentQuestionnaire,
-              });
-            }}
-          >
-            <Text style={styles.mobileAdvancedSettingsButtonText}>✨ {t('mentor.customize')}</Text>
-          </TouchableOpacity>
-        </View>
-
         {/* Carte En-tête avec stats intégrées */}
         <View style={styles.mobileDetailCard}>
           <View style={styles.mobileDetailHeader}>
@@ -1193,7 +1253,7 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
     <>
       {/* HEADER - Uniquement pour mobile */}
       {!isLargeScreen && (
-        <View style={{ marginBottom: 4 }}>
+        <View style={{ marginTop: 0, marginBottom: 12 }}>
           <Text style={{
             fontSize: 24,
             fontWeight: '900',
@@ -2205,7 +2265,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    padding: 16,
+    paddingHorizontal: 12,
+    paddingVertical: 4,
+    paddingTop: 0,
     backgroundColor: '#FFFFFF',
     borderBottomWidth: 1,
     borderBottomColor: '#E5E7EB',
@@ -2249,9 +2311,10 @@ const styles = StyleSheet.create({
   mobileDetailCard: {
     backgroundColor: '#FFFFFF',
     borderRadius: 12,
-    padding: 16,
-    margin: 16,
-    marginBottom: 12,
+    padding: 12,
+    marginTop: 8,
+    marginHorizontal: 12,
+    marginBottom: 8,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.08,
