@@ -268,7 +268,8 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
         {/* Header avec bouton retour */}
         <View style={styles.mobileDetailsHeader}>
           <TouchableOpacity onPress={handleBackToList} style={styles.mobileBackButton}>
-            <Text style={styles.mobileBackButtonText}>← {t('global.back')}</Text>
+            <Text style={styles.mobileBackButtonIcon}>←</Text>
+            <Text style={styles.mobileBackButtonText}>{t('global.back')}</Text>
           </TouchableOpacity>
           <TouchableOpacity
             style={styles.mobileAdvancedSettingsButton}
@@ -1192,12 +1193,12 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
     <>
       {/* HEADER - Uniquement pour mobile */}
       {!isLargeScreen && (
-        <View style={{ marginBottom: 24 }}>
+        <View style={{ marginBottom: 4 }}>
           <Text style={{
             fontSize: 24,
             fontWeight: '900',
             color: '#1F2937',
-            marginBottom: 8,
+            marginBottom: 2,
           }}>
             {t('mentor.dashboard')}
           </Text>
@@ -1770,7 +1771,8 @@ const styles = StyleSheet.create({
     flex: 1,
     width: isWeb ? Math.min(width * 0.9, MAX_WIDTH) : '100%',
     alignSelf: 'center',
-    padding: isWeb ? 40 : 20,
+    padding: isWeb ? 40 : 12,
+    paddingTop: isWeb ? 40 : 0,
   },
   // NOUVEAU : Section KPIs
   kpiSection: {
@@ -2209,11 +2211,26 @@ const styles = StyleSheet.create({
     borderBottomColor: '#E5E7EB',
   },
   mobileBackButton: {
-    padding: 8,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    backgroundColor: 'rgba(255, 255, 255, 0.95)',
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+    borderRadius: 12,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.15,
+    shadowRadius: 4,
+    elevation: 3,
+  },
+  mobileBackButtonIcon: {
+    fontSize: 20,
+    color: '#1F2937',
   },
   mobileBackButtonText: {
-    fontSize: 16,
-    color: '#4F46E5',
+    fontSize: 15,
+    color: '#1F2937',
     fontWeight: '600',
   },
   mobileAdvancedSettingsButton: {

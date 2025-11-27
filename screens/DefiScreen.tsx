@@ -647,9 +647,6 @@ const DefiScreen: React.FC<DefiScreenProps> = ({ navigation, route }) => {
                         showsVerticalScrollIndicator={true}
                     >
                         {/* En-tête */}
-                        <Text style={[styles.moduleTag, { fontSize: 13, marginBottom: 12 }]}>
-                            {moduleId.toUpperCase()} / {defiId.toUpperCase().replace('DEFI', 'D')}
-                        </Text>
                         <Text style={[styles.header, { fontSize: 24, marginBottom: 20 }]}>
                             {defiContent.titre || defiTitle}
                         </Text>
@@ -801,7 +798,6 @@ const DefiScreen: React.FC<DefiScreenProps> = ({ navigation, route }) => {
             >
                 <View style={styles.container}>
                     {/* En-tête */}
-                    <Text style={styles.moduleTag}>{moduleId.toUpperCase()} / {defiId.toUpperCase().replace('DEFI', 'D')}</Text>
                     <Text style={styles.header}>{defiContent.titre || defiTitle}</Text>
                     
                     {/* Alerte de statut si elle existe */}

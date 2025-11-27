@@ -1172,21 +1172,6 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                 
                                 {/* Badge notification + Flèche */}
                                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-                                    {unseenSpeedDrillCount > 0 && (
-                            <View style={{
-                                backgroundColor: '#EF4444',
-                                            borderRadius: 10,
-                                            minWidth: 20,
-                                            height: 20,
-                                            justifyContent: 'center',
-                                            alignItems: 'center',
-                                            paddingHorizontal: 6,
-                                        }}>
-                                            <Text style={{ color: '#fff', fontSize: 11, fontWeight: 'bold' }}>
-                                                {unseenSpeedDrillCount}
-                                            </Text>
-                                        </View>
-                                    )}
                                     <Text style={{ fontSize: 18, color: ApexTheme2025.colors.gray400 }}>›</Text>
                                 </View>
                             </TouchableOpacity>
@@ -1466,14 +1451,14 @@ const styles = StyleSheet.create({
     },
     scrollContent: {
         paddingHorizontal: (width >= 768) ? 30 : (isWeb ? 40 : 20), // Padding réduit sur iPad
-        paddingTop: isWeb ? 40 : 8,
+        paddingTop: isWeb ? 40 : 20,
         paddingBottom: isWeb ? 40 : 20,
         alignItems: 'center',
     },
     container: {
         width: (width >= 768) ? '100%' : (isWeb ? Math.min(width * 0.9, 1400) : '100%'), // Pleine largeur sur iPad
         padding: 0,
-        marginTop: -8,
+        marginTop: 0,
     },
     // Header CUSTOM complet
     customHeader: {

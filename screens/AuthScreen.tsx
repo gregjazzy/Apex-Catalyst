@@ -177,32 +177,6 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
           )}
           
       <SafeAreaView style={styles.safeArea}>
-            {/* Bouton langue en haut à droite */}
-            <TouchableOpacity 
-              onPress={() => {
-                const currentLang = i18n.language.substring(0, 2);
-                const nextLang = currentLang === 'fr' ? 'en' : 'fr';
-                i18n.changeLanguage(nextLang);
-              }}
-              style={{
-                position: 'absolute',
-                top: isLargeScreen ? 50 : 40,
-                right: isLargeScreen ? 30 : 20,
-                width: isLargeScreen ? 50 : 44,
-                height: isLargeScreen ? 50 : 44,
-                borderRadius: isLargeScreen ? 25 : 22,
-                backgroundColor: 'rgba(255, 255, 255, 0.9)',
-                justifyContent: 'center',
-                alignItems: 'center',
-                zIndex: 10,
-                ...ApexTheme2025.shadows.sm,
-              }}
-            >
-              <Text style={{ fontSize: isLargeScreen ? 28 : 24 }}>
-                {i18n.language.substring(0, 2) === 'fr' ? '🇫🇷' : '🇬🇧'}
-              </Text>
-            </TouchableOpacity>
-
             <ScrollView 
               contentContainerStyle={{
                 flexGrow: 1,

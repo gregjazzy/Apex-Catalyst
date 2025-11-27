@@ -8,6 +8,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import * as Animatable from 'react-native-animatable';
 import * as Haptics from 'expo-haptics';
 import { useTranslation } from 'react-i18next';
+import { BarChart3 } from 'lucide-react-native';
 import { useAuth } from '../hooks/useAuth';
 import { saveSpeedDrillSession } from '../services/dataService';
 import PremiumTheme from '../config/premiumTheme';
@@ -306,53 +307,27 @@ const SpeedDrillScreen: React.FC<SpeedDrillScreenProps> = ({ navigation }) => {
     // Configuration du header
     React.useLayoutEffect(() => {
         navigation.setOptions({
-            headerTitle: () => (
-                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-                    <View style={{ 
-                        width: 32, 
-                        height: 32, 
-                        borderRadius: 16,
-                        backgroundColor: 'rgba(99, 102, 241, 0.1)',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                    }}>
-                        <Text style={{ fontSize: 18 }}>🎯</Text>
-                    </View>
-                    <Text style={{ 
-                        fontSize: 17, 
-                        fontWeight: '600',
-                        color: PremiumTheme.colors.darkGray 
-                    }}>
-                        {t('speed_drills.title')}
-                    </Text>
-                </View>
-            ),
             headerShown: true,
-            headerLeft: () => (
-                <TouchableOpacity 
-                    onPress={handleBack}
-                    style={{ marginLeft: 15, padding: 5 }}
-                >
-                    <Text style={{ fontSize: 16, color: PremiumTheme.colors.primary, fontWeight: '600' }}>
-                        ← {t('global.back')}
-                    </Text>
-                </TouchableOpacity>
+            headerBackVisible: true,
+            headerTitle: () => (
+                <Text style={{ 
+                    fontSize: 17, 
+                    fontWeight: '600',
+                    color: PremiumTheme.colors.darkGray 
+                }}>
+                    {t('speed_drills.title')}
+                </Text>
             ),
             headerRight: () => (
                 <TouchableOpacity 
                     onPress={() => navigation.navigate('SpeedDrillStats')}
                     style={{ 
-                        marginRight: 15,
-                        width: 36,
-                        height: 36,
-                        borderRadius: 18,
-                        backgroundColor: 'rgba(0, 0, 0, 0.05)',
-                        alignItems: 'center',
-                        justifyContent: 'center',
+                        marginRight: 0,
+                        padding: 6,
                     }}
                     activeOpacity={0.7}
                 >
-                    <Text style={{ fontSize: 18 }}>📊</Text>
+                    <BarChart3 size={20} color="#3B82F6" strokeWidth={2.5} />
                 </TouchableOpacity>
             ),
         });

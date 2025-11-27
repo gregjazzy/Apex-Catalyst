@@ -139,19 +139,53 @@ const AppContent: React.FC = () => {
 
   return (
     <Stack.Navigator 
-      screenOptions={{ 
+      screenOptions={({ navigation }) => ({ 
         headerShown: true,
-        headerBackVisible: true,
-        headerBackTitle: t('global.back') || 'Retour',
+        headerBackVisible: false,
+        headerBackTitleVisible: false,
         headerTitle: userRole === 'mentor' ? "Apex Mentor" : "Apex Junior Explorer", 
         headerTitleStyle: { fontWeight: 'bold' },
+        headerLeft: ({ canGoBack }) => 
+          canGoBack && !isLargeScreen ? (
+            <TouchableOpacity 
+              onPress={() => navigation.goBack()}
+              style={{ 
+                marginLeft: 16, 
+                flexDirection: 'row', 
+                alignItems: 'center', 
+                gap: 8,
+                backgroundColor: 'rgba(255, 255, 255, 0.95)',
+                paddingHorizontal: 16,
+                paddingVertical: 10,
+                borderRadius: 12,
+                shadowColor: '#000',
+                shadowOffset: { width: 0, height: 2 },
+                shadowOpacity: 0.15,
+                shadowRadius: 4,
+              }}
+            >
+              <Text style={{ fontSize: 20, color: '#1F2937' }}>←</Text>
+              <Text style={{ fontSize: 15, color: '#1F2937', fontWeight: '600' }}>
+                {t('global.back')}
+              </Text>
+            </TouchableOpacity>
+          ) : canGoBack ? (
+            <TouchableOpacity 
+              onPress={() => navigation.goBack()}
+              style={{ marginLeft: 16 }}
+            >
+              <Text style={{ fontSize: 17, color: '#3B82F6', fontWeight: '500' }}>
+                ← {t('global.back')}
+              </Text>
+            </TouchableOpacity>
+          ) : null,
         // NOUVEAU: Animations de transition premium
         animation: 'slide_from_right',
         animationDuration: 300,
         presentation: 'card',
         gestureEnabled: true,
         gestureDirection: 'horizontal',
-      }}
+      })}
     >
       {!user ? (
         <Stack.Screen 
@@ -160,6 +194,24 @@ const AppContent: React.FC = () => {
           options={{ 
             headerTitle: t('global.welcome'),
             headerBackVisible: false,
+            headerRight: !isLargeScreen ? () => (
+              <TouchableOpacity 
+                onPress={() => {
+                  const currentLang = i18n.language.substring(0, 2);
+                  const nextLang = currentLang === 'fr' ? 'en' : 'fr';
+                  i18n.changeLanguage(nextLang);
+                }}
+                style={{ 
+                  marginRight: 0,
+                  padding: 6,
+                  backgroundColor: 'transparent',
+                }}
+              >
+                <Text style={{ fontSize: 28 }}>
+                  {i18n.language.substring(0, 2) === 'fr' ? '🇫🇷' : '🇬🇧'}
+                </Text>
+              </TouchableOpacity>
+            ) : undefined,
             animation: 'fade',
           }}
         />
@@ -179,7 +231,7 @@ const AppContent: React.FC = () => {
             options={{ 
               headerTitle: t('defi.title'),
               headerBackVisible: true,
-              headerRight: () => <HeaderRightExplorer logout={logout} i18n={i18n} />
+              headerLeft: undefined, // Désactive le bouton custom, garde le natif
             }}
           /> 
           <Stack.Screen 
@@ -188,6 +240,7 @@ const AppContent: React.FC = () => {
             options={{ 
               headerTitle: t('defi.title'),
               headerBackVisible: true,
+              headerLeft: undefined, // Désactive le bouton custom, garde le natif
               // Pas de boutons langue/déconnexion pendant un exercice pour éviter les distractions
             }}
           />
@@ -197,9 +250,10 @@ const AppContent: React.FC = () => {
             options={{ 
               headerTitle: t('speed_drills.title'),
               headerBackVisible: true,
+              headerLeft: undefined, // Garde le bouton natif
               // Pas de boutons langue/déconnexion pendant un exercice pour éviter les distractions
               animation: 'slide_from_bottom',
-              presentation: 'modal',
+              presentation: 'card',
             }}
           />
           <Stack.Screen 
@@ -276,7 +330,23 @@ const AppContent: React.FC = () => {
             name="Mentor" 
             component={MentorDashboardScreen} 
             options={{ 
-              headerShown: false, // Masqué car on a une sidebar sur iPad
+              headerShown: !isLargeScreen, // Masqué uniquement sur iPad (car sidebar)
+              headerTitle: '', // Pas de titre sur iPhone
+              headerBackVisible: false,
+              headerRight: !isLargeScreen ? () => (
+                <TouchableOpacity 
+                  onPress={logout}
+                  style={{ 
+                    marginRight: 16,
+                    paddingVertical: 6,
+                    paddingHorizontal: 10,
+                  }}
+                >
+                  <Text style={{ fontSize: 14, color: '#1F2937', fontWeight: '500' }}>
+                    {t('global.logout')}
+                  </Text>
+                </TouchableOpacity>
+              ) : undefined,
               animation: 'slide_from_bottom',
             }}
           />
