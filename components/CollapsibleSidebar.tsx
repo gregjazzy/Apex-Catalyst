@@ -127,17 +127,6 @@ export const CollapsibleSidebar: React.FC<CollapsibleSidebarProps> = ({
             }}>
               <Zap size={22} color="#FF9B42" strokeWidth={2.5} />
             </View>
-            {unseenSpeedDrillCount > 0 && (
-              <View style={{
-                position: 'absolute',
-                top: 5,
-                right: 5,
-                width: 12,
-                height: 12,
-                borderRadius: 6,
-                backgroundColor: '#EF4444',
-              }}/>
-            )}
           </TouchableOpacity>
           
           {/* Défi Quotidien */}
@@ -385,20 +374,6 @@ export const CollapsibleSidebar: React.FC<CollapsibleSidebarProps> = ({
                   Speed Challenges
                 </Text>
               </View>
-              {unseenSpeedDrillCount > 0 && (
-                <View style={{
-                  width: 20,
-                  height: 20,
-                  borderRadius: 10,
-                  backgroundColor: '#EF4444',
-                  justifyContent: 'center',
-                  alignItems: 'center',
-                }}>
-                  <Text style={{ fontSize: 10, color: '#fff', fontWeight: 'bold' }}>
-                    {unseenSpeedDrillCount}
-                  </Text>
-                </View>
-              )}
             </TouchableOpacity>
 
             {/* Défi Quotidien */}

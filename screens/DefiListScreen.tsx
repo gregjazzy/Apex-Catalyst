@@ -12,6 +12,7 @@ import { Defi, fetchModulesWithProgress } from '../services/dataService';
 import { useAuth } from '../hooks/useAuth';
 import { useResponsive } from '../hooks/useResponsive';
 import PremiumTheme from '../config/premiumTheme';
+import { ApexTheme2025 } from '../config/premiumTheme2025';
 
 const { width } = Dimensions.get('window');
 const isWeb = Platform.OS === 'web';
@@ -148,7 +149,15 @@ const DefiListScreen: React.FC<DefiListScreenProps> = ({ navigation, route }) =>
 
     return (
         <SafeAreaView style={styles.safeArea}>
-            <View style={styles.container}>
+            {isLargeScreen ? (
+                // iPad/Tablette : Avec gradient ciel (même que dashboard)
+                <LinearGradient
+                    colors={ApexTheme2025.gradients.sky}
+                    start={ApexTheme2025.gradients.start}
+                    end={ApexTheme2025.gradients.end}
+                    style={{ flex: 1 }}
+                >
+                    <View style={[styles.container, { backgroundColor: 'transparent' }]}>
                 {/* NOUVEAU : Bannière de progression premium */}
                 <Animatable.View animation="fadeInDown" duration={600} style={{ marginTop: -16 }}>
                     <LinearGradient
@@ -302,6 +311,87 @@ const DefiListScreen: React.FC<DefiListScreenProps> = ({ navigation, route }) =>
                     columnWrapperStyle={isLargeScreen ? { gap: 16, justifyContent: 'space-between' } : undefined}
                 />
             </View>
+                </LinearGradient>
+            ) : (
+                // Mobile : Sans gradient
+                <View style={styles.container}>
+                    {/* NOUVEAU : Bannière de progression premium */}
+                    <Animatable.View animation="fadeInDown" duration={600} style={{ marginTop: -16 }}>
+                        <LinearGradient
+                            colors={
+                                progressPercent === 100 
+                                    ? ['rgba(16, 185, 129, 0.25)', 'rgba(16, 185, 129, 0.2)']
+                                    : ['rgba(59, 130, 246, 0.25)', 'rgba(99, 102, 241, 0.2)']
+                            }
+                            start={{ x: 0, y: 0 }}
+                            end={{ x: 1, y: 1 }}
+                            style={{
+                                borderRadius: 24,
+                                padding: 20,
+                                paddingLeft: 16,
+                                marginBottom: 24,
+                                overflow: 'hidden',
+                                backgroundColor: '#FFFFFF',
+                                borderWidth: 2,
+                                borderColor: progressPercent === 100 ? 'rgba(16, 185, 129, 0.3)' : 'rgba(59, 130, 246, 0.3)',
+                            }}
+                        >
+                            {/* Row principale */}
+                            <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
+                                <Text style={{ 
+                                    fontSize: 28, 
+                                    fontWeight: '800', 
+                                    color: progressPercent === 100 ? '#10B981' : '#3B82F6',
+                                }}>
+                                    {moduleTitle}
+                                </Text>
+                            </View>
+                            
+                            {/* Barre de progression */}
+                            <View style={{ 
+                                height: 8, 
+                                backgroundColor: 'rgba(0, 0, 0, 0.05)', 
+                                borderRadius: 4, 
+                                overflow: 'hidden',
+                                marginBottom: 12,
+                            }}>
+                                <View style={{ 
+                                    width: `${progressPercent}%`, 
+                                    height: '100%', 
+                                    backgroundColor: progressPercent === 100 ? '#10B981' : '#3B82F6',
+                                }} />
+                            </View>
+                            
+                            {/* Stats */}
+                            <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+                                <Text style={{ fontSize: 14, color: '#6B7280', fontWeight: '600' }}>
+                                    {completedCount} / {totalCount} complétés • {totalXP} XP
+                                </Text>
+                                <Text style={{ 
+                                    fontSize: 18, 
+                                    fontWeight: '700', 
+                                    color: progressPercent === 100 ? '#10B981' : '#3B82F6',
+                                }}>
+                                    {Math.round(progressPercent)}%
+                                </Text>
+                            </View>
+                        </LinearGradient>
+                    </Animatable.View>
+                    
+                    <View style={styles.statsRow}>
+                        <Text style={styles.webSubtitle}>
+                            {defis.filter(d => d.status === 'completed').length} / {defis.length} complétés
+                        </Text>
+                    </View>
+
+                    <FlatList
+                        data={defis}
+                        keyExtractor={(item) => item.id}
+                        renderItem={renderDefiItem}
+                        contentContainerStyle={styles.listContent}
+                    />
+                </View>
+            )}
         </SafeAreaView>
     );
 };

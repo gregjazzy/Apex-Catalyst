@@ -235,9 +235,9 @@ const ModuleItem: React.FC<{
                     {/* Description optimisée pour iPad : plus aérée */}
                     {isLargeScreen ? (
                         <Text style={{
-                            fontSize: 13,
+                            fontSize: 15, // Augmenté de 13 à 15
                             color: ApexTheme2025.colors.gray600,
-                            lineHeight: 19,
+                            lineHeight: 21, // Augmenté de 19 à 21
                             marginBottom: 14,
                         }} numberOfLines={3}>
                             {module.description}
@@ -255,7 +255,7 @@ const ModuleItem: React.FC<{
                     ]}>
                         <Text style={[
                             styles.footerText,
-                            isLargeScreen && { fontSize: 12, fontWeight: '500' }
+                            isLargeScreen && { fontSize: 14, fontWeight: '500' } // Augmenté de 12 à 14
                         ]}>
                             {t('defi.completed_count', { completed: defisCompletedCount, total: totalDefisCount })}
                             <Text style={{ color: '#9CA3AF' }}> • </Text>
@@ -278,7 +278,7 @@ const ModuleItem: React.FC<{
                                     width: '100%',
                                 }}>
                                     <Text style={{
-                                        fontSize: 14,
+                                        fontSize: 16, // Augmenté de 14 à 16
                                         fontWeight: '700',
                                         color: '#3B82F6',
                                         letterSpacing: 0.3,
@@ -766,13 +766,13 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                         />
                                         <View>
                                             <Text style={{
-                                                fontSize: getFontSize(isLargeScreen ? 12 : (isPhone ? 10 : 9), deviceType),
+                                                fontSize: getFontSize(isLargeScreen ? 14 : (isPhone ? 10 : 9), deviceType), // Augmenté de 12 à 14
                                                 color: ApexTheme2025.colors.gray500,
                                             }}>
                                                 {t('dashboard.greeting')}
                                             </Text>
                                             <Text style={{
-                                                fontSize: getFontSize(isLargeScreen ? 18 : (isPhone ? 14 : 13), deviceType),
+                                                fontSize: getFontSize(isLargeScreen ? 20 : (isPhone ? 14 : 13), deviceType), // Augmenté de 18 à 20
                                                 fontWeight: '700',
                                                 color: ApexTheme2025.colors.gray900,
                                             }} numberOfLines={1}>
@@ -792,14 +792,14 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                             alignItems: 'center',
                                         }}>
                                             <Text style={{
-                                                fontSize: getFontSize(isLargeScreen ? 22 : (isPhone ? 16 : 14), deviceType),
+                                                fontSize: getFontSize(isLargeScreen ? 26 : (isPhone ? 16 : 14), deviceType), // Augmenté de 22 à 26
                                                 fontWeight: '800',
                                                 color: ApexTheme2025.colors.primary,
                                             }}>
                                                 {totalXP}
                                             </Text>
                                             <Text style={{
-                                                fontSize: getFontSize(isLargeScreen ? 11 : 9, deviceType),
+                                                fontSize: getFontSize(isLargeScreen ? 13 : 9, deviceType), // Augmenté de 11 à 13
                                                 color: ApexTheme2025.colors.gray600,
                                                 fontWeight: '600',
                                             }}>
@@ -866,11 +866,11 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                                 paddingVertical: isLargeScreen ? 8 : 4,
                                                 alignItems: 'center',
                                             }}>
-                                                <Text style={{
-                                                    fontSize: getFontSize(isLargeScreen ? 22 : (isPhone ? 16 : 14), deviceType),
-                                                    fontWeight: '800',
-                                                    color: ApexTheme2025.colors.accent,
-                                                }}>
+                                            <Text style={{
+                                                fontSize: getFontSize(isLargeScreen ? 26 : (isPhone ? 16 : 14), deviceType), // Augmenté de 22 à 26
+                                                fontWeight: '800',
+                                                color: ApexTheme2025.colors.accent,
+                                            }}>
                                                     {streak.currentStreak}
                                                 </Text>
                                             <Flame size={18} color={ApexTheme2025.colors.accent} strokeWidth={2.5} fill={ApexTheme2025.colors.accent} style={{ marginLeft: 4 }} />
@@ -938,14 +938,14 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                     </View>
                                     <View style={{ flex: 1 }}>
                                         <Text style={{
-                                            fontSize: getFontSize(isLargeScreen ? 16 : (isPhone ? 13 : 12), deviceType),
+                                            fontSize: getFontSize(isLargeScreen ? 18 : (isPhone ? 13 : 12), deviceType), // Augmenté de 16 à 18
                                             fontWeight: '700',
                                             color: ApexTheme2025.colors.gray900,
                                         }}>
                                             Hall of Fame
                                         </Text>
                                         <Text style={{
-                                            fontSize: getFontSize(isLargeScreen ? 13 : (isPhone ? 11 : 10), deviceType),
+                                            fontSize: getFontSize(isLargeScreen ? 15 : (isPhone ? 11 : 10), deviceType), // Augmenté de 13 à 15
                                             color: ApexTheme2025.colors.gray600,
                                         }}>
                                             {totalXP} XP • Voir le classement
@@ -976,11 +976,11 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                                 marginLeft: isLargeScreen ? 12 : 8,
                                             }}
                                         >
-                                            <Text style={{
-                                                fontSize: getFontSize(isLargeScreen ? 13 : 11, deviceType),
-                                                fontWeight: '700',
-                                                color: ApexTheme2025.colors.primary, // Bleu vif pour le texte
-                                            }}>
+                                        <Text style={{
+                                            fontSize: getFontSize(isLargeScreen ? 15 : 11, deviceType), // Augmenté de 13 à 15
+                                            fontWeight: '700',
+                                            color: ApexTheme2025.colors.primary, // Bleu vif pour le texte
+                                        }}>
                                                 🤝 Inviter
                                             </Text>
                                         </TouchableOpacity>
@@ -1015,7 +1015,7 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                         resizeMode="contain"
                                     />
                                     <Text style={{ 
-                                        fontSize: 14, 
+                                        fontSize: 16, // Augmenté de 14 à 16
                                         fontWeight: '600',
                                         color: ApexTheme2025.colors.gray900,
                                         flex: 1,
@@ -1153,9 +1153,9 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                             </View>
                                 
                                 {/* Contenu */}
-                            <View style={{ flex: 1 }}>
+                                <View style={{ flex: 1 }}>
                                 <Text style={{
-                                        fontSize: 17, // Plus gros
+                                        fontSize: 19, // Augmenté de 17 à 19
                                     fontWeight: '700',
                                     color: ApexTheme2025.colors.gray900,
                                         marginBottom: 5,
@@ -1163,7 +1163,7 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                         Speed Challenges
                                 </Text>
                                 <Text style={{
-                                        fontSize: 14, // Plus lisible
+                                        fontSize: 16, // Augmenté de 14 à 16
                                     color: ApexTheme2025.colors.gray600,
                                 }}>
                                         {t('speed_drill.train') || 'Entraîne-toi vite !'}
@@ -1219,7 +1219,7 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                 {/* Contenu */}
                                 <View style={{ flex: 1 }}>
                                     <Text style={{
-                                        fontSize: 17,
+                                        fontSize: 19, // Augmenté de 17 à 19
                                         fontWeight: '700',
                                         color: ApexTheme2025.colors.gray900,
                                         marginBottom: 5,
@@ -1227,7 +1227,7 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                         {participateInLiveShow ? t('daily_challenge.show_title') || 'Défi Show' : t('daily_challenge.weekly_title') || 'Défi Hebdo'}
                                     </Text>
                                     <Text style={{
-                                        fontSize: 14,
+                                        fontSize: 16, // Augmenté de 14 à 16
                                         color: ApexTheme2025.colors.gray600,
                                     }}>
                                         {t('daily_challenge.new_challenge')}
@@ -1237,6 +1237,7 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                     <View style={{
                                         flexDirection: 'row',
                                         alignItems: 'center',
+                                        flexWrap: 'wrap', // Permet le retour à la ligne si trop large
                                         marginTop: 10,
                                         paddingTop: 8,
                                         borderTopWidth: 1,
@@ -1244,9 +1245,10 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                         opacity: (hasParentPriorityChallenge || !isSoloExplorer) ? 0.4 : 1,
                                     }}>
                                         <Text style={{
-                                            fontSize: 12,
+                                            fontSize: 14, // Augmenté de 12 à 14
                                             color: (hasParentPriorityChallenge || !isSoloExplorer) ? ApexTheme2025.colors.gray400 : ApexTheme2025.colors.gray600,
                                             marginRight: 8,
+                                            fontWeight: '600',
                                         }}>
                                             🎬 Défi Show
                                         </Text>
@@ -1257,7 +1259,7 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                             trackColor={{ false: '#D1D5DB', true: '#A78BFA' }}
                                             thumbColor={participateInLiveShow ? '#7C3AED' : '#F3F4F6'}
                                             ios_backgroundColor="#D1D5DB"
-                                            style={{ transform: [{ scaleX: 0.7 }, { scaleY: 0.7 }] }}
+                                            style={{ transform: [{ scaleX: 0.8 }, { scaleY: 0.8 }] }} // Augmenté de 0.7 à 0.8
                                         />
                                         
                                         {/* 🔥 NOUVEAU : Décompte si Défi Show activé et < 3 jours */}
@@ -1269,12 +1271,12 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                             if (participateInLiveShow && !hasParentPriorityChallenge && daysUntilSunday <= 3) {
                                                 return (
                                                     <Text style={{
-                                                        fontSize: 11,
+                                                        fontSize: 13, // Augmenté de 11 à 13
                                                         color: daysUntilSunday === 0 ? '#EF4444' : '#F59E0B',
                                                         fontWeight: '700',
-                                                        marginLeft: 'auto',
+                                                        marginLeft: 8, // Augmenté de 6 à 8
                                                     }}>
-                                                        {daysUntilSunday === 0 ? '🔴 Aujourd\'hui' : `🔥 Dans ${daysUntilSunday}j`}
+                                                        {daysUntilSunday === 0 ? '🔴 Aujourd\'hui' : `🔥 ${daysUntilSunday}j`}
                                                     </Text>
                                                 );
                                             }
@@ -1312,7 +1314,7 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                             </Text>
                         </Text>
                         <Text style={{ 
-                            fontSize: isLargeScreen ? 17 : 13, 
+                            fontSize: isLargeScreen ? 19 : 13, // Augmenté de 17 à 19
                             color: isLargeScreen ? ApexTheme2025.colors.gray700 : ApexTheme2025.colors.gray600,
                             fontWeight: isLargeScreen ? '600' : '500',
                             letterSpacing: 0.2,

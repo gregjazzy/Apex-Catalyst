@@ -12,7 +12,8 @@ import { useAuth } from '../hooks/useAuth';
 import { useResponsive } from '../hooks/useResponsive';
 import { LinearGradient } from 'expo-linear-gradient';
 import { AudioSection } from '../components/AudioSection'; 
-import { TextInputWithVoice } from '../components/TextInputWithVoice'; 
+import { TextInputWithVoice } from '../components/TextInputWithVoice';
+import { ApexTheme2025 } from '../config/premiumTheme2025'; 
 
 const { width } = Dimensions.get('window');
 const isWeb = Platform.OS === 'web';
@@ -633,15 +634,21 @@ const DefiScreen: React.FC<DefiScreenProps> = ({ navigation, route }) => {
     return (
         <SafeAreaView style={styles.safeArea}>
             {isLargeScreen ? (
-                // iPad : Layout Split Horizontal
-                <View style={{ flex: 1, flexDirection: 'row', backgroundColor: '#F9FAFB' }}>
+                // iPad : Layout Split Horizontal avec gradient ciel (même que dashboard)
+                <LinearGradient
+                    colors={ApexTheme2025.gradients.sky}
+                    start={ApexTheme2025.gradients.start}
+                    end={ApexTheme2025.gradients.end}
+                    style={{ flex: 1 }}
+                >
+                <View style={{ flex: 1, flexDirection: 'row' }}>
                     {/* COLONNE GAUCHE : Consignes (40%) */}
                     <ScrollView 
                         style={{ 
                             flex: 0.4, 
-                            backgroundColor: '#FFFFFF',
+                            backgroundColor: 'rgba(255, 255, 255, 0.95)',
                             borderRightWidth: 1,
-                            borderRightColor: '#E5E7EB',
+                            borderRightColor: 'rgba(229, 231, 235, 0.5)',
                         }}
                         contentContainerStyle={{ padding: 24 }}
                         showsVerticalScrollIndicator={true}
@@ -712,7 +719,10 @@ const DefiScreen: React.FC<DefiScreenProps> = ({ navigation, route }) => {
                     
                     {/* COLONNE DROITE : Zone de Travail (60%) */}
                     <ScrollView 
-                        style={{ flex: 0.6 }}
+                        style={{ 
+                            flex: 0.6,
+                            backgroundColor: 'rgba(255, 255, 255, 0.85)',
+                        }}
                         contentContainerStyle={{ padding: 32 }}
                         showsVerticalScrollIndicator={true}
                     >
@@ -788,6 +798,7 @@ const DefiScreen: React.FC<DefiScreenProps> = ({ navigation, route }) => {
                         {submitting && <ActivityIndicator size="large" color="#3B82F6" style={{ marginVertical: 20 }} />}
                     </ScrollView>
                 </View>
+                </LinearGradient>
             ) : (
                 // Mobile : Layout Vertical (inchangé)
             <ScrollView 
