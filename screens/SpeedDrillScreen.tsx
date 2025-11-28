@@ -310,13 +310,13 @@ const SpeedDrillScreen: React.FC<SpeedDrillScreenProps> = ({ navigation }) => {
             headerShown: true,
             headerBackVisible: true,
             headerTitle: () => (
-                <Text style={{ 
-                    fontSize: 17, 
-                    fontWeight: '600',
-                    color: PremiumTheme.colors.darkGray 
-                }}>
-                    {t('speed_drills.title')}
-                </Text>
+                    <Text style={{ 
+                        fontSize: 17, 
+                        fontWeight: '600',
+                        color: PremiumTheme.colors.darkGray 
+                    }}>
+                        {t('speed_drills.title')}
+                    </Text>
             ),
             headerRight: () => (
                 <TouchableOpacity 

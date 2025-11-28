@@ -9,8 +9,7 @@ import { useAuth } from '../hooks/useAuth';
 import { useResponsive } from '../hooks/useResponsive';
 import { ApexTheme2025 } from '../config/premiumTheme2025';
 import { getSpacing, getFontSize, getBorderRadius } from '../config/responsive';
-import { fetchModulesWithProgress, Module, calculateBadges, Badge, ExplorerProgressItem, fetchSpeedDrillStats, SpeedDrillStats, calculateAdvancedBadges, EarnedBadge, getUserStreak, UserStreak, updateUserStreak, getExplorerProfile, markBadgeAsDisplayed, MODULE_BLOCKS, ModuleBlock, getUnseenBadgesCount, getUnseenSpeedDrillCount, updateLastSeenTimestamp, isDailyChallengeNew, markDailyChallengeAsSeen } from '../services/dataService';
-import { getTodayDailyChallenge, DailyChallenge } from '../services/dailyChallengeService'; 
+import { fetchModulesWithProgress, Module, calculateBadges, Badge, ExplorerProgressItem, fetchSpeedDrillStats, SpeedDrillStats, calculateAdvancedBadges, EarnedBadge, getUserStreak, UserStreak, updateUserStreak, getExplorerProfile, markBadgeAsDisplayed, MODULE_BLOCKS, ModuleBlock, getUnseenBadgesCount, getUnseenSpeedDrillCount, updateLastSeenTimestamp, isDailyChallengeNew, markDailyChallengeAsSeen } from '../services/dataService'; 
 import ProgressBar from '../components/ProgressBar';
 import BadgeList from '../components/BadgeList';
 import XPCounter from '../components/XPCounter';
@@ -344,7 +343,6 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
     const [participateInLiveShow, setParticipateInLiveShow] = useState(true); // ✨ NOUVEAU : Toggle Live Show
     const [loadingLiveShow, setLoadingLiveShow] = useState(true); // ✨ NOUVEAU
     const [hasParentPriorityChallenge, setHasParentPriorityChallenge] = useState(false); // ✨ NOUVEAU : Défi parent prioritaire
-    const [todayDailyChallenge, setTodayDailyChallenge] = useState<DailyChallenge | null>(null); // ✨ NOUVEAU : Défi du jour
     const [isDailyChallengeNewState, setIsDailyChallengeNew] = useState(false); // ✨ NOUVEAU : Défi jamais vu ?
     
     // NOUVEAU : Sidebar repliable avec détection d'orientation
@@ -477,11 +475,7 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                 setUnseenBadgesCount(unseenBadges);
                 setUnseenSpeedDrillCount(unseenSpeedDrill);
                 
-                // ✨ NOUVEAU : Charger le défi quotidien
-                const dailyChallenge = await getTodayDailyChallenge(user.id, i18n.language);
-                setTodayDailyChallenge(dailyChallenge);
-                
-                // ✨ NOUVEAU : Vérifier si le défi est nouveau
+                // ✨ NOUVEAU : Vérifier si le défi est nouveau (sans le charger)
                 const isNew = await isDailyChallengeNew(user.id);
                 setIsDailyChallengeNew(isNew);
             }
@@ -1243,15 +1237,6 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                 
                                 {/* Contenu */}
                                 <View style={{ flex: 1 }}>
-                                    <Text style={{
-                                        fontSize: 19,
-                                        fontWeight: '700',
-                                        color: ApexTheme2025.colors.gray900,
-                                        marginBottom: 5,
-                                    }}>
-                                        {participateInLiveShow ? t('daily_challenge.show_title') || 'Défi Show' : t('daily_challenge.weekly_title') || 'Défi Hebdo'}
-                                    </Text>
-                                    
                                     {/* ✨ Afficher "Nouveau défi disponible !" seulement si jamais vu */}
                                     {isDailyChallengeNewState && (
                                         <Animatable.Text
@@ -1262,11 +1247,21 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                                 fontSize: 16,
                                                 color: ApexTheme2025.colors.primary,
                                                 fontWeight: '600',
+                                                marginBottom: 5,
                                             }}
                                         >
                                             {t('daily_challenge.new_challenge')}
                                         </Animatable.Text>
                                     )}
+                                    
+                                    <Text style={{
+                                        fontSize: 19,
+                                        fontWeight: '700',
+                                        color: ApexTheme2025.colors.gray900,
+                                        marginBottom: 0,
+                                    }}>
+                                        {participateInLiveShow ? t('daily_challenge.show_title') || 'Défi Show' : t('daily_challenge.weekly_title') || 'Défi Hebdo'}
+                                    </Text>
                                     
                                     {/* ✨ NOUVEAU : Toggle Défi Show sous le texte */}
                                     <View style={{

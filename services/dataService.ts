@@ -2217,20 +2217,6 @@ export const markDailyChallengeAsSeen = async (userId: string): Promise<void> =>
         console.error('Erreur markDailyChallengeAsSeen:', error);
     }
 };
-        
-        // Compter les sessions depuis la dernière visite
-        const { count, error } = await supabase
-            .from('speed_drill_sessions')
-            .select('*', { count: 'exact', head: true })
-            .eq('user_id', userId)
-            .gt('created_at', lastSeen);
-        
-        return count || 0;
-    } catch (error) {
-        console.error('Erreur getUnseenSpeedDrillCount:', error);
-        return 0;
-    }
-};
 
 /**
  * Interface pour créer un défi quotidien personnalisé

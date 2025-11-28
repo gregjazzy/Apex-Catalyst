@@ -10,9 +10,10 @@ interface AudioSectionProps {
     metadata: AudioMetadata;
     textContent: string;
     onAudioUrlGenerated?: (url: string) => void;
+    playbackRate?: number; // ✨ NOUVEAU : Vitesse de lecture (1.0 = normale, 1.15 = 15% plus rapide)
 }
 
-export const AudioSection: React.FC<AudioSectionProps> = ({ metadata, textContent, onAudioUrlGenerated }) => {
+export const AudioSection: React.FC<AudioSectionProps> = ({ metadata, textContent, onAudioUrlGenerated, playbackRate = 1.0 }) => {
     const { i18n } = useTranslation();
     const [isLoading, setIsLoading] = useState(false);
     const [hasAudio, setHasAudio] = useState(true); // Assume true initially
@@ -44,6 +45,19 @@ export const AudioSection: React.FC<AudioSectionProps> = ({ metadata, textConten
             // Vérifier si le player est prêt
             if (player.duration === 0 || player.duration === null) {
                 await player.replace({ uri: publicUrl });
+            }
+            
+            // Configurer la vitesse de lecture
+            if (playbackRate !== 1.0) {
+                console.log(`⏩ [AudioSection] Vitesse ajustée: ${playbackRate}x`);
+                // La méthode dépend de la version exacte d'expo-audio, mais souvent c'est setRate ou playbackRate property
+                if ('setRate' in player && typeof player.setRate === 'function') {
+                    // @ts-ignore - setRate peut ne pas être dans la définition TS selon la version
+                    await player.setRate(playbackRate, true); // true = corriger le pitch (éviter l'effet chipmunk)
+                } else if ('rate' in player) {
+                    // @ts-ignore
+                    player.rate = playbackRate;
+                }
             }
             
             // Jouer l'audio

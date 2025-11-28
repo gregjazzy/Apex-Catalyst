@@ -470,6 +470,7 @@ export async function generateDailyChallenge(
     date: string = new Date().toISOString().split('T')[0]
 ): Promise<DailyChallenge | null> {
     try {
+        // 1. Vérifier si un défi existe déjà pour cette date
         const existing = await supabase
             .from('daily_challenges')
             .select('*')
@@ -481,25 +482,43 @@ export async function generateDailyChallenge(
             return existing.data;
         }
         
-        const { data: challengeId, error: rpcError } = await supabase
-            .rpc('generate_daily_challenge_for_explorer', { 
-                p_explorer_id: explorerId,
-                p_language: language
-            });
+        // 2. Prendre un template au hasard depuis daily_challenge_templates
+        const { data: templates, error: templateError } = await supabase
+            .from('daily_challenge_templates')
+            .select('*')
+            .eq('language', language)
+            .eq('is_active', true);
         
-        if (rpcError) {
-            console.error('Erreur RPC:', rpcError);
+        if (templateError || !templates || templates.length === 0) {
+            console.error('Erreur récupération templates:', templateError);
             return null;
         }
         
-        const { data: newChallenge, error: fetchError } = await supabase
+        // Choisir un template au hasard côté JavaScript
+        const randomIndex = Math.floor(Math.random() * templates.length);
+        const randomTemplate = templates[randomIndex];
+        
+        // 3. Créer l'assignation dans daily_challenges avec les données du template
+        const { data: newChallenge, error: insertError } = await supabase
             .from('daily_challenges')
-            .select('*')
-            .eq('id', challengeId)
+            .insert({
+                explorer_id: explorerId,
+                template_id: randomTemplate.id,
+                challenge_date: date,
+                status: 'pending',
+                xp_earned: 30,
+                // Copier les champs depuis le template
+                title: randomTemplate.titre,
+                description: randomTemplate.instruction,
+                lecon_strategique: randomTemplate.lecon_strategique,
+                conseil_continuite: randomTemplate.conseil_continuite,
+                impact_long_terme: randomTemplate.impact_long_terme
+            })
+            .select()
             .single();
         
-        if (fetchError) {
-            console.error('Erreur fetch challenge:', fetchError);
+        if (insertError) {
+            console.error('Erreur création défi:', insertError);
             return null;
         }
         

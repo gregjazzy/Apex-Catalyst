@@ -211,6 +211,7 @@ const DailyChallengeScreen: React.FC<DailyChallengeScreenProps> = ({ navigation 
                                         contentType: 'daily_challenge_complete'
                                     }}
                                     textContent={`${challenge.title}. Instructions. ${challenge.description}. Goal. ${challenge.lecon_strategique || ''}. Tips. ${challenge.conseil_continuite || ''}`}
+                                    playbackRate={i18n.language.startsWith('fr') ? 1.15 : 1.0} // Accélérer de 15% pour le français
                                 />
                             </View>
                         </View>

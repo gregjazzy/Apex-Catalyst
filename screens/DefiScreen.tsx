@@ -12,7 +12,7 @@ import { useAuth } from '../hooks/useAuth';
 import { useResponsive } from '../hooks/useResponsive';
 import { LinearGradient } from 'expo-linear-gradient';
 import { AudioSection } from '../components/AudioSection'; 
-import { TextInputWithVoice } from '../components/TextInputWithVoice';
+import { TextInputWithVoice } from '../components/TextInputWithVoice'; 
 import { ApexTheme2025 } from '../config/premiumTheme2025'; 
 
 const { width } = Dimensions.get('window');
