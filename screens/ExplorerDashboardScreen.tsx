@@ -1178,7 +1178,7 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                         fontSize: 16, // Augmenté de 14 à 16
                                     color: ApexTheme2025.colors.gray600,
                                 }}>
-                                        {t('speed_drill.train') || 'Entraîne-toi vite !'}
+                                        {t('speed_drills.train') || 'Entraîne-toi vite !'}
                                 </Text>
                             </View>
                                 
