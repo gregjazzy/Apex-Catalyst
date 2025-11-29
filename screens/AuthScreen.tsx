@@ -801,8 +801,8 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
                           }}
                           placeholder={t('auth.explorer_pin_placeholder')}
                           value={explorerPin}
-                          onChangeText={setExplorerPin}
-                          keyboardType="numeric"
+                          onChangeText={(text) => setExplorerPin(text.replace(/[^0-9]/g, ''))}
+                          keyboardType="number-pad"
                           maxLength={4}
                           placeholderTextColor={ApexTheme2025.colors.gray400}
                           editable={!loading}

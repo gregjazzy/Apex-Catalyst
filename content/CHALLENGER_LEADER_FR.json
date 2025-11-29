@@ -1,0 +1,519 @@
+{
+  "blocks_additions": {
+    "critical_thinking": {
+      "title": "Esprit Critique",
+      "description": "Apprends à distinguer le vrai du faux et à penser par toi-même"
+    },
+    "creativity": {
+      "title": "Créativité & Innovation",
+      "description": "Développe ta pensée créative et trouve des solutions originales"
+    },
+    "self_assertion": {
+      "title": "Affirmation de Soi",
+      "description": "Construis ta confiance et apprends à t'affirmer face aux autres"
+    },
+    "digital_life": {
+      "title": "Vie Digitale Équilibrée",
+      "description": "Maîtrise ta présence en ligne et ton rapport aux écrans"
+    },
+    "orientation": {
+      "title": "Orientation & Projet de Vie",
+      "description": "Découvre qui tu es et construis ton avenir"
+    },
+    "advanced_leadership": {
+      "title": "Leadership Avancé",
+      "description": "Deviens un leader inspirant et efficace"
+    },
+    "finance": {
+      "title": "Finance Personnelle",
+      "description": "Maîtrise ton argent et prépare ton indépendance"
+    },
+    "pro_world": {
+      "title": "Monde Professionnel",
+      "description": "Prépare ton entrée dans la vie active"
+    }
+  },
+  "modules_additions": {
+    "m20": "Fake News et Désinformation",
+    "m20_desc": "Apprends à identifier les fausses informations et à vérifier tes sources.",
+    "m21": "Les Biais Cognitifs",
+    "m21_desc": "Découvre comment ton cerveau te trompe et comment éviter ces pièges.",
+    "m22": "L'Art de l'Argumentation",
+    "m22_desc": "Construis des arguments solides et détecte les raisonnements fallacieux.",
+    "m23": "Pensée Divergente",
+    "m23_desc": "Libère ta créativité en explorant toutes les possibilités.",
+    "m24": "Résolution Créative",
+    "m24_desc": "Trouve des solutions innovantes aux problèmes complexes.",
+    "m25": "Innovation au Quotidien",
+    "m25_desc": "Applique la créativité dans ta vie de tous les jours.",
+    "m26": "Savoir Dire Non",
+    "m26_desc": "Pose tes limites avec respect et fermeté.",
+    "m27": "Résister à la Pression",
+    "m27_desc": "Reste fidèle à toi-même face à l'influence des autres.",
+    "m28": "Confiance Avancée",
+    "m28_desc": "Développe une confiance profonde et durable en toi.",
+    "m29": "Ton Identité Numérique",
+    "m29_desc": "Construis et protège ton image en ligne.",
+    "m30": "Maîtriser les Réseaux",
+    "m30_desc": "Utilise les réseaux sociaux intelligemment sans te faire manipuler.",
+    "m31": "Équilibre Digital",
+    "m31_desc": "Trouve le bon équilibre entre vie connectée et déconnectée.",
+    "m32": "Se Connaître",
+    "m32_desc": "Découvre tes valeurs, forces et aspirations profondes.",
+    "m33": "Explorer les Voies",
+    "m33_desc": "Découvre les métiers et formations qui te correspondent.",
+    "m34": "Mon Plan d'Action",
+    "m34_desc": "Construis ta feuille de route vers ton avenir.",
+    "m35": "Inspirer les Autres",
+    "m35_desc": "Développe ton charisme et ta capacité à motiver.",
+    "m36": "Gérer une Équipe",
+    "m36_desc": "Apprends à coordonner et faire grandir un groupe.",
+    "m37": "Mener un Projet",
+    "m37_desc": "De l'idée à la réalisation, pilote des projets ambitieux.",
+    "m38": "Mon Premier Budget",
+    "m38_desc": "Maîtrise tes revenus et dépenses comme un pro.",
+    "m39": "Épargner et Investir",
+    "m39_desc": "Fais fructifier ton argent pour l'avenir.",
+    "m40": "Esprit Entrepreneur",
+    "m40_desc": "Pense comme un entrepreneur et crée de la valeur.",
+    "m41": "CV et Entretiens",
+    "m41_desc": "Présente-toi efficacement et décroche tes opportunités.",
+    "m42": "Networking Efficace",
+    "m42_desc": "Construis un réseau professionnel puissant.",
+    "m43": "Réussir son Entrée Pro",
+    "m43_desc": "Les clés pour briller dès tes premiers pas professionnels."
+  },
+  "m20": {
+    "defi1": {
+      "titre": "Quiz: Reconnaître une Fake News",
+      "question": "Tu vois cette info sur les réseaux : 'URGENT: Les scientifiques découvrent que le chocolat fait maigrir !' Partagée 50 000 fois. C'est probablement :",
+      "options": [
+        "Vrai, car beaucoup de gens l'ont partagée",
+        "Faux, car le titre est sensationnel et aucune source scientifique n'est citée",
+        "Vrai, car les scientifiques l'ont dit"
+      ],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "EXACT ! Les fake news utilisent des titres chocs ('URGENT', 'INCROYABLE'), jouent sur tes émotions, et sont massivement partagées sans vérification. Le nombre de partages ne prouve RIEN. Toujours chercher : QUI dit ça ? OÙ sont les preuves ? D'autres médias sérieux en parlent-ils ?"
+    },
+    "defi2": {
+      "titre": "Quiz: Les Techniques de Manipulation",
+      "question": "Un article affirme : '95% des experts sont d'accord'. Comment réagis-tu ?",
+      "options": [
+        "Je fais confiance car 95% c'est énorme",
+        "Je me demande : quels experts ? Quel sondage ? Qui a payé l'étude ?",
+        "Je partage immédiatement cette info importante"
+      ],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "BRAVO ! Les statistiques impressionnantes sont souvent inventées ou manipulées. '95% des experts' ne veut rien dire si on ne sait pas : combien d'experts ? De quel domaine ? Quel était le sondage exact ? Qui l'a financé ? C'est la technique du 'chiffre impressionnant' pour paraître crédible."
+    },
+    "defi3": {
+      "titre": "Mission: Enquêteur du Vrai",
+      "scenario": "Tu vas devenir un détective de l'information ! Prends une info que tu as vue récemment sur les réseaux (n'importe laquelle). Applique la méthode SIFT : Stop (ne partage pas tout de suite), Investigate (cherche qui est la source), Find (trouve d'autres sources), Trace (remonte à l'origine).",
+      "instruction": "Choisis une info vue récemment et applique SIFT. Note ce que tu découvres : l'info était-elle fiable ? Qu'est-ce qui t'a mis sur la piste ?",
+      "xpGagnes": 100
+    },
+    "defi4": {
+      "titre": "Mission: Créer ta Checklist Anti-Fake News",
+      "scenario": "Tu vas créer ton propre outil de vérification que tu pourras utiliser chaque fois que tu vois une info surprenante.",
+      "instruction": "Crée une checklist de 5 questions à te poser AVANT de croire ou partager une info. Teste-la sur 2 informations différentes cette semaine.",
+      "xpGagnes": 100
+    }
+  },
+  "m21": {
+    "defi1": {
+      "titre": "Quiz: Le Biais de Confirmation",
+      "question": "Tu penses que les chats sont plus intelligents que les chiens. Tu fais une recherche Google. Tu vas probablement :",
+      "options": [
+        "Chercher 'preuves que les chats sont plus intelligents'",
+        "Chercher objectivement 'comparaison intelligence chats chiens études scientifiques'",
+        "Lire uniquement les articles qui confirment ton opinion"
+      ],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "La plupart des gens font 1 ou 3 ! C'est le BIAIS DE CONFIRMATION : notre cerveau cherche naturellement ce qui confirme ce qu'on croit déjà. Pour le combattre : cherche volontairement des arguments CONTRE ton opinion. C'est inconfortable mais c'est la clé de la pensée critique !"
+    },
+    "defi2": {
+      "titre": "Quiz: L'Effet de Halo",
+      "question": "Un YouTubeur que tu adores recommande un produit. Tu vas probablement :",
+      "options": [
+        "L'acheter car il a bon goût donc le produit doit être bien",
+        "Te méfier car il est peut-être payé, et vérifier des avis indépendants",
+        "Penser que s'il le recommande, c'est forcément bien"
+      ],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "L'EFFET DE HALO te fait croire que si quelqu'un est bon dans un domaine (faire des vidéos), il est bon partout (recommander des produits). C'est faux ! Les influenceurs sont souvent payés. Même s'ils sont sincères, leur expertise en vidéo ne fait pas d'eux des experts en tout."
+    },
+    "defi3": {
+      "titre": "Mission: Chasser Tes Biais",
+      "scenario": "Cette semaine, tu vas traquer tes propres biais cognitifs en temps réel. C'est difficile car notre cerveau nous piège sans qu'on s'en rende compte !",
+      "instruction": "Pendant 3 jours, note chaque fois que tu te surprends à : 1) Chercher des infos qui confirment ton opinion, 2) Juger quelqu'un sur une première impression, 3) Croire quelque chose parce que tout le monde le croit. Combien de biais as-tu attrapés ?",
+      "xpGagnes": 100
+    },
+    "defi4": {
+      "titre": "Mission: L'Avocat du Diable",
+      "scenario": "Tu vas muscler ton esprit critique en défendant une position que tu ne partages pas !",
+      "instruction": "Choisis une opinion que tu as (sur un sujet, un artiste, une tendance). Maintenant, trouve 3 arguments SOLIDES pour le point de vue opposé. Écris-les. Est-ce que ça change un peu ta vision ?",
+      "xpGagnes": 100
+    }
+  },
+  "m22": {
+    "defi1": {
+      "titre": "Quiz: Arguments vs Opinions",
+      "question": "Quelqu'un dit : 'Ce film est nul parce que je ne l'ai pas aimé.' C'est :",
+      "options": [
+        "Un argument solide basé sur son expérience",
+        "Une opinion déguisée en argument (aucune preuve objective)",
+        "Un fait indiscutable"
+      ],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "'Je n'ai pas aimé' n'est PAS un argument, c'est une opinion personnelle. Un VRAI argument serait : 'Le film a des problèmes de rythme car les 30 dernières minutes traînent sans faire avancer l'histoire.' Arguments = faits + raisonnement. Opinions = ce que tu ressens."
+    },
+    "defi2": {
+      "titre": "Quiz: Sophismes Courants",
+      "question": "Quelqu'un dit : 'Tu ne peux pas critiquer ce chanteur, tu ne sais même pas chanter !' C'est :",
+      "options": [
+        "Un argument valide",
+        "Un sophisme 'attaque personnelle' (ad hominem) - il attaque toi au lieu de ton argument",
+        "Une bonne remarque"
+      ],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "C'est le sophisme AD HOMINEM : attaquer la personne au lieu de son argument. Tu n'as pas besoin d'être chanteur pour critiquer une chanson, comme tu n'as pas besoin d'être chef pour dire qu'un plat est trop salé. L'argument doit être jugé sur sa LOGIQUE, pas sur qui le dit."
+    },
+    "defi3": {
+      "titre": "Mission: Construire un Argument Béton",
+      "scenario": "Tu vas apprendre à structurer un argument que personne ne pourra démonter facilement.",
+      "instruction": "Choisis un sujet qui te tient à cœur. Construis un argument en 3 parties : 1) Ta position claire, 2) 3 preuves/exemples concrets, 3) Anticipe une objection et réponds-y. Écris tout ça.",
+      "xpGagnes": 100
+    },
+    "defi4": {
+      "titre": "Mission: Détecteur de Sophismes",
+      "scenario": "Les sophismes sont partout : pubs, politiques, réseaux sociaux. Tu vas devenir un expert pour les repérer !",
+      "instruction": "Cette semaine, trouve 3 exemples de sophismes dans la vraie vie (pub, discussion, vidéo...). Pour chacun, note : quel sophisme ? Pourquoi c'est trompeur ? Quel serait un VRAI argument à la place ?",
+      "xpGagnes": 100
+    }
+  },
+  "m23": {
+    "defi1": {
+      "titre": "Quiz: Pensée Convergente vs Divergente",
+      "question": "On te demande 'combien font 2+2 ?'. C'est de la pensée :",
+      "options": [
+        "Divergente (plusieurs réponses possibles)",
+        "Convergente (une seule bonne réponse)",
+        "Créative"
+      ],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "La pensée CONVERGENTE cherche LA bonne réponse (maths, logique). La pensée DIVERGENTE explore TOUTES les réponses possibles (créativité). Les deux sont utiles ! Mais l'école entraîne surtout la convergente. La créativité demande d'activer la divergente : 'Et si...?', 'Pourquoi pas...?'"
+    },
+    "defi2": {
+      "titre": "Quiz: Les Tueurs de Créativité",
+      "question": "Quelle phrase tue le plus la créativité ?",
+      "options": [
+        "'Intéressant, dis-m'en plus'",
+        "'On a toujours fait comme ça'",
+        "'Et si on essayait autrement ?'"
+      ],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "'On a toujours fait comme ça' est le TUEUR N°1 de la créativité ! Autres tueurs : 'C'est pas réaliste', 'Ça marchera jamais', 'C'est ridicule'. Ces phrases bloquent les idées avant même qu'elles ne soient explorées. Les meilleures innovations sont venues de gens qui ont ignoré ces tueurs."
+    },
+    "defi3": {
+      "titre": "Mission: Les 30 Idées",
+      "scenario": "Tu vas débloquer ta créativité avec un exercice intense. Le secret : la quantité mène à la qualité. Plus tu génères d'idées, plus tu trouves des pépites !",
+      "instruction": "Choisis un problème simple (ex: comment rendre les cours plus intéressants ?). En 10 minutes chrono, note 30 idées. Oui, 30 ! Ne juge AUCUNE idée. Après, entoure les 3 plus originales.",
+      "xpGagnes": 100
+    },
+    "defi4": {
+      "titre": "Mission: Connexions Impossibles",
+      "scenario": "Les meilleures idées créatives viennent souvent de connexions inattendues entre domaines différents.",
+      "instruction": "Prends 2 objets au hasard (ex: une fourchette et un parapluie). Trouve 5 façons de les combiner en quelque chose de nouveau et utile. Dessine ou décris tes inventions !",
+      "xpGagnes": 100
+    }
+  },
+  "m24": {
+    "defi1": {
+      "titre": "Quiz: Reformuler le Problème",
+      "question": "Problème initial : 'Notre ascenseur est trop lent, les gens se plaignent.' La meilleure reformulation créative serait :",
+      "options": [
+        "'Comment rendre l'ascenseur plus rapide ?'",
+        "'Comment rendre l'attente moins ennuyeuse ?'",
+        "'Comment réduire les plaintes ?'"
+      ],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "GÉNIAL ! La vraie solution trouvée : mettre des miroirs dans l'ascenseur. Les gens se regardent, le temps passe plus vite, plus de plaintes. Pas besoin d'ascenseur plus rapide ! 80% de la créativité est dans la REFORMULATION du problème. 'Comment rendre X plus Y' est souvent la mauvaise question."
+    },
+    "defi2": {
+      "titre": "Quiz: Contraintes Créatives",
+      "question": "Tu dois créer quelque chose mais tu as très peu de moyens. Les contraintes :",
+      "options": [
+        "Tuent la créativité",
+        "Peuvent booster la créativité en forçant à penser différemment",
+        "N'ont aucun effet"
+      ],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "Les contraintes BOOSTENT la créativité ! Twitter a été inventé avec la contrainte des 140 caractères. Les meilleurs films sont souvent ceux avec peu de budget. Pourquoi ? Quand tout est possible, on est paralysé. Les contraintes forcent à trouver des solutions ingénieuses."
+    },
+    "defi3": {
+      "titre": "Mission: SCAMPER un Objet",
+      "scenario": "SCAMPER est une technique puissante : Substituer, Combiner, Adapter, Modifier, Proposer d'autres usages, Éliminer, Réorganiser.",
+      "instruction": "Choisis un objet du quotidien (crayon, sac, chaise...). Applique les 7 lettres de SCAMPER pour trouver 7 façons de le réinventer. Laquelle est la plus prometteuse ?",
+      "xpGagnes": 100
+    },
+    "defi4": {
+      "titre": "Mission: Résoudre à l'Envers",
+      "scenario": "Parfois, la meilleure façon de résoudre un problème est de l'inverser !",
+      "instruction": "Prends un problème réel que tu as. Au lieu de chercher 'comment résoudre X', demande-toi 'comment EMPIRER X au maximum ?' Liste 5 façons d'empirer. Puis inverse chaque idée pour trouver des solutions !",
+      "xpGagnes": 100
+    }
+  },
+  "m25": {
+    "defi1": {
+      "titre": "Quiz: L'Innovation Incrémentale",
+      "question": "La plupart des innovations qui changent nos vies sont :",
+      "options": [
+        "Des inventions révolutionnaires sorties de nulle part",
+        "Des améliorations progressives de choses existantes",
+        "Des accidents"
+      ],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "L'iPhone n'a pas inventé le téléphone, le MP3, ou l'écran tactile - il les a COMBINÉS et améliorés. 90% des innovations sont INCRÉMENTALES : de petites améliorations sur l'existant. Tu n'as pas besoin d'inventer la roue pour être créatif. Améliore ce qui existe !"
+    },
+    "defi2": {
+      "titre": "Quiz: Copier pour Créer",
+      "question": "Les grands artistes et innovateurs :",
+      "options": [
+        "Ne copient jamais personne",
+        "S'inspirent beaucoup des autres puis ajoutent leur touche unique",
+        "Inventent tout à partir de zéro"
+      ],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "Picasso : 'Les bons artistes copient, les grands artistes volent.' Steve Jobs : 'Nous avons toujours été sans honte à voler les bonnes idées.' La créativité commence par observer, s'inspirer, puis TRANSFORMER. Personne ne crée à partir de rien !"
+    },
+    "defi3": {
+      "titre": "Mission: Améliorer Ton Quotidien",
+      "scenario": "L'innovation commence chez toi ! Regarde ton quotidien avec des yeux neufs.",
+      "instruction": "Identifie 3 petites frustrations de ta journée (quelque chose qui t'ennuie, prend trop de temps, ou pourrait être mieux). Pour chacune, imagine une micro-amélioration. Teste-en au moins une !",
+      "xpGagnes": 100
+    },
+    "defi4": {
+      "titre": "Mission: Ton Projet Créatif",
+      "scenario": "Il est temps de passer à l'action avec un vrai projet créatif !",
+      "instruction": "Lance un mini-projet créatif cette semaine : customiser quelque chose, créer du contenu, résoudre un problème pour quelqu'un, améliorer un objet... Peu importe la taille, ce qui compte c'est de FAIRE. Documente ton processus !",
+      "xpGagnes": 100
+    }
+  },
+  "m26": {
+    "defi1": {
+      "titre": "Quiz: Pourquoi Dire Non est Difficile",
+      "question": "Dire non te semble difficile parce que :",
+      "options": [
+        "Tu es faible",
+        "Ton cerveau est programmé pour éviter le conflit et chercher l'approbation sociale",
+        "Tu es trop gentil"
+      ],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "Ce n'est PAS de la faiblesse ! Notre cerveau est câblé pour appartenir au groupe (survie ancestrale). Dire non = risque de rejet = danger pour le cerveau primitif. Mais aujourd'hui, savoir dire non est une COMPÉTENCE ESSENTIELLE. Les personnes qui réussissent savent dire non."
+    },
+    "defi2": {
+      "titre": "Quiz: Le Bon Non",
+      "question": "On te demande un service que tu ne veux pas rendre. La meilleure réponse :",
+      "options": [
+        "'Non !' (sec et direct)",
+        "'Euh... peut-être... je verrai...' (évasif)",
+        "'Non, je ne peux pas cette fois, mais merci d'avoir pensé à moi.'"
+      ],
+      "bonneReponseIndex": 2,
+      "feedbackCorrect": "Le NON ASSERTIF : clair + respectueux. Tu dis non fermement MAIS tu montres que tu apprécies la personne. Pas besoin de te justifier pendant 10 minutes ! Un non poli mais ferme est TOUJOURS mieux qu'un oui à regret ou un peut-être qui traîne."
+    },
+    "defi3": {
+      "titre": "Mission: Ton Premier Non",
+      "scenario": "Tu vas pratiquer l'art de dire non dans une situation réelle mais à faible enjeu.",
+      "instruction": "Cette semaine, dis NON à une petite demande que tu aurais normalement acceptée par facilité (pas quelque chose d'important). Utilise la formule : 'Non, [raison courte optionnelle], mais [élément positif].' Comment t'es-tu senti après ?",
+      "xpGagnes": 100
+    },
+    "defi4": {
+      "titre": "Mission: Ta Phrase Magique",
+      "scenario": "Avoir une phrase prête à l'avance rend le non beaucoup plus facile !",
+      "instruction": "Crée 3 phrases de refus personnalisées que tu pourrais utiliser dans ta vie. Exemples : 'Je ne suis pas dispo mais...', 'Ce n'est pas pour moi mais...', 'J'ai déjà un engagement mais...' Teste-en une cette semaine.",
+      "xpGagnes": 100
+    }
+  },
+  "m27": {
+    "defi1": {
+      "titre": "Quiz: La Pression du Groupe",
+      "question": "Tes amis veulent tous faire quelque chose que tu trouves bête/risqué. Tu ressens :",
+      "options": [
+        "Rien, tu es totalement indépendant",
+        "Une vraie pression car le cerveau déteste être différent du groupe",
+        "Le besoin de faire pareil car ils ont forcément raison"
+      ],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "NORMAL ! L'expérience de Asch (1951) a montré que 75% des gens donnent une réponse FAUSSE pour ne pas contredire le groupe, même quand la vérité est évidente ! La pression sociale est réelle et puissante. La reconnaître est la première étape pour y résister."
+    },
+    "defi2": {
+      "titre": "Quiz: Résister avec Intelligence",
+      "question": "Pour résister à la pression du groupe, la meilleure stratégie est :",
+      "options": [
+        "Insulter le groupe et partir en claquant la porte",
+        "Céder pour ne pas créer de conflit",
+        "Exprimer ton point de vue calmement et assumer d'être différent"
+      ],
+      "bonneReponseIndex": 2,
+      "feedbackCorrect": "Résister ≠ être agressif. Tu peux dire 'Je comprends, mais moi je préfère faire X' sans conflit. Souvent, quelqu'un d'autre dans le groupe pensait pareil mais n'osait pas le dire ! En t'affirmant calmement, tu peux même influencer le groupe positivement."
+    },
+    "defi3": {
+      "titre": "Mission: Identifier Tes Failles",
+      "scenario": "On cède tous à la pression dans certaines situations plus que d'autres. Connaître tes failles te rend plus fort !",
+      "instruction": "Réfléchis : dans quelles situations cèdes-tu le plus facilement à ce que les autres veulent ? (Certains amis ? Certains sujets ? Certains lieux ?) Note 3 situations et pourquoi tu penses que c'est plus dur de résister.",
+      "xpGagnes": 100
+    },
+    "defi4": {
+      "titre": "Mission: Le Désaccord Assumé",
+      "scenario": "Tu vas pratiquer l'art d'assumer une opinion différente.",
+      "instruction": "Dans une discussion de groupe cette semaine, exprime une opinion différente de la majorité (même sur un sujet léger comme un film ou une musique). Observe : comment réagissent les autres ? Comment te sens-tu ?",
+      "xpGagnes": 100
+    }
+  },
+  "m28": {
+    "defi1": {
+      "titre": "Quiz: Confiance vs Arrogance",
+      "question": "La vraie confiance en soi c'est :",
+      "options": [
+        "Penser qu'on est meilleur que les autres",
+        "Savoir qu'on a de la valeur SANS avoir besoin de se comparer",
+        "Ne jamais douter"
+      ],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "La confiance VRAIE vient de l'intérieur, pas de la comparaison. Les gens arrogants sont souvent les MOINS confiants (ils surcompensent). Une personne vraiment confiante peut reconnaître ses faiblesses, écouter les autres, et n'a pas besoin de prouver quoi que ce soit."
+    },
+    "defi2": {
+      "titre": "Quiz: Le Syndrome de l'Imposteur",
+      "question": "Tu réussis quelque chose de bien, mais tu te dis : 'J'ai eu de la chance, je ne mérite pas vraiment.' C'est :",
+      "options": [
+        "De la modestie saine",
+        "Le syndrome de l'imposteur - très courant et souvent faux",
+        "La vérité objective"
+      ],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "Le SYNDROME DE L'IMPOSTEUR touche 70% des gens ! C'est cette voix qui dit 'tu ne mérites pas'. Même des PDG, des stars, des experts le ressentent. Reconnaître ce syndrome te permet de le combattre : ce n'est pas la réalité, c'est ton cerveau qui joue contre toi."
+    },
+    "defi3": {
+      "titre": "Mission: Ton Journal de Victoires",
+      "scenario": "On oublie vite nos réussites mais on rumine nos échecs. Tu vas corriger ce déséquilibre !",
+      "instruction": "Commence un 'journal de victoires' : chaque soir pendant 1 semaine, note 3 choses dont tu peux être fier(e) aujourd'hui (même petites). En fin de semaine, relis tout. Comment te sens-tu ?",
+      "xpGagnes": 100
+    },
+    "defi4": {
+      "titre": "Mission: Sortir de Ta Zone de Confort",
+      "scenario": "La confiance se construit en FAISANT des choses qui te font un peu peur.",
+      "instruction": "Cette semaine, fais UNE chose qui te sort de ta zone de confort (parler à quelqu'un de nouveau, essayer une nouvelle activité, lever la main en classe...). Note : avant (comment tu te sentais), pendant (ce qui s'est passé), après (ce que tu as appris).",
+      "xpGagnes": 100
+    }
+  },
+  "m29": {
+    "defi1": {
+      "titre": "Quiz: Ton Image en Ligne",
+      "question": "Ce que tu postes sur les réseaux sociaux :",
+      "options": [
+        "Disparaît après quelques jours",
+        "Peut rester accessible pendant des ANNÉES et être vu par des inconnus (employeurs, facs...)",
+        "N'est vu que par tes amis"
+      ],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "TOUT ce que tu postes peut potentiellement rester pour toujours et être vu par n'importe qui. Les recruteurs vérifient les réseaux sociaux. Des universités refusent des candidats à cause de vieux posts. La règle d'or : ne poste rien que tu ne voudrais pas voir sur un panneau géant devant ton école."
+    },
+    "defi2": {
+      "titre": "Quiz: Vie Privée et Données",
+      "question": "Les apps 'gratuites' gagnent de l'argent grâce à :",
+      "options": [
+        "La générosité de leurs créateurs",
+        "Tes données personnelles qu'elles vendent aux annonceurs",
+        "La publicité uniquement"
+      ],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "'Si c'est gratuit, c'est TOI le produit.' Facebook, Instagram, TikTok gagnent des milliards en vendant des infos sur toi aux annonceurs : tes goûts, habitudes, localisations, relations... Ces données valent de l'or. Chaque clic que tu fais nourrit ton profil commercial."
+    },
+    "defi3": {
+      "titre": "Mission: Audit de Ta Présence",
+      "scenario": "Il est temps de voir ce que les autres voient quand ils te cherchent en ligne !",
+      "instruction": "Tape ton nom dans Google (en navigation privée). Regarde aussi tes profils sociaux comme si tu étais un recruteur ou un parent. Note 3 choses que tu devrais changer ou supprimer, et 3 choses positives à mettre en avant.",
+      "xpGagnes": 100
+    },
+    "defi4": {
+      "titre": "Mission: Paramètres de Confidentialité",
+      "scenario": "Tes paramètres de confidentialité sont probablement plus permissifs que tu ne le penses.",
+      "instruction": "Prends 15 minutes pour vérifier les paramètres de confidentialité de tes 3 réseaux/apps principaux. Qui peut voir quoi ? Quelles données sont collectées ? Modifie ce qui te semble trop intrusif.",
+      "xpGagnes": 100
+    }
+  },
+  "m30": {
+    "defi1": {
+      "titre": "Quiz: L'Algorithme Sait",
+      "question": "Pourquoi TikTok/Instagram te montrent certaines vidéos plutôt que d'autres ?",
+      "options": [
+        "Au hasard",
+        "Un algorithme analyse tout ce que tu fais pour te montrer ce qui te gardera PLUS LONGTEMPS",
+        "Ce sont les vidéos les plus populaires"
+      ],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "L'algo analyse : ce que tu regardes, combien de temps, ce que tu likes, commentes, partages, qui tu suis, à quelle heure tu es actif... Puis il prédit ce qui te gardera scotché. Ce n'est pas pour ton bien-être, c'est pour le business. Plus tu restes = plus de pubs = plus d'argent."
+    },
+    "defi2": {
+      "titre": "Quiz: La Comparaison Sociale",
+      "question": "Après 30 minutes sur Instagram, tu te sens souvent :",
+      "options": [
+        "Mieux car tu vois de belles choses",
+        "Moins bien car tu te compares à des vies 'parfaites' qui sont en fait des mises en scène",
+        "Pareil"
+      ],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "Les études sont claires : plus on utilise les réseaux, plus l'anxiété et la dépression augmentent. Pourquoi ? On compare notre vie RÉELLE aux vies MISES EN SCÈNE des autres. Personne ne poste ses moments de doute, d'ennui, d'échec. Tu compares tes coulisses à leur scène."
+    },
+    "defi3": {
+      "titre": "Mission: Décortiquer Ton Feed",
+      "scenario": "Tu vas analyser consciemment ce que l'algorithme te pousse.",
+      "instruction": "Pendant 3 jours, note : quels types de contenu te sont suggérés ? Comment te sens-tu après les avoir vus ? Vois-tu des patterns (ex: toujours des trucs qui te font sentir mal ou envieux) ? Que pourrais-tu changer ?",
+      "xpGagnes": 100
+    },
+    "defi4": {
+      "titre": "Mission: Reprendre le Contrôle",
+      "scenario": "Tu vas entraîner l'algorithme à te montrer ce que TU veux, pas ce qui sert le business.",
+      "instruction": "Pendant 1 semaine : 1) Ne regarde PAS les contenus qui te font sentir mal, 2) Like/sauvegarde uniquement les contenus VRAIMENT utiles ou positifs, 3) Unfollow 5 comptes qui ne t'apportent rien. Note la différence dans ton feed.",
+      "xpGagnes": 100
+    }
+  },
+  "m31": {
+    "defi1": {
+      "titre": "Quiz: Temps d'Écran Réel",
+      "question": "Si tu estimes passer 2h par jour sur ton téléphone, la réalité est probablement :",
+      "options": [
+        "2h (les gens estiment bien)",
+        "Beaucoup plus (on sous-estime toujours car on ne voit pas le temps passer)",
+        "Moins de 2h"
+      ],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "Les études montrent qu'on sous-estime de 50% notre temps d'écran réel ! 'Juste 5 minutes' devient 30 minutes. La moyenne des ados est 7h+ par jour sur les écrans. Vérifie ton temps d'écran réel dans tes paramètres - tu risques d'être surpris(e)."
+    },
+    "defi2": {
+      "titre": "Quiz: Le Vrai Coût",
+      "question": "3h par jour sur les réseaux sociaux pendant 1 an = combien de temps au total ?",
+      "options": [
+        "100 heures",
+        "Plus de 1000 heures (soit 45 jours non-stop !)",
+        "500 heures"
+      ],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "3h × 365 jours = 1095 heures = 45,6 JOURS passés à scroller. Imagine ce que tu pourrais faire avec 45 jours : apprendre une langue, un instrument, créer quelque chose d'incroyable... Ce n'est pas qu'il faut tout supprimer, mais CHOISIR consciemment ce qu'on fait de ce temps."
+    },
+    "defi3": {
+      "titre": "Mission: Diagnostic Écran",
+      "scenario": "Avant de changer quoi que ce soit, tu dois savoir où tu en es vraiment.",
+      "instruction": "Cette semaine : 1) Vérifie ton temps d'écran réel dans les paramètres, 2) Note les 3 apps où tu passes le plus de temps, 3) Demande-toi honnêtement : ce temps me rend-il plus heureux/meilleur ? Pour chaque app, note un 👍 ou 👎.",
+      "xpGagnes": 100
+    },
+    "defi4": {
+      "titre": "Mission: Digital Detox Mini",
+      "scenario": "Tu vas tester une mini détox pour reprendre le contrôle.",
+      "instruction": "Choisis UNE journée cette semaine (ou une demi-journée) où tu n'utiliseras les réseaux que 30 minutes max. Mets ton téléphone en mode 'ne pas déranger'. Note : comment te sens-tu ? Que fais-tu de ce temps libre ? Est-ce aussi dur que prévu ?",
+      "xpGagnes": 100
+    }
+  }
+}
+

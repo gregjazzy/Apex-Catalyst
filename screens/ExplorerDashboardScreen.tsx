@@ -317,6 +317,7 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
     const [speedDrillStats, setSpeedDrillStats] = useState<SpeedDrillStats | null>(null);
     const [streak, setStreak] = useState<UserStreak | null>(null);
     const [isSoloExplorer, setIsSoloExplorer] = useState(false);
+    const [explorerAgeLevel, setExplorerAgeLevel] = useState<'explorer' | 'challenger' | 'leader'>('explorer');
     const [showSpeedDrillDetails, setShowSpeedDrillDetails] = useState(false);
     const [loading, setLoading] = useState(true);
     const [showMascot, setShowMascot] = useState(false);
@@ -404,12 +405,13 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
         try {
             const userId = user?.id || 'sim_explorer'; 
             
-            // NOUVEAU : Charger le profil pour vérifier si solo
+            // NOUVEAU : Charger le profil pour vérifier si solo et récupérer le niveau d'âge
             if (user?.id) {
                 const profile = await getExplorerProfile(user.id);
                 if (profile) {
                     setIsSoloExplorer(profile.is_solo === true);
-                    setUserPin(profile.pin_code || ''); // Récupérer le PIN
+                    setUserPin(profile.pin_code || '');
+                    setExplorerAgeLevel(profile.age_level || 'explorer');
                 }
             }
             
@@ -1388,7 +1390,8 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                     </View>
                     
                     {/* Affichage des modules par blocs thématiques avec SÉPARATEURS VISUELS */}
-                    {MODULE_BLOCKS.map((block, blockIndex) => {
+                    {/* Filtrer les blocs selon le niveau d'âge de l'explorateur */}
+                    {MODULE_BLOCKS.filter(block => block.ageLevel === 'all' || block.ageLevel === explorerAgeLevel).map((block, blockIndex) => {
                         // Filtrer les modules de ce bloc
                         const blockModules = modules.filter(m => block.moduleIds.includes(m.id));
                         if (blockModules.length === 0) return null;

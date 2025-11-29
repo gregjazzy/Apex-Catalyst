@@ -180,62 +180,179 @@ export interface ModuleBlock {
   color: string;             // Couleur principale du bloc
   isFree: boolean;           // Si le bloc est gratuit
   moduleIds: string[];       // IDs des modules dans ce bloc
+  ageLevel: AgeLevel | 'all'; // Niveau d'âge requis pour ce bloc
 }
 
 export const MODULE_BLOCKS: ModuleBlock[] = [
+  // ============================================
+  // EXPLORER (10-12 ans) - Modules existants
+  // ============================================
   {
     id: 'discovery',
     titleKey: 'blocks.discovery.title',
     descriptionKey: 'blocks.discovery.description',
-    icon: 'Rocket', // Icône Lucide
-    color: '#10B981', // Vert
+    icon: 'Rocket',
+    color: '#10B981',
     isFree: true,
-    moduleIds: ['m12']
+    moduleIds: ['m12'],
+    ageLevel: 'all'
   },
   {
     id: 'ai_future',
     titleKey: 'blocks.ai_future.title',
     descriptionKey: 'blocks.ai_future.description',
-    icon: 'Brain', // Icône Lucide
-    color: '#3B82F6', // Bleu
+    icon: 'Brain',
+    color: '#3B82F6',
     isFree: false,
-    moduleIds: ['m14', 'm15', 'm16', 'm17', 'm18', 'm19']
+    moduleIds: ['m14', 'm15', 'm16', 'm17', 'm18', 'm19'],
+    ageLevel: 'all'
   },
   {
     id: 'leadership',
     titleKey: 'blocks.leadership.title',
     descriptionKey: 'blocks.leadership.description',
-    icon: 'Crown', // Icône Lucide
-    color: '#F59E0B', // Orange
+    icon: 'Crown',
+    color: '#F59E0B',
     isFree: false,
-    moduleIds: ['m13', 'm5', 'm10', 'm7']
+    moduleIds: ['m13', 'm5', 'm10', 'm7'],
+    ageLevel: 'explorer'
   },
   {
     id: 'strategy',
     titleKey: 'blocks.strategy.title',
     descriptionKey: 'blocks.strategy.description',
-    icon: 'Target', // Icône Lucide
-    color: '#8B5CF6', // Violet
+    icon: 'Target',
+    color: '#8B5CF6',
     isFree: false,
-    moduleIds: ['m1', 'm4', 'm2']
+    moduleIds: ['m1', 'm4', 'm2'],
+    ageLevel: 'explorer'
   },
   {
     id: 'execution',
     titleKey: 'blocks.execution.title',
     descriptionKey: 'blocks.execution.description',
-    icon: 'Zap', // Icône Lucide
-    color: '#06B6D4', // Cyan
+    icon: 'Zap',
+    color: '#06B6D4',
     isFree: false,
-    moduleIds: ['m3', 'm8', 'm6']
+    moduleIds: ['m3', 'm8', 'm6'],
+    ageLevel: 'explorer'
   },
   {
     id: 'excellence',
     titleKey: 'blocks.excellence.title',
     descriptionKey: 'blocks.excellence.description',
-    icon: 'Trophy', // Icône Lucide
-    color: '#EF4444', // Red
+    icon: 'Trophy',
+    color: '#EF4444',
     isFree: false,
-    moduleIds: ['m9', 'm11']
+    moduleIds: ['m9', 'm11'],
+    ageLevel: 'explorer'
+  },
+  // ============================================
+  // CHALLENGER (13-15 ans) - 12 nouveaux modules
+  // ============================================
+  {
+    id: 'critical_thinking',
+    titleKey: 'blocks.critical_thinking.title',
+    descriptionKey: 'blocks.critical_thinking.description',
+    icon: 'Search',
+    color: '#EC4899', // Rose
+    isFree: false,
+    moduleIds: ['m20', 'm21', 'm22'],
+    ageLevel: 'challenger'
+  },
+  {
+    id: 'creativity',
+    titleKey: 'blocks.creativity.title',
+    descriptionKey: 'blocks.creativity.description',
+    icon: 'Lightbulb',
+    color: '#F97316', // Orange vif
+    isFree: false,
+    moduleIds: ['m23', 'm24', 'm25'],
+    ageLevel: 'challenger'
+  },
+  {
+    id: 'self_assertion',
+    titleKey: 'blocks.self_assertion.title',
+    descriptionKey: 'blocks.self_assertion.description',
+    icon: 'Shield',
+    color: '#14B8A6', // Teal
+    isFree: false,
+    moduleIds: ['m26', 'm27', 'm28'],
+    ageLevel: 'challenger'
+  },
+  {
+    id: 'digital_life',
+    titleKey: 'blocks.digital_life.title',
+    descriptionKey: 'blocks.digital_life.description',
+    icon: 'Smartphone',
+    color: '#6366F1', // Indigo
+    isFree: false,
+    moduleIds: ['m29', 'm30', 'm31'],
+    ageLevel: 'challenger'
+  },
+  // ============================================
+  // LEADER (16-18 ans) - 12 nouveaux modules
+  // ============================================
+  {
+    id: 'orientation',
+    titleKey: 'blocks.orientation.title',
+    descriptionKey: 'blocks.orientation.description',
+    icon: 'Compass',
+    color: '#0EA5E9', // Bleu ciel
+    isFree: false,
+    moduleIds: ['m32', 'm33', 'm34'],
+    ageLevel: 'leader'
+  },
+  {
+    id: 'advanced_leadership',
+    titleKey: 'blocks.advanced_leadership.title',
+    descriptionKey: 'blocks.advanced_leadership.description',
+    icon: 'Users',
+    color: '#A855F7', // Violet
+    isFree: false,
+    moduleIds: ['m35', 'm36', 'm37'],
+    ageLevel: 'leader'
+  },
+  {
+    id: 'finance',
+    titleKey: 'blocks.finance.title',
+    descriptionKey: 'blocks.finance.description',
+    icon: 'Wallet',
+    color: '#22C55E', // Vert
+    isFree: false,
+    moduleIds: ['m38', 'm39', 'm40'],
+    ageLevel: 'leader'
+  },
+  {
+    id: 'pro_world',
+    titleKey: 'blocks.pro_world.title',
+    descriptionKey: 'blocks.pro_world.description',
+    icon: 'Briefcase',
+    color: '#EAB308', // Jaune
+    isFree: false,
+    moduleIds: ['m41', 'm42', 'm43'],
+    ageLevel: 'leader'
+  },
+  // Nouveaux blocs
+  {
+    id: 'stress_communication',
+    titleKey: 'blocks.stress_communication.title',
+    descriptionKey: 'blocks.stress_communication.description',
+    icon: 'Heart',
+    color: '#EF4444', // Rouge
+    isFree: false,
+    moduleIds: ['m44', 'm45'],
+    ageLevel: 'challenger'
+  },
+  {
+    id: 'entrepreneurship_autonomy',
+    titleKey: 'blocks.entrepreneurship_autonomy.title',
+    descriptionKey: 'blocks.entrepreneurship_autonomy.description',
+    icon: 'Rocket',
+    color: '#F97316', // Orange
+    isFree: false,
+    moduleIds: ['m46', 'm47'],
+    ageLevel: 'leader'
   }
 ];
 
@@ -245,6 +362,7 @@ const MODULE_DISPLAY_ORDER = MODULE_BLOCKS.flatMap(block => block.moduleIds);
 // IDs techniques des modules (IMMUABLES - NE JAMAIS RENOMMER)
 // Ces IDs sont des clés primaires utilisées dans la DB, traductions, et badges
 const BASE_MODULE_DATA_SIM = [
+  // Explorer (m1-m19)
   { id: 'm1', isUnlocked: true },
   { id: 'm2', isUnlocked: true },
   { id: 'm3', isUnlocked: true },
@@ -264,6 +382,38 @@ const BASE_MODULE_DATA_SIM = [
   { id: 'm17', isUnlocked: true },
   { id: 'm18', isUnlocked: true },
   { id: 'm19', isUnlocked: true },
+  // Challenger (m20-m31) - Esprit critique, Créativité, Affirmation, Digital
+  { id: 'm20', isUnlocked: true }, // Esprit Critique 1 - Fake news
+  { id: 'm21', isUnlocked: true }, // Esprit Critique 2 - Biais cognitifs
+  { id: 'm22', isUnlocked: true }, // Esprit Critique 3 - Argumentation
+  { id: 'm23', isUnlocked: true }, // Créativité 1 - Pensée divergente
+  { id: 'm24', isUnlocked: true }, // Créativité 2 - Résolution créative
+  { id: 'm25', isUnlocked: true }, // Créativité 3 - Innovation
+  { id: 'm26', isUnlocked: true }, // Affirmation 1 - Dire non
+  { id: 'm27', isUnlocked: true }, // Affirmation 2 - Pression sociale
+  { id: 'm28', isUnlocked: true }, // Affirmation 3 - Confiance avancée
+  { id: 'm29', isUnlocked: true }, // Digital 1 - Identité numérique
+  { id: 'm30', isUnlocked: true }, // Digital 2 - Réseaux sociaux
+  { id: 'm31', isUnlocked: true }, // Digital 3 - Équilibre digital
+  // Leader (m32-m43) - Orientation, Leadership, Finance, Pro
+  { id: 'm32', isUnlocked: true }, // Orientation 1 - Se connaître
+  { id: 'm33', isUnlocked: true }, // Orientation 2 - Explorer les voies
+  { id: 'm34', isUnlocked: true }, // Orientation 3 - Plan d'action
+  { id: 'm35', isUnlocked: true }, // Leadership 1 - Inspirer
+  { id: 'm36', isUnlocked: true }, // Leadership 2 - Gérer une équipe
+  { id: 'm37', isUnlocked: true }, // Leadership 3 - Projets collectifs
+  { id: 'm38', isUnlocked: true }, // Finance 1 - Budget personnel
+  { id: 'm39', isUnlocked: true }, // Finance 2 - Épargne et investissement
+  { id: 'm40', isUnlocked: true }, // Finance 3 - Entrepreneuriat financier
+  { id: 'm41', isUnlocked: true }, // Pro 1 - CV et entretiens
+  { id: 'm42', isUnlocked: true }, // Pro 2 - Networking
+  { id: 'm43', isUnlocked: true }, // Pro 3 - Premier emploi
+  // Nouveaux modules Challenger
+  { id: 'm44', isUnlocked: true }, // Gestion du stress
+  { id: 'm45', isUnlocked: true }, // Prise de parole
+  // Nouveaux modules Leader
+  { id: 'm46', isUnlocked: true }, // Entrepreneuriat
+  { id: 'm47', isUnlocked: true }, // Autonomie quotidienne
 ];
 
 interface BaseDefi {
@@ -387,7 +537,191 @@ const BASE_DEFIS_SIM: Record<string, BaseDefi[]> = {
         { id: 'defi3', xpValue: 100, requires: [] },
         { id: 'defi4', xpValue: 100, requires: [] },
         { id: 'defi5', xpValue: 100, requires: [] },
-    ]
+    ],
+    // ============================================
+    // CHALLENGER (13-15 ans) - m20 à m31
+    // ============================================
+    // Bloc Esprit Critique
+    m20: [ // Fake News et Désinformation
+        { id: 'defi1', xpValue: 100, requires: [] }, // QCM
+        { id: 'defi2', xpValue: 100, requires: [] }, // QCM
+        { id: 'defi3', xpValue: 100, requires: [] }, // Mission
+        { id: 'defi4', xpValue: 100, requires: [] }, // Mission
+    ],
+    m21: [ // Biais Cognitifs
+        { id: 'defi1', xpValue: 100, requires: [] },
+        { id: 'defi2', xpValue: 100, requires: [] },
+        { id: 'defi3', xpValue: 100, requires: [] },
+        { id: 'defi4', xpValue: 100, requires: [] },
+    ],
+    m22: [ // Art de l'Argumentation
+        { id: 'defi1', xpValue: 100, requires: [] },
+        { id: 'defi2', xpValue: 100, requires: [] },
+        { id: 'defi3', xpValue: 100, requires: [] },
+        { id: 'defi4', xpValue: 100, requires: [] },
+    ],
+    // Bloc Créativité
+    m23: [ // Pensée Divergente
+        { id: 'defi1', xpValue: 100, requires: [] },
+        { id: 'defi2', xpValue: 100, requires: [] },
+        { id: 'defi3', xpValue: 100, requires: [] },
+        { id: 'defi4', xpValue: 100, requires: [] },
+    ],
+    m24: [ // Résolution Créative
+        { id: 'defi1', xpValue: 100, requires: [] },
+        { id: 'defi2', xpValue: 100, requires: [] },
+        { id: 'defi3', xpValue: 100, requires: [] },
+        { id: 'defi4', xpValue: 100, requires: [] },
+    ],
+    m25: [ // Innovation au Quotidien
+        { id: 'defi1', xpValue: 100, requires: [] },
+        { id: 'defi2', xpValue: 100, requires: [] },
+        { id: 'defi3', xpValue: 100, requires: [] },
+        { id: 'defi4', xpValue: 100, requires: [] },
+    ],
+    // Bloc Affirmation de Soi
+    m26: [ // Savoir Dire Non
+        { id: 'defi1', xpValue: 100, requires: [] },
+        { id: 'defi2', xpValue: 100, requires: [] },
+        { id: 'defi3', xpValue: 100, requires: [] },
+        { id: 'defi4', xpValue: 100, requires: [] },
+    ],
+    m27: [ // Résister à la Pression
+        { id: 'defi1', xpValue: 100, requires: [] },
+        { id: 'defi2', xpValue: 100, requires: [] },
+        { id: 'defi3', xpValue: 100, requires: [] },
+        { id: 'defi4', xpValue: 100, requires: [] },
+    ],
+    m28: [ // Confiance Avancée
+        { id: 'defi1', xpValue: 100, requires: [] },
+        { id: 'defi2', xpValue: 100, requires: [] },
+        { id: 'defi3', xpValue: 100, requires: [] },
+        { id: 'defi4', xpValue: 100, requires: [] },
+    ],
+    // Bloc Vie Digitale
+    m29: [ // Identité Numérique
+        { id: 'defi1', xpValue: 100, requires: [] },
+        { id: 'defi2', xpValue: 100, requires: [] },
+        { id: 'defi3', xpValue: 100, requires: [] },
+        { id: 'defi4', xpValue: 100, requires: [] },
+    ],
+    m30: [ // Maîtriser les Réseaux
+        { id: 'defi1', xpValue: 100, requires: [] },
+        { id: 'defi2', xpValue: 100, requires: [] },
+        { id: 'defi3', xpValue: 100, requires: [] },
+        { id: 'defi4', xpValue: 100, requires: [] },
+    ],
+    m31: [ // Équilibre Digital
+        { id: 'defi1', xpValue: 100, requires: [] },
+        { id: 'defi2', xpValue: 100, requires: [] },
+        { id: 'defi3', xpValue: 100, requires: [] },
+        { id: 'defi4', xpValue: 100, requires: [] },
+    ],
+    // ============================================
+    // LEADER (16-18 ans) - m32 à m43
+    // ============================================
+    // Bloc Orientation
+    m32: [ // Se Connaître
+        { id: 'defi1', xpValue: 100, requires: [] },
+        { id: 'defi2', xpValue: 100, requires: [] },
+        { id: 'defi3', xpValue: 100, requires: [] },
+        { id: 'defi4', xpValue: 100, requires: [] },
+    ],
+    m33: [ // Explorer les Voies
+        { id: 'defi1', xpValue: 100, requires: [] },
+        { id: 'defi2', xpValue: 100, requires: [] },
+        { id: 'defi3', xpValue: 100, requires: [] },
+        { id: 'defi4', xpValue: 100, requires: [] },
+    ],
+    m34: [ // Plan d'Action Pro
+        { id: 'defi1', xpValue: 100, requires: [] },
+        { id: 'defi2', xpValue: 100, requires: [] },
+        { id: 'defi3', xpValue: 100, requires: [] },
+        { id: 'defi4', xpValue: 100, requires: [] },
+    ],
+    // Bloc Leadership Avancé
+    m35: [ // Inspirer les Autres
+        { id: 'defi1', xpValue: 100, requires: [] },
+        { id: 'defi2', xpValue: 100, requires: [] },
+        { id: 'defi3', xpValue: 100, requires: [] },
+        { id: 'defi4', xpValue: 100, requires: [] },
+    ],
+    m36: [ // Gérer une Équipe
+        { id: 'defi1', xpValue: 100, requires: [] },
+        { id: 'defi2', xpValue: 100, requires: [] },
+        { id: 'defi3', xpValue: 100, requires: [] },
+        { id: 'defi4', xpValue: 100, requires: [] },
+    ],
+    m37: [ // Mener un Projet
+        { id: 'defi1', xpValue: 100, requires: [] },
+        { id: 'defi2', xpValue: 100, requires: [] },
+        { id: 'defi3', xpValue: 100, requires: [] },
+        { id: 'defi4', xpValue: 100, requires: [] },
+    ],
+    // Bloc Finance Personnelle
+    m38: [ // Mon Premier Budget
+        { id: 'defi1', xpValue: 100, requires: [] },
+        { id: 'defi2', xpValue: 100, requires: [] },
+        { id: 'defi3', xpValue: 100, requires: [] },
+        { id: 'defi4', xpValue: 100, requires: [] },
+    ],
+    m39: [ // Épargner et Investir
+        { id: 'defi1', xpValue: 100, requires: [] },
+        { id: 'defi2', xpValue: 100, requires: [] },
+        { id: 'defi3', xpValue: 100, requires: [] },
+        { id: 'defi4', xpValue: 100, requires: [] },
+    ],
+    m40: [ // Esprit Entrepreneur
+        { id: 'defi1', xpValue: 100, requires: [] },
+        { id: 'defi2', xpValue: 100, requires: [] },
+        { id: 'defi3', xpValue: 100, requires: [] },
+        { id: 'defi4', xpValue: 100, requires: [] },
+    ],
+    // Bloc Monde Pro
+    m41: [ // CV et Entretiens
+        { id: 'defi1', xpValue: 100, requires: [] },
+        { id: 'defi2', xpValue: 100, requires: [] },
+        { id: 'defi3', xpValue: 100, requires: [] },
+        { id: 'defi4', xpValue: 100, requires: [] },
+    ],
+    m42: [ // Networking Efficace
+        { id: 'defi1', xpValue: 100, requires: [] },
+        { id: 'defi2', xpValue: 100, requires: [] },
+        { id: 'defi3', xpValue: 100, requires: [] },
+        { id: 'defi4', xpValue: 100, requires: [] },
+    ],
+    m43: [ // Réussir son Entrée Pro
+        { id: 'defi1', xpValue: 100, requires: [] },
+        { id: 'defi2', xpValue: 100, requires: [] },
+        { id: 'defi3', xpValue: 100, requires: [] },
+        { id: 'defi4', xpValue: 100, requires: [] },
+    ],
+    // Nouveaux modules Challenger
+    m44: [ // Gestion du stress
+        { id: 'defi1', xpValue: 100, requires: [] },
+        { id: 'defi2', xpValue: 100, requires: [] },
+        { id: 'defi3', xpValue: 100, requires: [] },
+        { id: 'defi4', xpValue: 100, requires: [] },
+    ],
+    m45: [ // Prise de parole
+        { id: 'defi1', xpValue: 100, requires: [] },
+        { id: 'defi2', xpValue: 100, requires: [] },
+        { id: 'defi3', xpValue: 100, requires: [] },
+        { id: 'defi4', xpValue: 100, requires: [] },
+    ],
+    // Nouveaux modules Leader
+    m46: [ // Entrepreneuriat
+        { id: 'defi1', xpValue: 100, requires: [] },
+        { id: 'defi2', xpValue: 100, requires: [] },
+        { id: 'defi3', xpValue: 100, requires: [] },
+        { id: 'defi4', xpValue: 100, requires: [] },
+    ],
+    m47: [ // Autonomie quotidienne
+        { id: 'defi1', xpValue: 100, requires: [] },
+        { id: 'defi2', xpValue: 100, requires: [] },
+        { id: 'defi3', xpValue: 100, requires: [] },
+        { id: 'defi4', xpValue: 100, requires: [] },
+    ],
 };
 
 // --- Logique de Transformation des Données ---
@@ -757,11 +1091,11 @@ export const createSoloExplorer = async (name: string, pin: string, ageLevel?: A
         .insert({
             name,
             pin_code: pin,
-            mentor_id: null, // Pas de mentor
+            mentor_id: null,
             is_solo: true,
             is_active: true,
             xp_total: 0,
-            age_level: ageLevel || 'explorer', // Niveau d'âge par défaut
+            age_level: ageLevel || 'explorer',
         })
         .select()
         .single();

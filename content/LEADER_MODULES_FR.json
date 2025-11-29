@@ -1,0 +1,435 @@
+{
+  "m32": {
+    "defi1": {
+      "titre": "Quiz: Tes Valeurs Fondamentales",
+      "question": "Quand tu dois faire un choix important, la meilleure boussole c'est :",
+      "options": [
+        "Ce que tes parents veulent",
+        "Ce que font tes amis",
+        "Tes valeurs profondes (ce qui compte vraiment pour toi)"
+      ],
+      "bonneReponseIndex": 2,
+      "feedbackCorrect": "Tes VALEURS sont ta boussole interne. Elles guident tes décisions quand le chemin n'est pas clair. Liberté ? Sécurité ? Créativité ? Famille ? Aventure ? Impact ? Les connaître te permet de faire des choix alignés avec qui tu es vraiment, pas avec ce que les autres attendent."
+    },
+    "defi2": {
+      "titre": "Quiz: Forces vs Compétences",
+      "question": "Quelle est la différence entre une force et une compétence ?",
+      "options": [
+        "C'est la même chose",
+        "Une force est naturelle et te donne de l'énergie ; une compétence s'apprend",
+        "Une compétence est plus importante"
+      ],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "Tu peux APPRENDRE à faire quelque chose (compétence) sans que ce soit une force. Les forces sont des activités qui : 1) Te viennent naturellement, 2) Te donnent de l'énergie, 3) Te mettent dans un état de 'flow'. Orientation idéale = métier qui utilise tes FORCES, pas juste tes compétences."
+    },
+    "defi3": {
+      "titre": "Mission: Carte de Tes Valeurs",
+      "scenario": "Tu vas identifier les valeurs qui comptent vraiment pour toi.",
+      "instruction": "Liste 20 valeurs (liberté, sécurité, créativité, famille, argent, aventure, reconnaissance, impact, autonomie...). Élimine-les une par une jusqu'à n'en garder que 5. Puis classe ces 5 par ordre d'importance. Ce sont TES valeurs prioritaires.",
+      "xpGagnes": 100
+    },
+    "defi4": {
+      "titre": "Mission: Découvrir Tes Forces",
+      "scenario": "Tu vas identifier ce qui te rend unique.",
+      "instruction": "Réponds à ces 3 questions : 1) Quelles activités te font perdre la notion du temps ? 2) Sur quoi les gens te demandent-ils souvent de l'aide ? 3) Qu'est-ce que tu fais mieux que la moyenne sans effort particulier ? Les réponses révèlent tes forces naturelles.",
+      "xpGagnes": 100
+    }
+  },
+  "m33": {
+    "defi1": {
+      "titre": "Quiz: Au-delà des Métiers Connus",
+      "question": "Le métier que tu feras dans 10 ans :",
+      "options": [
+        "Existe déjà et tu le connais",
+        "N'existe peut-être pas encore aujourd'hui",
+        "Sera forcément un des 10 métiers les plus populaires"
+      ],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "85% des métiers de 2030 n'existaient pas en 2010 ! 'Community Manager', 'Data Scientist', 'UX Designer' n'existaient pas il y a 15 ans. Ne te limite pas aux métiers que tu connais. Pense en termes de COMPÉTENCES et de DOMAINES qui te passionnent, pas de titres fixes."
+    },
+    "defi2": {
+      "titre": "Quiz: L'Ikigai",
+      "question": "L'Ikigai japonais dit que le job idéal est à l'intersection de :",
+      "options": [
+        "Argent et prestige",
+        "Ce que tu aimes, ce que tu fais bien, ce dont le monde a besoin, ce pour quoi on peut te payer",
+        "Passion et facilité"
+      ],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "L'IKIGAI est une boussole puissante : 🔴 Passion (tu aimes), 🔵 Mission (le monde en a besoin), 🟡 Profession (on te paye), 🟢 Vocation (tu es doué). Le sweet spot est au centre des 4. C'est rare de le trouver du premier coup, mais ça guide ta recherche !"
+    },
+    "defi3": {
+      "titre": "Mission: Explorer un Métier Inconnu",
+      "scenario": "Tu vas découvrir un univers professionnel que tu ne connais pas.",
+      "instruction": "Choisis un métier dont tu n'as jamais entendu parler (cherche 'métiers insolites' ou 'métiers d'avenir'). Fais des recherches : en quoi ça consiste ? Quel parcours ? Quel quotidien ? Qu'est-ce qui te surprend ou t'attire ?",
+      "xpGagnes": 100
+    },
+    "defi4": {
+      "titre": "Mission: Interview d'un Pro",
+      "scenario": "Rien ne vaut la parole de quelqu'un qui fait le métier !",
+      "instruction": "Trouve quelqu'un (famille, ami de parents, LinkedIn...) qui fait un métier qui t'intéresse. Pose-lui 5 questions : Comment en es-tu arrivé là ? Qu'aimes-tu le plus/moins ? Quel conseil pour quelqu'un qui veut faire ça ? Note ses réponses.",
+      "xpGagnes": 100
+    }
+  },
+  "m34": {
+    "defi1": {
+      "titre": "Quiz: Plan A, B, C",
+      "question": "Pour ton orientation, tu devrais avoir :",
+      "options": [
+        "Un seul plan précis et ne jamais en dévier",
+        "Plusieurs options (Plan A, B, C) car la vie est imprévisible",
+        "Aucun plan, tu verras bien"
+      ],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "Les plans changent ! Avoir un Plan A (ton idéal), un Plan B (alternative proche), et un Plan C (complètement différent) te rend adaptable. Les personnes qui réussissent ont souvent suivi un chemin très différent de leur plan initial. La flexibilité est une force."
+    },
+    "defi2": {
+      "titre": "Quiz: Les Soft Skills du Futur",
+      "question": "Dans 10 ans, les compétences les plus recherchées seront :",
+      "options": [
+        "Techniques pures (coder, calculer...)",
+        "Soft skills (créativité, communication, adaptabilité, esprit critique)",
+        "Diplômes prestigieux"
+      ],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "L'IA fera les tâches techniques. Les humains seront recrutés pour ce que l'IA ne sait pas faire : créativité, empathie, leadership, résolution de problèmes complexes, communication. Les SOFT SKILLS seront LA différence. Tu es dans Apex = tu développes exactement ces compétences !"
+    },
+    "defi3": {
+      "titre": "Mission: Ton Plan A/B/C",
+      "scenario": "Tu vas créer ta feuille de route avec des alternatives.",
+      "instruction": "Définis : PLAN A (ton idéal - métier/domaine rêvé + parcours), PLAN B (alternative proche si Plan A ne marche pas), PLAN C (quelque chose de complètement différent qui pourrait aussi te plaire). Pour chacun, note les 3 prochaines étapes concrètes.",
+      "xpGagnes": 100
+    },
+    "defi4": {
+      "titre": "Mission: Une Action Cette Semaine",
+      "scenario": "Un plan sans action n'est qu'un rêve. Tu vas passer à l'action !",
+      "instruction": "Choisis UNE action concrète liée à ton orientation que tu peux faire CETTE SEMAINE : rechercher une formation, contacter un pro, visiter un salon, tester une compétence... Fais-la et note ce que tu as appris.",
+      "xpGagnes": 100
+    }
+  },
+  "m35": {
+    "defi1": {
+      "titre": "Quiz: Leader vs Boss",
+      "question": "La différence entre un chef et un leader :",
+      "options": [
+        "Le chef a le titre, le leader a l'influence (avec ou sans titre)",
+        "C'est pareil",
+        "Le chef est plus important"
+      ],
+      "bonneReponseIndex": 0,
+      "feedbackCorrect": "Un CHEF a une position. Un LEADER inspire les gens à le suivre volontairement. Tu peux être leader sans titre (dans un groupe d'amis, une équipe...) et chef sans être leader (si personne ne te suit vraiment). Le vrai leadership = influence positive + confiance des autres."
+    },
+    "defi2": {
+      "titre": "Quiz: Le Charisme",
+      "question": "Le charisme c'est :",
+      "options": [
+        "Inné, on l'a ou on ne l'a pas",
+        "Un ensemble de compétences qui s'apprennent",
+        "Réservé aux extravertis"
+      ],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "Le charisme S'APPREND ! C'est un mix de : présence (être vraiment là), écoute active, assurance calme, capacité à faire se sentir les autres importants. Des introvertis comme Obama ou Keanu Reeves sont très charismatiques. C'est une question de pratique, pas de personnalité."
+    },
+    "defi3": {
+      "titre": "Mission: Ton Moment Inspirant",
+      "scenario": "Tu vas pratiquer l'art d'inspirer les autres.",
+      "instruction": "Cette semaine, lors d'une discussion de groupe, partage une idée ou une vision qui te tient à cœur avec conviction. Pas besoin que ce soit grandiose : ça peut être un projet, une cause, une amélioration. Observe : comment les autres réagissent-ils ?",
+      "xpGagnes": 100
+    },
+    "defi4": {
+      "titre": "Mission: Étude d'un Leader Inspirant",
+      "scenario": "Les meilleurs leaders apprennent des autres leaders.",
+      "instruction": "Choisis un leader que tu admires (historique, actuel, fictif). Analyse : qu'est-ce qui le/la rend inspirant(e) ? Comment communique-t-il/elle ? Comment traite-t-il/elle les gens ? Note 3 choses que tu pourrais adopter.",
+      "xpGagnes": 100
+    }
+  },
+  "m36": {
+    "defi1": {
+      "titre": "Quiz: Déléguer",
+      "question": "Un bon leader :",
+      "options": [
+        "Fait tout lui-même pour être sûr que ce soit bien fait",
+        "Délègue intelligemment en faisant confiance à son équipe",
+        "Donne des ordres et vérifie tout"
+      ],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "Tout faire seul = épuisement + équipe démotivée. DÉLÉGUER c'est : 1) Donner une mission claire, 2) Fournir les ressources, 3) Faire confiance, 4) Être disponible si besoin. Les meilleurs leaders s'entourent de gens plus compétents qu'eux et les laissent briller !"
+    },
+    "defi2": {
+      "titre": "Quiz: Gérer les Conflits",
+      "question": "Deux membres de ton équipe sont en conflit. Le mieux c'est :",
+      "options": [
+        "Ignorer et espérer que ça passe",
+        "Écouter les deux parties séparément, puis faciliter une discussion",
+        "Prendre le parti de celui qui a raison"
+      ],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "Ignorer = le conflit empire. Prendre parti = tu perds la confiance d'une personne. La méthode : écouter chacun (ils veulent être entendus), identifier le vrai problème (souvent un malentendu), faciliter une solution où tout le monde gagne quelque chose. C'est une compétence de leader essentielle !"
+    },
+    "defi3": {
+      "titre": "Mission: Déléguer Quelque Chose",
+      "scenario": "Tu vas pratiquer l'art de la délégation.",
+      "instruction": "Identifie une tâche que tu fais habituellement seul(e) et confie-la à quelqu'un d'autre cette semaine (à la maison, dans un projet de groupe...). Donne des instructions claires, puis laisse faire. Comment te sens-tu de lâcher le contrôle ?",
+      "xpGagnes": 100
+    },
+    "defi4": {
+      "titre": "Mission: Feedback Constructif",
+      "scenario": "Savoir donner du feedback est une compétence clé du leader.",
+      "instruction": "Cette semaine, donne un feedback constructif à quelqu'un en utilisant la méthode : 1) Ce qui va bien (positif), 2) Ce qui pourrait être amélioré (avec des suggestions concrètes), 3) Encouragement final. Note comment la personne réagit.",
+      "xpGagnes": 100
+    }
+  },
+  "m37": {
+    "defi1": {
+      "titre": "Quiz: Vision et Objectifs",
+      "question": "Pour mener un projet, tu as besoin d'abord de :",
+      "options": [
+        "Beaucoup d'argent",
+        "Une vision claire (pourquoi ce projet ? quel résultat final ?)",
+        "Une équipe complète"
+      ],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "La VISION répond à : Pourquoi fait-on ça ? À quoi ressemble le succès ? C'est la boussole du projet. Sans vision claire, l'équipe se disperse. Avec une vision forte, même les obstacles deviennent surmontables. Les ressources et l'équipe viennent APRÈS la vision."
+    },
+    "defi2": {
+      "titre": "Quiz: Gérer l'Échec",
+      "question": "Un projet échoue. La bonne réaction c'est :",
+      "options": [
+        "Chercher qui blâmer",
+        "Analyser ce qui n'a pas marché, en tirer des leçons, et rebondir",
+        "Abandonner et ne plus jamais essayer"
+      ],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "L'ÉCHEC est le meilleur professeur. Les entrepreneurs à succès ont tous échoué plusieurs fois. La différence ? Ils font un 'post-mortem' : qu'est-ce qui n'a pas marché ? Qu'aurions-nous pu faire différemment ? Ces leçons valent de l'or pour le prochain projet."
+    },
+    "defi3": {
+      "titre": "Mission: Mini-Projet en 7 Jours",
+      "scenario": "Tu vas mener un projet concret de A à Z.",
+      "instruction": "Définis un mini-projet réalisable en 7 jours (organiser un événement, créer du contenu, résoudre un problème, apprendre une compétence...). Étapes : J1-2 planification, J3-5 exécution, J6 finition, J7 bilan. Documente chaque étape.",
+      "xpGagnes": 100
+    },
+    "defi4": {
+      "titre": "Mission: Bilan de Projet",
+      "scenario": "Tu vas analyser un projet passé pour en tirer des leçons.",
+      "instruction": "Pense à un projet que tu as mené (scolaire, perso...). Fais un bilan : 1) Objectif initial vs résultat, 2) Ce qui a bien fonctionné, 3) Ce qui a moins marché, 4) Ce que tu ferais différemment, 5) Une leçon clé pour tes futurs projets.",
+      "xpGagnes": 100
+    }
+  },
+  "m38": {
+    "defi1": {
+      "titre": "Quiz: Revenus vs Dépenses",
+      "question": "La règle n°1 de la gestion financière :",
+      "options": [
+        "Dépenser tout ce qu'on gagne pour profiter",
+        "Dépenser MOINS que ce qu'on gagne et mettre la différence de côté",
+        "S'endetter pour avoir un meilleur niveau de vie"
+      ],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "Revenus - Dépenses = soit tu épargnes (positif), soit tu t'endettes (négatif). C'est aussi simple que ça ! Les gens riches ne sont pas ceux qui gagnent le plus, mais ceux qui gardent le plus. Vivre en dessous de ses moyens = LIBERTÉ financière."
+    },
+    "defi2": {
+      "titre": "Quiz: Besoins vs Envies",
+      "question": "Un nouveau jeu vidéo à 60€ est :",
+      "options": [
+        "Un besoin essentiel",
+        "Une envie (tu peux vivre sans)",
+        "Un investissement"
+      ],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "BESOINS = nourriture, logement, transport, santé, éducation. ENVIES = tout le reste. Ce n'est pas mal d'avoir des envies ! Mais savoir faire la différence évite les achats impulsifs. Astuce : attends 48h avant d'acheter une envie. Si tu la veux toujours, OK."
+    },
+    "defi3": {
+      "titre": "Mission: Ton Premier Budget",
+      "scenario": "Tu vas créer ton premier vrai budget.",
+      "instruction": "Note pendant 1 semaine TOUTES tes dépenses (même un café à 1€). Puis catégorise : besoins, envies, épargne. Analyse : où va vraiment ton argent ? Où pourrais-tu économiser ? Fixe-toi un objectif d'épargne (même petit).",
+      "xpGagnes": 100
+    },
+    "defi4": {
+      "titre": "Mission: Le Défi des 48h",
+      "scenario": "Tu vas tester une technique anti-achats impulsifs.",
+      "instruction": "Cette semaine, chaque fois que tu veux acheter quelque chose qui n'est pas un besoin, note-le mais attends 48h. Après 48h, demande-toi : je le veux toujours autant ? Combien d'achats as-tu évités ?",
+      "xpGagnes": 100
+    }
+  },
+  "m39": {
+    "defi1": {
+      "titre": "Quiz: Intérêts Composés",
+      "question": "Si tu places 1000€ à 7% par an pendant 30 ans, tu auras :",
+      "options": [
+        "Environ 3000€ (1000€ + 30 × 70€)",
+        "Environ 7600€ (grâce aux intérêts composés)",
+        "1000€ (ça ne change pas)"
+      ],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "Les INTÉRÊTS COMPOSÉS = les intérêts de tes intérêts ! Année 1 : 1070€. Année 2 : 1145€. Année 3 : 1225€... Ça accélère avec le temps ! Einstein appelait ça 'la 8ème merveille du monde'. COMMENCER TÔT est crucial car le temps fait le travail."
+    },
+    "defi2": {
+      "titre": "Quiz: Investir Jeune",
+      "question": "Pourquoi est-ce mieux de commencer à investir tôt ?",
+      "options": [
+        "Parce qu'on a plus d'argent jeune",
+        "Parce que le TEMPS démultiplie les gains (intérêts composés)",
+        "Ce n'est pas mieux, on peut commencer à tout âge pareil"
+      ],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "Exemple : Si tu investis 100€/mois de 18 à 28 ans (10 ans) puis tu arrêtes, tu auras PLUS à 65 ans que quelqu'un qui investit 100€/mois de 28 à 65 ans (37 ans) ! Pourquoi ? Tes 10 ans précoces ont eu 47 ans pour composer. Le temps est ton superpower."
+    },
+    "defi3": {
+      "titre": "Mission: Simuler un Investissement",
+      "scenario": "Tu vas visualiser la puissance des intérêts composés.",
+      "instruction": "Utilise un simulateur en ligne (cherche 'simulateur intérêts composés'). Simule : 50€/mois pendant 40 ans à 7%. Compare avec 100€/mois pendant 20 ans. Quelle surprise ! Note ce que tu découvres.",
+      "xpGagnes": 100
+    },
+    "defi4": {
+      "titre": "Mission: Comprendre les Placements",
+      "scenario": "Tu vas démystifier les différents types d'investissement.",
+      "instruction": "Fais des recherches sur 3 types de placements : Livret A, Assurance-vie, ETF (actions). Pour chacun note : niveau de risque, rendement moyen, accessibilité. Lequel te semble le plus adapté pour commencer ?",
+      "xpGagnes": 100
+    }
+  },
+  "m40": {
+    "defi1": {
+      "titre": "Quiz: L'État d'Esprit Entrepreneur",
+      "question": "Un entrepreneur :",
+      "options": [
+        "Doit avoir une idée révolutionnaire pour commencer",
+        "Résout des problèmes et crée de la valeur (même avec des idées simples)",
+        "Doit avoir beaucoup d'argent au départ"
+      ],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "L'entrepreneuriat = identifier un problème + proposer une solution. Les meilleures entreprises n'ont pas inventé quelque chose de nouveau : Uber (taxi + app), Airbnb (location + site), Netflix (vidéo + streaming). Tu n'as pas besoin d'une idée révolutionnaire, juste d'AMÉLIORER quelque chose."
+    },
+    "defi2": {
+      "titre": "Quiz: Échec et Entrepreneuriat",
+      "question": "La plupart des entrepreneurs à succès :",
+      "options": [
+        "Ont réussi du premier coup",
+        "Ont échoué plusieurs fois avant de réussir",
+        "N'ont jamais pris de risques"
+      ],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "Walt Disney a été viré d'un journal pour 'manque d'imagination'. Steve Jobs a été viré d'Apple. J.K. Rowling a été refusée par 12 éditeurs. L'échec fait partie du jeu ! La différence : ils ont persisté et appris de chaque échec."
+    },
+    "defi3": {
+      "titre": "Mission: Trouve un Problème à Résoudre",
+      "scenario": "Tout business commence par un problème.",
+      "instruction": "Cette semaine, note 5 problèmes/frustrations que toi ou ton entourage rencontrez (quelque chose qui ennuie, prend trop de temps, coûte trop cher, n'existe pas...). Pour chacun, imagine une solution. Laquelle serait la plus viable ?",
+      "xpGagnes": 100
+    },
+    "defi4": {
+      "titre": "Mission: Mini Business Model",
+      "scenario": "Tu vas structurer une idée comme un vrai entrepreneur.",
+      "instruction": "Prends l'idée la plus prometteuse de ta mission précédente. Réponds à : 1) Quel problème ça résout ? 2) Pour qui (cible) ? 3) Comment tu ferais de l'argent ? 4) De quoi tu as besoin pour commencer ? C'est un mini business model !",
+      "xpGagnes": 100
+    }
+  },
+  "m41": {
+    "defi1": {
+      "titre": "Quiz: Le CV qui Marche",
+      "question": "Un recruteur passe combien de temps sur ton CV en moyenne ?",
+      "options": [
+        "5 minutes",
+        "6 secondes",
+        "30 secondes"
+      ],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "6 SECONDES ! C'est le temps pour faire une première impression. Ton CV doit être : clair (pas de pavés de texte), lisible (mise en page pro), pertinent (adapté au poste). Les infos clés doivent sauter aux yeux immédiatement. La photo ? Optionnelle en France."
+    },
+    "defi2": {
+      "titre": "Quiz: En Entretien",
+      "question": "En entretien, quand on te demande 'parlez-moi de vous', tu devrais :",
+      "options": [
+        "Raconter ta vie depuis l'enfance",
+        "Donner un pitch de 2 minutes : qui tu es, ce que tu as fait de pertinent, pourquoi tu es là",
+        "Attendre qu'ils posent des questions plus précises"
+      ],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "C'est le 'elevator pitch' ! En 2 minutes : 1) Ton parcours en bref, 2) Tes compétences/expériences pertinentes pour CE poste, 3) Pourquoi cette entreprise t'intéresse. Prépare-le, répète-le, mais ne récite pas comme un robot. Sois naturel et enthousiaste !"
+    },
+    "defi3": {
+      "titre": "Mission: Ton CV Première Version",
+      "scenario": "Tu vas créer (ou améliorer) ton CV.",
+      "instruction": "Crée un CV d'1 page max : coordonnées, formation, expériences (jobs, stages, bénévolat, projets), compétences, langues, centres d'intérêt pertinents. Utilise des verbes d'action (j'ai 'créé', 'organisé', 'géré'...). Demande un avis à un adulte.",
+      "xpGagnes": 100
+    },
+    "defi4": {
+      "titre": "Mission: Prépare Ton Pitch",
+      "scenario": "Tu vas créer ton 'parlez-moi de vous'.",
+      "instruction": "Écris et répète un pitch de 2 minutes sur toi. Structure : 1) Ton nom et situation actuelle, 2) 2-3 expériences/compétences clés, 3) Tes objectifs/ce que tu cherches. Enregistre-toi et réécoute. Améliore jusqu'à ce que ce soit fluide et naturel.",
+      "xpGagnes": 100
+    }
+  },
+  "m42": {
+    "defi1": {
+      "titre": "Quiz: Le Pouvoir du Réseau",
+      "question": "La plupart des opportunités professionnelles viennent :",
+      "options": [
+        "Des sites d'emploi en ligne",
+        "Du réseau (quelqu'un qui te recommande ou te prévient)",
+        "Des candidatures spontanées"
+      ],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "70-80% des opportunités ne sont JAMAIS publiées ! Elles circulent par le bouche-à-oreille avant. Ton réseau = tes antennes. Plus il est grand et varié, plus tu as de chances d'entendre parler d'opportunités. C'est pas du piston, c'est de l'intelligence sociale !"
+    },
+    "defi2": {
+      "titre": "Quiz: Networking Efficace",
+      "question": "La meilleure façon de networker c'est :",
+      "options": [
+        "Demander directement un job ou un service",
+        "D'abord apporter de la valeur et aider les autres, PUIS les solliciter",
+        "Collecter un max de contacts LinkedIn"
+      ],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "Le networking c'est DONNER avant de recevoir. Aide les autres, partage des infos utiles, fais des connexions... Les gens se souviendront de toi positivement et voudront t'aider en retour. Demander un service à un inconnu ne marche pas. Construire une relation, oui."
+    },
+    "defi3": {
+      "titre": "Mission: Cartographie Ton Réseau",
+      "scenario": "Tu vas prendre conscience du réseau que tu as déjà.",
+      "instruction": "Liste tous les adultes que tu connais (famille, amis des parents, profs, voisins, anciens collègues de jobs...). Pour chacun, note son métier/secteur. Tu seras surpris(e) : ton réseau est déjà plus grand que tu ne penses ! Qui pourrait être utile pour ton projet ?",
+      "xpGagnes": 100
+    },
+    "defi4": {
+      "titre": "Mission: Premier Pas LinkedIn",
+      "scenario": "LinkedIn est l'outil n°1 du networking professionnel.",
+      "instruction": "Crée ou optimise ton profil LinkedIn : photo pro (pas de selfie), titre accrocheur (pas juste 'Étudiant'), résumé qui montre ta valeur. Puis connecte-toi avec 5 personnes de ton réseau existant. C'est le début de ta présence pro en ligne !",
+      "xpGagnes": 100
+    }
+  },
+  "m43": {
+    "defi1": {
+      "titre": "Quiz: Les 90 Premiers Jours",
+      "question": "Dans un nouveau job, les 90 premiers jours servent à :",
+      "options": [
+        "Montrer immédiatement que tu es le meilleur",
+        "Observer, apprendre, créer des liens, et comprendre comment ça fonctionne vraiment",
+        "Rester discret et faire le minimum"
+      ],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "Les 90 premiers jours = période d'observation active. Apprends les codes (écrits et non-écrits), comprends qui fait quoi, crée des liens avec tes collègues. Ne critique pas l'existant trop vite ! Pose des questions, montre que tu veux apprendre. L'humilité au début paie sur le long terme."
+    },
+    "defi2": {
+      "titre": "Quiz: Gérer Son Manager",
+      "question": "Pour bien travailler avec ton manager, tu devrais :",
+      "options": [
+        "Attendre qu'il te dise exactement quoi faire",
+        "Comprendre ses attentes, anticiper ses besoins, et communiquer proactivement",
+        "Éviter tout contact sauf le minimum nécessaire"
+      ],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "Ton manager a ses propres objectifs et pressions. Comprendre ses priorités te permet de l'aider à réussir, et donc de réussir toi-même. Communique régulièrement sur ton avancement, demande du feedback, propose des solutions pas que des problèmes. C'est ça être un pro."
+    },
+    "defi3": {
+      "titre": "Mission: Interview d'un Junior",
+      "scenario": "Tu vas apprendre de quelqu'un qui a récemment vécu l'entrée dans le monde pro.",
+      "instruction": "Trouve quelqu'un qui a commencé à travailler dans les 2 dernières années. Pose-lui : Qu'est-ce qui t'a le plus surpris ? Qu'aurais-tu aimé savoir avant ? Quels conseils pour quelqu'un qui va commencer ? Note ses réponses précieuses.",
+      "xpGagnes": 100
+    },
+    "defi4": {
+      "titre": "Mission: Tes 90 Premiers Jours",
+      "scenario": "Tu vas planifier ton entrée dans le monde pro.",
+      "instruction": "Imagine que tu commences un nouveau job/stage lundi. Planifie tes 90 premiers jours : Semaines 1-2 (observer et apprendre), Semaines 3-6 (premiers projets, créer des liens), Semaines 7-12 (apporter de la valeur visible). Note 3 actions concrètes pour chaque phase.",
+      "xpGagnes": 100
+    }
+  }
+}
+

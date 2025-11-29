@@ -564,7 +564,7 @@ export async function generateDailyChallenge(
             .select('*')
             .eq('language', language)
             .eq('is_active', true)
-            .or(`age_level.eq.${explorerAgeLevel},age_level.eq.all,age_level.is.null`);
+            .or(`age_level.eq.${explorerAgeLevel},age_level.eq.all`);
         
         if (templateError || !templates || templates.length === 0) {
             console.error('Erreur récupération templates:', templateError);
