@@ -35,6 +35,21 @@ export const AudioSection: React.FC<AudioSectionProps> = ({ metadata, textConten
         console.log('   Langue:', currentLang);
     }, [publicUrl]);
 
+    // Nettoyage au démontage pour arrêter l'audio
+    useEffect(() => {
+        return () => {
+            try {
+                if (player && player.playing) {
+                    console.log('🛑 [AudioSection] Arrêt audio au démontage');
+                    player.pause();
+                }
+            } catch (error) {
+                // Ignorer les erreurs de nettoyage (player peut ne pas être prêt)
+                console.log('⚠️ [AudioSection] Impossible d\'arrêter l\'audio au démontage');
+            }
+        };
+    }, [player]);
+
     // Fonction pour charger et jouer l'audio
     const handlePlayAudio = async () => {
         try {
@@ -82,7 +97,14 @@ export const AudioSection: React.FC<AudioSectionProps> = ({ metadata, textConten
         return null;
     }
     
-    const isPlaying = player.playing;
+    // Vérifier si le player est en cours de lecture (avec gestion d'erreur)
+    let isPlaying = false;
+    try {
+        isPlaying = player.playing || false;
+    } catch (error) {
+        // Ignorer l'erreur si player.playing n'est pas accessible
+        isPlaying = false;
+    }
     
     return (
         <View style={styles.audioContainer}>

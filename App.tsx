@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { StatusBar } from 'expo-status-bar';
-import { ActivityIndicator, View, Text, TouchableOpacity } from 'react-native';
+import { ActivityIndicator, View, Text, TouchableOpacity, Platform } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { useTranslation } from 'react-i18next';
@@ -20,16 +20,22 @@ import MentorDashboardScreen from './screens/MentorDashboardScreen';
 import AdvancedSettingsScreen from './screens/AdvancedSettingsScreen';
 import CreateDailyChallengeScreen from './screens/CreateDailyChallengeScreen';
 import ParentQuestionnaireScreen from './screens/ParentQuestionnaireScreen';
-import DefiListScreen from './screens/DefiListScreen'; 
+import DefiListScreen from './screens/DefiListScreen';
+import DefiListDesktopScreen from './screens/DefiListDesktopScreen';
 import DefiScreen from './screens/DefiScreen';
+import DefiScreenDesktop from './screens/DefiScreenDesktop';
 import SpeedDrillScreen from './screens/SpeedDrillScreen'; 
 import SpeedDrillStatsScreen from './screens/SpeedDrillStatsScreen';
 import BadgesScreen from './screens/BadgesScreen';
 import HallOfFameScreen from './screens/HallOfFameScreen';
 import DailyChallengeScreen from './screens/DailyChallengeScreen';
+import DailyChallengeScreenDesktop from './screens/DailyChallengeScreenDesktop';
 import DailyReportScreen from './screens/DailyReportScreen';
+import DailyReportScreenDesktop from './screens/DailyReportScreenDesktop';
 import DailyFeedbackScreen from './screens/DailyFeedbackScreen';
+import DailyFeedbackScreenDesktop from './screens/DailyFeedbackScreenDesktop';
 import DailyRewardScreen from './screens/DailyRewardScreen'; 
+import DailyRewardScreenDesktop from './screens/DailyRewardScreenDesktop'; 
 
 const Stack = createNativeStackNavigator();
 
@@ -126,6 +132,7 @@ const AppContent: React.FC = () => {
   const { t, i18n } = useTranslation();
   const { isTablet, isDesktop } = useResponsive();
   const isLargeScreen = isTablet || isDesktop;
+  const isWebDesktop = Platform.OS === 'web' && isLargeScreen;
   const userRole = user?.role; 
 
   if (loading) {
@@ -136,6 +143,9 @@ const AppContent: React.FC = () => {
       </View>
     );
   }
+
+  // Android mobile : bouton retour simple (juste flèche)
+  const isAndroidMobile = Platform.OS === 'android' && !isLargeScreen;
 
   return (
     <Stack.Navigator 
@@ -153,9 +163,9 @@ const AppContent: React.FC = () => {
                 marginLeft: 16, 
                 flexDirection: 'row', 
                 alignItems: 'center', 
-                gap: 8,
+                gap: isAndroidMobile ? 0 : 8,
                 backgroundColor: 'rgba(255, 255, 255, 0.95)',
-                paddingHorizontal: 16,
+                paddingHorizontal: isAndroidMobile ? 12 : 16,
                 paddingVertical: 10,
                 borderRadius: 12,
                 shadowColor: '#000',
@@ -165,9 +175,11 @@ const AppContent: React.FC = () => {
               }}
             >
               <Text style={{ fontSize: 20, color: '#1F2937' }}>←</Text>
-              <Text style={{ fontSize: 15, color: '#1F2937', fontWeight: '600' }}>
-                {t('global.back')}
-              </Text>
+              {!isAndroidMobile && (
+                <Text style={{ fontSize: 15, color: '#1F2937', fontWeight: '600' }}>
+                  {t('global.back')}
+                </Text>
+              )}
             </TouchableOpacity>
           ) : canGoBack ? (
             <TouchableOpacity 
@@ -194,7 +206,7 @@ const AppContent: React.FC = () => {
           options={{ 
             headerTitle: t('global.welcome'),
             headerBackVisible: false,
-            headerRight: !isLargeScreen ? () => (
+            headerRight: (!isLargeScreen || isWebDesktop) ? () => (
               <TouchableOpacity 
                 onPress={() => {
                   const currentLang = i18n.language.substring(0, 2);
@@ -232,11 +244,13 @@ const AppContent: React.FC = () => {
               headerTitle: t('defi.title'),
               headerBackVisible: true,
               headerLeft: undefined, // Désactive le bouton custom, garde le natif
+              // Sur Desktop web : masquer le header car le bouton retour est dans le contenu de l'écran
+              headerShown: !isWebDesktop,
             }}
           /> 
           <Stack.Screen 
             name="Defi" 
-            component={DefiScreen as any}
+            component={(isLargeScreen ? DefiScreenDesktop : DefiScreen) as any}
             options={{ 
               headerTitle: t('defi.title'),
               headerBackVisible: true,
@@ -285,7 +299,7 @@ const AppContent: React.FC = () => {
           />
           <Stack.Screen 
             name="DailyChallenge" 
-            component={DailyChallengeScreen as any}
+            component={(isWebDesktop ? DailyChallengeScreenDesktop : DailyChallengeScreen) as any}
             options={{ 
               headerTitle: t('daily_challenge.title'),
               headerBackVisible: true,
@@ -296,28 +310,30 @@ const AppContent: React.FC = () => {
           />
           <Stack.Screen 
             name="DailyReport" 
-            component={DailyReportScreen as any}
+            component={(isWebDesktop ? DailyReportScreenDesktop : DailyReportScreen) as any}
             options={{ 
               headerTitle: t('daily_challenge.report_header'),
               headerBackVisible: true,
-              // Pas de boutons langue/déconnexion pendant un exercice
+              // Sur Desktop web : masquer le header car le bouton retour est dans le contenu
+              headerShown: !isWebDesktop,
               animation: 'slide_from_right',
             }}
           />
           <Stack.Screen 
             name="DailyFeedback" 
-            component={DailyFeedbackScreen as any}
+            component={(isWebDesktop ? DailyFeedbackScreenDesktop : DailyFeedbackScreen) as any}
             options={{ 
               headerTitle: t('daily_challenge.ai_feedback'),
               headerBackVisible: false,
-              // Pas de boutons langue/déconnexion pendant un exercice
+              // Sur Desktop web : masquer le header car le bouton retour est dans le contenu
+              headerShown: !isWebDesktop,
               animation: 'slide_from_bottom',
               presentation: 'modal',
             }}
           />
           <Stack.Screen 
             name="DailyReward" 
-            component={DailyRewardScreen as any}
+            component={(isWebDesktop ? DailyRewardScreenDesktop : DailyRewardScreen) as any}
             options={{ 
               headerShown: false,
               animation: 'fade',
@@ -358,7 +374,10 @@ const AppContent: React.FC = () => {
             options={{ 
               headerTitle: t('mentor.advanced_settings'),
               headerBackVisible: true,
-              headerRight: isLargeScreen ? undefined : () => <HeaderRightMentor logout={logout} t={t} />,
+              // Android mobile : désactiver le bouton personnalisé, garder la flèche native
+              headerLeft: isAndroidMobile ? () => null : undefined,
+              // Android mobile : pas de headerRight (trop encombré)
+              headerRight: (isLargeScreen || isAndroidMobile) ? undefined : () => <HeaderRightMentor logout={logout} t={t} />,
               animation: 'slide_from_right',
             }}
           />
@@ -368,7 +387,10 @@ const AppContent: React.FC = () => {
             options={{ 
               headerTitle: t('mentor.create_daily_challenge'),
               headerBackVisible: true,
-              headerRight: () => <HeaderRightMentor logout={logout} t={t} />,
+              // Android mobile : désactiver le bouton personnalisé, garder la flèche native
+              headerLeft: isAndroidMobile ? () => null : undefined,
+              // Android mobile : pas de headerRight (trop encombré)
+              headerRight: isAndroidMobile ? undefined : () => <HeaderRightMentor logout={logout} t={t} />,
               animation: 'slide_from_right',
             }}
           />

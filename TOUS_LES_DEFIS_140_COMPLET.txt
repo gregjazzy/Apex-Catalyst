@@ -13,13 +13,13 @@ Public : Enfants 8-9 ans
 ─────────────────────────────────────────────────────────────────────────────────
 
 📋 INSTRUCTION (Ce que l'enfant doit faire) :
-Aujourd'hui, TOUTE LA JOURNÉE, quand quelqu'un te parle (parent, prof, copain), 
+Cette semaine, quand quelqu'un te parlera (parent, prof, copain), 
 écoute-le avec ATTENTION. Montre ton intérêt en le regardant dans les yeux, 
 en hochant la tête, et en le laissant finir AVANT de répondre. Compte jusqu'à 3 
 dans ta tête avant de parler.
 
 ❓ QUESTIONS DE RÉFLEXION (Après avoir fait le défi) :
-1. Combien de fois as-tu vraiment écouté avec attention aujourd'hui ?
+1. Combien de fois as-tu vraiment écouté avec attention cette semaine ?
    → [Texte libre, min 5 caractères]
 
 2. Comment les gens ont réagi quand tu les écoutais bien ?
@@ -35,7 +35,7 @@ les gens se sentent importants et respectés. Tu as vu aujourd'hui comment ils o
 réagi différemment ! Ceux qui écoutent bien sont aimés et respectés par tout le monde.
 
 🚀 CONSEIL CONTINUITÉ (Encouragement à continuer 7 jours) :
-Si tu continues à écouter avec attention TOUS LES JOURS pendant 1 semaine, tu vas 
+Si tu continues à écouter avec attention , tu vas 
 voir des changements incroyables dans tes relations. Les gens vont t'écouter plus aussi !
 
 ✨ IMPACT LONG TERME (Ce qui va se passer si l'enfant continue) :
@@ -55,8 +55,8 @@ XP : 30
 ─────────────────────────────────────────────────────────────────────────────────
 
 📋 INSTRUCTION :
-Aujourd'hui, quand tu parles avec {best_friend}, pose-lui 3 VRAIES questions sur 
-ce qu'il raconte. Des questions qui montrent que tu es intéressé.
+Cette semaine, quand tu parleras avec {best_friend} ou avec d'autres personnes, pose leur 3 VRAIES questions sur 
+ce qu'ils racontent. Des questions qui montrent que tu es intéressé.
 
 Exemples de vraies questions :
 • "Pourquoi tu aimes ça ?"
@@ -67,21 +67,20 @@ Exemples de vraies questions :
 1. Quelles questions as-tu posées ?
    → [Texte libre, min 20 caractères]
 
-2. Qu'est-ce que tu as appris sur lui/elle ?
+2. Qu'est-ce que tu as appris sur eux?
    → [Texte libre, min 15 caractères]
 
-3. Comment il/elle a réagi ?
+3. Comment ont ils a réagi ?
    → [Choix] 😊 Content | 😲 Surpris | 😐 Normal
 
 💡 LEÇON STRATÉGIQUE :
 Poser de vraies questions, c'est montrer aux autres qu'ils sont IMPORTANTS pour toi. 
-Tu as découvert des choses sur ton ami que tu ne savais pas ! Les gens adorent qu'on 
+Tu as peut etre découvert des choses sur ton ami que tu ne savais pas ! Les gens adorent qu'on 
 s'intéresse vraiment à eux. C'est ça, créer une VRAIE connexion.
 
 🚀 CONSEIL CONTINUITÉ :
-Si tu poses des vraies questions à tes amis tous les jours pendant 1 semaine, tu vas 
-découvrir plein de choses sur eux et devenir un meilleur ami. Essaie avec d'autres 
-personnes aussi !
+Les personnes adorent que l'on s'intéresse à eux. Si tu continue à poser de vraies questions à tes amis, tu vas 
+découvrir plein de choses sur eux et devenir un meilleur ami ou quelqu'un qu'on apprécie.
 
 ✨ IMPACT LONG TERME :
 • 💙 Tes amis vont te faire beaucoup plus confiance
@@ -101,7 +100,7 @@ Variable : {best_friend}
 ─────────────────────────────────────────────────────────────────────────────────
 
 📋 INSTRUCTION :
-Aujourd'hui, dis 'Merci' 5 fois à des personnes différentes. Un vrai merci, 
+Cette semaine, dis 'Merci' au moins 5 fois à des personnes différentes. Un vrai merci, 
 en les regardant dans les yeux.
 
 Exemples :
@@ -126,8 +125,7 @@ qu'il est important et que tu apprécies ce qu'il fait pour toi. La gratitude cr
 des liens forts. Tu as vu comment les gens ont souri ?
 
 🚀 CONSEIL CONTINUITÉ :
-Si tu remercies les gens tous les jours pendant 1 semaine, tu vas voir à quel point 
-ils vont être gentils avec toi en retour. La gratitude attire la gentillesse !
+Lorsque tu dis merci de maniere sincère les personnes vont en retour être gentilkess avec toi. La gratitude attire la gentillesse !
 
 ✨ IMPACT LONG TERME :
 • 💙 Les gens vont être encore plus gentils avec toi
@@ -146,8 +144,8 @@ XP : 30
 ─────────────────────────────────────────────────────────────────────────────────
 
 📋 INSTRUCTION :
-Aujourd'hui, si quelqu'un te propose quelque chose que tu ne veux PAS faire, 
-dis NON poliment.
+Si quelqu'un te propose quelque chose que tu ne veux PAS faire, 
+dis NON poliment (sauf si c est ton prof ou tes parents).
 
 Exemples de phrases :
 • "Non merci, je préfère..."
@@ -170,7 +168,7 @@ non poliment, tu montres que tu as des limites et les gens te respectent PLUS,
 pas moins. C'est ça être fort.
 
 🚀 CONSEIL CONTINUITÉ :
-Si tu t'entraînes à dire non poliment pendant 1 semaine, ça deviendra de plus en 
+Si tu t'entraînes à dire non poliment , ça deviendra de plus en 
 plus facile et naturel. Tu vas te sentir plus fort et plus libre de faire tes propres 
 choix.
 
@@ -191,8 +189,8 @@ XP : 30
 ─────────────────────────────────────────────────────────────────────────────────
 
 📋 INSTRUCTION :
-Aujourd'hui, demande de l'aide à quelqu'un (parent, prof, copain) pour quelque 
-chose que tu ne comprends pas ou que tu n'arrives pas à faire.
+Cette semaine, demande de l'aide à quelqu'un (parent, prof, copain) pour des choses
+que tu ne comprends pas ou que tu n'arrives pas à faire.
 
 Exemples :
 • "Papa, tu peux m'expliquer ce problème de maths ?"
@@ -215,7 +213,7 @@ demandent de l'aide tout le temps. Personne ne peut tout savoir. Tu as résolu t
 problème en osant demander ! C'est ça être malin.
 
 🚀 CONSEIL CONTINUITÉ :
-Si tu demandes de l'aide dès que tu en as besoin pendant 1 semaine, tu vas progresser 
+Si tu prends l'habitude de demander de l'aide dès que tu en as besoin, tu vas progresser 
 BEAUCOUP plus vite et te sentir moins stressé. Essaie !
 
 ✨ IMPACT LONG TERME :
@@ -235,11 +233,11 @@ XP : 30
 ─────────────────────────────────────────────────────────────────────────────────
 
 📋 INSTRUCTION :
-Aujourd'hui, fais un VRAI compliment à 3 personnes différentes. Pas juste "c'est 
+Cette semaine, fais de VRAIS compliments à 3 personnes différentes. Pas juste "c'est 
 cool", mais quelque chose de précis.
 
 Exemples :
-• "J'aime bien comment tu dessines"
+• "J'aime bien comme tu dessines"
 • "Tu es vraiment bon à ce jeu"
 • "Tu m'as vraiment aidé, merci"
 
@@ -259,7 +257,7 @@ Quand tu dis du bien des autres, tu crées une énergie positive autour de toi.
 Les gens aiment être avec quelqu'un qui les valorise.
 
 🚀 CONSEIL CONTINUITÉ :
-Si tu fais des vrais compliments tous les jours pendant 1 semaine, tu vas voir 
+Faire des compliments est une force formidable, ca montre aussi que tu reconnais les qualités des gens qui t'entourent et les gens adorent ça. Continue et tu vas verras
 comment les gens vont être de plus en plus gentils avec toi. Essaie !
 
 ✨ IMPACT LONG TERME :
@@ -279,7 +277,7 @@ XP : 30
 ─────────────────────────────────────────────────────────────────────────────────
 
 📋 INSTRUCTION :
-Ce soir, raconte ta journée à un parent ou à quelqu'un de ta famille. Pas juste 
+Cette semaine, chaque soir si possible, raconte ta journée à un parent ou à quelqu'un de ta famille. Pas juste 
 "ça va", mais 3 choses précises qui se sont passées.
 
 Exemples :
@@ -303,7 +301,7 @@ qui se passe et ça crée des liens avec ta famille. Les gens aiment savoir ce q
 tu vis. C'est comme ça qu'on reste proche.
 
 🚀 CONSEIL CONTINUITÉ :
-Si tu racontes ta journée tous les soirs pendant 1 semaine, tu vas voir que tes 
+Si tu continues à le faire de temps en temps, tu verras que tes 
 parents vont être plus intéressés et vont mieux te comprendre. Essaie !
 
 ✨ IMPACT LONG TERME :
@@ -323,8 +321,8 @@ XP : 30
 ─────────────────────────────────────────────────────────────────────────────────
 
 📋 INSTRUCTION :
-Aujourd'hui, appelle {best_friend} (ou un autre copain/copine) juste pour discuter. 
-Pas pour les devoirs, juste pour parler !
+Cette semaine appelle {best_friend} (ou un autre copain/copine) juste pour discuter. 
+Pas pour les devoirs, juste pour parler ! Fait le au moins 2 fois (si tu veux avec é personnes différentes)
 
 Sujets possibles :
 • "Tu as fait quoi aujourd'hui ?"
@@ -348,7 +346,7 @@ tiens à cette personne.
 
 🚀 CONSEIL CONTINUITÉ :
 Si tu appelles un ami différent chaque semaine pendant 1 mois, tu vas renforcer 
-tous tes liens d'amitié. Les vraies amitiés se nourrissent !
+tous tes liens d'amitié. Les vraies amitiés continuent comme cela !
 
 ✨ IMPACT LONG TERME :
 • 💙 Tes amitiés vont devenir plus fortes
@@ -368,7 +366,7 @@ Variable : {best_friend}
 ─────────────────────────────────────────────────────────────────────────────────
 
 📋 INSTRUCTION :
-Aujourd'hui, présente-toi à quelqu'un que tu ne connais pas bien (nouveau dans la 
+Cette semaine, présente-toi à quelqu'un que tu ne connais pas bien (nouveau dans la 
 classe, voisin, enfant au parc...).
 
 Phrases pour démarrer :
@@ -413,7 +411,7 @@ XP : 30
 ─────────────────────────────────────────────────────────────────────────────────
 
 📋 INSTRUCTION :
-Aujourd'hui, explique quelque chose que tu connais bien à quelqu'un (un jeu, 
+Cette semaine, explique au moins une fois quelque chose que tu connais bien à quelqu'un (un jeu, 
 une règle, comment faire quelque chose...).
 
 Exemples :
@@ -458,8 +456,8 @@ Variable : {favorite_game}
 ─────────────────────────────────────────────────────────────────────────────────
 
 📋 INSTRUCTION :
-Si tu vois quelqu'un se faire embêter ou critiquer aujourd'hui, défends-le 
-poliment.
+Si tu vois quelqu'un se faire embêter ou critiquer cette semaine, défends-le 
+poliment (sans te mettre en danger).
 
 Exemples de phrases :
 • "Arrête, c'est pas gentil"
@@ -467,7 +465,7 @@ Exemples de phrases :
 • "Ce n'est pas drôle pour lui"
 
 ❓ QUESTIONS DE RÉFLEXION :
-1. As-tu défendu quelqu'un aujourd'hui ?
+1. As-tu défendu quelqu'un cette semaine ?
    → [Choix] 😊 Oui | 😕 Non, pas eu l'occasion | 😰 Non, j'ai pas osé
 
 2. Si oui, qu'est-ce qui s'est passé ?
@@ -482,7 +480,7 @@ faire. Toi, tu as osé dire quelque chose. C'est ça, le vrai courage. Les gens
 se souviendront que tu les as défendus.
 
 🚀 CONSEIL CONTINUITÉ :
-Si tu défends les autres quand c'est nécessaire pendant 1 semaine, tu vas voir que 
+Si tu défends les autres quand c'est nécessaire, tu vas voir que 
 les autres vont te respecter beaucoup plus. Et toi aussi tu te sentiras plus fort !
 
 ✨ IMPACT LONG TERME :
@@ -502,7 +500,7 @@ XP : 40
 ─────────────────────────────────────────────────────────────────────────────────
 
 📋 INSTRUCTION :
-Si tu n'es pas d'accord avec quelqu'un aujourd'hui, dis-le POLIMENT.
+Si tu n'es pas d'accord avec quelqu'un cette semaine, dis-le POLIMENT.
 
 Phrases pour exprimer un désaccord :
 • "Je ne pense pas pareil, moi je crois que..."
@@ -525,7 +523,7 @@ c'est respecter TOI-MÊME. Les gens intelligents écoutent les autres opinions.
 Tu as le droit de penser différemment !
 
 🚀 CONSEIL CONTINUITÉ :
-Si tu t'entraînes à exprimer tes désaccords poliment pendant 1 semaine, tu vas 
+Si tu t'entraînes à exprimer tes désaccords poliment, tu vas 
 voir que c'est possible d'avoir une opinion différente sans se disputer !
 
 ✨ IMPACT LONG TERME :
@@ -545,7 +543,7 @@ XP : 30
 ─────────────────────────────────────────────────────────────────────────────────
 
 📋 INSTRUCTION :
-Aujourd'hui, essaie de faire rire quelqu'un (blague, histoire drôle, imitation...).
+Cette semaine, essaie de faire rire au moins une personne (blague, histoire drôle, imitation...).
 
 Exemples :
 • Raconte une blague que tu connais
@@ -568,7 +566,7 @@ Même si ta blague n'a pas super marché, tu as essayé de rendre quelqu'un heur
 C'est ça qui compte !
 
 🚀 CONSEIL CONTINUITÉ :
-Si tu essaies de faire rire les gens tous les jours pendant 1 semaine, tu vas 
+Si tu essaies de faire rire les gens régulièrement, tu vas 
 voir que tu deviens de plus en plus drôle. L'humour, ça s'entraîne !
 
 ✨ IMPACT LONG TERME :
@@ -611,7 +609,7 @@ c'est de les reconnaître. Les gens respectent ceux qui savent s'excuser. C'est 
 être mature.
 
 🚀 CONSEIL CONTINUITÉ :
-Si tu t'excuses sincèrement quand tu as tort pendant 1 semaine, tu vas voir que 
+Si tu t'excuses sincèrement quand tu as tort, tu vas voir que 
 les gens vont te pardonner plus facilement. Et toi aussi tu te sentiras mieux !
 
 ✨ IMPACT LONG TERME :
@@ -631,7 +629,7 @@ XP : 40
 ─────────────────────────────────────────────────────────────────────────────────
 
 📋 INSTRUCTION :
-Aujourd'hui, partage une bonne nouvelle ou quelque chose de positif qui t'est 
+Cette semaine, partage une bonne nouvelle ou quelque chose de positif qui t'est 
 arrivé avec au moins 2 personnes.
 
 Exemples :
@@ -655,7 +653,7 @@ positif, tu rends les autres heureux aussi. Et ça rend ta réussite encore plus
 belle. La joie, ça se multiplie quand on la partage !
 
 🚀 CONSEIL CONTINUITÉ :
-Si tu partages tes bonnes nouvelles tous les jours pendant 1 semaine, tu vas voir 
+Si tu partages tes bonnes nouvelles tlorsqu'elles arrivent, tu vas voir 
 que les gens vont partager les leurs aussi. Vous allez créer une spirale positive !
 
 ✨ IMPACT LONG TERME :
@@ -689,7 +687,7 @@ Public : Enfants 8-9 ans
 ─────────────────────────────────────────────────────────────────────────────────
 
 📋 INSTRUCTION :
-Aujourd'hui, lève la main au moins 2 fois en classe pour répondre à une question 
+Cette semaine, lève la main au moins 2 fois en classe pour répondre à une question 
 (même si tu n'es pas sûr à 100% de la réponse).
 
 ❓ QUESTIONS DE RÉFLEXION :
@@ -708,7 +706,7 @@ qui réussissent osent participer. Tu as vu que le prof était content ? C'est �
 prendre sa place !
 
 🚀 CONSEIL CONTINUITÉ :
-Si tu lèves la main tous les jours pendant 1 semaine, tu vas voir que ça devient 
+Si tu lèves la main régulièrement, tu vas voir que ça devient 
 de plus en plus facile. Et tu vas mieux apprendre aussi !
 
 ✨ IMPACT LONG TERME :
@@ -728,7 +726,7 @@ XP : 30
 ─────────────────────────────────────────────────────────────────────────────────
 
 📋 INSTRUCTION :
-Aujourd'hui, essaie quelque chose que tu n'as JAMAIS fait avant (un jeu, une 
+Cette semaine, essaie quelque chose que tu n'as JAMAIS fait avant (un jeu, une 
 activité, un sport, un plat...).
 
 Exemples :
@@ -772,7 +770,7 @@ XP : 30
 ─────────────────────────────────────────────────────────────────────────────────
 
 📋 INSTRUCTION :
-Aujourd'hui, fais quelque chose tout seul que tu fais d'habitude avec de l'aide 
+Cette semaine, fais quelque chose tout seul que tu fais d'habitude avec de l'aide 
 (préparer ton cartable, faire tes devoirs, te préparer le matin...).
 
 ❓ QUESTIONS DE RÉFLEXION :
@@ -790,7 +788,7 @@ Faire les choses seul, c'est devenir AUTONOME ! Tu as prouvé que tu PEUX le fai
 Plus tu fais des choses seul, plus tu deviens fort et indépendant. C'est ça, grandir !
 
 🚀 CONSEIL CONTINUITÉ :
-Si tu fais de plus en plus de choses seul pendant 1 semaine, tu vas voir que tu 
+Si tu fais de plus en plus de choses seul pendant 1 mois, tu vas voir que tu 
 te sens plus fort et plus grand. Essaie !
 
 ✨ IMPACT LONG TERME :
@@ -810,7 +808,7 @@ XP : 30
 ─────────────────────────────────────────────────────────────────────────────────
 
 📋 INSTRUCTION :
-Aujourd'hui, montre à quelqu'un quelque chose que tu sais BIEN faire (dessiner, 
+Cette semaine, montre à quelqu'un quelque chose que tu sais BIEN faire (dessiner, 
 jouer à un jeu, faire du sport, cuisiner...).
 
 ❓ QUESTIONS DE RÉFLEXION :
@@ -829,7 +827,7 @@ uniques. Quand tu les montres, tu inspires les autres et tu te sens fier de toi.
 N'aie pas peur de briller !
 
 🚀 CONSEIL CONTINUITÉ :
-Si tu montres tes talents régulièrement pendant 1 semaine, tu vas voir que les 
+Si tu montres tes talents régulièrement pendant 1 mois, tu vas voir que les 
 gens vont te reconnaître pour ça. Tes talents méritent d'être vus !
 
 ✨ IMPACT LONG TERME :
@@ -849,7 +847,7 @@ XP : 30
 ─────────────────────────────────────────────────────────────────────────────────
 
 📋 INSTRUCTION :
-Aujourd'hui, si quelqu'un te fait un compliment, accepte-le avec un simple 
+Cette semaine, si quelqu'un te fait un compliment, accepte-le avec un simple 
 "Merci" au lieu de dire "non" ou "c'est pas vrai".
 
 Exemple :
@@ -872,7 +870,7 @@ crois-le. Si tu refuses les compliments, tu refuses d'être fier de toi. Dis jus
 "Merci" et sois fier !
 
 🚀 CONSEIL CONTINUITÉ :
-Si tu acceptes les compliments pendant 1 semaine au lieu de les rejeter, tu vas 
+Si tu acceptes les compliments au lieu de les rejeter, tu vas 
 voir que tu te sens mieux dans ta peau. Tu MÉRITES ces compliments !
 
 ✨ IMPACT LONG TERME :

@@ -31,7 +31,8 @@ type DefiListScreenProps = NativeStackScreenProps<any, 'DefiList'> & {
 const DefiListScreen: React.FC<DefiListScreenProps> = ({ navigation, route }) => {
     const { t } = useTranslation();
     const { user } = useAuth();
-    const { isLargeScreen } = useResponsive();
+    const { isTablet, isDesktop } = useResponsive();
+    const isLargeScreen = isTablet || isDesktop;
     const { moduleId, moduleTitle, defis: initialDefis } = route.params;
     const [defis, setDefis] = useState<Defi[]>(initialDefis || []);
 
@@ -150,16 +151,43 @@ const DefiListScreen: React.FC<DefiListScreenProps> = ({ navigation, route }) =>
     return (
         <SafeAreaView style={styles.safeArea}>
             {isLargeScreen ? (
-                // iPad/Tablette : Avec gradient ciel (même que dashboard)
+                // iPad/Tablette : Avec gradient ciel (sauf sur Web où on préfère le gris clair pro)
                 <LinearGradient
-                    colors={ApexTheme2025.gradients.sky}
+                    colors={isWeb ? ['#F9FAFB', '#F9FAFB'] : ApexTheme2025.gradients.sky}
                     start={ApexTheme2025.gradients.start}
                     end={ApexTheme2025.gradients.end}
                     style={{ flex: 1 }}
                 >
                     <View style={[styles.container, { backgroundColor: 'transparent' }]}>
+                
+                {/* Bouton Retour pour Desktop/Web */}
+                {isWeb && (
+                    <TouchableOpacity 
+                        onPress={() => navigation.goBack()}
+                        style={{ 
+                            marginBottom: 20, 
+                            flexDirection: 'row', 
+                            alignItems: 'center',
+                            alignSelf: 'flex-start',
+                            paddingVertical: 8,
+                            paddingHorizontal: 12,
+                            backgroundColor: '#FFFFFF',
+                            borderRadius: 8,
+                            borderWidth: 1,
+                            borderColor: '#E5E7EB',
+                            shadowColor: '#000',
+                            shadowOffset: { width: 0, height: 1 },
+                            shadowOpacity: 0.05,
+                            shadowRadius: 2,
+                        }}
+                    >
+                        <Text style={{ fontSize: 18, marginRight: 6, color: '#1F2937' }}>←</Text>
+                        <Text style={{ fontSize: 15, fontWeight: '600', color: '#1F2937' }}>{t('global.back')}</Text>
+                    </TouchableOpacity>
+                )}
+
                 {/* NOUVEAU : Bannière de progression premium */}
-                <Animatable.View animation="fadeInDown" duration={600} style={{ marginTop: -16 }}>
+                <Animatable.View animation="fadeInDown" duration={600} style={{ marginTop: isWeb ? 0 : -16 }}>
                     <LinearGradient
                         colors={
                             progressPercent === 100 
@@ -214,10 +242,10 @@ const DefiListScreen: React.FC<DefiListScreenProps> = ({ navigation, route }) =>
                                         fontWeight: '600',
                                     }}>
                                         {progressPercent === 100 
-                                            ? "Module terminé !" 
+                                            ? t('modules.completed_msg') 
                                             : completedCount === 0
-                                            ? "Commence maintenant !"
-                                            : `${completedCount}/${totalCount} défis complétés`}
+                                            ? t('modules.start_now')
+                                            : t('modules.progress_count', { completed: completedCount, total: totalCount })}
                                     </Text>
                                 </View>
                             </View>
@@ -315,8 +343,29 @@ const DefiListScreen: React.FC<DefiListScreenProps> = ({ navigation, route }) =>
             ) : (
                 // Mobile : Sans gradient
                 <View style={styles.container}>
+                    
+                    {/* Bouton Retour de sécurité pour le Web en mode 'mobile' */}
+                    {isWeb && (
+                        <TouchableOpacity 
+                            onPress={() => navigation.goBack()}
+                            style={{ 
+                                marginBottom: 20, 
+                                flexDirection: 'row', 
+                                alignItems: 'center',
+                                alignSelf: 'flex-start',
+                                padding: 10,
+                                backgroundColor: '#F3F4F6', // Gris clair pour contraster sur fond blanc
+                                borderRadius: 12,
+                                cursor: 'pointer'
+                            }}
+                        >
+                            <Text style={{ fontSize: 20, marginRight: 8 }}>←</Text>
+                            <Text style={{ fontSize: 16, fontWeight: '600', color: '#374151' }}>Retour</Text>
+                        </TouchableOpacity>
+                    )}
+
                     {/* NOUVEAU : Bannière de progression premium */}
-                    <Animatable.View animation="fadeInDown" duration={600} style={{ marginTop: -16 }}>
+                    <Animatable.View animation="fadeInDown" duration={600} style={{ marginTop: isWeb ? 0 : -16 }}>
                         <LinearGradient
                             colors={
                                 progressPercent === 100 
@@ -404,11 +453,11 @@ const styles = StyleSheet.create({
     },
     container: {
         flex: 1,
-        width: isWeb ? Math.min(width * 0.9, MAX_WIDTH) : '100%',
-        alignSelf: 'center',
+        width: '100%',
         backgroundColor: 'transparent',
         padding: isWeb ? 40 : 12,
-        paddingTop: 0,
+        paddingTop: isWeb ? 40 : 0,
+        paddingHorizontal: isWeb ? 60 : 12,
     },
     webHeader: {
         fontSize: PremiumTheme.typography.fontSize.display,

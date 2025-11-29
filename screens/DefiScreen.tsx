@@ -28,6 +28,7 @@ interface CollapsibleTextProps {
 
 const CollapsibleText: React.FC<CollapsibleTextProps> = ({ text, maxLines = 2, style }) => {
     const [expanded, setExpanded] = useState(false);
+    const { t } = useTranslation();
     
     return (
         <>
@@ -42,7 +43,7 @@ const CollapsibleText: React.FC<CollapsibleTextProps> = ({ text, maxLines = 2, s
                 style={{ marginTop: 8, alignSelf: 'flex-start' }}
             >
                 <Text style={{ fontSize: 14, color: '#4F46E5', fontWeight: '600' }}>
-                    {expanded ? '▲ Voir moins' : '▼ Voir plus'}
+                    {expanded ? t('global.see_less') : t('global.see_more')}
                 </Text>
             </TouchableOpacity>
         </>

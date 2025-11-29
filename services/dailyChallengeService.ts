@@ -270,14 +270,26 @@ async function getDailyChallengeByTemplateId(
             return null;
         }
         
-        // Créer un défi temporaire pour cet explorateur
-        // Note: Pour un défi prioritaire, on ne le sauvegarde pas forcément dans daily_challenges
-        // On le retourne juste pour affichage
-        return {
-            id: `priority_${explorerId}_${Date.now()}`,
+        // Vérifier si un défi existe déjà pour aujourd'hui avec ce template
+        const today = new Date().toISOString().split('T')[0];
+        const { data: existingChallenge } = await supabase
+            .from('daily_challenges')
+            .select('*')
+            .eq('explorer_id', explorerId)
+            .eq('template_id', templateId)
+            .eq('challenge_date', today)
+            .single();
+        
+        if (existingChallenge) {
+            // Défi déjà créé pour aujourd'hui, le retourner
+            return existingChallenge as DailyChallenge;
+        }
+        
+        // Créer un nouveau défi en base pour cet explorateur
+        const newChallenge = {
             explorer_id: explorerId,
             template_id: templateId,
-            challenge_date: new Date().toISOString().split('T')[0],
+            challenge_date: today,
             title: template.titre,
             description: template.instruction,
             goal: null,
@@ -285,16 +297,35 @@ async function getDailyChallengeByTemplateId(
             lecon_strategique: template.lecon_strategique,
             conseil_continuite: template.conseil_continuite,
             impact_long_terme: template.impact_long_terme || [],
-            report_what_did: null,
-            report_how_went: null,
-            report_what_learned: null,
-            self_rating: null,
             status: 'pending',
-            completed_at: null,
             xp_earned: template.xp || 50,
             mentor_validated: false,
-            created_at: new Date().toISOString()
-        } as DailyChallenge;
+            daily_checkins: []
+        };
+        
+        const { data: insertedChallenge, error: insertError } = await supabase
+            .from('daily_challenges')
+            .insert(newChallenge)
+            .select()
+            .single();
+        
+        if (insertError) {
+            console.error('❌ Erreur création défi prioritaire:', insertError);
+            // Fallback : retourner un objet temporaire (le check-in ne marchera pas)
+            return {
+                id: `priority_${explorerId}_${Date.now()}`,
+                ...newChallenge,
+                report_what_did: null,
+                report_how_went: null,
+                report_what_learned: null,
+                self_rating: null,
+                completed_at: null,
+                created_at: new Date().toISOString()
+            } as DailyChallenge;
+        }
+        
+        console.log('✅ Défi prioritaire créé en base:', insertedChallenge.id);
+        return insertedChallenge as DailyChallenge;
     } catch (error) {
         console.error('❌ Erreur getDailyChallengeByTemplateId:', error);
         return null;
@@ -345,10 +376,10 @@ export async function submitDailyReport(
     console.log('📝 submitDailyReport appelé avec langue:', language);
     
     try {
-        // 1. Récupérer les infos du défi et de l'explorateur (avec tous les champs pédagogiques)
+        // 1. Récupérer les infos du défi et de l'explorateur (avec tous les champs pédagogiques + check-ins)
         const { data: challengeData, error: fetchError } = await supabase
             .from('daily_challenges')
-            .select('explorer_id, title, description, lecon_strategique, conseil_continuite, impact_long_terme')
+            .select('explorer_id, title, description, lecon_strategique, conseil_continuite, impact_long_terme, daily_checkins')
             .eq('id', challengeId)
             .single();
 
@@ -356,6 +387,30 @@ export async function submitDailyReport(
             console.error('Erreur récupération défi:', fetchError);
             return { success: false };
         }
+        
+        // 📅 Calculer la régularité des check-ins et extraire les notes
+        const rawCheckins = challengeData.daily_checkins || [];
+        
+        // Normaliser les check-ins (anciens = strings, nouveaux = objets)
+        const checkins: DailyCheckinEntry[] = rawCheckins.map((item: string | DailyCheckinEntry) => {
+            if (typeof item === 'string') {
+                return { date: item };
+            }
+            return item;
+        });
+        
+        const checkinCount = checkins.length;
+        const weekStart = getWeekStartDate();
+        const weeklyCheckinCount = checkins.filter(c => {
+            const checkinDate = new Date(c.date);
+            return checkinDate >= weekStart;
+        }).length;
+        
+        // Extraire les notes pour l'IA
+        const notesForAI = checkins
+            .filter(c => c.note)
+            .map(c => `- ${c.date}: "${c.note}"`)
+            .join('\n');
 
         // 2. Vérifier si l'AI est activée pour cet explorateur
         let aiFeedback: string | null = null;
@@ -376,7 +431,17 @@ export async function submitDailyReport(
                     .eq('explorer_uuid', challengeData.explorer_id)
                     .single();
 
-                // Construire la réponse complète pour l'IA
+                // Construire la réponse complète pour l'IA (avec régularité ET notes quotidiennes)
+                const regularityInfo = language === 'fr' 
+                    ? `\n\n📅 Régularité cette semaine : L'explorateur a pratiqué ${weeklyCheckinCount}/7 jours.`
+                    : `\n\n📅 Regularity this week: The explorer practiced ${weeklyCheckinCount}/7 days.`;
+                
+                const dailyNotesInfo = notesForAI 
+                    ? (language === 'fr' 
+                        ? `\n\n📝 Ce que l'explorateur a fait chaque jour :\n${notesForAI}`
+                        : `\n\n📝 What the explorer did each day:\n${notesForAI}`)
+                    : '';
+                
                 const combinedResponse = `
 Qu'as-tu fait ?
 ${report.what_did}
@@ -388,6 +453,7 @@ Qu'as-tu appris ?
 ${report.what_learned}
 
 Auto-évaluation : ${report.self_rating}/5
+${regularityInfo}${dailyNotesInfo}
                 `.trim();
 
                 // Appeler l'AI avec la langue de l'interface
@@ -411,15 +477,14 @@ Auto-évaluation : ${report.self_rating}/5
 
                 aiFeedback = aiResponse.feedback;
                 aiScore = aiResponse.score;
-                shouldValidate = aiResponse.shouldValidate && aiResponse.score >= 4 && aiResponse.confidence >= 70;
-
+                shouldValidate = aiResponse.shouldValidate;
                 console.log(`✅ AI a analysé le défi quotidien (score: ${aiScore}/5, validation: ${shouldValidate})`);
             }
         } catch (error) {
             console.error('❌ Erreur AI validation défi quotidien:', error);
-            // Continuer SILENCIEUSEMENT sans AI en cas d'erreur
-            // L'utilisateur ne voit rien, le défi est validé normalement
-            console.log('🔄 Basculement en validation automatique suite à erreur IA');
+            // En cas d'erreur IA, ne pas valider automatiquement
+            console.log('⚠️ L\'IA n\'a pas pu analyser le défi. Le statut reste en attente.');
+            // On laisse aiFeedback, shouldValidate et aiScore à leurs valeurs par défaut (null/false/0)
         }
 
         // 3. Déterminer le statut final selon la décision de l'IA
@@ -598,4 +663,161 @@ export async function getDailyChallengeStats(explorerId: string): Promise<DailyC
         totalXP,
         streak,
     };
+}
+
+// ============================================
+// SYSTÈME DE CHECK-IN QUOTIDIEN (DÉFIS HEBDO)
+// ============================================
+
+// Structure d'un check-in avec note optionnelle
+export interface DailyCheckinEntry {
+    date: string;      // Format YYYY-MM-DD
+    note?: string;     // Note optionnelle de l'enfant
+}
+
+// Helper pour formater une date en local (évite les décalages UTC)
+function formatDateLocal(date: Date): string {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+}
+
+/**
+ * Récupère les check-ins d'un défi hebdomadaire
+ */
+export async function getDailyCheckins(challengeId: string): Promise<DailyCheckinEntry[]> {
+    const { data, error } = await supabase
+        .from('daily_challenges')
+        .select('daily_checkins')
+        .eq('id', challengeId)
+        .single();
+    
+    if (error) {
+        console.error('Erreur getDailyCheckins:', error);
+        return [];
+    }
+    
+    const rawCheckins = data?.daily_checkins || [];
+    
+    // Gérer la migration : anciens check-ins = strings, nouveaux = objets
+    return rawCheckins.map((item: string | DailyCheckinEntry) => {
+        if (typeof item === 'string') {
+            return { date: item };
+        }
+        return item;
+    });
+}
+
+/**
+ * Ajoute un check-in pour aujourd'hui avec note optionnelle
+ */
+export async function addDailyCheckin(
+    challengeId: string, 
+    note?: string
+): Promise<{ success: boolean; checkins: DailyCheckinEntry[] }> {
+    const today = formatDateLocal(new Date());
+    
+    // 1. Récupérer les check-ins actuels
+    const { data: currentData, error: fetchError } = await supabase
+        .from('daily_challenges')
+        .select('daily_checkins')
+        .eq('id', challengeId)
+        .single();
+    
+    if (fetchError) {
+        console.error('❌ Erreur récupération check-ins:', fetchError);
+        return { success: false, checkins: [] };
+    }
+    
+    const rawCheckins = currentData?.daily_checkins || [];
+    
+    // Normaliser les check-ins existants
+    const currentCheckins: DailyCheckinEntry[] = rawCheckins.map((item: string | DailyCheckinEntry) => {
+        if (typeof item === 'string') {
+            return { date: item };
+        }
+        return item;
+    });
+    
+    // 2. Vérifier si aujourd'hui est déjà coché
+    if (currentCheckins.some(c => c.date === today)) {
+        console.log('📅 Déjà coché pour aujourd\'hui');
+        return { success: true, checkins: currentCheckins };
+    }
+    
+    // 3. Ajouter aujourd'hui à la liste
+    const newCheckin: DailyCheckinEntry = { date: today };
+    if (note) {
+        newCheckin.note = note;
+    }
+    const updatedCheckins = [...currentCheckins, newCheckin];
+    
+    // 4. Mettre à jour en base
+    const { error: updateError } = await supabase
+        .from('daily_challenges')
+        .update({ 
+            daily_checkins: updatedCheckins,
+            updated_at: new Date().toISOString()
+        })
+        .eq('id', challengeId);
+    
+    if (updateError) {
+        console.error('Erreur mise à jour check-ins:', updateError);
+        return { success: false, checkins: currentCheckins };
+    }
+    
+    console.log('✅ Check-in ajouté pour:', today, note ? `avec note: "${note}"` : '');
+    return { success: true, checkins: updatedCheckins };
+}
+
+/**
+ * Vérifie si l'explorateur a coché aujourd'hui pour son défi actif
+ */
+export async function hasCheckedToday(explorerId: string): Promise<boolean> {
+    const today = new Date().toISOString().split('T')[0];
+    
+    // Récupérer le défi hebdo actif (le plus récent non complété)
+    const { data, error } = await supabase
+        .from('daily_challenges')
+        .select('daily_checkins')
+        .eq('explorer_id', explorerId)
+        .eq('status', 'pending')
+        .order('created_at', { ascending: false })
+        .limit(1)
+        .single();
+    
+    if (error || !data) {
+        return true; // Pas de défi actif = pas besoin de rappel
+    }
+    
+    const checkins: string[] = data.daily_checkins || [];
+    return checkins.includes(today);
+}
+
+/**
+ * Calcule le nombre de jours cochés pour la semaine en cours
+ */
+export function getWeeklyCheckinCount(checkins: string[], weekStartDate: Date): number {
+    const weekStart = new Date(weekStartDate);
+    weekStart.setHours(0, 0, 0, 0);
+    
+    const weekEnd = new Date(weekStart);
+    weekEnd.setDate(weekEnd.getDate() + 7);
+    
+    return checkins.filter(dateStr => {
+        const date = new Date(dateStr);
+        return date >= weekStart && date < weekEnd;
+    }).length;
+}
+
+/**
+ * Calcule le dimanche de début de semaine pour une date donnée
+ */
+export function getWeekStartDate(date: Date = new Date()): Date {
+    const d = new Date(date);
+    const day = d.getDay(); // 0 = Dimanche
+    d.setDate(d.getDate() - day);
+    d.setHours(0, 0, 0, 0);
+    return d;
 }

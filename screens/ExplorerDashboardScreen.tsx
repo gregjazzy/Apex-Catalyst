@@ -9,7 +9,8 @@ import { useAuth } from '../hooks/useAuth';
 import { useResponsive } from '../hooks/useResponsive';
 import { ApexTheme2025 } from '../config/premiumTheme2025';
 import { getSpacing, getFontSize, getBorderRadius } from '../config/responsive';
-import { fetchModulesWithProgress, Module, calculateBadges, Badge, ExplorerProgressItem, fetchSpeedDrillStats, SpeedDrillStats, calculateAdvancedBadges, EarnedBadge, getUserStreak, UserStreak, updateUserStreak, getExplorerProfile, markBadgeAsDisplayed, MODULE_BLOCKS, ModuleBlock, getUnseenBadgesCount, getUnseenSpeedDrillCount, updateLastSeenTimestamp, isDailyChallengeNew, markDailyChallengeAsSeen } from '../services/dataService'; 
+import { fetchModulesWithProgress, Module, calculateBadges, Badge, ExplorerProgressItem, fetchSpeedDrillStats, SpeedDrillStats, calculateAdvancedBadges, EarnedBadge, getUserStreak, UserStreak, updateUserStreak, getExplorerProfile, markBadgeAsDisplayed, MODULE_BLOCKS, ModuleBlock, getUnseenBadgesCount, getUnseenSpeedDrillCount, updateLastSeenTimestamp, isDailyChallengeNew, markDailyChallengeAsSeen } from '../services/dataService';
+import { hasCheckedToday } from '../services/dailyChallengeService'; 
 import ProgressBar from '../components/ProgressBar';
 import BadgeList from '../components/BadgeList';
 import XPCounter from '../components/XPCounter';
@@ -344,6 +345,7 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
     const [loadingLiveShow, setLoadingLiveShow] = useState(true); // ✨ NOUVEAU
     const [hasParentPriorityChallenge, setHasParentPriorityChallenge] = useState(false); // ✨ NOUVEAU : Défi parent prioritaire
     const [isDailyChallengeNewState, setIsDailyChallengeNew] = useState(false); // ✨ NOUVEAU : Défi jamais vu ?
+    const [hasCheckedTodayState, setHasCheckedTodayState] = useState(true); // 📅 Check-in quotidien effectué ?
     
     // NOUVEAU : Sidebar repliable avec détection d'orientation
     const [dimensions, setDimensions] = useState(Dimensions.get('window'));
@@ -478,6 +480,10 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                 // ✨ NOUVEAU : Vérifier si le défi est nouveau (sans le charger)
                 const isNew = await isDailyChallengeNew(user.id);
                 setIsDailyChallengeNew(isNew);
+                
+                // 📅 NOUVEAU : Vérifier si l'explorateur a coché son défi aujourd'hui
+                const checkedToday = await hasCheckedToday(user.id);
+                setHasCheckedTodayState(checkedToday);
             }
             
         } catch (error) {
@@ -954,13 +960,13 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                             fontWeight: '700',
                                             color: ApexTheme2025.colors.gray900,
                                         }}>
-                                            Hall of Fame
+                                            {t('dashboard.hall_of_fame')}
                                         </Text>
                                         <Text style={{
                                             fontSize: getFontSize(isLargeScreen ? 15 : (isPhone ? 11 : 10), deviceType), // Augmenté de 13 à 15
                                             color: ApexTheme2025.colors.gray600,
                                         }}>
-                                            {totalXP} XP • Voir le classement
+                                            {totalXP} XP • {t('dashboard.see_leaderboard')}
                                         </Text>
                                     </View>
                                     <Text style={{ fontSize: isLargeScreen ? 24 : 18, color: ApexTheme2025.colors.gray400 }}>›</Text>
@@ -993,7 +999,7 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                             fontWeight: '700',
                                             color: ApexTheme2025.colors.primary, // Bleu vif pour le texte
                                         }}>
-                                                🤝 Inviter
+                                                {t('dashboard.invite_button')}
                                             </Text>
                                         </TouchableOpacity>
                                     </Animated.View>
@@ -1116,7 +1122,7 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                             marginBottom: isLargeScreen ? 12 : 16,
                             paddingHorizontal: 4,
                         }}>
-                            Activités Quotidiennes
+                            {t('dashboard.daily_activities')}
                                 </Text>
                         
                         {/* Cartes côte à côte sur iPad, empilées sur iPhone */}
@@ -1172,13 +1178,13 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                     color: ApexTheme2025.colors.gray900,
                                         marginBottom: 5,
                                 }}>
-                                        Speed Challenges
+                                        {t('speed_drills.title')}
                                 </Text>
                                 <Text style={{
                                         fontSize: 16, // Augmenté de 14 à 16
                                     color: ApexTheme2025.colors.gray600,
                                 }}>
-                                        {t('speed_drills.train') || 'Entraîne-toi vite !'}
+                                        {t('speed_drills.train')}
                                 </Text>
                             </View>
                                 
@@ -1237,22 +1243,34 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                 
                                 {/* Contenu */}
                                 <View style={{ flex: 1 }}>
-                                    {/* ✨ Afficher "Nouveau défi disponible !" seulement si jamais vu */}
-                                    {isDailyChallengeNewState && (
-                                        <Animatable.Text
-                                            animation="pulse"
-                                            iterationCount="infinite"
-                                            duration={2000}
+                                    {/* Label Violet: Weekly ou Daily + Rappel check-in */}
+                                    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 5 }}>
+                                        <Text
                                             style={{
                                                 fontSize: 16,
                                                 color: ApexTheme2025.colors.primary,
                                                 fontWeight: '600',
-                                                marginBottom: 5,
                                             }}
                                         >
-                                            {t('daily_challenge.new_challenge')}
-                                        </Animatable.Text>
-                                    )}
+                                            {participateInLiveShow ? t('daily_challenge.weekly_label') : t('daily_challenge.daily_label')}
+                                        </Text>
+                                        
+                                        {/* 📅 Rappel si pas coché aujourd'hui */}
+                                        {!hasCheckedTodayState && (
+                                            <View style={{
+                                                backgroundColor: '#FEF3C7',
+                                                paddingHorizontal: 8,
+                                                paddingVertical: 3,
+                                                borderRadius: 10,
+                                                borderWidth: 1,
+                                                borderColor: '#F59E0B',
+                                            }}>
+                                                <Text style={{ fontSize: 11, fontWeight: '700', color: '#D97706' }}>
+                                                    ⏰ {t('weekly_checkin.reminder_title')}
+                                                </Text>
+                                            </View>
+                                        )}
+                                    </View>
                                     
                                     <Text style={{
                                         fontSize: 19,
@@ -1260,7 +1278,7 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                         color: ApexTheme2025.colors.gray900,
                                         marginBottom: 0,
                                     }}>
-                                        {participateInLiveShow ? t('daily_challenge.show_title') || 'Défi Show' : t('daily_challenge.weekly_title') || 'Défi Hebdo'}
+                                        {participateInLiveShow ? t('daily_challenge.show_title') : t('daily_challenge.weekly_title')}
                                     </Text>
                                     
                                     {/* ✨ NOUVEAU : Toggle Défi Show sous le texte */}
@@ -1280,7 +1298,7 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                             marginRight: 8,
                                             fontWeight: '600',
                                         }}>
-                                            🎬 Défi Show
+                                            {t('daily_challenge.show_toggle')}
                                         </Text>
                                         <Switch
                                             value={participateInLiveShow}
@@ -1306,7 +1324,7 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                                         fontWeight: '700',
                                                         marginLeft: 8, // Augmenté de 6 à 8
                                                     }}>
-                                                        {daysUntilSunday === 0 ? '🔴 Aujourd\'hui' : `🔥 ${daysUntilSunday}j`}
+                                                        {daysUntilSunday === 0 ? `🔴 ${t('global.today')}` : `🔥 ${daysUntilSunday}${t('global.days_short')}`}
                                                     </Text>
                                                 );
                                             }
@@ -1485,7 +1503,8 @@ const styles = StyleSheet.create({
         alignItems: 'center',
     },
     container: {
-        width: (width >= 768) ? '100%' : (isWeb ? Math.min(width * 0.9, 1400) : '100%'), // Pleine largeur sur iPad
+        width: isWeb ? Math.min(width * 0.95, 1400) : '100%',
+        alignSelf: 'center',
         padding: 0,
         marginTop: 0,
     },

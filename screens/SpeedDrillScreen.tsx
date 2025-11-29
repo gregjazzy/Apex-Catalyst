@@ -569,7 +569,7 @@ const SpeedDrillScreen: React.FC<SpeedDrillScreenProps> = ({ navigation }) => {
 
                     {/* Barre de score */}
                     <View style={styles.scoreBar}>
-                        <Text style={styles.scoreText}>✅ {correctAnswers} bonnes réponses</Text>
+                        <Text style={styles.scoreText}>✅ {t('speed_drills.correct_answers', { count: correctAnswers })}</Text>
                     </View>
                 </View>
             </SafeAreaView>
@@ -683,10 +683,12 @@ const styles = StyleSheet.create({
     scrollContent: {
         padding: isWeb ? 40 : 20,
         alignItems: 'center',
+        justifyContent: 'center', // Centrage vertical
         flexGrow: 1,
     },
     container: {
         width: isWeb ? Math.min(width * 0.9, MAX_WIDTH) : '100%',
+        alignSelf: 'center', // Centrage horizontal explicite
         backgroundColor: PremiumTheme.colors.white,
         borderRadius: isWeb ? PremiumTheme.borderRadius.xlarge : PremiumTheme.borderRadius.large,
         padding: isWeb ? 40 : 20,

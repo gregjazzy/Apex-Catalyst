@@ -15,7 +15,29 @@
     "close": "Close",
     "language": "Language",
     "in": "in",
-    "earned": "earned"
+    "earned": "earned",
+    "today": "Today",
+    "days_short": "d",
+    "see_more": "▼ See more",
+    "see_less": "▲ See less"
+  },
+  "weekly_checkin": {
+    "title": "My progress this week",
+    "days": "days",
+    "done_today": "Done for today!",
+    "mark_done": "I did it today!",
+    "perfect": "Perfect! You kept it up all week!",
+    "great": "Great! Keep it up!",
+    "good": "Well done! You're on track!",
+    "start": "Let's go! Keep going every day!",
+    "reminder_title": "Don't forget your challenge!",
+    "reminder_text": "You haven't checked in today",
+    "see_challenge": "See my challenge",
+    "quick_check": "Check",
+    "write_note": "Write what I did",
+    "what_did_you_do": "What did you do today?",
+    "note_placeholder": "Ex: I said thank you to mom...",
+    "validate": "Validate"
   },
   "menu": {
     "activities_title": "DAILY ACTIVITIES",
@@ -32,6 +54,9 @@
     "speak_to_write": "Speak to write"
   },
   "modules": {
+    "completed_msg": "Module completed!",
+    "start_now": "Start now!",
+    "progress_count": "{{completed}}/{{total}} challenges completed",
     "xp_label": "Experience Points (XP)",
     "xp_per_defi": 100,
     "m1": "The Mathematical Toolkit",
@@ -141,7 +166,9 @@
     "status_pending": "⏳ Your challenge is being evaluated by your mentor.",
     "status_revision": "✏️ Your mentor requests a revision",
     "status_validated": "✅ Challenge validated!",
-    "status_completed": "✅ Challenge completed!"
+    "status_completed": "✅ Challenge completed!",
+    "complete_button": "🚀 Complete",
+    "submit_mentor_button": "📤 Submit to Mentor"
   },
   "m1": {
       "defi1": {
@@ -1356,7 +1383,14 @@
     "completed": "completed",
     "completed_plural": "completed",
     "in_progress": "in progress",
-    "continue_button": "Continue"
+    "continue_button": "Continue",
+    "daily_activities": "Daily Activities",
+    "hall_of_fame": "Hall of Fame",
+    "my_badges": "My Badges",
+    "total_xp": "Total XP",
+    "streak": "Streak",
+    "see_leaderboard": "See Leaderboard",
+    "invite_button": "🤝 Invite"
   },
   "auth": {
     "welcome_title": "Welcome to the adventure!",
@@ -2330,7 +2364,8 @@
     "encouragement_8": "🌈 Every challenge is an opportunity!"
   },
   "speed_drills": {
-    "title": "Speed Drill Training Zone",
+    "title": "Speed Drill",
+    "train": "Train fast!",
     "button": "⚡ Speed Challenges",
     "description": "Improve your calculation speed! 10 questions in 60 seconds.",
     "start_button": "Start Session",
@@ -2370,6 +2405,7 @@
     "no_training_yet": "No training sessions yet",
     "sessions_this_week": "Sessions this week",
     "best_score": "Best score",
+    "correct_answers": "{{count}} correct answers",
     "avg_accuracy": "Average accuracy",
     "difficulty_zone": "Difficulty zones",
     "view_details": "📊 View Details",
@@ -2421,11 +2457,14 @@
     "subtraction": "Subtraction"
   },
   "daily_challenge": {
-    "title": "Challenge of the Day",
+    "title": "Weekly Challenge",
     "show_title": "Challenge Show",
     "weekly_title": "Weekly Challenge",
+    "weekly_label": "Weekly Challenge",
+    "daily_label": "Weekly Challenge",
+    "show_toggle": "🎬 Challenge Show",
     "subtitle": "Put what you learn into practice!",
-    "new_challenge": "Daily challenge",
+    "new_challenge": "New challenge available!",
     "no_challenge_title": "No challenge today",
     "no_challenge_text": "Come back tomorrow for a new challenge!",
     "instructions": "Instructions",
@@ -2539,5 +2578,26 @@
   "personalization": {
     "badge_new": "✨ Personalize experience",
     "badge_edit": "✏️ Edit personalization"
+  },
+  "daily_report": {
+    "title": "📝 Tell your story",
+    "subtitle": "Share your experience to earn XP!",
+    "q1_title": "1️⃣ What did you do?",
+    "q1_placeholder": "Describe what you did...",
+    "q2_title": "2️⃣ How did it go?",
+    "q2_placeholder": "Was it easy? Difficult? How did you feel?",
+    "q3_title": "3️⃣ What did you learn?",
+    "q3_placeholder": "What did you discover or understand?",
+    "rating_title": "⭐ How do you rate yourself?",
+    "rating_bad": "😕 Not well",
+    "rating_good": "😊 Very well",
+    "submit_button": "✨ Validate my challenge"
+  },
+  "daily_reward": {
+    "congrats": "Bravo!",
+    "completed_msg": "You completed your daily challenge",
+    "encouragement_title": "Keep it up! 💪",
+    "encouragement_subtitle": "Every challenge makes you stronger",
+    "continue_button": "✨ Continue my adventure"
   }
 }

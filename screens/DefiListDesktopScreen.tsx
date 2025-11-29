@@ -1,7 +1,7 @@
 // /screens/DefiListDesktopScreen.tsx
 
 import React, { useState, useCallback } from 'react';
-import { View, Text, StyleSheet, Platform, Dimensions, TouchableOpacity, FlatList } from 'react-native';
+import { View, Text, StyleSheet, Platform, Dimensions, TouchableOpacity, FlatList, Image } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -14,7 +14,7 @@ import PremiumTheme from '../config/premiumTheme';
 
 const { width } = Dimensions.get('window');
 const isWeb = Platform.OS === 'web';
-const MAX_WIDTH = 900;
+const MAX_WIDTH = 1100;
 
 // Typage mis à jour pour les props de navigation
 type DefiListRouteParams = {
@@ -31,14 +31,6 @@ const DefiListDesktopScreen: React.FC<DefiListScreenProps> = ({ navigation, rout
     const { user } = useAuth();
     const { moduleId, moduleTitle, defis: initialDefis } = route.params;
     const [defis, setDefis] = useState<Defi[]>(initialDefis || []);
-
-    // Met à jour le titre de la navigation (laissé pour la compatibilité mobile)
-    React.useLayoutEffect(() => {
-        navigation.setOptions({
-            headerTitle: moduleTitle,
-            headerShown: !isWeb, // Montre l'en-tête natif sur mobile
-        });
-    }, [navigation, moduleTitle]);
 
     // Fonction pour recharger les défis depuis Supabase
     const loadDefis = useCallback(async () => {
@@ -58,23 +50,23 @@ const DefiListDesktopScreen: React.FC<DefiListScreenProps> = ({ navigation, rout
     // Recharger UNIQUEMENT quand un défi a été complété (signalé via params)
     useFocusEffect(
         useCallback(() => {
-            // Vérifier dans les route params si un défi a été complété
             const params = route.params as any;
             if (params?.defiCompleted) {
                 loadDefis();
-                // Nettoyer le param
                 navigation.setParams({ defiCompleted: undefined } as any);
             }
         }, [loadDefis, navigation, route.params])
     );
 
     const handleDefiPress = (defiId: string, defiTitle: string) => {
-        // Ne PAS marquer refresh ici - on attendra le retour pour vérifier
-        // si le défi a réellement été complété
-        
-        // Navigue vers l'écran du défi
         navigation.navigate('Defi', { moduleId: moduleId, defiId: defiId, defiTitle: defiTitle });
     };
+
+    // Calculs de progression
+    const completedCount = defis.filter(d => d.status === 'completed').length;
+    const totalCount = defis.length;
+    const progressPercent = totalCount > 0 ? (completedCount / totalCount) * 100 : 0;
+    const totalXP = completedCount * 100;
 
     const renderDefiItem = ({ item, index }: { item: Defi; index: number }) => {
         const isCompleted = item.status === 'completed';
@@ -82,21 +74,21 @@ const DefiListDesktopScreen: React.FC<DefiListScreenProps> = ({ navigation, rout
         
         const statusText = t(`defi.${item.status}`); 
         
-        // Gradients selon le statut - TRANSPARENT comme les cartes de module
         const badgeGradient = isCompleted 
-            ? ['rgba(16, 185, 129, 0.25)', 'rgba(16, 185, 129, 0.2)'] as const // Vert transparent
+            ? ['rgba(16, 185, 129, 0.25)', 'rgba(16, 185, 129, 0.2)'] as const
             : isLocked
             ? ['#9CA3AF', '#6B7280'] as const
-            : ['rgba(59, 130, 246, 0.25)', 'rgba(99, 102, 241, 0.2)'] as const; // Bleu transparent
+            : ['rgba(59, 130, 246, 0.25)', 'rgba(99, 102, 241, 0.2)'] as const;
         
         const statusColor = isCompleted ? '#10B981' : isLocked ? '#6B7280' : '#3B82F6';
-        const badgeTextColor = isCompleted ? '#10B981' : isLocked ? '#FFFFFF' : '#3B82F6'; // Texte coloré sauf pour locked
+        const badgeTextColor = isCompleted ? '#10B981' : isLocked ? '#FFFFFF' : '#3B82F6';
         
         return (
             <Animatable.View
                 animation="fadeInUp"
                 delay={index * 50}
                 duration={400}
+                style={{ width: '49%' }}
             >
                 <TouchableOpacity 
                     style={[styles.defiItem, isLocked && styles.lockedItem]}
@@ -104,14 +96,15 @@ const DefiListDesktopScreen: React.FC<DefiListScreenProps> = ({ navigation, rout
                     disabled={isLocked}
                     activeOpacity={0.7}
                 >
-                    {/* Badge avec gradient */}
                     <LinearGradient
                         colors={badgeGradient}
                         start={{ x: 0, y: 0 }}
                         end={{ x: 1, y: 1 }}
                         style={styles.defiBadge}
                     >
-                        <Text style={[styles.defiID, { color: badgeTextColor }]}>{item.id.toUpperCase().replace('DEFI', 'D')}</Text>
+                        <Text style={[styles.defiID, { color: badgeTextColor }]}>
+                            {item.id.toUpperCase().replace('DEFI', 'D')}
+                        </Text>
                     </LinearGradient>
                     
                     <View style={styles.defiContent}>
@@ -141,40 +134,129 @@ const DefiListDesktopScreen: React.FC<DefiListScreenProps> = ({ navigation, rout
     return (
         <SafeAreaView style={styles.safeArea}>
             <View style={styles.container}>
-                {/* Bouton retour pour Desktop */}
+                {/* Bouton retour Desktop */}
                 <TouchableOpacity
                     style={styles.backButton}
                     onPress={() => navigation.goBack()}
+                    activeOpacity={0.7}
                 >
                     <Text style={styles.backButtonIcon}>←</Text>
                     <Text style={styles.backButtonText}>{t('global.back')}</Text>
                 </TouchableOpacity>
 
-                {/* Header premium */}
-                {isWeb && (
-                    <Animatable.View animation="fadeInDown" duration={600}>
-                        <Text style={styles.webHeader}>{moduleTitle}</Text>
-                    </Animatable.View>
-                )}
+                {/* Bannière de progression premium avec mascotte */}
+                <Animatable.View animation="fadeInDown" duration={600}>
+                    <LinearGradient
+                        colors={
+                            progressPercent === 100 
+                                ? ['rgba(16, 185, 129, 0.25)', 'rgba(16, 185, 129, 0.2)']
+                                : ['rgba(59, 130, 246, 0.25)', 'rgba(99, 102, 241, 0.2)']
+                        }
+                        start={{ x: 0, y: 0 }}
+                        end={{ x: 1, y: 1 }}
+                        style={styles.headerBanner}
+                    >
+                        {/* Row principale */}
+                        <View style={styles.headerRow}>
+                            {/* Gauche : Mascotte + Titre */}
+                            <View style={styles.headerLeft}>
+                                <Animatable.View 
+                                    animation="pulse"
+                                    iterationCount="infinite"
+                                    duration={2000}
+                                >
+                                    <Image
+                                        source={require('../assets/explorer-mascot.png')}
+                                        style={styles.mascot}
+                                    />
+                                </Animatable.View>
+                                
+                                <View style={{ flex: 1 }}>
+                                    <Text style={[
+                                        styles.headerTitle,
+                                        { color: progressPercent === 100 ? '#10B981' : '#3B82F6' }
+                                    ]} numberOfLines={2}>
+                                        {moduleTitle}
+                                    </Text>
+                                    <Text style={[
+                                        styles.headerSubtitle,
+                                        { color: progressPercent === 100 ? '#059669' : '#4338CA' }
+                                    ]}>
+                                        {progressPercent === 100 
+                                            ? t('modules.completed_msg') 
+                                            : completedCount === 0
+                                            ? t('modules.start_now')
+                                            : t('modules.progress_count', { completed: completedCount, total: totalCount })}
+                                    </Text>
+                                </View>
+                            </View>
+                            
+                            {/* Droite : Cercle de progression + XP */}
+                            <View style={styles.headerRight}>
+                                <View style={[
+                                    styles.progressCircle,
+                                    { 
+                                        backgroundColor: progressPercent === 100 ? 'rgba(16, 185, 129, 0.1)' : 'rgba(59, 130, 246, 0.1)',
+                                        borderColor: progressPercent === 100 ? 'rgba(16, 185, 129, 0.3)' : 'rgba(59, 130, 246, 0.3)',
+                                    }
+                                ]}>
+                                    <Text style={[
+                                        styles.progressText,
+                                        { color: progressPercent === 100 ? '#10B981' : '#3B82F6' }
+                                    ]}>
+                                        {Math.round(progressPercent)}%
+                                    </Text>
+                                </View>
+                                
+                                <View style={[
+                                    styles.xpBadge,
+                                    { backgroundColor: progressPercent === 100 ? 'rgba(16, 185, 129, 0.15)' : 'rgba(59, 130, 246, 0.15)' }
+                                ]}>
+                                    <Text style={[
+                                        styles.xpBadgeText,
+                                        { color: progressPercent === 100 ? '#10B981' : '#3B82F6' }
+                                    ]}>
+                                        {totalXP} XP
+                                    </Text>
+                                </View>
+                            </View>
+                        </View>
+                        
+                        {/* Barre de progression */}
+                        <View style={styles.progressBarContainer}>
+                            <View style={[
+                                styles.progressBarFill,
+                                { 
+                                    width: `${progressPercent}%`,
+                                    backgroundColor: progressPercent === 100 ? '#10B981' : '#3B82F6',
+                                }
+                            ]} />
+                        </View>
+                    </LinearGradient>
+                </Animatable.View>
                 
+                {/* Sous-titre */}
                 <View style={styles.statsRow}>
-                    <Text style={styles.webSubtitle}>
-                        {defis.filter(d => d.status === 'completed').length} / {defis.length} complétés
+                    <Text style={styles.statsText}>
+                        {completedCount} / {totalCount} {t('modules.completed') || 'complétés'}
                     </Text>
                 </View>
 
+                {/* Liste des défis en grille 2 colonnes */}
                 <FlatList
                     data={defis}
                     keyExtractor={(item) => item.id}
                     renderItem={renderDefiItem}
+                    numColumns={2}
+                    columnWrapperStyle={styles.row}
                     contentContainerStyle={styles.listContent}
+                    showsVerticalScrollIndicator={false}
                 />
             </View>
         </SafeAreaView>
     );
 };
 
-// Styles premium
 const styles = StyleSheet.create({
     safeArea: { 
         flex: 1, 
@@ -182,84 +264,133 @@ const styles = StyleSheet.create({
     },
     container: {
         flex: 1,
-        width: isWeb ? Math.min(width * 0.9, MAX_WIDTH) : '100%',
+        width: Math.min(width * 0.9, MAX_WIDTH),
         alignSelf: 'center',
-        backgroundColor: 'transparent',
-        padding: isWeb ? 40 : 20,
+        padding: 40,
     },
     backButton: {
         flexDirection: 'row',
         alignItems: 'center',
-        marginBottom: PremiumTheme.spacing.lg,
         alignSelf: 'flex-start',
+        paddingVertical: 8,
+        paddingHorizontal: 12,
+        marginBottom: 24,
+        backgroundColor: '#FFFFFF',
+        borderRadius: 8,
+        borderWidth: 1,
+        borderColor: '#E5E7EB',
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 1 },
+        shadowOpacity: 0.05,
+        shadowRadius: 2,
     },
     backButtonIcon: {
-        fontSize: 24,
-        color: PremiumTheme.colors.primary,
-        marginRight: PremiumTheme.spacing.xs,
+        fontSize: 18,
+        color: '#1F2937',
+        marginRight: 6,
     },
     backButtonText: {
-        fontSize: PremiumTheme.typography.fontSize.base,
-        color: PremiumTheme.colors.primary,
-        fontWeight: PremiumTheme.typography.fontWeight.semibold,
+        fontSize: 15,
+        color: '#1F2937',
+        fontWeight: '600',
     },
-    webHeader: {
-        fontSize: PremiumTheme.typography.fontSize.display,
-        fontWeight: PremiumTheme.typography.fontWeight.bold,
-        marginBottom: PremiumTheme.spacing.sm,
-        color: PremiumTheme.colors.darkGray,
+    headerBanner: {
+        borderRadius: 24,
+        padding: 24,
+        marginBottom: 24,
+        backgroundColor: '#FFFFFF',
+        borderWidth: 2,
+        borderColor: 'rgba(59, 130, 246, 0.3)',
+    },
+    headerRow: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+    },
+    headerLeft: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        flex: 1,
+    },
+    mascot: {
+        width: 80,
+        height: 80,
+        resizeMode: 'contain',
+        marginRight: 16,
+    },
+    headerTitle: {
+        fontSize: 24,
+        fontWeight: '800',
+        marginBottom: 4,
+    },
+    headerSubtitle: {
+        fontSize: 14,
+        fontWeight: '600',
+    },
+    headerRight: {
+        alignItems: 'center',
+        marginLeft: 16,
+    },
+    progressCircle: {
+        width: 80,
+        height: 80,
+        borderRadius: 40,
+        justifyContent: 'center',
+        alignItems: 'center',
+        borderWidth: 4,
+        marginBottom: 8,
+    },
+    progressText: {
+        fontSize: 20,
+        fontWeight: '800',
+    },
+    xpBadge: {
+        borderRadius: 12,
+        paddingHorizontal: 12,
+        paddingVertical: 4,
+    },
+    xpBadgeText: {
+        fontSize: 14,
+        fontWeight: '700',
+    },
+    progressBarContainer: {
+        height: 8,
+        backgroundColor: 'rgba(0, 0, 0, 0.1)',
+        borderRadius: 4,
+        marginTop: 20,
+        overflow: 'hidden',
+    },
+    progressBarFill: {
+        height: '100%',
+        borderRadius: 4,
     },
     statsRow: {
-        flexDirection: 'row',
+        marginBottom: 20,
+    },
+    statsText: {
+        fontSize: 16,
+        color: '#6B7280',
+    },
+    row: {
         justifyContent: 'space-between',
-        alignItems: 'center',
-        marginBottom: PremiumTheme.spacing.xl,
-    },
-    webSubtitle: {
-        fontSize: PremiumTheme.typography.fontSize.base,
-        color: PremiumTheme.colors.gray,
-    },
-    xpTotal: {
-        flexDirection: 'row',
-        alignItems: 'baseline',
-        backgroundColor: PremiumTheme.colors.lightGray,
-        paddingHorizontal: PremiumTheme.spacing.md,
-        paddingVertical: PremiumTheme.spacing.xs,
-        borderRadius: PremiumTheme.borderRadius.large,
-    },
-    xpTotalValue: {
-        fontSize: PremiumTheme.typography.fontSize.lg,
-        fontWeight: PremiumTheme.typography.fontWeight.bold,
-        color: PremiumTheme.colors.orange,
-        marginRight: 4,
-    },
-    xpTotalLabel: {
-        fontSize: PremiumTheme.typography.fontSize.xs,
-        color: PremiumTheme.colors.gray,
+        marginBottom: 16,
     },
     listContent: {
-        paddingBottom: PremiumTheme.spacing.xxxl,
+        paddingBottom: 40,
     },
     defiItem: {
         flexDirection: 'row',
         alignItems: 'center',
-        padding: PremiumTheme.spacing.lg,
-        backgroundColor: PremiumTheme.colors.white,
-        borderRadius: PremiumTheme.borderRadius.xlarge,
-        marginBottom: PremiumTheme.spacing.md,
+        padding: 20,
+        backgroundColor: '#FFFFFF',
+        borderRadius: 16,
         borderWidth: 1,
         borderColor: 'rgba(0, 0, 0, 0.08)',
-        // Ombres cross-platform
-        ...(isWeb 
-            ? { boxShadow: '0 6px 16px rgba(0, 0, 0, 0.15)' }
-            : {
-                shadowColor: '#000',
-                shadowOffset: { width: 0, height: 6 },
-                shadowOpacity: 0.15,
-                shadowRadius: 16,
-                elevation: 8,
-            }
-        ),
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 4 },
+        shadowOpacity: 0.1,
+        shadowRadius: 12,
+        elevation: 6,
     },
     lockedItem: {
         opacity: 0.5,
@@ -270,45 +401,44 @@ const styles = StyleSheet.create({
         borderRadius: 28,
         justifyContent: 'center',
         alignItems: 'center',
-        marginRight: PremiumTheme.spacing.md,
+        marginRight: 16,
     },
     defiID: {
-        fontSize: PremiumTheme.typography.fontSize.xl,
-        fontWeight: PremiumTheme.typography.fontWeight.bold,
-        color: PremiumTheme.colors.white,
+        fontSize: 20,
+        fontWeight: '700',
     },
     defiContent: {
         flex: 1,
     },
     defiTitle: {
-        fontSize: isWeb ? PremiumTheme.typography.fontSize.lg : PremiumTheme.typography.fontSize.base,
-        fontWeight: PremiumTheme.typography.fontWeight.semibold,
-        color: PremiumTheme.colors.darkGray,
-        marginBottom: PremiumTheme.spacing.xs,
+        fontSize: 16,
+        fontWeight: '600',
+        color: '#1F2937',
+        marginBottom: 6,
     },
     metaRow: {
         flexDirection: 'row',
         alignItems: 'center',
-        gap: PremiumTheme.spacing.sm,
+        gap: 8,
     },
     statusBadge: {
-        paddingHorizontal: PremiumTheme.spacing.sm,
+        paddingHorizontal: 10,
         paddingVertical: 4,
-        borderRadius: PremiumTheme.borderRadius.small,
+        borderRadius: 6,
     },
     statusText: {
-        fontSize: PremiumTheme.typography.fontSize.xs,
-        fontWeight: PremiumTheme.typography.fontWeight.semibold,
+        fontSize: 12,
+        fontWeight: '600',
     },
     xpText: {
-        fontSize: PremiumTheme.typography.fontSize.xs,
-        color: PremiumTheme.colors.orange,
-        fontWeight: PremiumTheme.typography.fontWeight.bold,
+        fontSize: 12,
+        color: '#F59E0B',
+        fontWeight: '700',
     },
     arrowIcon: {
-        fontSize: PremiumTheme.typography.fontSize.xxl,
-        color: PremiumTheme.colors.gray,
-        marginLeft: PremiumTheme.spacing.sm,
+        fontSize: 24,
+        color: '#9CA3AF',
+        marginLeft: 8,
     },
 });
 

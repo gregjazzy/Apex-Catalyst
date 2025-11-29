@@ -274,7 +274,7 @@ export const CollapsibleSidebar: React.FC<CollapsibleSidebarProps> = ({
                 fontSize: 13,
                 fontWeight: '600',
                 color: ApexTheme2025.colors.gray700,
-              }}>XP Total</Text>
+              }}>{t('dashboard.total_xp')}</Text>
               <Text style={{
                 fontSize: 20,
                 fontWeight: '800',
@@ -300,7 +300,7 @@ export const CollapsibleSidebar: React.FC<CollapsibleSidebarProps> = ({
                     fontSize: 13,
                     fontWeight: '600',
                     color: ApexTheme2025.colors.gray700,
-                  }}>Série</Text>
+                  }}>{t('dashboard.streak')}</Text>
                 </View>
                 <Text style={{
                   fontSize: 20,
@@ -315,26 +315,26 @@ export const CollapsibleSidebar: React.FC<CollapsibleSidebarProps> = ({
 
           {/* Menu Items */}
           <View style={{ flex: 1, gap: 8 }}>
-            {/* Tableau de Bord - Active */}
-            <View style={{
-              backgroundColor: '#3B82F6' + '15',
-              borderRadius: 12,
-              padding: 14,
-              borderLeftWidth: 4,
-              borderLeftColor: '#3B82F6',
-              flexDirection: 'row',
-              alignItems: 'center',
-              gap: 12,
+          {/* Tableau de Bord - Active */}
+          <View style={{
+            backgroundColor: '#3B82F6' + '15',
+            borderRadius: 12,
+            padding: 14,
+            borderLeftWidth: 4,
+            borderLeftColor: '#3B82F6',
+            flexDirection: 'row',
+            alignItems: 'center',
+            gap: 12,
+          }}>
+            <Home size={20} color="#3B82F6" strokeWidth={2.5} />
+            <Text style={{
+              fontSize: 16,
+              fontWeight: '700',
+              color: '#3B82F6',
             }}>
-              <Home size={20} color="#3B82F6" strokeWidth={2.5} />
-              <Text style={{
-                fontSize: 16,
-                fontWeight: '700',
-                color: '#3B82F6',
-              }}>
-                Tableau de Bord
-              </Text>
-            </View>
+              {t('mentor.dashboard')}
+            </Text>
+          </View>
 
             {/* Speed Challenges */}
             <TouchableOpacity
@@ -361,58 +361,58 @@ export const CollapsibleSidebar: React.FC<CollapsibleSidebarProps> = ({
                   shadowColor: '#F59E0B',
                   shadowOffset: { width: 0, height: 2 },
                   shadowOpacity: 0.12,
-                  shadowRadius: 3,
-                  elevation: 2,
-                }}>
-                  <Zap size={20} color="#F59E0B" strokeWidth={2.5} />
-                </View>
-                <Text style={{
-                  fontSize: 16,
-                  fontWeight: '600',
-                  color: ApexTheme2025.colors.gray800,
-                }}>
-                  Speed Challenges
-                </Text>
-              </View>
-            </TouchableOpacity>
-
-            {/* Défi Quotidien */}
-            <TouchableOpacity
-              onPress={onNavigateToDailyChallenge}
-              style={{
-                backgroundColor: 'rgba(255, 255, 255, 0.5)',
-                borderRadius: 12,
-                padding: 14,
-                flexDirection: 'row',
-                alignItems: 'center',
-                gap: 12,
-              }}
-            >
-              <View style={{
-                width: 36,
-                height: 36,
-                borderRadius: 18,
-                backgroundColor: 'rgba(79, 70, 229, 0.05)',
-                borderWidth: 2,
-                borderColor: 'rgba(79, 70, 229, 0.15)',
-                justifyContent: 'center',
-                alignItems: 'center',
-                shadowColor: '#4F46E5',
-                shadowOffset: { width: 0, height: 2 },
-                shadowOpacity: 0.12,
                 shadowRadius: 3,
                 elevation: 2,
               }}>
-                <Target size={20} color="#4F46E5" strokeWidth={2.5} />
+                <Zap size={20} color="#F59E0B" strokeWidth={2.5} />
               </View>
               <Text style={{
                 fontSize: 16,
                 fontWeight: '600',
                 color: ApexTheme2025.colors.gray800,
               }}>
-                Défi Quotidien
+                {t('speed_drills.title')}
               </Text>
-            </TouchableOpacity>
+            </View>
+          </TouchableOpacity>
+
+          {/* Défi Quotidien */}
+          <TouchableOpacity
+            onPress={onNavigateToDailyChallenge}
+            style={{
+              backgroundColor: 'rgba(255, 255, 255, 0.5)',
+              borderRadius: 12,
+              padding: 14,
+              flexDirection: 'row',
+              alignItems: 'center',
+              gap: 12,
+            }}
+          >
+            <View style={{
+              width: 36,
+              height: 36,
+              borderRadius: 18,
+              backgroundColor: 'rgba(79, 70, 229, 0.05)',
+              borderWidth: 2,
+              borderColor: 'rgba(79, 70, 229, 0.15)',
+              justifyContent: 'center',
+              alignItems: 'center',
+              shadowColor: '#4F46E5',
+              shadowOffset: { width: 0, height: 2 },
+              shadowOpacity: 0.12,
+              shadowRadius: 3,
+              elevation: 2,
+            }}>
+              <Target size={20} color="#4F46E5" strokeWidth={2.5} />
+            </View>
+            <Text style={{
+              fontSize: 16,
+              fontWeight: '600',
+              color: ApexTheme2025.colors.gray800,
+            }}>
+              {t('daily_challenge.title')}
+            </Text>
+          </TouchableOpacity>
 
             {/* Hall of Fame */}
             <TouchableOpacity
@@ -441,55 +441,55 @@ export const CollapsibleSidebar: React.FC<CollapsibleSidebarProps> = ({
                 shadowRadius: 3,
                 elevation: 2,
               }}>
-                <Trophy size={20} color="#11998E" strokeWidth={2.5} />
+              <Trophy size={20} color="#11998E" strokeWidth={2.5} />
+            </View>
+            <Text style={{
+              fontSize: 16,
+              fontWeight: '600',
+              color: ApexTheme2025.colors.gray800,
+            }}>
+              {t('dashboard.hall_of_fame')}
+            </Text>
+          </TouchableOpacity>
+
+          {/* Mes Badges */}
+          <TouchableOpacity
+            onPress={onNavigateToBadges}
+            style={{
+              backgroundColor: 'rgba(255, 255, 255, 0.5)',
+              borderRadius: 12,
+              padding: 14,
+              flexDirection: 'row',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+            }}
+          >
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+              <View style={{
+                width: 36,
+                height: 36,
+                borderRadius: 18,
+                backgroundColor: 'rgba(16, 185, 129, 0.05)',
+                borderWidth: 2,
+                borderColor: 'rgba(16, 185, 129, 0.15)',
+                justifyContent: 'center',
+                alignItems: 'center',
+                shadowColor: '#10B981',
+                shadowOffset: { width: 0, height: 2 },
+                shadowOpacity: 0.12,
+                shadowRadius: 3,
+                elevation: 2,
+              }}>
+                <Award size={20} color="#10B981" strokeWidth={2.5} />
               </View>
               <Text style={{
                 fontSize: 16,
                 fontWeight: '600',
                 color: ApexTheme2025.colors.gray800,
               }}>
-                Hall of Fame
+                {t('dashboard.my_badges')}
               </Text>
-            </TouchableOpacity>
-
-            {/* Mes Badges */}
-            <TouchableOpacity
-              onPress={onNavigateToBadges}
-              style={{
-                backgroundColor: 'rgba(255, 255, 255, 0.5)',
-                borderRadius: 12,
-                padding: 14,
-                flexDirection: 'row',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-              }}
-            >
-              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-                <View style={{
-                  width: 36,
-                  height: 36,
-                  borderRadius: 18,
-                  backgroundColor: 'rgba(16, 185, 129, 0.05)',
-                  borderWidth: 2,
-                  borderColor: 'rgba(16, 185, 129, 0.15)',
-                  justifyContent: 'center',
-                  alignItems: 'center',
-                  shadowColor: '#10B981',
-                  shadowOffset: { width: 0, height: 2 },
-                  shadowOpacity: 0.12,
-                  shadowRadius: 3,
-                  elevation: 2,
-                }}>
-                  <Award size={20} color="#10B981" strokeWidth={2.5} />
-                </View>
-                <Text style={{
-                  fontSize: 16,
-                  fontWeight: '600',
-                  color: ApexTheme2025.colors.gray800,
-                }}>
-                  Mes Badges
-                </Text>
-              </View>
+            </View>
               {unseenBadgesCount > 0 && (
                 <View style={{
                   width: 20,
@@ -520,14 +520,14 @@ export const CollapsibleSidebar: React.FC<CollapsibleSidebarProps> = ({
               }}
             >
               <LogOut size={20} color="#6B7280" strokeWidth={2.5} />
-              <Text style={{
-                fontSize: 16,
-                fontWeight: '600',
-                color: '#6B7280',
-              }}>
-                Déconnexion
-              </Text>
-            </TouchableOpacity>
+            <Text style={{
+              fontSize: 16,
+              fontWeight: '600',
+              color: '#6B7280',
+            }}>
+              {t('global.logout')}
+            </Text>
+          </TouchableOpacity>
           </View>
         </>
       )}

@@ -488,23 +488,30 @@ export const saveDefiProgress = async (
     
     // 🤖 NOUVEAU : Vérifier si l'AI est activée pour cet explorateur
     let finalEvaluationStatus = evaluationStatus;
-    let finalStatus = (evaluationStatus === 'VALIDE' || evaluationStatus === 'COMPLETION_IMMEDIATE') 
-        ? 'completed' 
-        : 'submitted';
-    let finalXpEarned = (evaluationStatus === 'VALIDE' || evaluationStatus === 'COMPLETION_IMMEDIATE') 
-        ? xpValue 
-        : 0;
-    let aiFeedback: string | null = null;
-    let feedbackSource = 'manual';
-    let aiScore: number | undefined = undefined; // Capturer le score IA
     
     // Vérifier si c'est un défi texte (pas un quiz) et appeler l'IA
     // Seuil: minimum 3 caractères pour éviter les réponses vides
     const isTextDefi = responseText && responseText.trim().length >= 3;
     
+    // ✨ LOGIQUE :
+    // - Quiz (pas de texte) : Valider immédiatement si VALIDE ou COMPLETION_IMMEDIATE
+    // - Texte : Laisser l'IA décider (initialiser à 'submitted')
+    let finalStatus = isTextDefi 
+        ? 'submitted' // Les défis texte attendent l'IA
+        : ((evaluationStatus === 'VALIDE' || evaluationStatus === 'COMPLETION_IMMEDIATE') ? 'completed' : 'submitted');
+    
+    let finalXpEarned = (evaluationStatus === 'VALIDE' || evaluationStatus === 'COMPLETION_IMMEDIATE') && !isTextDefi
+        ? xpValue 
+        : 0;
+    
+    let aiFeedback: string | null = null;
+    let feedbackSource = 'manual';
+    let aiScore: number | undefined = undefined; // Capturer le score IA
+    
     console.log(`🔍 [saveDefiProgress] Défi ${moduleId}/${defiId}`);
     console.log(`   - evaluationStatus: ${evaluationStatus}`);
     console.log(`   - isTextDefi: ${isTextDefi} (longueur: ${responseText?.length || 0})`);
+    console.log(`   - finalStatus initial: ${finalStatus}`);
     
     // IMPORTANT : L'IA doit analyser TOUS les défis texte, même en mode autonome (COMPLETION_IMMEDIATE)
     if (isTextDefi && (evaluationStatus === 'SOUMIS' || evaluationStatus === 'COMPLETION_IMMEDIATE')) {
@@ -549,7 +556,7 @@ export const saveDefiProgress = async (
                 // Décision de validation basée sur l'analyse de l'IA
                 console.log(`📊 Score IA: ${aiResponse.score}/5, Confiance: ${aiResponse.confidence}%`);
                 
-                if (aiResponse.shouldValidate && aiResponse.score >= 4 && aiResponse.confidence >= 70) {
+                if (aiResponse.shouldValidate) {
                     // L'AI valide : réponse de qualité suffisante
                     finalEvaluationStatus = 'VALIDE';
                     finalStatus = 'completed';
@@ -581,9 +588,9 @@ export const saveDefiProgress = async (
             }
         } catch (error) {
             console.error('❌ Erreur AI validation:', error);
-            // En cas d'erreur AI, continuer SILENCIEUSEMENT avec validation manuelle
-            // L'utilisateur ne voit rien, le système bascule en mode manuel
-            console.log('🔄 Basculement en mode manuel suite à erreur IA');
+            // En cas d'erreur AI, ne pas valider automatiquement
+            console.log('⚠️ L\'IA n\'a pas pu analyser le défi. Le système bascule en mode manuel.');
+            // On laisse les valeurs par défaut (pas de validation automatique)
         }
     } else {
         console.log(`⏭️ [saveDefiProgress] Pas d'appel IA (isTextDefi: ${isTextDefi}, status: ${evaluationStatus})`);
@@ -814,7 +821,7 @@ export const fetchExplorerProgress = async (explorerUuid: string): Promise<Explo
         moduleId: item.module_id,
         defiId: item.defi_id,
         status: item.status as 'completed' | 'submitted',
-        xpEarned: item.xp_earned,
+        xpEarned: item.xp_earned || 0,
         completedAt: item.completed_at,
         responseText: item.response_text,
         mentorComment: item.mentor_comment,
@@ -883,7 +890,7 @@ export const fetchExplorerProgressForDefi = async (
         moduleId: data.module_id,
         defiId: data.defi_id,
         status: data.status as 'completed' | 'submitted',
-        xpEarned: data.xp_earned,
+        xpEarned: data.xp_earned || 0,
         completedAt: data.completed_at,
         responseText: data.response_text,
         mentorComment: data.mentor_comment,

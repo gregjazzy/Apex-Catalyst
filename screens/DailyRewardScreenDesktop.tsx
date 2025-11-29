@@ -1,5 +1,3 @@
-// screens/DailyRewardScreen.tsx - Écran de récompense (MOBILE)
-
 import React, { useEffect } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -40,8 +38,8 @@ const DailyRewardScreen: React.FC<DailyRewardScreenProps> = ({ navigation, route
                         delay={300}
                         duration={800}
                     >
-                        <Text style={styles.title}>Bravo !</Text>
-                        <Text style={styles.subtitle}>Tu as complété ton défi quotidien</Text>
+                        <Text style={styles.title}>{t('daily_reward.congrats')}</Text>
+                        <Text style={styles.subtitle}>{t('daily_reward.completed_msg')}</Text>
                     </Animatable.View>
 
                     {/* XP Badge */}
@@ -65,10 +63,10 @@ const DailyRewardScreen: React.FC<DailyRewardScreenProps> = ({ navigation, route
                         style={styles.encouragementContainer}
                     >
                         <Text style={styles.encouragementText}>
-                            Continue comme ça ! 💪
+                            {t('daily_reward.encouragement_title')}
                         </Text>
                         <Text style={styles.encouragementSubtext}>
-                            Chaque défi te rend plus fort
+                            {t('daily_reward.encouragement_subtitle')}
                         </Text>
                     </Animatable.View>
 
@@ -85,7 +83,7 @@ const DailyRewardScreen: React.FC<DailyRewardScreenProps> = ({ navigation, route
                             activeOpacity={0.8}
                         >
                             <Text style={styles.continueButtonText}>
-                                ✨ Continuer mon aventure
+                                {t('daily_reward.continue_button')}
                             </Text>
                         </TouchableOpacity>
                     </Animatable.View>
@@ -164,6 +162,7 @@ const styles = StyleSheet.create({
     },
     buttonContainer: {
         width: '100%',
+        maxWidth: 400, // Added maxWidth for nicer desktop button
     },
     continueButton: {
         backgroundColor: '#fff',

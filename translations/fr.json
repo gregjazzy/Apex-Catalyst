@@ -14,7 +14,29 @@
     "save": "Enregistrer",
     "close": "Fermer",
     "in": "en",
-    "earned": "gagnés"
+    "earned": "gagnés",
+    "today": "Aujourd'hui",
+    "days_short": "j",
+    "see_more": "▼ Voir plus",
+    "see_less": "▲ Voir moins"
+  },
+  "weekly_checkin": {
+    "title": "Ma progression cette semaine",
+    "days": "jours",
+    "done_today": "C'est fait pour aujourd'hui !",
+    "mark_done": "Aujourd'hui c'est fait !",
+    "perfect": "Parfait ! Tu as tenu toute la semaine !",
+    "great": "Super ! Continue comme ça !",
+    "good": "Bien joué ! Tu es sur la bonne voie !",
+    "start": "C'est parti ! Continue chaque jour !",
+    "reminder_title": "N'oublie pas ton défi !",
+    "reminder_text": "Tu n'as pas encore coché aujourd'hui",
+    "see_challenge": "Voir mon défi",
+    "quick_check": "Cocher",
+    "write_note": "Écrire ce que j'ai fait",
+    "what_did_you_do": "Qu'as-tu fait aujourd'hui ?",
+    "note_placeholder": "Ex: J'ai dit merci à maman...",
+    "validate": "Valider"
   },
   "menu": {
     "activities_title": "ACTIVITÉS QUOTIDIENNES",
@@ -31,6 +53,9 @@
     "speak_to_write": "Parle pour écrire"
   },
   "modules": {
+    "completed_msg": "Module terminé !",
+    "start_now": "Commence maintenant !",
+    "progress_count": "{{completed}}/{{total}} défis complétés",
     "xp_label": "Points d'Expérience (XP)",
     "xp_per_defi": 100,
     "m1": "La Boîte à Outils Mathématique",
@@ -140,7 +165,9 @@
     "status_pending": "⏳ Ton défi est en cours d'évaluation par ton mentor.",
     "status_revision": "✏️ Ton mentor demande une révision",
     "status_validated": "✅ Défi validé !",
-    "status_completed": "✅ Défi complété !"
+    "status_completed": "✅ Défi complété !",
+    "complete_button": "🚀 Terminer",
+    "submit_mentor_button": "📤 Soumettre au Mentor"
   },
   "m1": {
       "defi1": {
@@ -1376,7 +1403,14 @@
     "completed": "complété",
     "completed_plural": "complétés",
     "in_progress": "en cours",
-    "continue_button": "Continuer"
+    "continue_button": "Continuer",
+    "daily_activities": "Activités Quotidiennes",
+    "hall_of_fame": "Hall of Fame",
+    "my_badges": "Mes Badges",
+    "total_xp": "XP Total",
+    "streak": "Série",
+    "see_leaderboard": "Voir le classement",
+    "invite_button": "🤝 Inviter"
   },
   "auth": {
     "welcome_title": "Bienvenue dans l'aventure !",
@@ -2350,7 +2384,7 @@
     }
   },
   "speed_drills": {
-    "title": "Zone d'Entraînement",
+    "title": "Entraînement",
     "train": "Entraîne-toi vite !",
     "button": "⚡ Défis de Vitesse",
     "description": "Améliore ta vitesse de calcul ! 10 questions en 60 secondes.",
@@ -2391,6 +2425,7 @@
     "no_training_yet": "Aucune session d'entraînement encore",
     "sessions_this_week": "Sessions cette semaine",
     "your_records": "Tes Records",
+    "correct_answers": "{{count}} bonnes réponses",
     "best_score": "Meilleur Score",
     "best_time": "Meilleur Temps",
     "total_sessions": "Total Sessions",
@@ -2430,9 +2465,12 @@
     "special": "Spéciaux"
   },
   "daily_challenge": {
-    "title": "Défi Quotidien",
+    "title": "Défi Hebdo",
     "show_title": "Défi Show",
     "weekly_title": "Défi Hebdo",
+    "weekly_label": "Défi Hebdo",
+    "daily_label": "Défi Hebdo",
+    "show_toggle": "🎬 Défi Show",
     "subtitle": "Mets en pratique ce que tu apprends !",
     "new_challenge": "Nouveau défi disponible !",
     "no_challenge_title": "Aucun défi aujourd'hui",
@@ -2565,5 +2603,26 @@
   "personalization": {
     "badge_new": "✨ Personnaliser l'expérience",
     "badge_edit": "✏️ Modifier la personnalisation"
+  },
+  "daily_report": {
+    "title": "📝 Raconte ton défi",
+    "subtitle": "Partage ton expérience pour gagner tes XP !",
+    "q1_title": "1️⃣ Qu'est-ce que tu as fait ?",
+    "q1_placeholder": "Décris ce que tu as fait...",
+    "q2_title": "2️⃣ Comment ça s'est passé ?",
+    "q2_placeholder": "C'était facile ? Difficile ? Comment tu t'es senti ?",
+    "q3_title": "3️⃣ Qu'est-ce que tu as appris ?",
+    "q3_placeholder": "Qu'est-ce que tu as découvert ou compris ?",
+    "rating_title": "⭐ Comment tu t'évalues ?",
+    "rating_bad": "😕 Pas bien",
+    "rating_good": "😊 Très bien",
+    "submit_button": "✨ Valider mon défi"
+  },
+  "daily_reward": {
+    "congrats": "Bravo !",
+    "completed_msg": "Tu as complété ton défi quotidien",
+    "encouragement_title": "Continue comme ça ! 💪",
+    "encouragement_subtitle": "Chaque défi te rend plus fort",
+    "continue_button": "✨ Continuer mon aventure"
   }
 }

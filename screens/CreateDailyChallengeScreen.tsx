@@ -228,6 +228,7 @@ const CreateDailyChallengeScreen: React.FC<Props> = ({ navigation, route }) => {
 
   return (
     <SafeAreaView style={styles.safeArea}>
+      <View style={Platform.OS === 'web' ? styles.webContainer : { flex: 1 }}>
       <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
         {/* Header avec gradient */}
         <LinearGradient
@@ -450,6 +451,7 @@ const CreateDailyChallengeScreen: React.FC<Props> = ({ navigation, route }) => {
           </TouchableOpacity>
         </View>
       </ScrollView>
+      </View>
 
       {/* Modal de sélection de thème */}
       <Modal
@@ -593,6 +595,17 @@ const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
     backgroundColor: '#F9FAFB',
+  },
+  webContainer: {
+    flex: 1,
+    width: '100%',
+    maxWidth: 1000,
+    alignSelf: 'center',
+    backgroundColor: '#FFFFFF',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.05,
+    shadowRadius: 15,
   },
   container: {
     flex: 1,

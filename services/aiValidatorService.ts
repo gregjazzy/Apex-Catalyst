@@ -6,15 +6,8 @@ import i18n from '../config/i18n';
 
 // URL de la Netlify Function (auto-détectée selon l'environnement)
 const getNetlifyFunctionUrl = () => {
-  // Vérifier si on est dans un environnement web (avec window.location)
-  if (typeof window !== 'undefined' && window.location && window.location.hostname) {
-    // Web : utiliser le domaine actuel ou Netlify en production
-    if (window.location.hostname === 'localhost') {
-      return 'http://localhost:8888/.netlify/functions/ai-feedback-proxy';
-    }
-    return 'https://apex-explorer.netlify.app/.netlify/functions/ai-feedback-proxy';
-  }
-  // React Native (mobile) : toujours utiliser l'URL de production Netlify
+  // Toujours utiliser l'URL de production pour la stabilité
+  // (Le développement local avec Netlify Dev est optionnel)
   return 'https://apex-explorer.netlify.app/.netlify/functions/ai-feedback-proxy';
 };
 
@@ -85,8 +78,9 @@ export async function generateAIFeedback(
   } catch (error) {
     console.error('❌ Erreur génération feedback IA:', error);
     
-    // Fallback : feedback générique en cas d'erreur
-    return generateFallbackFeedback(request);
+    // Ne pas masquer l'erreur avec un faux feedback
+    // Laisser l'erreur remonter pour que l'utilisateur sache que l'IA n'a pas fonctionné
+    throw error;
   }
 }
 
@@ -357,49 +351,22 @@ function parseAIResponse(text: string): AIFeedbackResponse {
     return {
       feedback: parsed.feedback || 'Bravo pour ton effort ! Continue comme ça ! 🌟',
       score: Math.max(1, Math.min(5, parsed.score || 4)),
-      shouldValidate: parsed.shouldValidate !== false, // Par défaut true
+      shouldValidate: parsed.shouldValidate === true, // Exiger true explicite, pas de validation par défaut
       suggestions: parsed.suggestions || [],
       confidence: Math.max(0, Math.min(100, parsed.confidence || 80)),
     };
   } catch (error) {
     console.error('❌ Erreur parsing réponse IA:', error);
     
-    // Fallback : essayer d'extraire au moins le feedback
+    // Si le parsing échoue, on refuse par défaut (principe de précaution)
     return {
       feedback: text.substring(0, 300) + '...',
-      score: 4,
-      shouldValidate: true,
+      score: 2,
+      shouldValidate: false,  // Refuser si parsing échoue
       suggestions: [],
-      confidence: 50,
+      confidence: 30,
     };
   }
-}
-
-/**
- * Génère un feedback générique en cas d'erreur API
- */
-function generateFallbackFeedback(request: AIFeedbackRequest): AIFeedbackResponse {
-  const isFrench = request.language === 'fr';
-  
-  const fallbackMessages = isFrench ? [
-    `Bravo ${request.explorerName} ! J'ai bien reçu ta réponse. Continue comme ça ! 🌟`,
-    `Super effort ${request.explorerName} ! Tu progresses bien ! 💪`,
-    `Bien joué ${request.explorerName} ! Je vois que tu as réfléchi ! 🎯`,
-  ] : [
-    `Great job ${request.explorerName}! Keep up the good work! 🌟`,
-    `Awesome effort ${request.explorerName}! You're making progress! 💪`,
-    `Well done ${request.explorerName}! I can see you thought about it! 🎯`,
-  ];
-
-  const randomMessage = fallbackMessages[Math.floor(Math.random() * fallbackMessages.length)];
-
-  return {
-    feedback: randomMessage,
-    score: 4,
-    shouldValidate: true,
-    suggestions: [],
-    confidence: 100, // Fallback toujours validé
-  };
 }
 
 /**

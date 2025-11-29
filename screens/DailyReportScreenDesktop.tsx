@@ -1,5 +1,3 @@
-// screens/DailyReportScreen.tsx - Rapport du défi quotidien (MOBILE)
-
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, TextInput, TouchableOpacity, Alert, ActivityIndicator } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -21,21 +19,32 @@ const DailyReportScreen: React.FC<DailyReportScreenProps> = ({ navigation, route
 
     const handleSubmit = async () => {
         if (!whatDid.trim() || !howWent.trim() || !whatLearned.trim() || rating === null) {
-            Alert.alert('Attention', 'Merci de répondre à toutes les questions');
+            Alert.alert(t('daily_challenge.attention'), t('daily_challenge.fill_all_fields'));
             return;
         }
 
         setSubmitting(true);
         try {
-            const success = await submitDailyReport(challengeId, {
+            // Récupérer la langue actuelle de l'interface
+            const currentLanguage = i18n.language.startsWith('fr') ? 'fr' : 'en';
+            console.log('🌐 [DailyReportDesktop] Langue détectée:', i18n.language, '→', currentLanguage);
+            
+            const result = await submitDailyReport(challengeId, {
                 what_did: whatDid,
                 how_went: howWent,
                 what_learned: whatLearned,
                 self_rating: rating,
-            });
+            }, currentLanguage);
 
-            if (success) {
-                navigation.navigate('DailyReward', { xpEarned: 30 });
+            if (result.success) {
+                // Navigation vers l'écran de feedback (comme la version mobile)
+                navigation.navigate('DailyFeedback', { 
+                    aiFeedback: result.aiFeedback || t('daily_challenge.no_feedback', 'Feedback non disponible'),
+                    validated: result.validated,
+                    aiScore: result.aiScore || 0,
+                    xpEarned: result.validated ? 30 : 0,
+                    challengeId
+                });
             } else {
                 Alert.alert('Erreur', 'Impossible de soumettre le rapport');
             }
@@ -51,60 +60,61 @@ const DailyReportScreen: React.FC<DailyReportScreenProps> = ({ navigation, route
         <SafeAreaView style={styles.safeArea}>
             <ScrollView contentContainerStyle={styles.scrollContent}>
                 <View style={styles.container}>
-                    <Text style={styles.title}>📝 Raconte ton défi</Text>
-                    <Text style={styles.subtitle}>Partage ton expérience pour gagner tes XP !</Text>
+                    {/* Bouton retour personnalisé Desktop */}
+                    <TouchableOpacity 
+                        style={styles.backButton}
+                        onPress={() => navigation.goBack()}
+                        activeOpacity={0.7}
+                    >
+                        <Text style={styles.backIcon}>←</Text>
+                        <Text style={styles.backText}>{t('global.back')}</Text>
+                    </TouchableOpacity>
+                    
+                    <Text style={styles.title}>{t('daily_report.title')}</Text>
+                    <Text style={styles.subtitle}>{t('daily_report.subtitle')}</Text>
 
                     {/* Question 1 */}
                     <View style={styles.questionCard}>
-                        <Text style={styles.questionTitle}>1️⃣ Qu'est-ce que tu as fait ?</Text>
+                        <Text style={styles.questionTitle}>{t('daily_report.q1_title')}</Text>
                         <TextInput
                             style={styles.textInput}
-                            placeholder="Décris ce que tu as fait..."
+                            placeholder={t('daily_report.q1_placeholder')}
                             multiline
                             numberOfLines={4}
                             value={whatDid}
                             onChangeText={setWhatDid}
                         />
-                            onResult={(text) => setWhatDid(prev => prev ? `${prev} ${text}` : text)}
-                            language={i18n.language === 'en' ? 'en' : 'fr'}
-                        />
                     </View>
 
                     {/* Question 2 */}
                     <View style={styles.questionCard}>
-                        <Text style={styles.questionTitle}>2️⃣ Comment ça s'est passé ?</Text>
+                        <Text style={styles.questionTitle}>{t('daily_report.q2_title')}</Text>
                         <TextInput
                             style={styles.textInput}
-                            placeholder="C'était facile ? Difficile ? Comment tu t'es senti ?"
+                            placeholder={t('daily_report.q2_placeholder')}
                             multiline
                             numberOfLines={4}
                             value={howWent}
                             onChangeText={setHowWent}
                         />
-                            onResult={(text) => setHowWent(prev => prev ? `${prev} ${text}` : text)}
-                            language={i18n.language === 'en' ? 'en' : 'fr'}
-                        />
                     </View>
 
                     {/* Question 3 */}
                     <View style={styles.questionCard}>
-                        <Text style={styles.questionTitle}>3️⃣ Qu'est-ce que tu as appris ?</Text>
+                        <Text style={styles.questionTitle}>{t('daily_report.q3_title')}</Text>
                         <TextInput
                             style={styles.textInput}
-                            placeholder="Qu'est-ce que tu as découvert ou compris ?"
+                            placeholder={t('daily_report.q3_placeholder')}
                             multiline
                             numberOfLines={4}
                             value={whatLearned}
                             onChangeText={setWhatLearned}
                         />
-                            onResult={(text) => setWhatLearned(prev => prev ? `${prev} ${text}` : text)}
-                            language={i18n.language === 'en' ? 'en' : 'fr'}
-                        />
                     </View>
 
                     {/* Auto-évaluation */}
                     <View style={styles.ratingCard}>
-                        <Text style={styles.ratingTitle}>⭐ Comment tu t'évalues ?</Text>
+                        <Text style={styles.ratingTitle}>{t('daily_report.rating_title')}</Text>
                         <View style={styles.ratingButtons}>
                             {[1, 2, 3, 4, 5].map((star) => (
                                 <TouchableOpacity
@@ -125,8 +135,8 @@ const DailyReportScreen: React.FC<DailyReportScreenProps> = ({ navigation, route
                             ))}
                         </View>
                         <View style={styles.ratingLabels}>
-                            <Text style={styles.ratingLabel}>😕 Pas bien</Text>
-                            <Text style={styles.ratingLabel}>😊 Très bien</Text>
+                            <Text style={styles.ratingLabel}>{t('daily_report.rating_bad')}</Text>
+                            <Text style={styles.ratingLabel}>{t('daily_report.rating_good')}</Text>
                         </View>
                     </View>
 
@@ -140,7 +150,7 @@ const DailyReportScreen: React.FC<DailyReportScreenProps> = ({ navigation, route
                         {submitting ? (
                             <ActivityIndicator color="#fff" />
                         ) : (
-                            <Text style={styles.submitButtonText}>✨ Valider mon défi</Text>
+                            <Text style={styles.submitButtonText}>{t('daily_report.submit_button')}</Text>
                         )}
                     </TouchableOpacity>
                 </View>
@@ -152,7 +162,25 @@ const DailyReportScreen: React.FC<DailyReportScreenProps> = ({ navigation, route
 const styles = StyleSheet.create({
     safeArea: { flex: 1, backgroundColor: '#F9FAFB' },
     scrollContent: { padding: 20, paddingBottom: 40 },
-    container: { flex: 1 },
+    container: { flex: 1, maxWidth: 800, alignSelf: 'center', width: '100%' },
+    backButton: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        alignSelf: 'flex-start',
+        paddingVertical: 8,
+        paddingHorizontal: 12,
+        marginBottom: 20,
+        backgroundColor: '#FFFFFF',
+        borderRadius: 8,
+        borderWidth: 1,
+        borderColor: '#E5E7EB',
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 1 },
+        shadowOpacity: 0.05,
+        shadowRadius: 2,
+    },
+    backIcon: { fontSize: 18, color: '#1F2937', marginRight: 6 },
+    backText: { fontSize: 15, color: '#1F2937', fontWeight: '600' },
     title: { fontSize: 28, fontWeight: 'bold', color: '#1F2937', marginBottom: 8 },
     subtitle: { fontSize: 16, color: '#6B7280', marginBottom: 32 },
     questionCard: {

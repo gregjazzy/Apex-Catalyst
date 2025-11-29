@@ -1,0 +1,44 @@
+====================================================================================================
+                    📚 APEX JUNIOR - DÉFIS QUOTIDIENS EN FRANÇAIS                    
+                                   Total: 5 défis                                   
+====================================================================================================
+
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+   COMMUNICATION (15 défis)
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+[1] Écoute avec Attention (ID: COMM-01-FR)
+──────────────────────────────────────────────────
+    Aujourd'hui, TOUTE LA JOURNÉE, quand quelqu'un te parle (parent, prof, copain), écoute-le
+    avec ATTENTION. Montre ton intérêt en le regardant dans les yeux, en hochant la tête, et
+    en le laissant finir AVANT de répondre. Compte jusqu'à 3 dans ta tête avant de parler.
+
+[2] Pose 3 Questions (ID: COMM-02-FR)
+──────────────────────────────────────────────────
+    Aujourd'hui, quand tu parles avec {best_friend}, pose-lui 3 VRAIES questions sur ce qu'il
+    raconte. Des questions qui montrent que tu es intéressé. Exemples de vraies questions :
+    Pourquoi tu aimes ça ?, Comment tu t'es senti ?, C'était quoi le meilleur moment ?
+
+[3] Dis Merci 5 Fois (ID: COMM-03-FR)
+──────────────────────────────────────────────────
+    Aujourd'hui, dis MERCI 5 fois minimum (vraiment, pas juste par politesse). Quand
+    quelqu'un fait quelque chose pour toi (même petit), regarde-le dans les yeux et dis
+    Merci.
+
+[4] Raconte Ta Journée (ID: COMM-04-FR)
+──────────────────────────────────────────────────
+    Ce soir, raconte ta journée à tes parents pendant 3 minutes MINIMUM. Parle de 3 choses :
+    1 chose que tu as aimée, 1 chose difficile, 1 chose que tu as apprise.
+
+[5] Complimente 3 Personnes (ID: COMM-05-FR)
+──────────────────────────────────────────────────
+    Aujourd'hui, fais 3 VRAIS compliments à 3 personnes différentes. Des compliments
+    sincères, pas juste c'est bien. Exemples : J'adore ton dessin les couleurs sont belles,
+    Tu expliques super bien, T'es vraiment doué pour ça.
+
+
+====================================================================================================
+                                   FIN DU DOCUMENT                                   
+====================================================================================================

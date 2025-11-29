@@ -6,6 +6,8 @@ import {
     StyleSheet,
     TouchableOpacity,
     ActivityIndicator,
+    Platform,
+    Dimensions
 } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -124,6 +126,7 @@ const BadgesScreen: React.FC = () => {
 
     return (
         <LinearGradient colors={['#667eea', '#764ba2']} style={styles.container}>
+            <View style={Platform.OS === 'web' ? styles.webContainer : { flex: 1 }}>
             {/* Header */}
             <View style={styles.header}>
                 <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
@@ -190,6 +193,7 @@ const BadgesScreen: React.FC = () => {
                     ))}
                 </View>
             </ScrollView>
+            </View>
         </LinearGradient>
     );
 };
@@ -198,6 +202,12 @@ const styles = StyleSheet.create({
     container: {
         flex: 1,
         paddingTop: 50,
+    },
+    webContainer: {
+        flex: 1,
+        width: '100%',
+        maxWidth: 1200,
+        alignSelf: 'center',
     },
     header: {
         flexDirection: 'row',

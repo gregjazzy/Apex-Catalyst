@@ -9,7 +9,6 @@ import { useFocusEffect } from '@react-navigation/native';
 import { saveDefiProgress, fetchExplorerProgressForDefi, ExplorerProgressItem, getExplorerProfile, willUnlockNewBadge } from '../services/dataService';
 import { useAuth } from '../hooks/useAuth';
 import { LinearGradient } from 'expo-linear-gradient';
-import { supabase } from '../config/supabase';
 import { AudioSection } from '../components/AudioSection';
 
 const { width, height } = Dimensions.get('window');
@@ -24,6 +23,7 @@ interface CollapsibleTextProps {
 
 const CollapsibleText: React.FC<CollapsibleTextProps> = ({ text, maxLines = 2, style }) => {
     const [expanded, setExpanded] = useState(false);
+    const { t } = useTranslation();
     
     return (
         <>
@@ -38,7 +38,7 @@ const CollapsibleText: React.FC<CollapsibleTextProps> = ({ text, maxLines = 2, s
                 style={{ marginTop: 8, alignSelf: 'flex-start' }}
             >
                 <Text style={{ fontSize: 14, color: '#4F46E5', fontWeight: '600' }}>
-                    {expanded ? '▲ Voir moins' : '▼ Voir plus'}
+                    {expanded ? t('global.see_less') : t('global.see_more')}
                 </Text>
             </TouchableOpacity>
         </>
@@ -146,9 +146,6 @@ const WorkAreaRenderer: React.FC<WorkAreaRendererProps> = ({ content, responseTe
                 value={responseText}
                 onChangeText={setResponseText}
             />
-                onResult={(text) => setResponseText(prev => prev ? `${prev} ${text}` : text)}
-                language={i18n.language === 'en' ? 'en' : 'fr'}
-            />
         </View>
     );
 };
@@ -206,6 +203,11 @@ const DefiScreenDesktop: React.FC<DefiScreenProps> = ({ navigation, route }) => 
     const [quizValidated, setQuizValidated] = useState(false);
     const [showLessonModal, setShowLessonModal] = useState(false);
     const [lessonIsCorrect, setLessonIsCorrect] = useState(false);
+    const [hasUnlockedBadge, setHasUnlockedBadge] = useState(false);
+    
+    // États pour le modal de feedback IA (comme sur iOS)
+    const [showAIFeedbackModal, setShowAIFeedbackModal] = useState(false);
+    const [aiFeedbackData, setAIFeedbackData] = useState<{ feedback: string; score: number } | null>(null);
 
     const defiKey = `${moduleId.toLowerCase()}.${defiId}`;
     const defiContent = t(defiKey, { returnObjects: true }) as DefiContent;
@@ -246,8 +248,8 @@ const DefiScreenDesktop: React.FC<DefiScreenProps> = ({ navigation, route }) => 
                 await saveDefiProgress(user.id, moduleId, defiId, responseText, 'COMPLETION_IMMEDIATE', 100);
                 const hasBadge = await willUnlockNewBadge(user.id, moduleId, defiId);
                 setLessonIsCorrect(true);
+                setHasUnlockedBadge(hasBadge);
                 setShowLessonModal(true);
-                if (hasBadge) navigation.navigate('Explorer', { shouldReload: true });
             } catch (error) {
                 console.error("Erreur validation:", error);
                 Alert.alert("Erreur", "Impossible de sauvegarder");
@@ -267,67 +269,52 @@ const DefiScreenDesktop: React.FC<DefiScreenProps> = ({ navigation, route }) => 
             Alert.alert(t('global.error'), t('defi.error_empty'));
             return;
         }
+
+        if (responseText.trim().length < 15) {
+            Alert.alert(
+                t('global.attention', 'Attention'),
+                t('defi.error_too_short', 'Ta réponse est trop courte. Peux-tu développer un peu plus ?')
+            );
+            return;
+        }
+
         if (!user?.id) return;
 
         setSubmitting(true);
         try {
-            // 🔍 Vérifier si l'IA est activée pour cet explorateur
-            const { data: explorerData } = await supabase
-                .from('explorers')
-                .select('ai_validation_enabled')
-                .eq('explorer_uuid', user.id)
-                .single();
+            // Déterminer le statut d'évaluation (la vérification IA est faite dans saveDefiProgress)
+            const evaluationStatus = isSoloExplorer ? 'COMPLETION_IMMEDIATE' : 'SOUMIS';
             
-            const aiEnabled = explorerData?.ai_validation_enabled !== false;
-            
-            // Déterminer le statut
-            let status: 'VALIDE' | 'SOUMIS' | 'COMPLETION_IMMEDIATE';
-            
-            if (isSoloExplorer) {
-                if (!aiEnabled) {
-                    // Solo SANS IA = impossible
-                    Alert.alert(
-                        t('global.error'),
-                        "La validation automatique par IA est désactivée. Vous devez activer un mentor pour soumettre ce défi."
-                    );
-                    setSubmitting(false);
-                    return;
-                }
-                status = 'COMPLETION_IMMEDIATE';
-            } else {
-                status = 'SOUMIS';
-            }
-            
-            const result = await saveDefiProgress(user.id, moduleId, defiId, responseText, status, isSoloExplorer ? 100 : 0);
+            const result = await saveDefiProgress(
+                user.id, 
+                moduleId, 
+                defiId, 
+                responseText, 
+                evaluationStatus, 
+                isSoloExplorer ? 100 : 0
+            );
 
-            // Si l'IA a refusé (mode solo), afficher le feedback
-            if (result && !result.aiValidated && result.aiFeedback) {
-                Alert.alert(
-                    '🤖 Révision Demandée',
-                    `${result.aiFeedback}\n\nScore: ${result.aiScore || 0}/100\n\nAméliore ta réponse et réessaie !`,
-                    [{ text: 'OK' }]
-                );
+            // 🆕 Si l'IA a refusé la validation (mode solo) → Afficher le modal élégant
+            if (result && !result.aiValidated && result.aiFeedback && result.finalStatus === 'submitted') {
+                setAIFeedbackData({
+                    feedback: result.aiFeedback,
+                    score: result.aiScore || 0
+                });
+                setShowAIFeedbackModal(true);
+                setSubmitting(false);
                 return;
             }
 
             if (isSoloExplorer) {
-                // Mode solo : afficher la modale de succès
+                // Mode solo validé : afficher la modale de succès
                 const hasBadge = await willUnlockNewBadge(user.id, moduleId, defiId);
+                setHasUnlockedBadge(hasBadge);
                 setLessonIsCorrect(true);
                 setShowLessonModal(true);
-                if (hasBadge) navigation.navigate('Explorer', { shouldReload: true });
             } else {
-                // Mode mentor : juste un message, pas de modale
-                Alert.alert(
-                    t('defi.submit_title') || '📤 Défi soumis !',
-                    t('defi.submit_message') || 'Ton mentor va le corriger bientôt.',
-                    [
-                        {
-                            text: 'OK',
-                            onPress: () => navigation.goBack()
-                        }
-                    ]
-                );
+                // Mode mentor : afficher leçon puis retour
+                setLessonIsCorrect(true);
+                setShowLessonModal(true);
             }
         } catch (error) {
             console.error("Erreur soumission:", error);
@@ -339,7 +326,9 @@ const DefiScreenDesktop: React.FC<DefiScreenProps> = ({ navigation, route }) => 
 
     const handleLessonModalClose = () => {
         setShowLessonModal(false);
-        if (lessonIsCorrect) {
+        if (hasUnlockedBadge) {
+            navigation.navigate('Explorer', { shouldReload: true });
+        } else if (lessonIsCorrect) {
             navigation.navigate('DefiList', { 
                 moduleId, 
                 defiCompleted: true 
@@ -364,12 +353,7 @@ const DefiScreenDesktop: React.FC<DefiScreenProps> = ({ navigation, route }) => 
                 {/* PANEL GAUCHE: Instructions + Briefing */}
                 <View style={styles.leftPanel}>
                     <ScrollView style={styles.leftScroll} contentContainerStyle={styles.leftScrollContent}>
-                        {/* Header */}
-                        <TouchableOpacity style={styles.backButton} onPress={() => navigation.goBack()}>
-                            <Text style={styles.backIcon}>←</Text>
-                            <Text style={styles.backText}>{t('global.back')}</Text>
-                        </TouchableOpacity>
-
+                        {/* Header - Titre */}
                         <Text style={styles.moduleTag}>{moduleId.toUpperCase()}</Text>
                         <Text style={styles.title}>{defiContent.titre}</Text>
 
@@ -462,7 +446,7 @@ const DefiScreenDesktop: React.FC<DefiScreenProps> = ({ navigation, route }) => 
 
                         {/* Leçon stratégique en bas */}
                         <View style={styles.lessonBox}>
-                            <Text style={styles.lessonTitle}>💡 Leçon Stratégique</Text>
+                            <Text style={styles.lessonTitle}>💡 {t('defi.lecon_title')}</Text>
                             <Text style={styles.lessonText}>{defiContent.leconStrategique}</Text>
                         </View>
                     </ScrollView>
@@ -475,7 +459,7 @@ const DefiScreenDesktop: React.FC<DefiScreenProps> = ({ navigation, route }) => 
                         
                         {isSoloExplorer && (
                             <View style={styles.soloBadge}>
-                                <Text style={styles.soloBadgeText}>🤖 {t('defi.solo_mode')}</Text>
+                                <Text style={styles.soloBadgeText}>🤖 {t('defi.solo_mode', 'Mode Solo')}</Text>
                             </View>
                         )}
 
@@ -508,7 +492,7 @@ const DefiScreenDesktop: React.FC<DefiScreenProps> = ({ navigation, route }) => 
                                         <ActivityIndicator color="#fff" />
                                     ) : (
                                         <Text style={styles.submitButtonText}>
-                                            {isSoloExplorer ? '✅ Terminer' : '📤 Soumettre au Mentor'}
+                                            {isSoloExplorer ? t('defi.complete_button') : t('defi.submit_mentor_button')}
                                         </Text>
                                     )}
                                 </TouchableOpacity>
@@ -531,6 +515,71 @@ const DefiScreenDesktop: React.FC<DefiScreenProps> = ({ navigation, route }) => 
                 lesson={defiContent.leconStrategique}
                 isCorrect={lessonIsCorrect}
             />
+            
+            {/* 🆕 Modal AI Feedback (Révision Demandée) - Comme sur iOS */}
+            <Modal
+                visible={showAIFeedbackModal}
+                transparent={true}
+                animationType="fade"
+                onRequestClose={() => setShowAIFeedbackModal(false)}
+            >
+                <View style={aiFeedbackModalStyles.overlay}>
+                    <View style={aiFeedbackModalStyles.modalContainer}>
+                        {/* Header orange pour révision */}
+                        <LinearGradient
+                            colors={['#F59E0B', '#D97706']}
+                            start={{ x: 0, y: 0 }}
+                            end={{ x: 1, y: 1 }}
+                            style={aiFeedbackModalStyles.header}
+                        >
+                            <Text style={aiFeedbackModalStyles.headerEmoji}>🤖</Text>
+                            <Text style={aiFeedbackModalStyles.headerTitle}>
+                                {t('defi.ai_revision_title') || 'Révision demandée'}
+                            </Text>
+                        </LinearGradient>
+                        
+                        {/* Score visuel */}
+                        <View style={aiFeedbackModalStyles.scoreContainer}>
+                            <Text style={aiFeedbackModalStyles.scoreLabel}>
+                                {t('defi.ai_score') || 'Score IA'}
+                            </Text>
+                            <View style={aiFeedbackModalStyles.scoreCircle}>
+                                <Text style={aiFeedbackModalStyles.scoreValue}>{aiFeedbackData?.score}</Text>
+                                <Text style={aiFeedbackModalStyles.scoreDivider}>/</Text>
+                                <Text style={aiFeedbackModalStyles.scoreMax}>5</Text>
+                            </View>
+                        </View>
+                        
+                        {/* Contenu du Feedback */}
+                        <ScrollView 
+                            style={aiFeedbackModalStyles.content}
+                            contentContainerStyle={{ paddingBottom: 20 }}
+                        >
+                            <Text style={aiFeedbackModalStyles.feedbackText}>
+                                {aiFeedbackData?.feedback}
+                            </Text>
+                        </ScrollView>
+                        
+                        {/* Message d'encouragement */}
+                        <View style={aiFeedbackModalStyles.footer}>
+                            <Text style={aiFeedbackModalStyles.improveText}>
+                                💪 {t('defi.ai_improve_message') || 'Tu peux y arriver ! Améliore ta réponse et réessaie.'}
+                            </Text>
+                        </View>
+                        
+                        {/* Bouton */}
+                        <TouchableOpacity
+                            style={aiFeedbackModalStyles.button}
+                            onPress={() => setShowAIFeedbackModal(false)}
+                            activeOpacity={0.8}
+                        >
+                            <Text style={aiFeedbackModalStyles.buttonText}>
+                                {t('defi.retry_button') || 'Réessayer'} ✏️
+                            </Text>
+                        </TouchableOpacity>
+                    </View>
+                </View>
+            </Modal>
         </SafeAreaView>
     );
 };
@@ -760,6 +809,124 @@ const styles = StyleSheet.create({
         marginTop: 20,
     },
     validatedText: { fontSize: 16, color: '#065F46', fontWeight: '600' },
+});
+
+// 🆕 Styles pour le Modal AI Feedback (Révision Demandée)
+const aiFeedbackModalStyles = StyleSheet.create({
+    overlay: {
+        flex: 1,
+        backgroundColor: 'rgba(0, 0, 0, 0.5)',
+        justifyContent: 'center',
+        alignItems: 'center',
+        padding: 20,
+    },
+    modalContainer: {
+        backgroundColor: '#FFFFFF',
+        borderRadius: 20,
+        width: '100%',
+        maxWidth: 500,
+        maxHeight: '80%',
+        overflow: 'hidden',
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 10 },
+        shadowOpacity: 0.3,
+        shadowRadius: 20,
+        elevation: 10,
+    },
+    header: {
+        padding: 24,
+        alignItems: 'center',
+    },
+    headerEmoji: {
+        fontSize: 48,
+        marginBottom: 8,
+    },
+    headerTitle: {
+        fontSize: 24,
+        fontWeight: '700',
+        color: '#FFFFFF',
+    },
+    scoreContainer: {
+        alignItems: 'center',
+        justifyContent: 'center',
+        paddingVertical: 12,
+        paddingHorizontal: 16,
+        backgroundColor: '#FEF3C7',
+        borderRadius: 12,
+        marginHorizontal: 20,
+        marginTop: 16,
+        marginBottom: 12,
+        borderWidth: 2,
+        borderColor: '#FBBF24',
+    },
+    scoreLabel: {
+        fontSize: 10,
+        fontWeight: '700',
+        color: '#92400E',
+        textTransform: 'uppercase',
+        letterSpacing: 1.2,
+        marginBottom: 6,
+    },
+    scoreCircle: {
+        flexDirection: 'row',
+        alignItems: 'baseline',
+        justifyContent: 'center',
+    },
+    scoreValue: {
+        fontSize: 40,
+        fontWeight: '800',
+        color: '#F59E0B',
+    },
+    scoreDivider: {
+        fontSize: 28,
+        fontWeight: '400',
+        color: '#F59E0B',
+        marginHorizontal: 4,
+    },
+    scoreMax: {
+        fontSize: 28,
+        fontWeight: '600',
+        color: '#F59E0B',
+    },
+    content: {
+        paddingHorizontal: 24,
+        maxHeight: 200,
+    },
+    feedbackText: {
+        fontSize: 16,
+        lineHeight: 24,
+        color: '#4B5563',
+    },
+    footer: {
+        backgroundColor: '#DBEAFE',
+        paddingVertical: 12,
+        paddingHorizontal: 20,
+        borderRadius: 12,
+        marginHorizontal: 20,
+        marginBottom: 16,
+        borderWidth: 2,
+        borderColor: '#60A5FA',
+    },
+    improveText: {
+        fontSize: 14,
+        fontWeight: '700',
+        color: '#1E40AF',
+        textAlign: 'center',
+        lineHeight: 20,
+    },
+    button: {
+        backgroundColor: '#F59E0B',
+        margin: 20,
+        marginTop: 0,
+        paddingVertical: 16,
+        borderRadius: 12,
+        alignItems: 'center',
+    },
+    buttonText: {
+        fontSize: 16,
+        fontWeight: '600',
+        color: '#FFFFFF',
+    },
 });
 
 export default DefiScreenDesktop;

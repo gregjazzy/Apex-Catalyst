@@ -7,8 +7,9 @@ import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../hooks/useAuth';
-import { getTodayDailyChallenge, generateDailyChallenge, DailyChallenge } from '../services/dailyChallengeService';
+import { getTodayDailyChallenge, generateDailyChallenge, DailyChallenge, getDailyCheckins, addDailyCheckin, getWeekStartDate, DailyCheckinEntry } from '../services/dailyChallengeService';
 import { AudioSection } from '../components/AudioSection';
+import { WeeklyCheckin } from '../components/WeeklyCheckin';
 
 type DailyChallengeScreenProps = NativeStackScreenProps<any, 'DailyChallenge'>;
 
@@ -19,6 +20,7 @@ interface CollapsibleTextProps {
 
 const CollapsibleText: React.FC<CollapsibleTextProps> = ({ text, maxLines = 2 }) => {
     const [expanded, setExpanded] = useState(false);
+    const { t } = useTranslation();
     
     return (
         <>
@@ -33,7 +35,7 @@ const CollapsibleText: React.FC<CollapsibleTextProps> = ({ text, maxLines = 2 })
                 style={styles.expandButton}
             >
                 <Text style={styles.expandButtonText}>
-                    {expanded ? '▲ Voir moins' : '▼ Voir plus'}
+                    {expanded ? t('global.see_less') : t('global.see_more')}
                 </Text>
             </TouchableOpacity>
         </>
@@ -73,6 +75,10 @@ const DailyChallengeScreen: React.FC<DailyChallengeScreenProps> = ({ navigation 
     const { user } = useAuth();
     const [challenge, setChallenge] = useState<DailyChallenge | null>(null);
     const [loading, setLoading] = useState(true);
+    
+    // 📅 État pour les check-ins quotidiens
+    const [dailyCheckins, setDailyCheckins] = useState<DailyCheckinEntry[]>([]);
+    const [weekStartDate, setWeekStartDate] = useState<Date>(getWeekStartDate());
     
     // Animation pour le clignotement du défi prioritaire
     const blinkAnim = useRef(new Animated.Value(1)).current;
@@ -124,11 +130,35 @@ const DailyChallengeScreen: React.FC<DailyChallengeScreenProps> = ({ navigation 
             });
             
             setChallenge(todayChallenge);
+            
+            // 📅 Charger les check-ins quotidiens
+            if (todayChallenge?.id) {
+                const checkins = await getDailyCheckins(todayChallenge.id);
+                setDailyCheckins(checkins);
+                setWeekStartDate(getWeekStartDate());
+                console.log('📅 [DailyChallenge] Check-ins chargés:', checkins);
+            }
         } catch (error) {
             console.error('Erreur chargement défi:', error);
             Alert.alert('Erreur', 'Impossible de charger le défi quotidien');
         } finally {
             setLoading(false);
+        }
+    };
+    
+    // 📅 Gérer le check-in quotidien
+    const handleCheckin = async (note?: string) => {
+        if (!challenge?.id) return;
+        
+        try {
+            const result = await addDailyCheckin(challenge.id, note);
+            if (result.success) {
+                setDailyCheckins(result.checkins);
+                console.log('✅ Check-in effectué avec succès', note ? `Note: "${note}"` : '');
+            }
+        } catch (error) {
+            console.error('Erreur check-in:', error);
+            Alert.alert('Erreur', 'Impossible d\'enregistrer le check-in');
         }
     };
 
@@ -199,6 +229,16 @@ const DailyChallengeScreen: React.FC<DailyChallengeScreenProps> = ({ navigation 
                             </View>
                         </LinearGradient>
                     </Animated.View>
+
+                    {/* 📅 Check-in quotidien pour le défi hebdomadaire */}
+                    {!isCompleted && challenge?.id && (
+                        <WeeklyCheckin
+                            challengeId={challenge.id}
+                            checkins={dailyCheckins}
+                            onCheckin={handleCheckin}
+                            weekStartDate={weekStartDate}
+                        />
+                    )}
 
                     {/* Instructions */}
                     <View style={styles.instructionCard}>

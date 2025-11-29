@@ -190,6 +190,7 @@ const AdvancedSettingsScreen: React.FC<Props> = ({ navigation, route }) => {
 
   return (
     <SafeAreaView style={styles.safeArea}>
+      <View style={Platform.OS === 'web' ? styles.webContainer : { flex: 1 }}>
       <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
         {/* Header */}
         <View style={styles.header}>
@@ -480,6 +481,7 @@ const AdvancedSettingsScreen: React.FC<Props> = ({ navigation, route }) => {
           </>
         )}
       </ScrollView>
+      </View>
       
       {/* Modal d'évaluation */}
       {currentProgressItem && (
@@ -499,6 +501,17 @@ const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
     backgroundColor: '#F9FAFB',
+  },
+  webContainer: {
+    flex: 1,
+    width: '100%',
+    maxWidth: 1200,
+    alignSelf: 'center',
+    backgroundColor: '#FFFFFF',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.05,
+    shadowRadius: 15,
   },
   container: {
     flex: 1,

@@ -2,7 +2,8 @@
 // 🎨 Premium Design 2025
 
 import React, { useState, useEffect } from 'react';
-import { View, Text, Button, StyleSheet, Platform, Dimensions, TextInput, Alert, ActivityIndicator, TouchableOpacity, ScrollView, Image, Animated, KeyboardAvoidingView } from 'react-native';
+import { View, Text, Button, StyleSheet, Platform, Dimensions, TextInput, Alert, ActivityIndicator, TouchableOpacity, ScrollView, Image, Animated } from 'react-native';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
@@ -87,6 +88,9 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
       });
     } else if (step === 'explorer' || step === 'mentor') {
       // Sur mobile : montrer le bouton back
+      // Sur Android : juste la flèche (évite le chevauchement avec le titre)
+      // Sur iOS : flèche + texte "Retour"
+      const isAndroid = Platform.OS === 'android';
       navigation.setOptions({
         headerShown: true,
         headerLeft: () => (
@@ -96,12 +100,15 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
               flexDirection: 'row',
               alignItems: 'center',
               paddingLeft: 10,
+              paddingRight: isAndroid ? 8 : 0,
             }}
           >
-            <Text style={{ fontSize: 24, marginRight: 4 }}>←</Text>
-            <Text style={{ fontSize: 16, color: ApexTheme2025.colors.gray700, fontWeight: '600' }}>
-              {t('auth.back_button')}
-            </Text>
+            <Text style={{ fontSize: 24, marginRight: isAndroid ? 0 : 4 }}>←</Text>
+            {!isAndroid && (
+              <Text style={{ fontSize: 16, color: ApexTheme2025.colors.gray700, fontWeight: '600' }}>
+                {t('auth.back_button')}
+              </Text>
+            )}
           </TouchableOpacity>
         ),
       });
@@ -148,8 +155,11 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
 
   // --- ÉTAPE 1 : CHOIX DU RÔLE ---
   if (step === 'role_choice') {
+    // DEBUG: Afficher les valeurs pour vérifier
+    console.log('🖼️ DEBUG Image:', { isPortrait, screenWidth, screenHeight, decalage: isPortrait ? 0 : -screenWidth * 0.15 });
+    
     return (
-      <View style={{ flex: 1, backgroundColor: ApexTheme2025.colors.background }}>
+      <View style={{ flex: 1, backgroundColor: ApexTheme2025.colors.background, overflow: 'visible' }}>
         <LinearGradient
           colors={[
             '#F0F9FF', // Bleu ciel très pâle
@@ -158,21 +168,53 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
             '#FFFFFF', // Blanc
           ]}
           locations={[0, 0.3, 0.7, 1]}
-          style={{ flex: 1 }}
+          style={{ flex: 1, overflow: 'visible' }}
         >
+          {/* Sélecteur de langue pour Desktop Web uniquement */}
+          {isWeb && isLargeScreen && (
+            <TouchableOpacity 
+              onPress={() => {
+                const currentLang = i18n.language.substring(0, 2);
+                const nextLang = currentLang === 'fr' ? 'en' : 'fr';
+                i18n.changeLanguage(nextLang);
+              }}
+              style={{ 
+                position: 'absolute',
+                top: 40,
+                right: 40,
+                zIndex: 100,
+                padding: 10,
+                backgroundColor: 'rgba(255, 255, 255, 0.2)',
+                borderRadius: 30,
+                borderWidth: 1,
+                borderColor: 'rgba(255, 255, 255, 0.4)',
+                shadowColor: '#000',
+                shadowOffset: { width: 0, height: 2 },
+                shadowOpacity: 0.1,
+                shadowRadius: 4,
+                backdropFilter: 'blur(10px)',
+              }}
+            >
+              <Text style={{ fontSize: 28 }}>
+                {i18n.language.substring(0, 2) === 'fr' ? '🇫🇷' : '🇬🇧'}
+              </Text>
+            </TouchableOpacity>
+          )}
+
           {/* Background image UNIQUEMENT sur iPad/Desktop (même en portrait) */}
           {showBackgroundImage && (
             <Image 
               source={require('../assets/auth-background.jpg')}
               style={{
                 position: 'absolute',
-                width: isPortrait ? '250%' : '100%',  // Large pour permettre le décalage
-                height: isPortrait ? '110%' : '110%',  // Plus haute pour cacher le watermark
-                top: isPortrait ? '-5%' : '-5%',  // Décalée vers le haut
-                left: isPortrait ? '-150%' : '0%',  // Décalage maximum vers la gauche
+                top: 0,
+                left: 0,
+                right: isPortrait ? -500 : 0,
+                width: isPortrait ? screenWidth + 500 : '100%',
+                height: '100%',
                 opacity: 0.85,
-                resizeMode: 'cover',
               }}
+              resizeMode="cover"
             />
           )}
           
@@ -202,6 +244,7 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
                   textAlign: 'center',
                   letterSpacing: 2,
                   marginTop: isLargeScreen ? 20 : 0,
+                  marginLeft: isLargeScreen ? '10%' : 0,
                   textShadowColor: showBackgroundImage ? 'rgba(0, 0, 0, 0.8)' : 'transparent',
                   textShadowOffset: showBackgroundImage ? { width: 0, height: 3 } : { width: 0, height: 0 },
                   textShadowRadius: showBackgroundImage ? 8 : 0,
@@ -212,6 +255,7 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
                   marginBottom: isLargeScreen ? 48 : (isWeb ? 48 : 32),
                   textAlign: 'center',
                   fontWeight: isLargeScreen ? '600' : '500',
+                  marginLeft: isLargeScreen ? '10%' : 0,
                   textShadowColor: showBackgroundImage ? 'rgba(0, 0, 0, 0.7)' : 'transparent',
                   textShadowOffset: showBackgroundImage ? { width: 1, height: 1 } : { width: 0, height: 0 },
                   textShadowRadius: showBackgroundImage ? 4 : 0,
@@ -220,16 +264,25 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
                 <View style={{
                   width: '100%',
                   maxWidth: isLargeScreen ? 900 : (isWeb ? 500 : 400),
+                  marginLeft: isLargeScreen ? '5%' : 0,
                 }}>
                   <Text style={{
                     fontSize: isLargeScreen ? 32 : (isWeb ? 26 : 22),
                     fontWeight: '800',
                     color: showBackgroundImage ? '#FFFFFF' : '#1F2937',
-                    marginBottom: isLargeScreen ? 40 : (isWeb ? 32 : 20),
-                    textAlign: 'center',
+                    marginBottom: isLargeScreen ? 80 : (isWeb ? 32 : 20),
+                    marginTop: isLargeScreen ? 170 : 0,
+                    textAlign: isLargeScreen ? 'left' : 'center',
+                    paddingLeft: isLargeScreen ? '45%' : 0,
                     textShadowColor: showBackgroundImage ? 'rgba(0, 0, 0, 0.8)' : 'transparent',
                     textShadowOffset: showBackgroundImage ? { width: 0, height: 2 } : { width: 0, height: 0 },
                     textShadowRadius: showBackgroundImage ? 6 : 0,
+                    ...(showBackgroundImage && isPortrait ? {
+                      position: 'absolute',
+                      top: 320,
+                      right: '-50%',
+                      width: '65%',
+                    } : {}),
                   }}>{t('auth.who_are_you')}</Text>
                   <View style={{ 
                     flexDirection: isLargeScreen ? 'row' : 'column',
@@ -241,6 +294,7 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
                     paddingHorizontal: isLargeScreen ? '5%' : 0,
                     position: showBackgroundImage && isPortrait ? 'relative' : undefined,
                   }}>
+                  {/* Bouton Explorateur */}
                   <TouchableOpacity 
                     activeOpacity={0.9}
                     onPress={() => setStep('explorer')}
@@ -249,11 +303,19 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
                       flex: showBackgroundImage && isPortrait ? 0 : 1,
                       alignItems: 'center',
                       justifyContent: 'flex-end',
-                      paddingBottom: isLargeScreen ? 60 : 0,
+                      paddingBottom: isLargeScreen && !isPortrait ? 0 : (isLargeScreen ? 60 : 0),
                       position: showBackgroundImage && isPortrait ? 'absolute' : undefined,
-                      top: showBackgroundImage && isPortrait ? 100 : undefined,
-                      left: showBackgroundImage && isPortrait ? '-30%' : undefined,  // Beaucoup plus vers la gauche
-                      width: showBackgroundImage && isPortrait ? '65%' : undefined,
+                      top: showBackgroundImage && isPortrait ? 620 : undefined,
+                      right: showBackgroundImage && isPortrait ? '-50%' : undefined,
+
+                      ...(showBackgroundImage && isLargeScreen && !isPortrait ? {
+                        position: 'absolute',
+                        left: '44%',
+                        bottom: '60%',
+                        width: '32%',
+                      } : {
+                        width: showBackgroundImage && isPortrait ? '65%' : undefined,
+                      })
                     }}
                   >
                     {showBackgroundImage ? (
@@ -351,6 +413,7 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
                     </View>
                     )}
                   </TouchableOpacity>
+                  {/* Bouton Mentor */}
                   <TouchableOpacity 
                     activeOpacity={0.9}
                     onPress={() => setStep('mentor')}
@@ -358,11 +421,20 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
                       flex: showBackgroundImage && isPortrait ? 0 : 1,
                       alignItems: 'center',
                       justifyContent: 'flex-end',
-                      paddingBottom: isLargeScreen ? 60 : 0,
+                      paddingBottom: isLargeScreen && !isPortrait ? 0 : (isLargeScreen ? 60 : 0),
                       position: showBackgroundImage && isPortrait ? 'absolute' : undefined,
-                      top: showBackgroundImage && isPortrait ? 450 : undefined,
-                      right: showBackgroundImage && isPortrait ? '-30%' : undefined,  // Beaucoup plus vers la droite
-                      width: showBackgroundImage && isPortrait ? '65%' : undefined,
+                      top: showBackgroundImage && isPortrait ? 400 : undefined,
+                      right: showBackgroundImage && isPortrait ? '-50%' : undefined,
+
+                      ...(showBackgroundImage && isLargeScreen && !isPortrait ? {
+                        position: 'absolute',
+                        left: '44%',
+                        bottom: '8%',
+                        width: '32%',
+                      } : {
+                        width: showBackgroundImage && isPortrait ? '65%' : undefined,
+                        top: showBackgroundImage && isPortrait ? 400 : undefined,
+                      })
                     }}
                   >
                     {showBackgroundImage ? (
@@ -463,18 +535,42 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
           </View>
           </View>
 
-                <Text style={[styles.footer, { 
-                  color: isLargeScreen ? '#FFFFFF' : ApexTheme2025.colors.gray500,
-                  fontSize: getFontSize(isLargeScreen ? 14 : 12, deviceType),
-                  marginTop: getSpacing(isLargeScreen ? 24 : 24, deviceType),
-                  textShadowColor: isLargeScreen ? 'rgba(0, 0, 0, 0.7)' : 'transparent',
-                  textShadowOffset: isLargeScreen ? { width: 0, height: 1 } : { width: 0, height: 0 },
-                  textShadowRadius: isLargeScreen ? 4 : 0,
-                }]}>
-                  {t('auth.choose_role')}
-                </Text>
+                {/* Texte "Prêt pour l'aventure" - mobile uniquement */}
+                {!showBackgroundImage && (
+                  <Text style={[styles.footer, { 
+                    color: ApexTheme2025.colors.gray500,
+                    fontSize: getFontSize(12, deviceType),
+                    marginTop: getSpacing(24, deviceType),
+                  }]}>
+                    {t('auth.choose_role')}
+                  </Text>
+                )}
         </View>
             </ScrollView>
+            
+            {/* Texte "Prêt pour l'aventure" - iPad uniquement, en bas de l'écran */}
+            {showBackgroundImage && (
+              <View style={{
+                position: 'absolute',
+                bottom: isPortrait ? 20 : 15,
+                left: '60%',
+                right: 0,
+                alignItems: 'flex-start',
+                paddingHorizontal: 20,
+              }}>
+                <Text style={{
+                  color: '#FFFFFF',
+                  fontSize: isPortrait ? 26 : 20,
+                  fontWeight: '700',
+                  textAlign: 'center',
+                  textShadowColor: 'rgba(0, 0, 0, 0.9)',
+                  textShadowOffset: { width: 0, height: 2 },
+                  textShadowRadius: 8,
+                }}>
+                  {t('auth.choose_role')}
+                </Text>
+              </View>
+            )}
       </SafeAreaView>
         </LinearGradient>
       </View>
@@ -558,13 +654,16 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
               </TouchableOpacity>
             )}
             
-            <ScrollView 
+            <KeyboardAwareScrollView 
               contentContainerStyle={[styles.scrollContent, { 
                 paddingTop: isLargeScreen ? 40 : 5,
                 paddingHorizontal: isLargeScreen ? 80 : 20,
                 justifyContent: isLargeScreen ? 'center' : 'flex-start',
               }]}
               showsVerticalScrollIndicator={false}
+              keyboardShouldPersistTaps="handled"
+              enableOnAndroid={true}
+              extraScrollHeight={20}
             >
               {isLargeScreen ? (
                 // iPad : Layout Horizontal Split
@@ -644,7 +743,7 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
                         textAlign: 'center',
                         lineHeight: 20,
                       }}>
-                        Déjà inscrit ? Tu seras connecté • Première fois ? Ton compte sera créé
+                        {t('auth.explorer_tip_returning')} • {t('auth.explorer_tip_new')}
                       </Text>
 
                       {/* Name Input */}
@@ -895,7 +994,7 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
           </View>
         </View>
               )}
-            </ScrollView>
+            </KeyboardAwareScrollView>
       </SafeAreaView>
         </LinearGradient>
       </View>
@@ -979,13 +1078,16 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
               </TouchableOpacity>
             )}
             
-            <ScrollView 
+            <KeyboardAwareScrollView 
               contentContainerStyle={[styles.scrollContent, { 
                 paddingTop: isLargeScreen ? 40 : 8,
                 paddingHorizontal: isLargeScreen ? 80 : 20,
                 justifyContent: isLargeScreen ? 'center' : 'flex-start',
               }]}
               showsVerticalScrollIndicator={false}
+              keyboardShouldPersistTaps="handled"
+              enableOnAndroid={true}
+              extraScrollHeight={20}
             >
               {isLargeScreen ? (
                 // iPad : Layout Horizontal Split
@@ -1609,7 +1711,7 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
                 </View>
           </View>
               )}
-            </ScrollView>
+            </KeyboardAwareScrollView>
           </SafeAreaView>
         </LinearGradient>
         </View>

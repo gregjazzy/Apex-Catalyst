@@ -739,7 +739,10 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
   
   // Composant Header pour le FlatList (KPIs + Tabs)
   const renderExplorerCardIpad = (explorer: ExplorerProfileWithProgress) => {
-    const pendingCount = explorer.progress.filter(p => p.evaluationStatus === 'SOUMIS').length;
+    // Récupérer les items en attente (Tableau)
+    const pendingItems = explorer.progress.filter(p => p.evaluationStatus === 'SOUMIS');
+    const pendingCount = pendingItems.length;
+
     const validatedCount = explorer.progress.filter(p => 
       p.evaluationStatus === 'VALIDE' || p.evaluationStatus === 'COMPLETION_IMMEDIATE'
     ).length;
@@ -802,7 +805,7 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
           shadowRadius: 12,
           elevation: 4,
           // Cursor pointer pour web
-          cursor: 'pointer',
+          ...(Platform.OS === 'web' ? { cursor: 'pointer' } : {}),
         }}
         onPress={() => {
           // Clic sur la carte = Voir les défis (mode evaluate)
@@ -894,7 +897,7 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
           </View>
           
             {/* Badge urgent "X À ÉVALUER" - Cliquable */}
-            {pendingCount.length > 0 && (
+            {pendingCount > 0 && (
               <TouchableOpacity
                 style={{
                   backgroundColor: '#F59E0B',
@@ -909,7 +912,7 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
                 }}
                 onPress={() => {
                   // Même logique que le gros bouton : ouvrir le modal avec le premier défi en attente
-                  const firstPending = pendingCount[0];
+                  const firstPending = pendingItems[0];
                   if (firstPending) {
                     const defiKey = `${firstPending.moduleId.toLowerCase()}.${firstPending.defiId}`;
                     const content = t(defiKey, { returnObjects: true }) as any;
@@ -929,7 +932,7 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
                   color: '#FFFFFF',
                   lineHeight: 19,
                 }}>
-                  {pendingCount.length}
+                  {pendingCount}
                 </Text>
                 <Text style={{
                   fontSize: 10,

@@ -7,8 +7,9 @@ import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../hooks/useAuth';
-import { getTodayDailyChallenge, generateDailyChallenge, DailyChallenge } from '../services/dailyChallengeService';
+import { getTodayDailyChallenge, generateDailyChallenge, DailyChallenge, getDailyCheckins, addDailyCheckin, getWeekStartDate, DailyCheckinEntry } from '../services/dailyChallengeService';
 import { AudioSection } from '../components/AudioSection';
+import { WeeklyCheckin } from '../components/WeeklyCheckin';
 
 type DailyChallengeScreenProps = NativeStackScreenProps<any, 'DailyChallenge'>;
 
@@ -19,6 +20,7 @@ interface CollapsibleTextProps {
 
 const CollapsibleText: React.FC<CollapsibleTextProps> = ({ text, maxLines = 2 }) => {
     const [expanded, setExpanded] = useState(false);
+    const { t } = useTranslation();
     
     return (
         <>
@@ -33,7 +35,7 @@ const CollapsibleText: React.FC<CollapsibleTextProps> = ({ text, maxLines = 2 })
                 style={styles.expandButton}
             >
                 <Text style={styles.expandButtonText}>
-                    {expanded ? '▲ Voir moins' : '▼ Voir plus'}
+                    {expanded ? t('global.see_less') : t('global.see_more')}
                 </Text>
             </TouchableOpacity>
         </>
@@ -73,6 +75,10 @@ const DailyChallengeScreen: React.FC<DailyChallengeScreenProps> = ({ navigation 
     const { user } = useAuth();
     const [challenge, setChallenge] = useState<DailyChallenge | null>(null);
     const [loading, setLoading] = useState(true);
+    
+    // 📅 État pour les check-ins quotidiens
+    const [dailyCheckins, setDailyCheckins] = useState<DailyCheckinEntry[]>([]);
+    const [weekStartDate, setWeekStartDate] = useState<Date>(getWeekStartDate());
 
     useEffect(() => {
         loadChallenge();
@@ -92,11 +98,34 @@ const DailyChallengeScreen: React.FC<DailyChallengeScreenProps> = ({ navigation 
             }
             
             setChallenge(todayChallenge);
+            
+            // 📅 Charger les check-ins quotidiens
+            if (todayChallenge?.id) {
+                const checkins = await getDailyCheckins(todayChallenge.id);
+                setDailyCheckins(checkins);
+                setWeekStartDate(getWeekStartDate());
+            }
         } catch (error) {
             console.error('Erreur chargement défi:', error);
             Alert.alert('Erreur', 'Impossible de charger le défi quotidien');
         } finally {
             setLoading(false);
+        }
+    };
+    
+    // 📅 Gérer le check-in quotidien
+    const handleCheckin = async (note?: string) => {
+        if (!challenge?.id) return;
+        
+        try {
+            const result = await addDailyCheckin(challenge.id, note);
+            if (result.success) {
+                setDailyCheckins(result.checkins);
+                console.log('✅ Check-in effectué', note ? `Note: "${note}"` : '');
+            }
+        } catch (error) {
+            console.error('Erreur check-in:', error);
+            Alert.alert('Erreur', 'Impossible d\'enregistrer le check-in');
         }
     };
 
@@ -135,7 +164,7 @@ const DailyChallengeScreen: React.FC<DailyChallengeScreenProps> = ({ navigation 
                     {/* Header avec date */}
                     <View style={styles.header}>
                         <Text style={styles.dateText}>📅 {new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}</Text>
-                        <Text style={styles.headerTitle}>Défi Quotidien</Text>
+                        <Text style={styles.headerTitle}>{t('daily_challenge.title')}</Text>
                     </View>
 
                     {/* Card du défi */}
@@ -149,6 +178,16 @@ const DailyChallengeScreen: React.FC<DailyChallengeScreenProps> = ({ navigation 
                             <Text style={styles.xpText}>{challenge.xp_earned || 30} XP</Text>
                         </View>
                     </LinearGradient>
+
+                    {/* 📅 Check-in quotidien pour le défi hebdomadaire */}
+                    {!isCompleted && challenge?.id && (
+                        <WeeklyCheckin
+                            challengeId={challenge.id}
+                            checkins={dailyCheckins}
+                            onCheckin={handleCheckin}
+                            weekStartDate={weekStartDate}
+                        />
+                    )}
 
                     {/* Instructions */}
                     <View style={styles.instructionCard}>
@@ -195,7 +234,7 @@ const DailyChallengeScreen: React.FC<DailyChallengeScreenProps> = ({ navigation 
                     {/* Bouton d'action */}
                     {isCompleted ? (
                         <View style={styles.completedBadge}>
-                            <Text style={styles.completedText}>✅ Défi complété !</Text>
+                            <Text style={styles.completedText}>{t('defi.status_completed')}</Text>
                         </View>
                     ) : (
                         <TouchableOpacity
@@ -207,7 +246,7 @@ const DailyChallengeScreen: React.FC<DailyChallengeScreenProps> = ({ navigation 
                                 colors={['#4F46E5', '#7C3AED']}
                                 style={styles.buttonGradient}
                             >
-                                <Text style={styles.buttonText}>✨ Commencer le défi</Text>
+                                <Text style={styles.buttonText}>✨ {t('daily_challenge.start_challenge')}</Text>
                             </LinearGradient>
                         </TouchableOpacity>
                     )}
