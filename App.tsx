@@ -35,7 +35,8 @@ import DailyReportScreenDesktop from './screens/DailyReportScreenDesktop';
 import DailyFeedbackScreen from './screens/DailyFeedbackScreen';
 import DailyFeedbackScreenDesktop from './screens/DailyFeedbackScreenDesktop';
 import DailyRewardScreen from './screens/DailyRewardScreen'; 
-import DailyRewardScreenDesktop from './screens/DailyRewardScreenDesktop'; 
+import DailyRewardScreenDesktop from './screens/DailyRewardScreenDesktop';
+import ExplorerSettingsScreen from './screens/ExplorerSettingsScreen'; 
 
 const Stack = createNativeStackNavigator();
 
@@ -338,6 +339,16 @@ const AppContent: React.FC = () => {
               headerShown: false,
               animation: 'fade',
               presentation: 'modal',
+            }}
+          />
+          <Stack.Screen 
+            name="ExplorerSettings" 
+            component={ExplorerSettingsScreen}
+            options={{ 
+              headerTitle: t('settings.title'),
+              headerBackVisible: true,
+              headerLeft: undefined,
+              animation: 'slide_from_right',
             }}
           />
         </>

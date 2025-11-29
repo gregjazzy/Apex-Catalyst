@@ -8,40 +8,80 @@ import { useTranslation } from 'react-i18next';
 import { LinearGradient } from 'expo-linear-gradient';
 import { supabase } from '../config/supabase';
 import { useAuth } from '../hooks/useAuth';
+import { AgeLevel } from '../services/dataService';
 
 type Props = NativeStackScreenProps<any, 'ExplorerSettings'>;
+
+const AGE_LEVELS: { value: AgeLevel; nameKey: string; ageKey: string; emoji: string }[] = [
+  { value: 'explorer', nameKey: 'age_level.explorer_name', ageKey: 'age_level.explorer_age', emoji: '🌱' },
+  { value: 'challenger', nameKey: 'age_level.challenger_name', ageKey: 'age_level.challenger_age', emoji: '⚡' },
+  { value: 'leader', nameKey: 'age_level.leader_name', ageKey: 'age_level.leader_age', emoji: '🚀' },
+];
 
 const ExplorerSettingsScreen: React.FC<Props> = ({ navigation }) => {
   const { t } = useTranslation();
   const { user } = useAuth();
   const [participateInLiveShow, setParticipateInLiveShow] = useState(true);
+  const [ageLevel, setAgeLevel] = useState<AgeLevel>('explorer');
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
 
-  // Charger la préférence actuelle
+  // Charger les préférences actuelles
   useEffect(() => {
-    loadPreference();
+    loadPreferences();
   }, [user]);
 
-  const loadPreference = async () => {
+  const loadPreferences = async () => {
     if (!user?.id) return;
 
     try {
       const { data, error } = await supabase
         .from('explorers')
-        .select('participate_in_live_show')
+        .select('participate_in_live_show, age_level')
         .eq('explorer_uuid', user.id)
         .single();
 
       if (error) {
-        console.error('❌ Erreur chargement préférence:', error);
+        console.error('❌ Erreur chargement préférences:', error);
       } else if (data) {
         setParticipateInLiveShow(data.participate_in_live_show ?? true);
+        setAgeLevel((data.age_level as AgeLevel) || 'explorer');
       }
     } catch (error) {
       console.error('❌ Erreur:', error);
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleAgeLevelChange = async (newLevel: AgeLevel) => {
+    if (!user?.id) return;
+
+    setSaving(true);
+    try {
+      const { error } = await supabase
+        .from('explorers')
+        .update({ age_level: newLevel })
+        .eq('explorer_uuid', user.id);
+
+      if (error) {
+        console.error('❌ Erreur sauvegarde niveau:', error);
+        Alert.alert(
+          t('global.error') || 'Erreur',
+          t('settings.save_error') || 'Impossible de sauvegarder'
+        );
+        return;
+      }
+
+      setAgeLevel(newLevel);
+      Alert.alert(
+        t('global.success') || 'Succès',
+        t('settings.age_level_saved') || 'Ton niveau a été mis à jour !'
+      );
+    } catch (error) {
+      console.error('❌ Erreur:', error);
+    } finally {
+      setSaving(false);
     }
   };
 
@@ -115,6 +155,62 @@ const ExplorerSettingsScreen: React.FC<Props> = ({ navigation }) => {
             {t('settings.subtitle') || 'Personnalise ton expérience'}
           </Text>
         </LinearGradient>
+
+        {/* Section Niveau d'âge */}
+        <View style={styles.section}>
+          <View style={styles.sectionHeader}>
+            <Text style={styles.sectionIcon}>🎯</Text>
+            <Text style={styles.sectionTitle}>
+              {t('age_level.title') || 'Quel âge as-tu ?'}
+            </Text>
+          </View>
+
+          <View style={styles.card}>
+            <Text style={styles.ageLevelIntro}>
+              {t('settings.age_level_intro') || 'Choisis ton niveau pour avoir des défis adaptés à toi :'}
+            </Text>
+            
+            <View style={styles.ageLevelGrid}>
+              {AGE_LEVELS.map((level) => (
+                <TouchableOpacity
+                  key={level.value}
+                  style={[
+                    styles.ageLevelCard,
+                    ageLevel === level.value && styles.ageLevelCardSelected,
+                  ]}
+                  onPress={() => handleAgeLevelChange(level.value)}
+                  disabled={saving}
+                  activeOpacity={0.7}
+                >
+                  <Text style={styles.ageLevelEmoji}>{level.emoji}</Text>
+                  <Text style={[
+                    styles.ageLevelName,
+                    ageLevel === level.value && styles.ageLevelNameSelected,
+                  ]}>
+                    {t(level.nameKey)}
+                  </Text>
+                  <Text style={[
+                    styles.ageLevelAge,
+                    ageLevel === level.value && styles.ageLevelAgeSelected,
+                  ]}>
+                    {t(level.ageKey)}
+                  </Text>
+                  {ageLevel === level.value && (
+                    <Text style={styles.ageLevelCheck}>✓</Text>
+                  )}
+                </TouchableOpacity>
+              ))}
+            </View>
+
+            <View style={styles.ageLevelInfo}>
+              <Text style={styles.ageLevelInfoText}>
+                {ageLevel === 'explorer' && (t('age_level.explorer_desc') || 'Défis ludiques et guidés pour bien démarrer')}
+                {ageLevel === 'challenger' && (t('age_level.challenger_desc') || 'Défis plus profonds pour développer ton autonomie')}
+                {ageLevel === 'leader' && (t('age_level.leader_desc') || 'Défis ambitieux pour te préparer au monde adulte')}
+              </Text>
+            </View>
+          </View>
+        </View>
 
         {/* Section Live Show */}
         <View style={styles.section}>
@@ -369,6 +465,74 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '700',
     color: '#6B7280',
+  },
+  // Styles pour la sélection de niveau d'âge
+  ageLevelIntro: {
+    fontSize: 15,
+    color: '#6B7280',
+    marginBottom: 16,
+    lineHeight: 22,
+  },
+  ageLevelGrid: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    gap: 12,
+    marginBottom: 16,
+  },
+  ageLevelCard: {
+    flex: 1,
+    backgroundColor: '#F9FAFB',
+    borderRadius: 12,
+    padding: 16,
+    alignItems: 'center',
+    borderWidth: 2,
+    borderColor: '#E5E7EB',
+    position: 'relative',
+  },
+  ageLevelCardSelected: {
+    backgroundColor: '#F3E8FF',
+    borderColor: '#7C3AED',
+  },
+  ageLevelEmoji: {
+    fontSize: 32,
+    marginBottom: 8,
+  },
+  ageLevelName: {
+    fontSize: 14,
+    fontWeight: '700',
+    color: '#374151',
+    marginBottom: 4,
+  },
+  ageLevelNameSelected: {
+    color: '#5B21B6',
+  },
+  ageLevelAge: {
+    fontSize: 12,
+    color: '#9CA3AF',
+  },
+  ageLevelAgeSelected: {
+    color: '#7C3AED',
+  },
+  ageLevelCheck: {
+    position: 'absolute',
+    top: 8,
+    right: 8,
+    fontSize: 14,
+    color: '#7C3AED',
+    fontWeight: '800',
+  },
+  ageLevelInfo: {
+    backgroundColor: '#F0FDF4',
+    borderRadius: 10,
+    padding: 14,
+    borderWidth: 1,
+    borderColor: '#BBF7D0',
+  },
+  ageLevelInfoText: {
+    fontSize: 14,
+    color: '#166534',
+    textAlign: 'center',
+    lineHeight: 20,
   },
 });
 

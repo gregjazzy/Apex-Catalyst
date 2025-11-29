@@ -547,17 +547,31 @@ export async function generateDailyChallenge(
             return existing.data;
         }
         
+        // 1.5 Récupérer le niveau d'âge de l'explorateur
+        const { data: explorerData } = await supabase
+            .from('explorers')
+            .select('age_level')
+            .eq('explorer_uuid', explorerId)
+            .single();
+        
+        const explorerAgeLevel = explorerData?.age_level || 'explorer';
+        console.log(`🎯 Niveau d'âge de l'explorateur: ${explorerAgeLevel}`);
+        
         // 2. Prendre un template au hasard depuis daily_challenge_templates
+        // Filtrer par niveau d'âge : le niveau de l'explorateur OU 'all'
         const { data: templates, error: templateError } = await supabase
             .from('daily_challenge_templates')
             .select('*')
             .eq('language', language)
-            .eq('is_active', true);
+            .eq('is_active', true)
+            .or(`age_level.eq.${explorerAgeLevel},age_level.eq.all,age_level.is.null`);
         
         if (templateError || !templates || templates.length === 0) {
             console.error('Erreur récupération templates:', templateError);
             return null;
         }
+        
+        console.log(`📋 ${templates.length} templates disponibles pour niveau ${explorerAgeLevel}`);
         
         // Choisir un template au hasard côté JavaScript
         const randomIndex = Math.floor(Math.random() * templates.length);

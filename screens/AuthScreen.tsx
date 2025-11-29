@@ -40,6 +40,7 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
   
   const [explorerName, setExplorerName] = useState('');
   const [explorerPin, setExplorerPin] = useState('');
+  const [explorerAgeLevel, setExplorerAgeLevel] = useState<'explorer' | 'challenger' | 'leader'>('explorer');
   const [mentorEmail, setMentorEmail] = useState('');
   const [mentorPassword, setMentorPassword] = useState('');
   const [mentorName, setMentorName] = useState('');
@@ -133,7 +134,8 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
     }
     
     // Le backend déterminera si c'est une connexion ou une création
-    login(explorerName, explorerPin, 'explorer_solo');
+    // On passe le niveau d'âge pour les nouveaux comptes
+    login(explorerName, explorerPin, 'explorer_solo', explorerAgeLevel);
   };
 
   // Gestion Mentor
@@ -808,6 +810,54 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
                         />
                       </View>
 
+                      {/* Sélecteur de niveau d'âge */}
+                      <View style={{ marginBottom: 20 }}>
+                        <Text style={{
+                          fontSize: 15,
+                          fontWeight: '600',
+                          color: ApexTheme2025.colors.gray700,
+                          marginBottom: 12,
+                        }}>
+                          {t('age_level.title')}
+                        </Text>
+                        <View style={{ flexDirection: 'row', gap: 10 }}>
+                          {[
+                            { value: 'explorer' as const, emoji: '🌱', nameKey: 'age_level.explorer_name', ageKey: 'age_level.explorer_age' },
+                            { value: 'challenger' as const, emoji: '⚡', nameKey: 'age_level.challenger_name', ageKey: 'age_level.challenger_age' },
+                            { value: 'leader' as const, emoji: '🚀', nameKey: 'age_level.leader_name', ageKey: 'age_level.leader_age' },
+                          ].map((level) => (
+                            <TouchableOpacity
+                              key={level.value}
+                              onPress={() => setExplorerAgeLevel(level.value)}
+                              style={{
+                                flex: 1,
+                                backgroundColor: explorerAgeLevel === level.value ? '#EEF2FF' : '#F9FAFB',
+                                borderRadius: 12,
+                                padding: 14,
+                                alignItems: 'center',
+                                borderWidth: 2,
+                                borderColor: explorerAgeLevel === level.value ? '#667EEA' : '#E5E7EB',
+                              }}
+                            >
+                              <Text style={{ fontSize: 24, marginBottom: 4 }}>{level.emoji}</Text>
+                              <Text style={{
+                                fontSize: 13,
+                                fontWeight: '700',
+                                color: explorerAgeLevel === level.value ? '#667EEA' : '#374151',
+                              }}>
+                                {t(level.nameKey)}
+                              </Text>
+                              <Text style={{
+                                fontSize: 11,
+                                color: explorerAgeLevel === level.value ? '#667EEA' : '#9CA3AF',
+                              }}>
+                                {t(level.ageKey)}
+                              </Text>
+                            </TouchableOpacity>
+                          ))}
+                        </View>
+                      </View>
+
                       {/* Submit Button */}
                       <TouchableOpacity
                         onPress={handleExplorerSubmit}
@@ -964,6 +1014,54 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
               secureTextEntry
               />
             </View>
+
+                  {/* Sélecteur de niveau d'âge - Mobile */}
+                  <View style={{ marginBottom: getSpacing(16, deviceType) }}>
+                    <Text style={{
+                      fontSize: getFontSize(14, deviceType),
+                      fontWeight: '600',
+                      color: ApexTheme2025.colors.gray700,
+                      marginBottom: 10,
+                    }}>
+                      {t('age_level.title')}
+                    </Text>
+                    <View style={{ flexDirection: 'row', gap: 8 }}>
+                      {[
+                        { value: 'explorer' as const, emoji: '🌱', nameKey: 'age_level.explorer_name', ageKey: 'age_level.explorer_age' },
+                        { value: 'challenger' as const, emoji: '⚡', nameKey: 'age_level.challenger_name', ageKey: 'age_level.challenger_age' },
+                        { value: 'leader' as const, emoji: '🚀', nameKey: 'age_level.leader_name', ageKey: 'age_level.leader_age' },
+                      ].map((level) => (
+                        <TouchableOpacity
+                          key={level.value}
+                          onPress={() => setExplorerAgeLevel(level.value)}
+                          style={{
+                            flex: 1,
+                            backgroundColor: explorerAgeLevel === level.value ? '#EEF2FF' : '#F9FAFB',
+                            borderRadius: getBorderRadius(10, deviceType),
+                            padding: getSpacing(10, deviceType),
+                            alignItems: 'center',
+                            borderWidth: 2,
+                            borderColor: explorerAgeLevel === level.value ? '#667EEA' : '#E5E7EB',
+                          }}
+                        >
+                          <Text style={{ fontSize: getFontSize(20, deviceType), marginBottom: 2 }}>{level.emoji}</Text>
+                          <Text style={{
+                            fontSize: getFontSize(11, deviceType),
+                            fontWeight: '700',
+                            color: explorerAgeLevel === level.value ? '#667EEA' : '#374151',
+                          }}>
+                            {t(level.nameKey)}
+                          </Text>
+                          <Text style={{
+                            fontSize: getFontSize(9, deviceType),
+                            color: explorerAgeLevel === level.value ? '#667EEA' : '#9CA3AF',
+                          }}>
+                            {t(level.ageKey)}
+                          </Text>
+                        </TouchableOpacity>
+                      ))}
+                    </View>
+                  </View>
 
                   {/* Submit Button */}
                   <TouchableOpacity

@@ -5,7 +5,7 @@ import React from 'react';
 import { View, Text, TouchableOpacity, Animated, Image } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { ApexTheme2025 } from '../config/premiumTheme2025';
-import { Home, Zap, Target, Trophy, Award, LogOut, Flame } from 'lucide-react-native';
+import { Home, Zap, Target, Trophy, Award, LogOut, Flame, Settings } from 'lucide-react-native';
 
 interface CollapsibleSidebarProps {
   isCollapsed: boolean;
@@ -20,6 +20,7 @@ interface CollapsibleSidebarProps {
   onNavigateToDailyChallenge: () => void;
   onNavigateToLeaderboard: () => void;
   onNavigateToBadges: () => void;
+  onNavigateToSettings: () => void;
   onLogout: () => void;
 }
 
@@ -36,6 +37,7 @@ export const CollapsibleSidebar: React.FC<CollapsibleSidebarProps> = ({
   onNavigateToDailyChallenge,
   onNavigateToLeaderboard,
   onNavigateToBadges,
+  onNavigateToSettings,
   onLogout,
 }) => {
   const { t } = useTranslation();
@@ -212,10 +214,32 @@ export const CollapsibleSidebar: React.FC<CollapsibleSidebarProps> = ({
             )}
           </TouchableOpacity>
           
+          {/* Spacer pour pousser Paramètres et Déconnexion en bas */}
+          <View style={{ flex: 1 }} />
+          
+          {/* Paramètres */}
+          <TouchableOpacity 
+            onPress={onNavigateToSettings}
+            style={{ padding: 10 }}
+          >
+            <View style={{
+              width: 40,
+              height: 40,
+              borderRadius: 20,
+              backgroundColor: 'rgba(107, 114, 128, 0.1)',
+              borderWidth: 2,
+              borderColor: 'rgba(107, 114, 128, 0.2)',
+              justifyContent: 'center',
+              alignItems: 'center',
+            }}>
+              <Settings size={22} color="#6B7280" strokeWidth={2.5} />
+            </View>
+          </TouchableOpacity>
+          
           {/* Déconnexion en bas */}
           <TouchableOpacity 
             onPress={onLogout}
-            style={{ padding: 10, marginTop: 'auto' }}
+            style={{ padding: 10 }}
           >
             <LogOut size={24} color={ApexTheme2025.colors.gray500} strokeWidth={2.5} />
           </TouchableOpacity>
@@ -506,6 +530,40 @@ export const CollapsibleSidebar: React.FC<CollapsibleSidebarProps> = ({
               )}
             </TouchableOpacity>
 
+            {/* Paramètres */}
+            <TouchableOpacity
+              onPress={onNavigateToSettings}
+              style={{
+                backgroundColor: 'rgba(107, 114, 128, 0.08)',
+                borderRadius: 12,
+                padding: 14,
+                flexDirection: 'row',
+                alignItems: 'center',
+                gap: 12,
+                marginTop: 'auto',
+              }}
+            >
+              <View style={{
+                width: 36,
+                height: 36,
+                borderRadius: 18,
+                backgroundColor: 'rgba(107, 114, 128, 0.1)',
+                borderWidth: 2,
+                borderColor: 'rgba(107, 114, 128, 0.2)',
+                justifyContent: 'center',
+                alignItems: 'center',
+              }}>
+                <Settings size={20} color="#6B7280" strokeWidth={2.5} />
+              </View>
+              <Text style={{
+                fontSize: 16,
+                fontWeight: '600',
+                color: '#6B7280',
+              }}>
+                {t('settings.title')}
+              </Text>
+            </TouchableOpacity>
+
             {/* Déconnexion */}
             <TouchableOpacity
               onPress={onLogout}
@@ -516,7 +574,6 @@ export const CollapsibleSidebar: React.FC<CollapsibleSidebarProps> = ({
                 flexDirection: 'row',
                 alignItems: 'center',
                 gap: 12,
-                marginTop: 'auto',
               }}
             >
               <LogOut size={20} color="#6B7280" strokeWidth={2.5} />

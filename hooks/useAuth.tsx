@@ -16,7 +16,7 @@ interface AuthContextType {
   user: UserProfile | null;
   loading: boolean;
   signUpMentor: (name: string, email: string, password: string) => Promise<void>;
-  login: (nameOrEmail: string, password?: string, role?: 'explorer' | 'explorer_solo' | 'mentor') => Promise<void>; 
+  login: (nameOrEmail: string, password?: string, role?: 'explorer' | 'explorer_solo' | 'mentor', ageLevel?: 'explorer' | 'challenger' | 'leader') => Promise<void>; 
   logout: () => Promise<void>;
 }
 
@@ -82,7 +82,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   }, []);
 
-  const login = useCallback(async (nameOrEmail: string, password?: string, role?: 'explorer' | 'explorer_solo' | 'mentor') => {
+  const login = useCallback(async (nameOrEmail: string, password?: string, role?: 'explorer' | 'explorer_solo' | 'mentor', ageLevel?: 'explorer' | 'challenger' | 'leader') => {
       setLoading(true);
       await new Promise(resolve => setTimeout(resolve, 500)); 
       
@@ -119,8 +119,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
               setUser(loggedInUser);
               // Pas d'alerte - la navigation se fait automatiquement
           } else {
-              // 2. Si connexion échoue, essayer de créer le compte
-              const newExplorer = await createSoloExplorer(nameOrEmail, password);
+              // 2. Si connexion échoue, essayer de créer le compte avec le niveau d'âge
+              const newExplorer = await createSoloExplorer(nameOrEmail, password, ageLevel);
               
               if (newExplorer) {
                   const loggedInUser: UserProfile = { 

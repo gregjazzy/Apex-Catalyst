@@ -63,6 +63,9 @@ interface ProgressDBItem {
     completed_at: string;
 }
 
+// Types pour les niveaux d'âge
+export type AgeLevel = 'explorer' | 'challenger' | 'leader';
+
 // Interface pour les profils Explorateurs
 export interface ExplorerProfile {
     id: number;
@@ -74,6 +77,41 @@ export interface ExplorerProfile {
     is_active: boolean;
     is_solo?: boolean; // true si explorateur autonome
     pin_code: string;
+    birth_date?: string; // Date de naissance (YYYY-MM-DD)
+    age_level?: AgeLevel; // Niveau d'âge calculé
+}
+
+/**
+ * Calcule le niveau d'âge à partir de la date de naissance
+ * Explorer: 10-12 ans | Challenger: 13-15 ans | Leader: 16-18 ans
+ */
+export function calculateAgeLevel(birthDate: string | Date | null | undefined): AgeLevel {
+    if (!birthDate) return 'explorer'; // Par défaut
+    
+    const birth = typeof birthDate === 'string' ? new Date(birthDate) : birthDate;
+    const today = new Date();
+    let age = today.getFullYear() - birth.getFullYear();
+    const monthDiff = today.getMonth() - birth.getMonth();
+    
+    if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birth.getDate())) {
+        age--;
+    }
+    
+    if (age >= 16) return 'leader';
+    if (age >= 13) return 'challenger';
+    return 'explorer';
+}
+
+/**
+ * Retourne le label traduit pour un niveau d'âge
+ */
+export function getAgeLevelLabel(level: AgeLevel, t: any): string {
+    const labels = {
+        explorer: t('age_level.explorer', 'Explorer (10-12 ans)'),
+        challenger: t('age_level.challenger', 'Challenger (13-15 ans)'),
+        leader: t('age_level.leader', 'Leader (16-18 ans)'),
+    };
+    return labels[level];
 }
 
 // Interface pour les défis quotidiens d'un explorateur
@@ -699,7 +737,7 @@ export const loginExplorerByPin = async (name: string, pin: string): Promise<Exp
 /**
  * NOUVEAU: Crée un explorateur solo (sans mentor).
  */
-export const createSoloExplorer = async (name: string, pin: string): Promise<ExplorerProfile | null> => {
+export const createSoloExplorer = async (name: string, pin: string, ageLevel?: AgeLevel): Promise<ExplorerProfile | null> => {
     // Vérifier si la combinaison NOM + PIN existe déjà
     const { data: duplicateExists } = await supabase
         .from('explorers')
@@ -713,7 +751,7 @@ export const createSoloExplorer = async (name: string, pin: string): Promise<Exp
         return null; // La combinaison nom+PIN est déjà prise
     }
     
-    // Créer le nouvel explorateur solo
+    // Créer le nouvel explorateur solo avec son niveau d'âge
     const { data, error } = await supabase
         .from('explorers')
         .insert({
@@ -723,6 +761,7 @@ export const createSoloExplorer = async (name: string, pin: string): Promise<Exp
             is_solo: true,
             is_active: true,
             xp_total: 0,
+            age_level: ageLevel || 'explorer', // Niveau d'âge par défaut
         })
         .select()
         .single();

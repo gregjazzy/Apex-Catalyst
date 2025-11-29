@@ -745,6 +745,7 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                             }
                                     navigation.navigate('Badges' as never);
                                 }}
+                                onNavigateToSettings={() => navigation.navigate('ExplorerSettings' as never)}
                                 onLogout={logout}
                             />
                         )}
@@ -896,9 +897,24 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                     )}
                             </View>
                             
-                                    {/* Actions (déco seulement) */}
+                                    {/* Actions (paramètres + déco) */}
                                     <View style={{ flexDirection: 'row', gap: isLargeScreen ? 8 : 4 }}>
-                                <TouchableOpacity 
+                                        {/* Bouton Paramètres */}
+                                        <TouchableOpacity 
+                                            onPress={() => navigation.navigate('ExplorerSettings' as never)}
+                                            style={{
+                                                width: isLargeScreen ? 42 : 32,
+                                                height: isLargeScreen ? 42 : 32,
+                                                borderRadius: isLargeScreen ? 21 : 16,
+                                                backgroundColor: ApexTheme2025.colors.gray100,
+                                                justifyContent: 'center',
+                                                alignItems: 'center',
+                                            }}
+                                        >
+                                            <Text style={{ fontSize: isLargeScreen ? 18 : 14 }}>⚙️</Text>
+                                        </TouchableOpacity>
+                                        {/* Bouton Déconnexion */}
+                                        <TouchableOpacity 
                                             onPress={logout}
                                             style={{
                                                 width: isLargeScreen ? 42 : 32,
@@ -915,7 +931,7 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                                 borderRadius: isLargeScreen ? 4 : 3,
                                                 backgroundColor: ApexTheme2025.colors.gray700,
                                             }} />
-                                </TouchableOpacity>
+                                        </TouchableOpacity>
                             </View>
                         </View>
                             </View>
