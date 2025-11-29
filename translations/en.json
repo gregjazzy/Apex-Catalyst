@@ -129,7 +129,63 @@
     "m18": "The Art of Disobedience",
     "m18_desc": "Learn to think for yourself and not follow the crowd blindly.",
     "m19": "Mastering Dependencies",
-    "m19_desc": "Understand how screens and algorithms manipulate you and take back control."
+    "m19_desc": "Understand how screens and algorithms manipulate you and take back control.",
+    "m20": "Fake News & Critical Thinking",
+    "m20_desc": "Learn to spot information traps and distinguish truth from lies.",
+    "m21": "Debating & Arguing",
+    "m21_desc": "Master the art of arguing to defend your ideas with conviction.",
+    "m22": "Navigating Media",
+    "m22_desc": "Understand how media works and become an informed citizen.",
+    "m23": "Brainstorming & Ideation",
+    "m23_desc": "Unlock your creativity and generate innovative ideas.",
+    "m24": "Creating Under Constraints",
+    "m24_desc": "Turn limitations into creative opportunities.",
+    "m25": "Developing Your Style",
+    "m25_desc": "Find and express your unique creative voice.",
+    "m26": "Saying No with Confidence",
+    "m26_desc": "Learn to set limits and assert yourself respectfully.",
+    "m27": "Identifying Your Values",
+    "m27_desc": "Discover what really matters to you and live according to your values.",
+    "m28": "Assertive Communication",
+    "m28_desc": "Express yourself clearly without aggressiveness or passivity.",
+    "m29": "Digital Identity",
+    "m29_desc": "Build and protect your online image wisely.",
+    "m30": "Cybersecurity Basics",
+    "m30_desc": "Protect yourself from online dangers and scams.",
+    "m31": "Digital Wellbeing",
+    "m31_desc": "Find balance between digital life and real life.",
+    "m32": "Self-Discovery",
+    "m32_desc": "Explore your talents, interests and aspirations.",
+    "m33": "Career Exploration",
+    "m33_desc": "Discover diverse career paths and find what inspires you.",
+    "m34": "Building Your Life Project",
+    "m34_desc": "Design your future with a clear and motivating vision.",
+    "m35": "Positive Influence",
+    "m35_desc": "Inspire and motivate others with your example and words.",
+    "m36": "Team Management",
+    "m36_desc": "Lead groups effectively and bring out the best in everyone.",
+    "m37": "Vision & Strategy",
+    "m37_desc": "Think long-term and build action plans to achieve your goals.",
+    "m38": "Money Basics",
+    "m38_desc": "Understand money, budget and smart spending.",
+    "m39": "Saving & Investing",
+    "m39_desc": "Learn to grow your money over time.",
+    "m40": "Financial Independence",
+    "m40_desc": "Build the foundations for financial freedom.",
+    "m41": "CV & Cover Letter",
+    "m41_desc": "Create documents that showcase your value.",
+    "m42": "Interview Success",
+    "m42_desc": "Master the art of job and school interviews.",
+    "m43": "Professional Entry",
+    "m43_desc": "Keys to shine in your first professional steps.",
+    "m44": "Stress Management",
+    "m44_desc": "Learn to transform stress into positive energy and stay calm.",
+    "m45": "Public Speaking",
+    "m45_desc": "Dare to express yourself confidently in front of others.",
+    "m46": "Entrepreneurship",
+    "m46_desc": "Develop an entrepreneur mindset and launch your first projects.",
+    "m47": "Daily Autonomy",
+    "m47_desc": "Prepare for independent life: budget, organization, practical skills."
   },
   "blocks": {
     "discovery": {
@@ -155,6 +211,46 @@
     "excellence": {
       "title": "Entrepreneurial Project",
       "description": "Complete your first project from A to Z"
+    },
+    "critical_thinking_challenger": {
+      "title": "Critical Thinking",
+      "description": "Analyze, question, form your own opinion"
+    },
+    "creativity_challenger": {
+      "title": "Creativity & Innovation",
+      "description": "Develop your imagination and creative abilities"
+    },
+    "affirmation_challenger": {
+      "title": "Self-Affirmation",
+      "description": "Know your values and assert them with confidence"
+    },
+    "digital_life_challenger": {
+      "title": "Digital Life",
+      "description": "Master your digital identity and stay safe online"
+    },
+    "wellbeing_expression": {
+      "title": "Wellbeing & Expression",
+      "description": "Learn to manage your emotions and express yourself with confidence"
+    },
+    "orientation": {
+      "title": "Career Exploration",
+      "description": "Discover your path and build your life project"
+    },
+    "leadership_leader": {
+      "title": "Leadership & Influence",
+      "description": "Inspire, motivate and lead with impact"
+    },
+    "finance_leader": {
+      "title": "Personal Finance",
+      "description": "Master your money and build your financial future"
+    },
+    "monde_pro": {
+      "title": "Professional World",
+      "description": "Prepare for the job market and your first steps"
+    },
+    "entrepreneurship_autonomy": {
+      "title": "Entrepreneurship & Autonomy",
+      "description": "Develop initiative and prepare for adult life"
     }
   },
   "defi": {
@@ -2213,6 +2309,742 @@
       },
       "mentorGoal": "Create an operational personal document the child can use to resist dependencies. The goal is for them to leave this module with concrete rules and awareness of their freedom.",
       "evaluationCriteria": "1. Complete code with 5 parts. 2. Realistic limits (not too strict, not too lax). 3. Personal and honest warning signs. 4. Concrete alternatives. 5. Affirmative promise. Bonus: The code is solid enough to be applied immediately."
+    }
+  },
+  "m20": {
+    "defi1": {
+      "titre": "Quiz: Spotting Fake News",
+      "question": "You see this info on social media: 'BREAKING: Scientists discover that chocolate makes you lose weight!' Shared 50,000 times. It's probably:",
+      "options": ["True, because many people shared it", "False, because the title is sensational and no scientific source is cited", "True, because scientists said so"],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "EXACTLY! Fake news uses shocking titles ('BREAKING', 'INCREDIBLE'), plays on your emotions, and is massively shared without verification. The number of shares proves NOTHING. Always ask: WHO says this? WHERE is the proof? Are other serious media outlets reporting it?"
+    },
+    "defi2": {
+      "titre": "Quiz: Manipulation Techniques",
+      "question": "An article states: '95% of experts agree'. How do you react?",
+      "options": ["I trust it because 95% is huge", "I wonder: which experts? What survey? Who funded the study?", "I share this important info immediately"],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "BRAVO! Impressive statistics are often made up or manipulated. '95% of experts' means nothing if we don't know: how many experts? From what field? What was the exact survey? Who funded it? It's the 'impressive number' technique to appear credible."
+    },
+    "defi3": {
+      "titre": "Mission: Truth Investigator",
+      "scenario": "You'll become an information detective! Take an info you recently saw on social media (any). Apply the SIFT method: Stop (don't share right away), Investigate (look for the source), Find (find other sources), Trace (go back to the origin).",
+      "instruction": "Choose a recently seen info and apply SIFT. Note what you discover: was the info reliable? What tipped you off?"
+    },
+    "defi4": {
+      "titre": "Mission: Create Your Anti-Fake News Checklist",
+      "scenario": "You'll create your own verification tool that you can use every time you see surprising info.",
+      "instruction": "Create a checklist of 5 questions to ask yourself BEFORE believing or sharing info. Test it on 2 different pieces of information this week."
+    }
+  },
+  "m21": {
+    "defi1": {
+      "titre": "Quiz: Confirmation Bias",
+      "question": "You think cats are smarter than dogs. You do a Google search. You'll probably:",
+      "options": ["Search 'proof cats are smarter'", "Objectively search 'cat dog intelligence comparison scientific studies'", "Only read articles that confirm your opinion"],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "Most people do 1 or 3! It's CONFIRMATION BIAS: our brain naturally seeks what confirms what we already believe. To fight it: voluntarily look for arguments AGAINST your opinion. It's uncomfortable but it's the key to critical thinking!"
+    },
+    "defi2": {
+      "titre": "Quiz: The Halo Effect",
+      "question": "A YouTuber you love recommends a product. You'll probably:",
+      "options": ["Buy it because they have good taste so the product must be good", "Be cautious because they might be paid, and check independent reviews", "Think if they recommend it, it must be good"],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "The HALO EFFECT makes you think that if someone is good in one area (making videos), they're good everywhere (recommending products). That's false! Influencers are often paid. Even if sincere, their video expertise doesn't make them experts in everything."
+    },
+    "defi3": {
+      "titre": "Mission: Hunting Your Biases",
+      "scenario": "This week, you'll track your own cognitive biases in real time. It's difficult because our brain tricks us without us realizing!",
+      "instruction": "For 3 days, note every time you catch yourself: 1) Looking for info that confirms your opinion, 2) Judging someone on first impression, 3) Believing something because everyone believes it. How many biases did you catch?"
+    },
+    "defi4": {
+      "titre": "Mission: Devil's Advocate",
+      "scenario": "You'll strengthen your critical thinking by defending a position you don't share!",
+      "instruction": "Choose an opinion you have (on a topic, an artist, a trend). Now, find 3 SOLID arguments for the opposite viewpoint. Write them down. Does it slightly change your perspective?"
+    }
+  },
+  "m22": {
+    "defi1": {
+      "titre": "Quiz: Arguments vs Opinions",
+      "question": "Someone says: 'This movie sucks because I didn't like it.' This is:",
+      "options": ["A solid argument based on experience", "An opinion disguised as an argument (no objective proof)", "An indisputable fact"],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "'I didn't like it' is NOT an argument, it's a personal opinion. A REAL argument would be: 'The movie has pacing issues because the last 30 minutes drag without advancing the story.' Arguments = facts + reasoning. Opinions = what you feel."
+    },
+    "defi2": {
+      "titre": "Quiz: Common Fallacies",
+      "question": "Someone says: 'You can't criticize this singer, you can't even sing!' This is:",
+      "options": ["A valid argument", "An 'ad hominem' fallacy - attacking you instead of your argument", "A good point"],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "It's the AD HOMINEM fallacy: attacking the person instead of their argument. You don't need to be a singer to criticize a song, just like you don't need to be a chef to say a dish is too salty. Arguments should be judged on their LOGIC, not on who says them."
+    },
+    "defi3": {
+      "titre": "Mission: Building a Bulletproof Argument",
+      "scenario": "You'll learn to structure an argument that no one can easily tear apart.",
+      "instruction": "Choose a topic you care about. Build an argument in 3 parts: 1) Your clear position, 2) 3 concrete proofs/examples, 3) Anticipate an objection and respond to it. Write it all down."
+    },
+    "defi4": {
+      "titre": "Mission: Fallacy Detector",
+      "scenario": "Fallacies are everywhere: ads, politics, social media. You'll become an expert at spotting them!",
+      "instruction": "This week, find 3 examples of fallacies in real life (ad, discussion, video...). For each, note: what fallacy? Why is it misleading? What would be a REAL argument instead?"
+    }
+  },
+  "m23": {
+    "defi1": {
+      "titre": "Quiz: Convergent vs Divergent Thinking",
+      "question": "You're asked 'what's 2+2?'. This is:",
+      "options": ["Divergent thinking (multiple possible answers)", "Convergent thinking (one correct answer)", "Creative thinking"],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "CONVERGENT thinking seeks THE right answer (math, logic). DIVERGENT thinking explores ALL possible answers (creativity). Both are useful! But school mostly trains convergent. Creativity requires activating divergent: 'What if...?', 'Why not...?'"
+    },
+    "defi2": {
+      "titre": "Quiz: Creativity Killers",
+      "question": "Which phrase kills creativity the most?",
+      "options": ["'Interesting, tell me more'", "'We've always done it this way'", "'What if we tried differently?'"],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "'We've always done it this way' is the #1 CREATIVITY KILLER! Other killers: 'It's not realistic', 'It'll never work', 'That's ridiculous'. These phrases block ideas before they're even explored. The best innovations came from people who ignored these killers."
+    },
+    "defi3": {
+      "titre": "Mission: The 30 Ideas",
+      "scenario": "You'll unlock your creativity with an intense exercise. The secret: quantity leads to quality. The more ideas you generate, the more gems you find!",
+      "instruction": "Choose a simple problem (e.g., how to make classes more interesting?). In 10 minutes timed, note 30 ideas. Yes, 30! Don't judge ANY idea. Afterwards, circle the 3 most original ones."
+    },
+    "defi4": {
+      "titre": "Mission: Impossible Connections",
+      "scenario": "The best creative ideas often come from unexpected connections between different fields.",
+      "instruction": "Take 2 random objects (e.g., a fork and an umbrella). Find 5 ways to combine them into something new and useful. Draw or describe your inventions!"
+    }
+  },
+  "m24": {
+    "defi1": {
+      "titre": "Quiz: Reframing the Problem",
+      "question": "Initial problem: 'Our elevator is too slow, people are complaining.' The best creative reframe would be:",
+      "options": ["'How to make the elevator faster?'", "'How to make waiting less boring?'", "'How to reduce complaints?'"],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "GENIUS! The real solution found: put mirrors in the elevator. People look at themselves, time passes faster, no more complaints. No need for a faster elevator! 80% of creativity is in REFRAMING the problem."
+    },
+    "defi2": {
+      "titre": "Quiz: Creative Constraints",
+      "question": "You need to create something but have very limited means. Constraints:",
+      "options": ["Kill creativity", "Can boost creativity by forcing you to think differently", "Have no effect"],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "Constraints BOOST creativity! Twitter was invented with the 140 character constraint. The best movies are often low-budget ones. Why? When everything is possible, you're paralyzed. Constraints force you to find ingenious solutions."
+    },
+    "defi3": {
+      "titre": "Mission: SCAMPER an Object",
+      "scenario": "SCAMPER is a powerful technique: Substitute, Combine, Adapt, Modify, Put to other uses, Eliminate, Rearrange.",
+      "instruction": "Choose an everyday object (pencil, bag, chair...). Apply the 7 SCAMPER letters to find 7 ways to reinvent it. Which is the most promising?"
+    },
+    "defi4": {
+      "titre": "Mission: Solve in Reverse",
+      "scenario": "Sometimes the best way to solve a problem is to reverse it!",
+      "instruction": "Take a real problem you have. Instead of 'how to solve X', ask 'how to make X as WORSE as possible?' List 5 ways to make it worse. Then reverse each idea to find solutions!"
+    }
+  },
+  "m25": {
+    "defi1": {
+      "titre": "Quiz: Incremental Innovation",
+      "question": "Most innovations that change our lives are:",
+      "options": ["Revolutionary inventions from nowhere", "Gradual improvements of existing things", "Accidents"],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "The iPhone didn't invent the phone, MP3, or touchscreen - it COMBINED and improved them. 90% of innovations are INCREMENTAL: small improvements on what exists. You don't need to reinvent the wheel to be creative. Improve what exists!"
+    },
+    "defi2": {
+      "titre": "Quiz: Copy to Create",
+      "question": "Great artists and innovators:",
+      "options": ["Never copy anyone", "Draw a lot of inspiration from others then add their unique touch", "Invent everything from scratch"],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "Picasso: 'Good artists copy, great artists steal.' Steve Jobs: 'We have always been shameless about stealing great ideas.' Creativity starts by observing, being inspired, then TRANSFORMING. Nobody creates from nothing!"
+    },
+    "defi3": {
+      "titre": "Mission: Improve Your Daily Life",
+      "scenario": "Innovation starts at home! Look at your daily life with fresh eyes.",
+      "instruction": "Identify 3 small frustrations in your day (something annoying, takes too long, or could be better). For each, imagine a micro-improvement. Test at least one!"
+    },
+    "defi4": {
+      "titre": "Mission: Your Creative Project",
+      "scenario": "It's time to take action with a real creative project!",
+      "instruction": "Launch a mini creative project this week: customize something, create content, solve a problem for someone, improve an object... Size doesn't matter, what counts is DOING. Document your process!"
+    }
+  },
+  "m26": {
+    "defi1": {
+      "titre": "Quiz: Why Saying No is Hard",
+      "question": "Saying no seems difficult because:",
+      "options": ["You're weak", "Your brain is programmed to avoid conflict and seek social approval", "You're too nice"],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "It's NOT weakness! Our brain is wired to belong to the group (ancestral survival). Saying no = risk of rejection = danger to the primitive brain. But today, knowing how to say no is an ESSENTIAL SKILL."
+    },
+    "defi2": {
+      "titre": "Quiz: The Right No",
+      "question": "You're asked for a favor you don't want to do. The best response:",
+      "options": ["'No!' (dry and direct)", "'Uhh... maybe... I'll see...' (evasive)", "'No, I can't this time, but thanks for thinking of me.'"],
+      "bonneReponseIndex": 2,
+      "feedbackCorrect": "The ASSERTIVE NO: clear + respectful. You say no firmly BUT show you appreciate the person. No need to justify for 10 minutes! A polite but firm no is ALWAYS better than a reluctant yes."
+    },
+    "defi3": {
+      "titre": "Mission: Your First No",
+      "scenario": "You'll practice the art of saying no in a real but low-stakes situation.",
+      "instruction": "This week, say NO to a small request you would normally have accepted for convenience (not something important). Use the formula: 'No, [short optional reason], but [positive element].' How did you feel after?"
+    },
+    "defi4": {
+      "titre": "Mission: Your Magic Phrase",
+      "scenario": "Having a pre-made phrase makes saying no much easier!",
+      "instruction": "Create 3 personalized refusal phrases you could use in your life. Examples: 'I'm not available but...', 'That's not for me but...', 'I already have a commitment but...' Test one this week."
+    }
+  },
+  "m27": {
+    "defi1": {
+      "titre": "Quiz: Peer Pressure",
+      "question": "Your friends all want to do something you find stupid/risky. You feel:",
+      "options": ["Nothing, you're totally independent", "Real pressure because the brain hates being different from the group", "The need to do the same because they must be right"],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "NORMAL! Asch's experiment (1951) showed that 75% of people give a WRONG answer to not contradict the group, even when the truth is obvious! Social pressure is real and powerful. Recognizing it is the first step to resisting it."
+    },
+    "defi2": {
+      "titre": "Quiz: Smart Resistance",
+      "question": "To resist peer pressure, the best strategy is:",
+      "options": ["Insult the group and slam the door", "Give in to avoid conflict", "Express your point of view calmly and own being different"],
+      "bonneReponseIndex": 2,
+      "feedbackCorrect": "Resisting ≠ being aggressive. You can say 'I understand, but I prefer to do X' without conflict. Often, someone else in the group thought the same but didn't dare say it! By calmly asserting yourself, you can even positively influence the group."
+    },
+    "defi3": {
+      "titre": "Mission: Identify Your Weaknesses",
+      "scenario": "We all give in to pressure in some situations more than others. Knowing your weaknesses makes you stronger!",
+      "instruction": "Reflect: in which situations do you most easily give in to what others want? (Certain friends? Certain topics? Certain places?) Note 3 situations and why you think it's harder to resist."
+    },
+    "defi4": {
+      "titre": "Mission: Owned Disagreement",
+      "scenario": "You'll practice the art of owning a different opinion.",
+      "instruction": "In a group discussion this week, express a different opinion from the majority (even on a light topic like a movie or music). Observe: how do others react? How do you feel?"
+    }
+  },
+  "m28": {
+    "defi1": {
+      "titre": "Quiz: Confidence vs Arrogance",
+      "question": "True self-confidence is:",
+      "options": ["Thinking you're better than others", "Knowing you have value WITHOUT needing to compare", "Never doubting"],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "TRUE confidence comes from within, not from comparison. Arrogant people are often the LEAST confident (they overcompensate). A truly confident person can acknowledge weaknesses, listen to others, and doesn't need to prove anything."
+    },
+    "defi2": {
+      "titre": "Quiz: Imposter Syndrome",
+      "question": "You succeed at something good, but you think: 'I was lucky, I don't really deserve it.' This is:",
+      "options": ["Healthy modesty", "Imposter syndrome - very common and often false", "Objective truth"],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "IMPOSTER SYNDROME affects 70% of people! It's that voice saying 'you don't deserve it'. Even CEOs, stars, experts feel it. Recognizing this syndrome lets you fight it: it's not reality, it's your brain playing against you."
+    },
+    "defi3": {
+      "titre": "Mission: Your Victory Journal",
+      "scenario": "We quickly forget our successes but ruminate on our failures. You'll correct this imbalance!",
+      "instruction": "Start a 'victory journal': every evening for 1 week, note 3 things you can be proud of today (even small). At week's end, reread everything. How do you feel?"
+    },
+    "defi4": {
+      "titre": "Mission: Leave Your Comfort Zone",
+      "scenario": "Confidence is built by DOING things that scare you a little.",
+      "instruction": "This week, do ONE thing that takes you out of your comfort zone (talk to someone new, try a new activity, raise your hand in class...). Note: before (how you felt), during (what happened), after (what you learned)."
+    }
+  },
+  "m29": {
+    "defi1": {
+      "titre": "Quiz: Your Online Image",
+      "question": "What you post on social media:",
+      "options": ["Disappears after a few days", "Can stay accessible for YEARS and be seen by strangers (employers, universities...)", "Is only seen by your friends"],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "EVERYTHING you post can potentially stay forever and be seen by anyone. Recruiters check social media. Universities reject candidates because of old posts. The golden rule: never post anything you wouldn't want on a giant billboard in front of your school."
+    },
+    "defi2": {
+      "titre": "Quiz: Privacy and Data",
+      "question": "'Free' apps make money thanks to:",
+      "options": ["Their creators' generosity", "Your personal data which they sell to advertisers", "Advertising only"],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "'If it's free, YOU are the product.' Facebook, Instagram, TikTok make billions selling info about you to advertisers: your tastes, habits, locations, relationships... This data is worth gold. Every click you make feeds your commercial profile."
+    },
+    "defi3": {
+      "titre": "Mission: Audit Your Presence",
+      "scenario": "It's time to see what others see when they search for you online!",
+      "instruction": "Type your name in Google (in private browsing). Also look at your social profiles as if you were a recruiter or parent. Note 3 things you should change or delete, and 3 positive things to highlight."
+    },
+    "defi4": {
+      "titre": "Mission: Privacy Settings",
+      "scenario": "Your privacy settings are probably more permissive than you think.",
+      "instruction": "Take 15 minutes to check the privacy settings of your 3 main networks/apps. Who can see what? What data is collected? Modify what seems too intrusive."
+    }
+  },
+  "m30": {
+    "defi1": {
+      "titre": "Quiz: The Algorithm Knows",
+      "question": "Why does TikTok/Instagram show you certain videos rather than others?",
+      "options": ["Randomly", "An algorithm analyzes everything you do to show you what will keep you LONGER", "They're the most popular videos"],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "The algo analyzes: what you watch, for how long, what you like, comment, share, who you follow, when you're active... Then it predicts what will keep you glued. It's not for your wellbeing, it's for business."
+    },
+    "defi2": {
+      "titre": "Quiz: Social Comparison",
+      "question": "After 30 minutes on Instagram, you often feel:",
+      "options": ["Better because you see beautiful things", "Worse because you compare yourself to 'perfect' lives that are actually staged", "The same"],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "Studies are clear: the more we use social media, the more anxiety and depression increase. Why? We compare our REAL life to others' STAGED lives. Nobody posts their moments of doubt, boredom, failure. You're comparing your backstage to their stage."
+    },
+    "defi3": {
+      "titre": "Mission: Deconstruct Your Feed",
+      "scenario": "You'll consciously analyze what the algorithm is pushing you.",
+      "instruction": "For 3 days, note: what types of content are suggested to you? How do you feel after seeing them? Do you see patterns (e.g., always stuff that makes you feel bad or envious)? What could you change?"
+    },
+    "defi4": {
+      "titre": "Mission: Take Back Control",
+      "scenario": "You'll train the algorithm to show you what YOU want, not what serves business.",
+      "instruction": "For 1 week: 1) DON'T watch content that makes you feel bad, 2) Like/save only TRULY useful or positive content, 3) Unfollow 5 accounts that bring you nothing. Note the difference in your feed."
+    }
+  },
+  "m31": {
+    "defi1": {
+      "titre": "Quiz: Real Screen Time",
+      "question": "If you estimate spending 2h per day on your phone, reality is probably:",
+      "options": ["2h (people estimate well)", "Much more (we always underestimate because we don't see time passing)", "Less than 2h"],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "Studies show we underestimate our real screen time by 50%! 'Just 5 minutes' becomes 30 minutes. The teen average is 7h+ per day on screens. Check your real screen time in your settings."
+    },
+    "defi2": {
+      "titre": "Quiz: The Real Cost",
+      "question": "3h per day on social media for 1 year = how much total time?",
+      "options": ["100 hours", "More than 1000 hours (that's 45 non-stop days!)", "500 hours"],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "3h × 365 days = 1095 hours = 45.6 DAYS spent scrolling. Imagine what you could do with 45 days: learn a language, an instrument, create something incredible... It's not about deleting everything, but CONSCIOUSLY CHOOSING."
+    },
+    "defi3": {
+      "titre": "Mission: Screen Diagnosis",
+      "scenario": "Before changing anything, you need to know where you really stand.",
+      "instruction": "This week: 1) Check your real screen time in settings, 2) Note the 3 apps where you spend the most time, 3) Honestly ask yourself: does this time make me happier/better? For each app, note a 👍 or 👎."
+    },
+    "defi4": {
+      "titre": "Mission: Mini Digital Detox",
+      "scenario": "You'll test a mini detox to take back control.",
+      "instruction": "Choose ONE day this week (or half a day) where you'll only use social media for 30 minutes max. Put your phone on 'do not disturb'. Note: how do you feel? What do you do with this free time?"
+    }
+  },
+  "m32": {
+    "defi1": {
+      "titre": "Quiz: Your Core Values",
+      "question": "When you have to make an important choice, the best compass is:",
+      "options": ["What your parents want", "What your friends do", "Your deep values (what really matters to you)"],
+      "bonneReponseIndex": 2,
+      "feedbackCorrect": "Your VALUES are your internal compass. They guide your decisions when the path isn't clear. Freedom? Security? Creativity? Family? Adventure? Impact? Knowing them lets you make choices aligned with who you really are."
+    },
+    "defi2": {
+      "titre": "Quiz: Strengths vs Skills",
+      "question": "What's the difference between a strength and a skill?",
+      "options": ["Same thing", "A strength is natural and gives you energy; a skill is learned", "A skill is more important"],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "You can LEARN to do something (skill) without it being a strength. Strengths are activities that: 1) Come naturally to you, 2) Give you energy, 3) Put you in a 'flow' state. Ideal orientation = job that uses your STRENGTHS."
+    },
+    "defi3": {
+      "titre": "Mission: Map of Your Values",
+      "scenario": "You'll identify the values that really matter to you.",
+      "instruction": "List 20 values (freedom, security, creativity, family, money, adventure, recognition, impact, autonomy...). Eliminate them one by one until you keep only 5. Then rank these 5 by importance. These are YOUR priority values."
+    },
+    "defi4": {
+      "titre": "Mission: Discover Your Strengths",
+      "scenario": "You'll identify what makes you unique.",
+      "instruction": "Answer these 3 questions: 1) What activities make you lose track of time? 2) What do people often ask you for help with? 3) What do you do better than average without particular effort? The answers reveal your natural strengths."
+    }
+  },
+  "m33": {
+    "defi1": {
+      "titre": "Quiz: Beyond Known Jobs",
+      "question": "The job you'll do in 10 years:",
+      "options": ["Already exists and you know it", "May not exist today yet", "Will definitely be one of the 10 most popular jobs"],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "85% of 2030 jobs didn't exist in 2010! 'Community Manager', 'Data Scientist', 'UX Designer' didn't exist 15 years ago. Don't limit yourself to jobs you know. Think in terms of SKILLS and FIELDS."
+    },
+    "defi2": {
+      "titre": "Quiz: The Ikigai",
+      "question": "The Japanese Ikigai says the ideal job is at the intersection of:",
+      "options": ["Money and prestige", "What you love, what you're good at, what the world needs, what you can be paid for", "Passion and ease"],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "IKIGAI is a powerful compass: 🔴 Passion (you love it), 🔵 Mission (world needs it), 🟡 Profession (you're paid), 🟢 Vocation (you're talented). The sweet spot is at the center of all 4. It's rare to find it first try, but it guides your search!"
+    },
+    "defi3": {
+      "titre": "Mission: Explore an Unknown Job",
+      "scenario": "You'll discover a professional universe you don't know.",
+      "instruction": "Choose a job you've never heard of (search 'unusual jobs' or 'jobs of the future'). Research: what does it involve? What path? What daily life? What surprises or interests you?"
+    },
+    "defi4": {
+      "titre": "Mission: Interview a Pro",
+      "scenario": "Nothing beats the word of someone who does the job!",
+      "instruction": "Find someone (family, parents' friends, LinkedIn...) who does a job that interests you. Ask 5 questions: How did you get there? What do you love most/least? What advice for someone who wants to do this? Note their answers."
+    }
+  },
+  "m34": {
+    "defi1": {
+      "titre": "Quiz: Plan A, B, C",
+      "question": "For your orientation, you should have:",
+      "options": ["One precise plan and never deviate", "Multiple options (Plan A, B, C) because life is unpredictable", "No plan, you'll see"],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "Plans change! Having a Plan A (your ideal), Plan B (close alternative), and Plan C (completely different) makes you adaptable. Successful people often followed a very different path from their initial plan."
+    },
+    "defi2": {
+      "titre": "Quiz: Soft Skills of the Future",
+      "question": "In 10 years, the most sought-after skills will be:",
+      "options": ["Pure technical skills (coding, calculating...)", "Soft skills (creativity, communication, adaptability, critical thinking)", "Prestigious degrees"],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "AI will do technical tasks. Humans will be hired for what AI can't do: creativity, empathy, leadership, complex problem-solving, communication. SOFT SKILLS will be THE difference. You're in Apex = you're developing exactly these skills!"
+    },
+    "defi3": {
+      "titre": "Mission: Your Plan A/B/C",
+      "scenario": "You'll create your roadmap with alternatives.",
+      "instruction": "Define: PLAN A (your ideal - dream job/field + path), PLAN B (close alternative if Plan A doesn't work), PLAN C (something completely different that could also please you). For each, note the next 3 concrete steps."
+    },
+    "defi4": {
+      "titre": "Mission: One Action This Week",
+      "scenario": "A plan without action is just a dream. You'll take action!",
+      "instruction": "Choose ONE concrete action related to your orientation you can do THIS WEEK: research a program, contact a pro, visit a fair, test a skill... Do it and note what you learned."
+    }
+  },
+  "m35": {
+    "defi1": {
+      "titre": "Quiz: Leader vs Boss",
+      "question": "The difference between a boss and a leader:",
+      "options": ["The boss has the title, the leader has influence (with or without title)", "Same thing", "The boss is more important"],
+      "bonneReponseIndex": 0,
+      "feedbackCorrect": "A BOSS has a position. A LEADER inspires people to follow voluntarily. You can be a leader without a title (in a friend group, a team...) and a boss without being a leader. True leadership = positive influence + trust from others."
+    },
+    "defi2": {
+      "titre": "Quiz: Charisma",
+      "question": "Charisma is:",
+      "options": ["Innate, you have it or you don't", "A set of skills that can be learned", "Reserved for extroverts"],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "Charisma CAN BE LEARNED! It's a mix of: presence (really being there), active listening, calm assurance, ability to make others feel important. Introverts like Obama or Keanu Reeves are very charismatic. It's a matter of practice."
+    },
+    "defi3": {
+      "titre": "Mission: Your Inspiring Moment",
+      "scenario": "You'll practice the art of inspiring others.",
+      "instruction": "This week, during a group discussion, share an idea or vision you care about with conviction. Doesn't need to be grandiose: can be a project, a cause, an improvement. Observe: how do others react?"
+    },
+    "defi4": {
+      "titre": "Mission: Study an Inspiring Leader",
+      "scenario": "The best leaders learn from other leaders.",
+      "instruction": "Choose a leader you admire (historical, current, fictional). Analyze: what makes them inspiring? How do they communicate? How do they treat people? Note 3 things you could adopt."
+    }
+  },
+  "m36": {
+    "defi1": {
+      "titre": "Quiz: Delegating",
+      "question": "A good leader:",
+      "options": ["Does everything themselves to be sure it's done right", "Delegates smartly while trusting the team", "Gives orders and checks everything"],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "Doing everything alone = exhaustion + demotivated team. DELEGATING is: 1) Give a clear mission, 2) Provide resources, 3) Trust, 4) Be available if needed. The best leaders surround themselves with people more competent than them and let them shine!"
+    },
+    "defi2": {
+      "titre": "Quiz: Managing Conflicts",
+      "question": "Two team members are in conflict. Best approach:",
+      "options": ["Ignore and hope it passes", "Listen to both parties separately, then facilitate a discussion", "Take the side of whoever is right"],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "Ignoring = conflict worsens. Taking sides = you lose one person's trust. The method: listen to each (they want to be heard), identify the real problem (often a misunderstanding), facilitate a solution where everyone wins something."
+    },
+    "defi3": {
+      "titre": "Mission: Delegate Something",
+      "scenario": "You'll practice the art of delegation.",
+      "instruction": "Identify a task you usually do alone and entrust it to someone else this week (at home, in a group project...). Give clear instructions, then let them do it. How does it feel to let go of control?"
+    },
+    "defi4": {
+      "titre": "Mission: Constructive Feedback",
+      "scenario": "Knowing how to give feedback is a key leader skill.",
+      "instruction": "This week, give constructive feedback to someone using the method: 1) What's going well (positive), 2) What could be improved (with concrete suggestions), 3) Final encouragement. Note how the person reacts."
+    }
+  },
+  "m37": {
+    "defi1": {
+      "titre": "Quiz: Vision and Goals",
+      "question": "To lead a project, you first need:",
+      "options": ["A lot of money", "A clear vision (why this project? what final result?)", "A complete team"],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "VISION answers: Why are we doing this? What does success look like? It's the project compass. Without a clear vision, the team scatters. With a strong vision, even obstacles become surmountable. Resources and team come AFTER the vision."
+    },
+    "defi2": {
+      "titre": "Quiz: Managing Failure",
+      "question": "A project fails. The right reaction is:",
+      "options": ["Find who to blame", "Analyze what didn't work, learn lessons, and bounce back", "Give up and never try again"],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "FAILURE is the best teacher. Successful entrepreneurs have all failed multiple times. The difference? They do a 'post-mortem': what didn't work? What could we have done differently? These lessons are worth gold for the next project."
+    },
+    "defi3": {
+      "titre": "Mission: 7-Day Mini Project",
+      "scenario": "You'll lead a concrete project from A to Z.",
+      "instruction": "Define a mini-project achievable in 7 days (organize an event, create content, solve a problem, learn a skill...). Steps: Day 1-2 planning, Day 3-5 execution, Day 6 finishing, Day 7 review. Document each step."
+    },
+    "defi4": {
+      "titre": "Mission: Project Review",
+      "scenario": "You'll analyze a past project to draw lessons.",
+      "instruction": "Think of a project you led (school, personal...). Do a review: 1) Initial goal vs result, 2) What worked well, 3) What worked less, 4) What you'd do differently, 5) A key lesson for your future projects."
+    }
+  },
+  "m38": {
+    "defi1": {
+      "titre": "Quiz: Income vs Expenses",
+      "question": "Rule #1 of financial management:",
+      "options": ["Spend everything you earn to enjoy", "Spend LESS than you earn and set the difference aside", "Go into debt to have a better lifestyle"],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "Income - Expenses = either you save (positive), or you go into debt (negative). It's that simple! Rich people aren't those who earn the most, but those who keep the most. Living below your means = financial FREEDOM."
+    },
+    "defi2": {
+      "titre": "Quiz: Needs vs Wants",
+      "question": "A new video game at $60 is:",
+      "options": ["An essential need", "A want (you can live without it)", "An investment"],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "NEEDS = food, housing, transport, health, education. WANTS = everything else. It's not bad to have wants! But knowing the difference avoids impulse buys. Tip: wait 48h before buying a want."
+    },
+    "defi3": {
+      "titre": "Mission: Your First Budget",
+      "scenario": "You'll create your first real budget.",
+      "instruction": "Track for 1 week ALL your expenses (even a $1 coffee). Then categorize: needs, wants, savings. Analyze: where does your money really go? Where could you save? Set yourself a savings goal (even small)."
+    },
+    "defi4": {
+      "titre": "Mission: The 48h Challenge",
+      "scenario": "You'll test an anti-impulse buying technique.",
+      "instruction": "This week, every time you want to buy something that's not a need, note it but wait 48h. After 48h, ask yourself: do I still want it as much? How many purchases did you avoid?"
+    }
+  },
+  "m39": {
+    "defi1": {
+      "titre": "Quiz: Compound Interest",
+      "question": "If you invest $1000 at 7% per year for 30 years, you'll have:",
+      "options": ["About $3000 ($1000 + 30 × $70)", "About $7600 (thanks to compound interest)", "$1000 (it doesn't change)"],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "COMPOUND INTEREST = interest on your interest! Year 1: $1070. Year 2: $1145. Year 3: $1225... It accelerates over time! Einstein called it 'the 8th wonder of the world'. STARTING EARLY is crucial because time does the work."
+    },
+    "defi2": {
+      "titre": "Quiz: Investing Young",
+      "question": "Why is it better to start investing early?",
+      "options": ["Because you have more money when young", "Because TIME multiplies gains (compound interest)", "It's not better, you can start at any age equally"],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "Example: If you invest $100/month from 18 to 28 (10 years) then stop, you'll have MORE at 65 than someone who invests $100/month from 28 to 65 (37 years)! Why? Your early 10 years had 47 years to compound. Time is your superpower."
+    },
+    "defi3": {
+      "titre": "Mission: Simulate an Investment",
+      "scenario": "You'll visualize the power of compound interest.",
+      "instruction": "Use an online simulator (search 'compound interest calculator'). Simulate: $50/month for 40 years at 7%. Compare with $100/month for 20 years. What a surprise! Note what you discover."
+    },
+    "defi4": {
+      "titre": "Mission: Understanding Investments",
+      "scenario": "You'll demystify different types of investments.",
+      "instruction": "Research 3 types of investments: Savings Account, Bonds, Index Funds (ETFs). For each note: risk level, average return, accessibility. Which seems most suitable for starting?"
+    }
+  },
+  "m40": {
+    "defi1": {
+      "titre": "Quiz: The Entrepreneur Mindset",
+      "question": "An entrepreneur:",
+      "options": ["Must have a revolutionary idea to start", "Solves problems and creates value (even with simple ideas)", "Must have a lot of money to start"],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "Entrepreneurship = identify a problem + propose a solution. The best companies didn't invent something new: Uber (taxi + app), Airbnb (rental + site), Netflix (video + streaming). You don't need a revolutionary idea."
+    },
+    "defi2": {
+      "titre": "Quiz: Failure and Entrepreneurship",
+      "question": "Most successful entrepreneurs:",
+      "options": ["Succeeded on the first try", "Failed multiple times before succeeding", "Never took risks"],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "Walt Disney was fired from a newspaper for 'lack of imagination'. Steve Jobs was fired from Apple. J.K. Rowling was rejected by 12 publishers. Failure is part of the game! The difference: they persisted and learned from each failure."
+    },
+    "defi3": {
+      "titre": "Mission: Find a Problem to Solve",
+      "scenario": "Every business starts with a problem.",
+      "instruction": "This week, note 5 problems/frustrations that you or your surroundings encounter (something annoying, takes too long, costs too much, doesn't exist...). For each, imagine a solution. Which would be the most viable?"
+    },
+    "defi4": {
+      "titre": "Mission: Mini Business Model",
+      "scenario": "You'll structure an idea like a real entrepreneur.",
+      "instruction": "Take your most promising idea from the previous mission. Answer: 1) What problem does it solve? 2) For whom (target)? 3) How would you make money? 4) What do you need to start? This is a mini business model!"
+    }
+  },
+  "m41": {
+    "defi1": {
+      "titre": "Quiz: The Effective CV",
+      "question": "A recruiter spends on average how much time on your CV?",
+      "options": ["5 minutes", "6 seconds", "30 seconds"],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "6 SECONDS! That's the time to make a first impression. Your CV must be: clear (no walls of text), readable (professional layout), relevant (adapted to the position). Key info must stand out immediately."
+    },
+    "defi2": {
+      "titre": "Quiz: In the Interview",
+      "question": "In an interview, when asked 'tell me about yourself', you should:",
+      "options": ["Tell your life story from childhood", "Give a 2-minute pitch: who you are, what relevant things you've done, why you're here", "Wait for more specific questions"],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "It's the 'elevator pitch'! In 2 minutes: 1) Your background briefly, 2) Your relevant skills/experiences for THIS position, 3) Why this company interests you. Prepare it, rehearse it, but don't recite like a robot."
+    },
+    "defi3": {
+      "titre": "Mission: Your CV First Version",
+      "scenario": "You'll create (or improve) your CV.",
+      "instruction": "Create a 1-page max CV: contact info, education, experiences (jobs, internships, volunteering, projects), skills, languages, relevant hobbies. Use action verbs (I 'created', 'organized', 'managed'...). Ask an adult for feedback."
+    },
+    "defi4": {
+      "titre": "Mission: Prepare Your Pitch",
+      "scenario": "You'll create your 'tell me about yourself'.",
+      "instruction": "Write and practice a 2-minute pitch about yourself. Structure: 1) Your name and current situation, 2) 2-3 key experiences/skills, 3) Your goals/what you're looking for. Time yourself! Practice in front of a mirror or record yourself. Improve until it's fluid and natural."
+    }
+  },
+  "m42": {
+    "defi1": {
+      "titre": "Quiz: The Power of Networks",
+      "question": "Most professional opportunities come from:",
+      "options": ["Online job sites", "Networking (someone who recommends or warns you)", "Spontaneous applications"],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "70-80% of opportunities are NEVER published! They circulate by word-of-mouth beforehand. Your network = your antennas. The larger and more varied it is, the more chances you have to hear about opportunities."
+    },
+    "defi2": {
+      "titre": "Quiz: Effective Networking",
+      "question": "The best way to network is:",
+      "options": ["Directly ask for a job or favor", "First bring value and help others, THEN request from them", "Collect max LinkedIn contacts"],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "Networking is GIVING before receiving. Help others, share useful info, make connections... People will remember you positively and want to help in return. Asking a favor from a stranger doesn't work. Building a relationship does."
+    },
+    "defi3": {
+      "titre": "Mission: Map Your Network",
+      "scenario": "You'll become aware of the network you already have.",
+      "instruction": "List all adults you know (family, parents' friends, teachers, neighbors, former job colleagues...). For each, note their job/sector. You'll be surprised: your network is already bigger than you think! Who could be useful for your project?"
+    },
+    "defi4": {
+      "titre": "Mission: First LinkedIn Step",
+      "scenario": "LinkedIn is the #1 professional networking tool.",
+      "instruction": "Create or optimize your LinkedIn profile: professional photo (no selfie), catchy headline (not just 'Student'), summary showing your value. Then connect with 5 people from your existing network. It's the start of your online professional presence!"
+    }
+  },
+  "m43": {
+    "defi1": {
+      "titre": "Quiz: The First 90 Days",
+      "question": "In a new job, the first 90 days are for:",
+      "options": ["Immediately showing you're the best", "Observing, learning, building relationships, understanding how things really work", "Staying discreet and doing the minimum"],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "The first 90 days = active observation period. Learn the codes (written and unwritten), understand who does what, build relationships with colleagues. Don't criticize existing systems too fast! Ask questions, show you want to learn."
+    },
+    "defi2": {
+      "titre": "Quiz: Managing Your Manager",
+      "question": "To work well with your manager, you should:",
+      "options": ["Wait for them to tell you exactly what to do", "Understand their expectations, anticipate their needs, and communicate proactively", "Avoid all contact except minimum necessary"],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "Your manager has their own goals and pressures. Understanding their priorities lets you help them succeed, and therefore succeed yourself. Communicate regularly on your progress, ask for feedback, propose solutions not just problems."
+    },
+    "defi3": {
+      "titre": "Mission: Interview a Junior",
+      "scenario": "You'll learn from someone who recently experienced entering the professional world.",
+      "instruction": "Find someone who started working in the last 2 years. Ask them: What surprised you most? What would you have liked to know before? What advice for someone starting? Note their precious answers."
+    },
+    "defi4": {
+      "titre": "Mission: Your First 90 Days",
+      "scenario": "You'll plan your entry into the professional world.",
+      "instruction": "Imagine you start a new job/internship Monday. Plan your first 90 days: Weeks 1-2 (observe and learn), Weeks 3-6 (first projects, build relationships), Weeks 7-12 (bring visible value). Note 3 concrete actions for each phase."
+    }
+  },
+  "m44": {
+    "title": "Stress Management",
+    "description": "Learn to transform stress into positive energy and stay calm.",
+    "defi1": {
+      "titre": "Quiz: Understanding Stress",
+      "question": "Stress is:",
+      "options": ["Always bad for health", "A natural reaction that can be positive or negative depending on how you manage it", "Something you can't control"],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "Stress is a natural body response! A bit of stress (eustress) can help you perform. The problem is chronic poorly-managed stress. The good news: you can learn to manage it."
+    },
+    "defi2": {
+      "titre": "Quiz: Body Signals",
+      "question": "When you're stressed, your body sends signals. Which is NOT a typical stress sign?",
+      "options": ["Sweaty palms, fast heartbeat", "Urge to sleep deeply and peacefully", "Difficulty concentrating, thoughts spinning in loops"],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "Stress activates your nervous system: sweaty palms, fast heart, short breath, looping thoughts. Sleeping peacefully is rather the opposite! Learning to recognize these signals is the first step to better managing your stress."
+    },
+    "defi3": {
+      "titre": "Mission: Anti-Stress Breathing",
+      "scenario": "Breathing is your #1 anti-stress tool, always with you.",
+      "instruction": "Practice the 4-7-8 technique: Inhale through your nose for 4 seconds, hold your breath for 7 seconds, exhale slowly through your mouth for 8 seconds. Do 4 cycles. Note how you feel before and after. Use this technique before a test or stressful situation!"
+    },
+    "defi4": {
+      "titre": "Mission: My Anti-Stress Toolkit",
+      "scenario": "Everyone has their own techniques for calming down.",
+      "instruction": "Create your personal list of 5 anti-stress techniques that work for YOU: sports, music, drawing, walking, talking to someone, relaxing games, etc. For each technique, note in which situation it's most useful. Keep this list accessible for difficult moments!"
+    }
+  },
+  "m45": {
+    "title": "Public Speaking",
+    "description": "Dare to express yourself confidently in front of others, in class or elsewhere.",
+    "defi1": {
+      "titre": "Quiz: Stage Fright",
+      "question": "Stage fright before speaking in public:",
+      "options": ["Proves you're not made for it", "Is normal and can even help you perform better", "Must be fought at all costs"],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "Even the best speakers have stage fright! Adrenaline can help you be more alert and dynamic. The secret isn't to suppress stage fright, but to tame it. With practice, you'll learn to use it as a strength."
+    },
+    "defi2": {
+      "titre": "Quiz: Body Language",
+      "question": "When speaking in front of a group, your posture should be:",
+      "options": ["Arms crossed to protect yourself", "Standing straight, open gestures, gaze toward the audience", "Looking at your notes or the floor to concentrate"],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "Your body speaks as much as your words! Straight posture = confidence. Open gestures = you welcome your audience. Gaze toward people = you create connection. Even if you're stressed inside, good posture helps you appear (and feel) more confident."
+    },
+    "defi3": {
+      "titre": "Mission: Raise Your Hand",
+      "scenario": "The first step toward speaking ease: participating in class.",
+      "instruction": "This week, set a goal: raise your hand at least 1 time per day in class. No need to have THE perfect answer, a question or contribution is enough. Note each day: did you do it? How did you feel before/after?"
+    },
+    "defi4": {
+      "titre": "Mission: My 60-Second Pitch",
+      "scenario": "Knowing how to introduce yourself clearly is a key skill.",
+      "instruction": "Prepare and practice a 60-second pitch about yourself: Who you are, what you're passionate about, what you want to do. Time yourself! Practice in front of a mirror or record yourself. Goal: be clear, natural, and make people want to know more about you."
+    }
+  },
+  "m46": {
+    "title": "Entrepreneurship",
+    "description": "Develop an entrepreneur mindset and launch your first projects.",
+    "defi1": {
+      "titre": "Quiz: The Entrepreneur Mindset",
+      "question": "An entrepreneur sees a problem and thinks:",
+      "options": ["Someone else will take care of it", "This could be an opportunity to create a solution", "It's not my problem"],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "The entrepreneur sees opportunities where others see problems. This mindset applies everywhere: at school, in personal life, not just in business. It's a way of thinking that makes you proactive rather than passive."
+    },
+    "defi2": {
+      "titre": "Quiz: Entrepreneurial Failure",
+      "question": "In entrepreneurship, failure is:",
+      "options": ["Proof you're not made for it", "A normal learning step, almost all entrepreneurs fail before succeeding", "Something to avoid at all costs"],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "Most successful entrepreneurs have experienced multiple failures before! Failure isn't the opposite of success, it's a step on the journey. Each failure teaches you something if you analyze what didn't work."
+    },
+    "defi3": {
+      "titre": "Mission: Problem = Opportunity",
+      "scenario": "The best business ideas come from real daily problems.",
+      "instruction": "For 3 days, note all the small problems or frustrations you encounter (or observe in others). At the end, choose one and imagine 3 possible solutions. Congratulations, you just did your first opportunity research!"
+    },
+    "defi4": {
+      "titre": "Mission: Mini Business Plan",
+      "scenario": "Transform an idea into a concrete project.",
+      "instruction": "Take one of your ideas and answer these questions: What problem does it solve? For whom? How does it work concretely? How much would it cost to start? How would you make money? Even if it's just an exercise, you're learning to structure an idea!"
+    }
+  },
+  "m47": {
+    "title": "Daily Autonomy",
+    "description": "Prepare for independent life: budget, organization, practical skills.",
+    "defi1": {
+      "titre": "Quiz: Managing Your Money",
+      "question": "The basic rule for managing your budget is:",
+      "options": ["Spend first, see what's left after", "Set aside first (even little), then spend what remains", "Don't think about it, it'll work out"],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "Pay yourself first! As soon as you receive money (student job, gift...), set aside a percentage BEFORE spending. Even 10% makes a difference over time. It's the foundation of financial independence."
+    },
+    "defi2": {
+      "titre": "Quiz: Daily Life",
+      "question": "To be truly autonomous, you must know:",
+      "options": ["Just pay your rent", "Manage your budget, cook basic meals, do housekeeping, organize yourself", "Ask your parents for help with everything"],
+      "bonneReponseIndex": 1,
+      "feedbackCorrect": "Autonomy is a set of practical skills: managing money, eating properly, maintaining your space, organizing yourself. It can be learned! Start practicing now, not the day you leave home."
+    },
+    "defi3": {
+      "titre": "Mission: My Real Budget",
+      "scenario": "Understanding where your money goes is the first step.",
+      "instruction": "For 1 week, note ALL your expenses (even the small snack). At the end, categorize: food, leisure, transport, etc. Analyze: where does most money go? Are there useless expenses? This is the beginning of mastering your budget!"
+    },
+    "defi4": {
+      "titre": "Mission: Solo Meal",
+      "scenario": "Knowing how to cook simple and balanced meals = independence + savings.",
+      "instruction": "This week, prepare 2 complete meals yourself (starter or dessert + main course). No ready-made meals! Plan, shop, cook. Calculate cost per meal. Bonus: take a photo of your creations. You just gained autonomy!"
     }
   },
   "badges": {
