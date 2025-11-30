@@ -33,7 +33,8 @@ const BlockSeparator: React.FC<{
     moduleCount: number;
     completedCount: number;
     t: any;
-}> = ({ block, moduleCount, completedCount, t }) => {
+    isIPadLandscape?: boolean;
+}> = ({ block, moduleCount, completedCount, t, isIPadLandscape = false }) => {
     const blockTitle = t(block.titleKey);
     
     // Map des icônes Lucide
@@ -51,6 +52,76 @@ const BlockSeparator: React.FC<{
     
     const IconComponent = getIcon(block.icon);
     
+    // Version iPad Paysage Premium
+    if (isIPadLandscape) {
+        return (
+            <View style={{
+                marginTop: 8,
+                marginBottom: 20,
+                paddingVertical: 16,
+                paddingHorizontal: 20,
+                backgroundColor: '#FFFFFF',
+                borderRadius: 18,
+                borderWidth: 1,
+                borderColor: '#E2E8F0',
+                shadowColor: '#64748B',
+                shadowOffset: { width: 0, height: 2 },
+                shadowOpacity: 0.06,
+                shadowRadius: 8,
+                elevation: 2,
+            }}>
+                <View style={{
+                    flexDirection: 'row',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                }}>
+                    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14, flex: 1 }}>
+                        <View style={{
+                            width: 48,
+                            height: 48,
+                            borderRadius: 14,
+                            backgroundColor: block.color + '15',
+                            borderWidth: 2,
+                            borderColor: block.color + '30',
+                            justifyContent: 'center',
+                            alignItems: 'center',
+                        }}>
+                            <IconComponent size={24} color={block.color} strokeWidth={2.5} />
+                        </View>
+                        <Text style={{
+                            fontSize: 18,
+                            fontFamily: 'PlusJakartaSans_700Bold',
+                            color: '#1F2937',
+                        }}>{blockTitle}</Text>
+                    </View>
+                    
+                    {/* Badge de progression */}
+                    <View style={{
+                        backgroundColor: completedCount === moduleCount ? '#F0FDF4' : '#F8FAFC',
+                        paddingHorizontal: 14,
+                        paddingVertical: 8,
+                        borderRadius: 10,
+                        borderWidth: 1,
+                        borderColor: completedCount === moduleCount ? '#BBF7D0' : '#E2E8F0',
+                        flexDirection: 'row',
+                        alignItems: 'center',
+                        gap: 6,
+                    }}>
+                        {completedCount === moduleCount && (
+                            <Check size={16} color="#16A34A" strokeWidth={3} />
+                        )}
+                        <Text style={{
+                            fontSize: 15,
+                            fontFamily: 'PlusJakartaSans_700Bold',
+                            color: completedCount === moduleCount ? '#16A34A' : '#64748B',
+                        }}>{completedCount}/{moduleCount}</Text>
+                    </View>
+                </View>
+            </View>
+        );
+    }
+    
+    // Version originale (mobile)
     return (
         <View style={styles.blockSeparator}>
             <View style={styles.separatorContent}>
@@ -197,26 +268,63 @@ const ModuleItem: React.FC<{
                             flexDirection: 'row',
                             justifyContent: 'space-between',
                             alignItems: 'center',
-                            marginBottom: 8,
+                            marginBottom: 12,
                         }}>
-                            <Text style={{
-                                fontSize: 13, // Augmenté de 12 à 13
-                                fontWeight: '700',
-                                color: isCompleted 
-                                    ? '#10B981'
+                            <View style={{
+                                backgroundColor: isCompleted 
+                                    ? '#F0FDF4'
                                     : module.isUnlocked 
-                                    ? '#3B82F6'
-                                    : '#9CA3AF',
-                                letterSpacing: 0.8,
-                                textTransform: 'uppercase',
+                                    ? '#EEF2FF'
+                                    : '#F1F5F9',
+                                paddingHorizontal: 12,
+                                paddingVertical: 6,
+                                borderRadius: 8,
+                                borderWidth: 1,
+                                borderColor: isCompleted 
+                                    ? '#BBF7D0'
+                                    : module.isUnlocked 
+                                    ? '#E0E7FF'
+                                    : '#E2E8F0',
                             }}>
-                                MODULE {index + 1}
-                            </Text>
-                            <View style={{ fontSize: 18 }}>
+                                <Text style={{
+                                    fontSize: 12,
+                                    fontFamily: 'PlusJakartaSans_700Bold',
+                                    color: isCompleted 
+                                        ? '#16A34A'
+                                        : module.isUnlocked 
+                                        ? '#4F46E5'
+                                        : '#94A3B8',
+                                    letterSpacing: 0.8,
+                                    textTransform: 'uppercase',
+                                }}>
+                                    MODULE {index + 1}
+                                </Text>
+                            </View>
+                            <View>
                                 {isCompleted ? (
-                                    <Check size={18} color="#10B981" strokeWidth={3} />
+                                    <View style={{
+                                        width: 28,
+                                        height: 28,
+                                        borderRadius: 14,
+                                        backgroundColor: '#F0FDF4',
+                                        borderWidth: 2,
+                                        borderColor: '#16A34A',
+                                        justifyContent: 'center',
+                                        alignItems: 'center',
+                                    }}>
+                                        <Check size={16} color="#16A34A" strokeWidth={3} />
+                                    </View>
                                 ) : !module.isUnlocked ? (
-                                    <Text style={{ fontSize: 18 }}>🔒</Text>
+                                    <View style={{
+                                        width: 28,
+                                        height: 28,
+                                        borderRadius: 14,
+                                        backgroundColor: '#F1F5F9',
+                                        justifyContent: 'center',
+                                        alignItems: 'center',
+                                    }}>
+                                        <Text style={{ fontSize: 14 }}>🔒</Text>
+                                    </View>
                                 ) : null}
                             </View>
                         </View>
@@ -1415,6 +1523,7 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                     moduleCount={blockModules.length}
                                     completedCount={completedInBlock}
                                     t={t}
+                                    isIPadLandscape={isLargeScreen && !isPortrait}
                                 />
                                 
                                 {/* Tous les modules du bloc (toujours visibles) */}
