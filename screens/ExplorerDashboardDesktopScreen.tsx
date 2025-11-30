@@ -8,7 +8,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import * as Animatable from 'react-native-animatable';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../hooks/useAuth';
-import { fetchModulesWithProgress, Module, calculateBadges, Badge, ExplorerProgressItem, fetchSpeedDrillStats, SpeedDrillStats, calculateAdvancedBadges, EarnedBadge, getUserStreak, UserStreak, updateUserStreak, getExplorerProfile, markBadgeAsDisplayed, MODULE_BLOCKS, ModuleBlock, getUnseenBadgesCount, getUnseenSpeedDrillCount, updateLastSeenTimestamp } from '../services/dataService'; 
+import { fetchModulesWithProgress, Module, calculateBadges, Badge, ExplorerProgressItem, calculateAdvancedBadges, EarnedBadge, getUserStreak, UserStreak, updateUserStreak, getExplorerProfile, markBadgeAsDisplayed, MODULE_BLOCKS, ModuleBlock, getUnseenBadgesCount, updateLastSeenTimestamp } from '../services/dataService'; 
 import ProgressBar from '../components/ProgressBar';
 import BadgeList from '../components/BadgeList';
 import XPCounter from '../components/XPCounter';
@@ -18,7 +18,7 @@ import BadgeUnlockModal from '../components/BadgeUnlockModal';
 import { useBadgeUnlock } from '../hooks/useBadgeUnlock';
 import { getMascotMessageForContext, getMascotMessageForXP } from '../utils/mascotMessages';
 import PremiumTheme from '../config/premiumTheme';
-import { Check, Rocket, Trophy, Crown, Zap, Target, Flame, Brain } from 'lucide-react-native';
+import { Check, Rocket, Trophy, Crown, Target, Flame, Brain } from 'lucide-react-native';
 
 const { width } = Dimensions.get('window');
 const isWeb = Platform.OS === 'web';
@@ -40,7 +40,6 @@ const BlockSeparator: React.FC<{
             'Brain': Brain,
             'Crown': Crown,
             'Target': Target,
-            'Zap': Zap,
             'Trophy': Trophy,
         };
         return iconMap[iconName] || Rocket;
@@ -193,21 +192,15 @@ const ExplorerDashboardDesktopScreen: React.FC<NativeStackScreenProps<any, 'Expl
     const { t, i18n } = useTranslation();
     const [modules, setModules] = useState<Module[]>([]);
     const [badges, setBadges] = useState<EarnedBadge[]>([]);
-    const [speedDrillStats, setSpeedDrillStats] = useState<SpeedDrillStats | null>(null);
     const [streak, setStreak] = useState<UserStreak | null>(null);
     const [isSoloExplorer, setIsSoloExplorer] = useState(false);
     const [explorerAgeLevel, setExplorerAgeLevel] = useState<'explorer' | 'challenger' | 'leader'>('explorer');
-    const [showSpeedDrillDetails, setShowSpeedDrillDetails] = useState(false);
     const [loading, setLoading] = useState(true);
     const [showMascot, setShowMascot] = useState(false);
     const [mascotAnimation, setMascotAnimation] = useState<'fadeInDown' | 'fadeOutUp'>('fadeInDown');
     
     // NOUVEAU : Compteurs d'éléments non vus
     const [unseenBadgesCount, setUnseenBadgesCount] = useState(0);
-    const [unseenSpeedDrillCount, setUnseenSpeedDrillCount] = useState(0);
-    
-    // Calculer le meilleur temps Speed Drill
-    const bestSpeedTime = speedDrillStats?.bestTime || null;
     
     // Hook pour la détection automatique des badges
     const { unlockedBadge, triggerBadgeUnlock, closeBadgeModal } = useBadgeUnlock();
@@ -258,18 +251,12 @@ const ExplorerDashboardDesktopScreen: React.FC<NativeStackScreenProps<any, 'Expl
             
             // NOUVEAU : Charger les stats Speed Drill
             let speedSessions = undefined;
-            if (user?.id) {
-                const stats = await fetchSpeedDrillStats(user.id);
-                setSpeedDrillStats(stats);
-                // Passer undefined car calculateAdvancedBadges gèrera sans sessions
-            }
-            
             // NOUVEAU : Calculer les badges sophistiqués avec détection auto
             console.log('🎯 Calcul des badges avec', allProgress.length, 'défis complétés');
             const { badges: allBadges, newlyUnlocked } = await calculateAdvancedBadges(
                 userId,
                 allProgress,
-                speedSessions
+                undefined
             );
             setBadges(allBadges);
             
@@ -294,9 +281,7 @@ const ExplorerDashboardDesktopScreen: React.FC<NativeStackScreenProps<any, 'Expl
             // NOUVEAU : Charger les compteurs d'éléments non vus
             if (user?.id) {
                 const unseenBadges = await getUnseenBadgesCount(user.id);
-                const unseenSpeedDrill = await getUnseenSpeedDrillCount(user.id);
                 setUnseenBadgesCount(unseenBadges);
-                setUnseenSpeedDrillCount(unseenSpeedDrill);
             }
             
         } catch (error) {
@@ -376,10 +361,6 @@ const ExplorerDashboardDesktopScreen: React.FC<NativeStackScreenProps<any, 'Expl
     const mascotMessage = getMascotMessageForXP(totalXP);
 
     // Navigation vers Speed Drills
-    const handleGoToSpeedDrills = () => {
-        navigation.navigate('SpeedDrill');
-    };
-
     return (
         <SafeAreaView style={styles.safeArea}>
             <ScrollView contentContainerStyle={styles.scrollContent}>
@@ -447,42 +428,6 @@ const ExplorerDashboardDesktopScreen: React.FC<NativeStackScreenProps<any, 'Expl
                                     }}>
                                         <Crown size={20} color="#FFD700" strokeWidth={2} />
                                     </View>
-                                </TouchableOpacity>
-                                
-                                <TouchableOpacity 
-                                    style={styles.miniCircularButton}
-                                    onPress={async () => {
-                                        // Marquer comme vu et naviguer
-                                        if (user?.id) {
-                                            await updateLastSeenTimestamp(user.id, 'speed_drill_stats');
-                                            setUnseenSpeedDrillCount(0);
-                                        }
-                                        navigation.navigate('SpeedDrillStats' as never);
-                                    }}
-                                    activeOpacity={0.7}
-                                >
-                                    <View style={{
-                                        width: 36,
-                                        height: 36,
-                                        borderRadius: 18,
-                                        backgroundColor: 'rgba(245, 158, 11, 0.2)',
-                                        borderWidth: 2,
-                                        borderColor: 'rgba(245, 158, 11, 0.4)',
-                                        justifyContent: 'center',
-                                        alignItems: 'center',
-                                        shadowColor: '#F59E0B',
-                                        shadowOffset: { width: 0, height: 2 },
-                                        shadowOpacity: 0.12,
-                                        shadowRadius: 3,
-                                        elevation: 2,
-                                    }}>
-                                        <Zap size={20} color="#F59E0B" strokeWidth={2.5} />
-                                    </View>
-                                    {unseenSpeedDrillCount > 0 && (
-                                        <View style={styles.miniCircularBadge}>
-                                            <Text style={styles.miniCircularBadgeText}>{unseenSpeedDrillCount}</Text>
-                                        </View>
-                                    )}
                                 </TouchableOpacity>
                             </View>
                             
@@ -574,26 +519,6 @@ const ExplorerDashboardDesktopScreen: React.FC<NativeStackScreenProps<any, 'Expl
                             </View>
                         </Animatable.View>
                     )}
-
-                    {/* SECTION SPEED DRILLS PREMIUM AVEC ACCORDÉON */}
-                    <Animatable.View animation="fadeIn" delay={300} style={styles.speedDrillContainer}>
-                        <TouchableOpacity 
-                            style={styles.speedDrillButton} 
-                            onPress={handleGoToSpeedDrills}
-                            activeOpacity={0.9}
-                        >
-                            <LinearGradient
-                                colors={PremiumTheme.gradients.speedDrill.colors}
-                                start={PremiumTheme.gradients.speedDrill.start}
-                                end={PremiumTheme.gradients.speedDrill.end}
-                                style={styles.speedDrillGradient}
-                            >
-                                <Text style={styles.speedDrillButtonText}>Speed Challenges</Text>
-                            </LinearGradient>
-                        </TouchableOpacity>
-
-                        {/* BOUTON POUR DÉPLIER/REPLIER LES DÉTAILS - SUPPRIMÉ POUR SIMPLIFIER */}
-                    </Animatable.View>
 
                     <View style={styles.sectionHeader}>
                         <View>

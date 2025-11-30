@@ -14,7 +14,7 @@ import { ExplorerCreationModal } from '../components/ExplorerCreationModal';
 import { MentorEvaluationModal } from '../components/MentorEvaluationModal';
 import { DailyChallengeViewModal } from '../components/DailyChallengeViewModal';
 import ParentQuestionnaireModal from '../components/ParentQuestionnaireModal';
-import { fetchMentorExplorers, ExplorerProfile, fetchExplorerProgress, ExplorerProgressItem, fetchAllExplorerSpeedDrillStats, SpeedDrillStats, hasParentCompletedQuestionnaire, fetchExplorerRecentChallenges, ExplorerDailyChallenge } from '../services/dataService';
+import { fetchMentorExplorers, ExplorerProfile, fetchExplorerProgress, ExplorerProgressItem, hasParentCompletedQuestionnaire, fetchExplorerRecentChallenges, ExplorerDailyChallenge } from '../services/dataService';
 import PremiumTheme from '../config/premiumTheme';
 
 const { width } = Dimensions.get('window');
@@ -45,7 +45,6 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
   const [newExplorerName, setNewExplorerName] = useState('');
   
   const [filterStatus, setFilterStatus] = useState<'ALL' | 'PENDING' | 'TRAINING'>('ALL');
-  const [speedDrillStats, setSpeedDrillStats] = useState<Record<string, SpeedDrillStats>>({});
   
   // Nouvel état pour l'explorateur sélectionné (liste à gauche, détails à droite)
   const [selectedExplorerId, setSelectedExplorerId] = useState<string | null>(null);
@@ -129,10 +128,6 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
       const fetchedExplorers = await fetchMentorExplorers(user.id);
       if (fetchedExplorers.length > 0) {
         await loadAllExplorerProgress(fetchedExplorers);
-        
-        // NOUVEAU : Charger les stats Speed Drill
-        const stats = await fetchAllExplorerSpeedDrillStats(user.id);
-        setSpeedDrillStats(stats);
       } else {
         setExplorersWithProgress([]);
       }
@@ -195,13 +190,6 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
   }, [explorersWithProgress]);
   
   const totalExplorers = explorersWithProgress.length;
-  
-  const avgAccuracy = useMemo(() => {
-    const allStats = Object.values(speedDrillStats);
-    if (allStats.length === 0) return 0;
-    const totalAcc = allStats.reduce((sum, stat) => sum + (stat.avgAccuracy || 0), 0);
-    return Math.round(totalAcc / allStats.length);
-  }, [speedDrillStats]);
   
   const completedChallenges = useMemo(() => {
     return explorersWithProgress.reduce((sum, exp) => {
@@ -676,19 +664,6 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
             >
               <Text style={styles.kpiValue}>{completedChallenges}</Text>
               <Text style={styles.kpiLabel}>{t('mentor.validated_challenges')}</Text>
-            </LinearGradient>
-          </View>
-          
-          {/* KPI 4 : Performance Speed Drills */}
-          <View style={styles.kpiCard}>
-            <LinearGradient
-              colors={['#3B82F6', '#2563EB']}
-              start={{ x: 0, y: 0 }}
-              end={{ x: 1, y: 1 }}
-              style={styles.kpiGradient}
-            >
-              <Text style={styles.kpiValue}>{avgAccuracy}%</Text>
-              <Text style={styles.kpiLabel}>{t('mentor.avg_speed_drills')}</Text>
             </LinearGradient>
           </View>
         </View>
