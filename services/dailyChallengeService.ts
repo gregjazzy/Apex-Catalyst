@@ -547,35 +547,81 @@ export async function generateDailyChallenge(
             return existing.data;
         }
         
-        // 1.5 Récupérer le niveau d'âge de l'explorateur
+        // 1.5 Récupérer le niveau d'âge ET la date d'inscription de l'explorateur
         const { data: explorerData } = await supabase
             .from('explorers')
-            .select('age_level')
+            .select('age_level, created_at')
             .eq('explorer_uuid', explorerId)
             .single();
         
         const explorerAgeLevel = explorerData?.age_level || 'explorer';
+        const explorerCreatedAt = explorerData?.created_at ? new Date(explorerData.created_at) : new Date();
         console.log(`🎯 Niveau d'âge de l'explorateur: ${explorerAgeLevel}`);
         
-        // 2. Prendre un template au hasard depuis daily_challenge_templates
-        // Filtrer par niveau d'âge : le niveau de l'explorateur OU 'all'
-        const { data: templates, error: templateError } = await supabase
+        // 📅 Calculer la semaine d'ancienneté (semaine 1 = première semaine)
+        const now = new Date();
+        const msPerWeek = 7 * 24 * 60 * 60 * 1000;
+        const weeksSinceSignup = Math.floor((now.getTime() - explorerCreatedAt.getTime()) / msPerWeek) + 1;
+        console.log(`📅 Semaine d'ancienneté de l'explorateur: ${weeksSinceSignup}`);
+        
+        // 2. Récupérer les templates déjà utilisés par cet explorateur
+        const { data: usedChallenges } = await supabase
+            .from('daily_challenges')
+            .select('template_id')
+            .eq('explorer_id', explorerId);
+        
+        const usedTemplateIds = new Set((usedChallenges || []).map(c => c.template_id));
+        
+        // 3. Récupérer tous les templates disponibles pour ce niveau d'âge
+        const { data: allTemplates, error: templateError } = await supabase
             .from('daily_challenge_templates')
             .select('*')
             .eq('language', language)
             .eq('is_active', true)
             .or(`age_level.eq.${explorerAgeLevel},age_level.eq.all`);
         
-        if (templateError || !templates || templates.length === 0) {
+        if (templateError || !allTemplates || allTemplates.length === 0) {
             console.error('Erreur récupération templates:', templateError);
             return null;
         }
         
-        console.log(`📋 ${templates.length} templates disponibles pour niveau ${explorerAgeLevel}`);
+        // Filtrer les templates non encore utilisés
+        const availableTemplates = allTemplates.filter(t => !usedTemplateIds.has(t.id));
+        console.log(`📋 ${availableTemplates.length}/${allTemplates.length} templates disponibles (non utilisés)`);
         
-        // Choisir un template au hasard côté JavaScript
-        const randomIndex = Math.floor(Math.random() * templates.length);
-        const randomTemplate = templates[randomIndex];
+        // Si tous les templates ont été utilisés, réinitialiser (cycle complet)
+        const templates = availableTemplates.length > 0 ? availableTemplates : allTemplates;
+        
+        // 4. 🌟 PRIORITÉ : Chercher un template avec launch_week correspondant à l'ancienneté
+        let selectedTemplate = null;
+        
+        // D'abord les templates prioritaires pour cette semaine exacte
+        const priorityTemplates = templates.filter(t => t.launch_week === weeksSinceSignup);
+        
+        if (priorityTemplates.length > 0) {
+            // Prendre le premier template prioritaire non utilisé
+            selectedTemplate = priorityTemplates[0];
+            console.log(`⭐ Template prioritaire trouvé pour semaine ${weeksSinceSignup}: ${selectedTemplate.titre}`);
+        } else {
+            // Fallback : chercher un template prioritaire pour une semaine antérieure non fait
+            const olderPriorityTemplates = templates
+                .filter(t => t.launch_week && t.launch_week < weeksSinceSignup)
+                .sort((a, b) => (a.launch_week || 0) - (b.launch_week || 0));
+            
+            if (olderPriorityTemplates.length > 0) {
+                selectedTemplate = olderPriorityTemplates[0];
+                console.log(`📌 Template prioritaire rattrapage (semaine ${selectedTemplate.launch_week}): ${selectedTemplate.titre}`);
+            } else {
+                // Fallback final : random parmi les non-prioritaires
+                const nonPriorityTemplates = templates.filter(t => !t.launch_week);
+                const pool = nonPriorityTemplates.length > 0 ? nonPriorityTemplates : templates;
+                const randomIndex = Math.floor(Math.random() * pool.length);
+                selectedTemplate = pool[randomIndex];
+                console.log(`🎲 Template aléatoire: ${selectedTemplate.titre}`);
+            }
+        }
+        
+        const randomTemplate = selectedTemplate;
         
         // 3. Créer l'assignation dans daily_challenges avec les données du template
         const { data: newChallenge, error: insertError } = await supabase

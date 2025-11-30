@@ -1,0 +1,859 @@
+======================================================================
+DÉFIS EXPLORER RESTANTS POUR TTS - FRANÇAIS
+(Sans launch_week - non prioritaires)
+======================================================================
+
+[1] [AI-01-FR] POSE UNE QUESTION À L'IA
+Thème: digital_ai
+Fichier: daily_challenge_ai_01_complete_fr.mp3
+Caractères: 731
+--------------------------------------------------
+Instructions. Aujourd'hui, utilise l'IA (ChatGPT, Gemini, Siri...) pour poser une question sur quelque chose que tu apprends. Exemples : "Explique la photosynthèse simplement" "Aide-moi à comprendre cet exercice" "Donne-moi des idées pour...". Objectif. L'IA est un OUTIL comme une calculatrice. Les gens intelligents utilisent tous les outils disponibles. Utiliser l'IA pour apprendre = être intelligent ! Conseils. Si tu utilises l'IA pour apprendre pendant une semaine, tu apprendras beaucoup plus vite. IA = turbo d'apprentissage ! Impact à long terme. Premièrement, Tu apprendras beaucoup plus vite. Deuxièmement, Tu trouveras des réponses facilement. Troisièmement, Tu seras plus autonome. Quatrièmement, Tu maîtriseras l'IA.
+
+[2] [AI-02-FR] CRÉE AVEC L'IA
+Thème: digital_ai
+Fichier: daily_challenge_ai_02_complete_fr.mp3
+Caractères: 658
+--------------------------------------------------
+Instructions. Aujourd'hui, utilise l'IA pour CRÉER quelque chose (une histoire, une image, une idée de chanson, un concept de jeu...). Outils : ChatGPT pour le texte DALL-E/Midjourney pour les images N'importe quelle IA créative. Objectif. L'IA est un PARTENAIRE CRÉATIF. Tu as les idées, l'IA aide à les exécuter. Ensemble = POUVOIR ! Conseils. Si tu crées avec l'IA pendant une semaine, tu réaliseras que c'est un outil puissant pour tes idées. IA = amplificateur ! Impact à long terme. Premièrement, Tu créeras plus de choses. Deuxièmement, Tu auras de plus grandes idées. Troisièmement, Tu maîtriseras les outils IA. Quatrièmement, Tu seras plus créatif.
+
+[3] [AI-03-FR] VÉRIFIE L'IA
+Thème: digital_ai
+Fichier: daily_challenge_ai_03_complete_fr.mp3
+Caractères: 677
+--------------------------------------------------
+Instructions. Aujourd'hui, demande quelque chose à l'IA puis VÉRIFIE la réponse sur une autre source (livre, adulte, Google...). Processus : 1. Demande à l'IA 2. Obtiens la réponse 3. Vérifie ailleurs 4. Compare. Objectif. L'IA peut faire des ERREURS. Les gens intelligents vérifient. Vérifie toujours les informations importantes. Pensée critique = pouvoir ! Conseils. Si tu vérifies les faits pendant une semaine, tu deviendras beaucoup plus critique et intelligent. Vérification = sagesse ! Impact à long terme. Premièrement, Tu seras plus critique. Deuxièmement, Tu éviteras les erreurs. Troisièmement, Tu seras plus intelligent. Quatrièmement, Tu feras confiance sagement.
+
+[4] [AI-04-FR] APPRENDS À CODER 15 MIN
+Thème: digital_ai
+Fichier: daily_challenge_ai_04_complete_fr.mp3
+Caractères: 599
+--------------------------------------------------
+Instructions. Aujourd'hui, passe 15 minutes à apprendre à coder (Scratch, Python, JavaScript...). Ressources : Scratch.mit.edu Code.org Tutoriels YouTube. Objectif. Le code est le LANGAGE du futur. 15 minutes par jour = expert en un an. Commence maintenant = énorme avantage ! Conseils. Si tu apprends le code pendant une semaine, tu comprendras comment fonctionne la technologie. Code = super-pouvoir ! Impact à long terme. Premièrement, Tu comprendras la technologie. Deuxièmement, Tu créeras des programmes. Troisièmement, Tu auras des compétences futures. Quatrièmement, Tu penseras logiquement.
+
+[5] [AI-05-FR] RECHERCHE EFFICACEMENT
+Thème: digital_ai
+Fichier: daily_challenge_ai_05_complete_fr.mp3
+Caractères: 702
+--------------------------------------------------
+Instructions. Aujourd'hui, quand tu cherches sur Google, utilise des techniques AVANCÉES (guillemets, moins, site:...). Techniques : "phrase exacte" , correspondance exacte mot -exclure , sans le mot site:wikipedia.org , sur un site spécifique. Objectif. Bien chercher = trouver l'information 10 fois plus vite. C'est une COMPÉTENCE qui te servira pour toujours. Les maîtres cherchent bien ! Conseils. Si tu cherches efficacement pendant une semaine, tu trouveras n'importe quoi super vite. Recherche = pouvoir ! Impact à long terme. Premièrement, Tu trouveras l'information plus vite. Deuxièmement, Tu apprendras plus vite. Troisièmement, Tu seras plus efficace. Quatrièmement, Tu seras plus autonome.
+
+[6] [AI-06-FR] ENSEIGNE QUELQUE CHOSE À L'IA
+Thème: digital_ai
+Fichier: daily_challenge_ai_06_complete_fr.mp3
+Caractères: 691
+--------------------------------------------------
+Instructions. Aujourd'hui, essaie d'ENSEIGNER quelque chose à l'IA. Explique un concept et demande-lui de le répéter. Processus : Choisis quelque chose que tu connais Explique-le à l'IA Demande à l'IA de répéter Corrige si c'est faux. Objectif. Enseigner quelque chose te fait MIEUX comprendre. Même enseigner à l'IA améliore tes connaissances. Enseigner = maîtriser ! Conseils. Si tu pratiques l'enseignement pendant une semaine, tu comprendras les choses beaucoup mieux. Enseigner = apprentissage profond ! Impact à long terme. Premièrement, Tu comprendras mieux. Deuxièmement, Tu communiqueras mieux. Troisièmement, Tu maîtriseras les concepts. Quatrièmement, Tu penseras plus clairement.
+
+[7] [AI-07-FR] VÉRIFIE TON EMPREINTE DIGITALE
+Thème: digital_ai
+Fichier: daily_challenge_ai_07_complete_fr.mp3
+Caractères: 625
+--------------------------------------------------
+Instructions. Aujourd'hui, cherche ton NOM sur Google. Vois ce qui apparaît. Demande à tes parents de t'aider à vérifier ton empreinte digitale. Objectif. Tout ce que tu postes en ligne reste POUR TOUJOURS. Vérifier ton empreinte = savoir ce que les autres voient. Conscience = protection ! Conseils. Si tu surveilles ton empreinte digitale pendant un mois, tu seras beaucoup plus prudent en ligne. Conscience = sécurité ! Impact à long terme. Premièrement, Tu seras plus prudent en ligne. Deuxièmement, Tu protégeras ta réputation. Troisièmement, Tu seras plus en sécurité. Quatrièmement, Tu seras plus intelligent en ligne.
+
+[8] [AI-08-FR] FORCE DES MOTS DE PASSE
+Thème: digital_ai
+Fichier: daily_challenge_ai_08_complete_fr.mp3
+Caractères: 679
+--------------------------------------------------
+Instructions. Aujourd'hui, vérifie si tes mots de passe sont FORTS (longs, différents pour chaque site, avec chiffres/symboles). Mot de passe fort : 12+ caractères Lettres + chiffres + symboles Différent pour chaque site Utilise un gestionnaire de mots de passe ! Objectif. Mots de passe faibles = facile à pirater. Mots de passe forts = sécurité. Ça prend 2 minutes à créer, protège pour toujours ! Conseils. Si tu utilises des mots de passe forts partout, tu ne te feras jamais pirater. Sécurité = paix ! Impact à long terme. Premièrement, Tu seras protégé. Deuxièmement, Tes comptes seront en sécurité. Troisièmement, Tu éviteras le piratage. Quatrièmement, Tu seras sécurisé.
+
+[9] [AI-09-FR] REPÈRE LES FAUSSES NOUVELLES
+Thème: digital_ai
+Fichier: daily_challenge_ai_09_complete_fr.mp3
+Caractères: 727
+--------------------------------------------------
+Instructions. Aujourd'hui, quand tu vois une information en ligne, demande-toi : "Est-ce vrai ? Qui le dit ? Quelle est la source ?" Checklist : Qui l'a écrit ? Quelle est la source ? Est-ce que ça semble exagéré ? Puis-je vérifier ailleurs ? Objectif. Internet est plein de MENSONGES. Les gens intelligents vérifient. Demande toujours : "Est-ce vraiment vrai ?" Pensée critique = pouvoir ! Conseils. Si tu vérifies les informations pendant une semaine, tu deviendras beaucoup plus difficile à tromper. Sagesse = vérification ! Impact à long terme. Premièrement, Tu seras plus difficile à tromper. Deuxièmement, Tu seras plus intelligent. Troisièmement, Tu éviteras de propager des mensonges. Quatrièmement, Tu seras plus sage.
+
+[10] [AI-10-FR] PARAMÈTRES DE CONFIDENTIALITÉ
+Thème: digital_ai
+Fichier: daily_challenge_ai_10_complete_fr.mp3
+Caractères: 702
+--------------------------------------------------
+Instructions. Aujourd'hui, vérifie tes paramètres de confidentialité sur UNE app/réseau (Instagram, TikTok, Snapchat...). Rends-le plus privé ! Vérifie : Qui peut voir tes posts ? Qui peut t'envoyer des messages ? Quelles infos sont publiques ? Objectif. Les paramètres par défaut ne sont généralement PAS PRIVÉS. Vérifier les paramètres = te protéger. Vie privée = sécurité ! Conseils. Si tu vérifies tous les paramètres de confidentialité, tu seras beaucoup plus en sécurité en ligne. Vie privée = protection ! Impact à long terme. Premièrement, Tu seras plus en sécurité en ligne. Deuxièmement, Moins d'étrangers te verront. Troisièmement, Tu auras plus de contrôle. Quatrièmement, Tu seras protégé.
+
+[11] [AI-11-FR] CRÉE QUELQUE CHOSE DE DIGITAL
+Thème: digital_ai
+Fichier: daily_challenge_ai_11_complete_fr.mp3
+Caractères: 640
+--------------------------------------------------
+Instructions. Aujourd'hui, crée quelque chose de digital (une vidéo, un montage, un dessin, un site web...). Outils : Canva iMovie/CapCut Scratch N'importe quel outil de création. Objectif. CRÉER est 10 fois mieux que consommer. Quand tu crées, tu apprends et tu grandis. Les créateurs dominent le monde digital ! Conseils. Si tu crées du contenu digital pendant une semaine, tu développeras des compétences précieuses. Création = valeur ! Impact à long terme. Premièrement, Tu auras des compétences précieuses. Deuxièmement, Tu seras plus créatif. Troisièmement, Tu comprendras mieux la technologie. Quatrièmement, Tu créeras de la valeur.
+
+[12] [AI-12-FR] RACCOURCIS CLAVIER
+Thème: digital_ai
+Fichier: daily_challenge_ai_12_complete_fr.mp3
+Caractères: 631
+--------------------------------------------------
+Instructions. Aujourd'hui, apprends et utilise 3 raccourcis clavier sur ton ordinateur. Essentiels : Ctrl/Cmd + C = Copier Ctrl/Cmd + V = Coller Ctrl/Cmd + Z = Annuler. Objectif. Les raccourcis te rendent 10 fois PLUS RAPIDE sur ordinateur. Les pros utilisent des raccourcis pour tout. Vitesse = pouvoir ! Conseils. Si tu utilises les raccourcis pendant une semaine, ils deviendront automatiques et tu seras super rapide. Efficacité = maîtrise ! Impact à long terme. Premièrement, Tu seras 10 fois plus rapide. Deuxièmement, Tu seras plus efficace. Troisièmement, Tu auras l'air d'un pro. Quatrièmement, Tu économiseras des heures.
+
+[13] [AI-13-FR] EXPLIQUE CE QUE L'IA NE PEUT PAS FAIRE
+Thème: digital_ai
+Fichier: daily_challenge_ai_13_complete_fr.mp3
+Caractères: 640
+--------------------------------------------------
+Instructions. Aujourd'hui, réfléchis et écris : Quelle est UNE chose que l'IA ne peut pas faire mais que TOI tu peux ? Exemples : Ressentir des émotions Câliner Avoir de l'empathie réelle Jouer avec ton ami. Objectif. L'IA est puissante mais tu es UNIQUE. Tu as des choses que l'IA n'aura jamais. Humanité = irremplaçable ! Conseils. Si tu te rappelles ce qui te rend humain chaque jour, tu utiliseras l'IA avec sagesse. Humanité supérieure à l'IA ! Impact à long terme. Premièrement, Tu utiliseras l'IA sagement. Deuxièmement, Tu valoriseras ton humanité. Troisièmement, Tu ne dépendras pas trop de l'IA. Quatrièmement, Tu seras équilibré.
+
+[14] [AI-14-FR] ENSEIGNE QUELQUE CHOSE SANS ÉCRAN
+Thème: digital_ai
+Fichier: daily_challenge_ai_14_complete_fr.mp3
+Caractères: 576
+--------------------------------------------------
+Instructions. Aujourd'hui, apprends quelque chose de NOUVEAU mais utilise un LIVRE, un humain, ou l'expérience réelle - PAS d'écrans ! Objectif. Les écrans sont utiles mais pas tout ! Livres, humains, expériences = aussi puissants. Variété = richesse ! Conseils. Si tu apprends sans écrans parfois, tu développeras plus de façons d'apprendre. Diversité = force ! Impact à long terme. Premièrement, Tu auras plus de façons d'apprendre. Deuxièmement, Tu seras moins dépendant des écrans. Troisièmement, Tu connecteras mieux avec les gens. Quatrièmement, Tu seras plus équilibré.
+
+[15] [AI-15-FR] ORGANISE TES FICHIERS
+Thème: digital_ai
+Fichier: daily_challenge_ai_15_complete_fr.mp3
+Caractères: 620
+--------------------------------------------------
+Instructions. Aujourd'hui, organise UN dossier sur ton ordinateur/tablette (devoirs, photos, téléchargements...). Technique : Crée des dossiers clairs Renomme les fichiers Supprime l'inutile. Objectif. Organisation digitale = trouver tout RAPIDEMENT. 10 minutes d'organisation = économiser des heures de recherche ! Conseils. Si tu organises tes fichiers pendant une semaine, tu seras beaucoup plus efficace. Organisation = efficacité ! Impact à long terme. Premièrement, Tu trouveras tout rapidement. Deuxièmement, Tu seras moins stressé. Troisièmement, Tu seras plus efficace. Quatrièmement, Tu auras plus de contrôle.
+
+[16] [COMM-04-FR] DIS NON POLIMENT
+Thème: communication
+Fichier: daily_challenge_comm_04_complete_fr.mp3
+Caractères: 845
+--------------------------------------------------
+Instructions. Cette semaine, entraîne-toi à dire NON poliment au moins 3 fois quand quelqu'un te propose quelque chose que tu ne veux PAS faire. Phrases exemples : "Non merci, je préfère..." "Non, pas aujourd'hui" "Merci, mais je vais faire autre chose" Note chaque fois où tu as réussi à dire non ! Objectif. Dire NON, c'est SE RESPECTER. Tu n'es pas obligé d'accepter tout ! Quand tu dis non poliment, tu montres que tu as des limites et les gens te respectent PLUS, pas moins. Conseils. Continue à t'entraîner à dire non poliment. Plus tu le fais, plus ça devient naturel et facile ! Impact à long terme. Premièrement, Tu te sentiras plus fort et respecté. Deuxièmement, Les gens respecteront tes choix. Troisièmement, Tu feras seulement ce que TU veux vraiment faire. Quatrièmement, Tu auras plus de temps pour ce qui est important pour toi.
+
+[17] [COMM-05-FR] DEMANDE DE L'AIDE
+Thème: communication
+Fichier: daily_challenge_comm_05_complete_fr.mp3
+Caractères: 918
+--------------------------------------------------
+Instructions. Aujourd'hui, demande à quelqu'un (parent, prof, ami) de l'aide pour quelque chose que tu ne comprends pas ou que tu n'arrives pas à faire. Exemples : "Papa, tu peux m'expliquer ce problème de maths ?" "Madame, je ne comprends pas cette consigne" "Lucas, tu peux m'aider pour...". Objectif. Demander de l'aide ce n'est PAS être faible, c'est être INTELLIGENT ! Tout le monde a besoin d'aide parfois. Ceux qui demandent de l'aide apprennent PLUS VITE et vont PLUS LOIN. Tu viens de montrer du courage. Conseils. Si tu demandes de l'aide quand tu en as besoin pendant une semaine, tu apprendras beaucoup plus vite et les gens te verront comme courageux et intelligent, pas faible. Impact à long terme. Premièrement, Tu apprendras beaucoup plus vite. Deuxièmement, Les gens apprécieront ton honnêteté. Troisièmement, Tu éviteras de rester bloqué sur des problèmes. Quatrièmement, Tu deviendras plus confiant.
+
+[18] [COMM-08-FR] PRÉSENTE-TOI À QUELQU'UN DE NOUVEAU
+Thème: communication
+Fichier: daily_challenge_comm_08_complete_fr.mp3
+Caractères: 928
+--------------------------------------------------
+Instructions. Aujourd'hui, présente-toi à quelqu'un que tu ne connais pas (à l'école, au parc, dans une activité). Dis simplement "Salut, je m'appelle..." et pose une question. Exemples : "Salut, je m'appelle... Et toi ?" "Tu es dans quelle classe ?" "Tu aimes ce jeu ?". Objectif. Faire le premier pas pour rencontrer quelqu'un est un SUPER COURAGE ! La plupart des gens sont contents qu'on vienne leur parler. Tous les amis qu'on a, on les a rencontrés un jour pour la première fois. Tu viens de montrer que tu es courageux ! Conseils. Si tu te présentes à une nouvelle personne chaque jour pendant une semaine, tu auras plein de nouvelles connaissances et ce sera de plus en plus facile. Impact à long terme. Premièrement, Tu te feras de nouveaux amis facilement. Deuxièmement, Tu seras moins timide. Troisièmement, Tu auras plus de possibilités et d'opportunités. Quatrièmement, Tu deviendras quelqu'un d'ouvert et sociable.
+
+[19] [COMM-09-FR] RÉSOUS UN MALENTENDU
+Thème: communication
+Fichier: daily_challenge_comm_09_complete_fr.mp3
+Caractères: 887
+--------------------------------------------------
+Instructions. Aujourd'hui, s'il y a un malentendu ou conflit avec ton ami ou quelqu'un d'autre, parle CALMEMENT pour le résoudre. Phrase exemple : "Je pense qu'il y a un malentendu. On peut parler ?" "Je me suis senti triste quand... Tu peux expliquer ce qui s'est passé ?". Objectif. Résoudre les conflits en parlant calmement est une compétence SUPER IMPORTANTE ! Au lieu de rester fâché ou d'éviter le problème, tu as pris le courage de parler. C'est comme ça qu'on crée des relations solides et durables. Conseils. Si tu résous les conflits calmement pendant une semaine, tu verras que la plupart des problèmes viennent de malentendus et qu'on peut les régler en parlant. Impact à long terme. Premièrement, Tu auras moins de conflits. Deuxièmement, Les gens te verront comme mature et intelligent. Troisièmement, Tes amitiés seront plus fortes. Quatrièmement, Tu seras moins stressé.
+
+[20] [COMM-10-FR] PARTAGE UNE HISTOIRE DRÔLE
+Thème: communication
+Fichier: daily_challenge_comm_10_complete_fr.mp3
+Caractères: 793
+--------------------------------------------------
+Instructions. Aujourd'hui, raconte une histoire drôle ou rigolote qui t'est arrivée à ton ami ou à ta famille. Quelque chose qui va les faire rire ou sourire. Objectif. Faire rire les gens crée des liens SUPER FORTS ! Quand tu partages des moments drôles, tu crées de la joie autour de toi et les gens adorent être avec toi. L'humour et les histoires rapprochent les gens. Conseils. Si tu partages des histoires amusantes chaque jour pendant une semaine, tu deviendras quelqu'un qu'on aime avoir autour et tu te sentiras plus confiant pour parler. Impact à long terme. Premièrement, Les gens aimeront passer du temps avec toi. Deuxièmement, Tu te sentiras plus à l'aise pour parler. Troisièmement, Tu créeras des souvenirs positifs. Quatrièmement, Tu deviendras quelqu'un de drôle et apprécié.
+
+[21] [COMM-11-FR] INVITE ton ami À JOUER
+Thème: communication
+Fichier: daily_challenge_comm_11_complete_fr.mp3
+Caractères: 735
+--------------------------------------------------
+Instructions. Aujourd'hui, invite ton ami à faire une activité ensemble (jouer, faire du sport, dessiner...). Prends l'initiative ! Objectif. Prendre l'initiative d'inviter quelqu'un montre que tu es une personne ACTIVE qui crée des opportunités ! Les gens apprécient qu'on pense à eux et qu'on veuille passer du temps ensemble. C'est toi qui as créé ce moment ! Conseils. Si tu prends l'initiative d'inviter des amis chaque semaine pendant un mois, tu auras une vie sociale super active et beaucoup d'amis qui t'apprécient. Impact à long terme. Premièrement, Tu auras plus d'amis proches. Deuxièmement, Les gens penseront à t'inviter aussi. Troisièmement, Tu passeras moins de temps seul. Quatrièmement, Tu créeras de super souvenirs.
+
+[22] [COMM-12-FR] APPELLE UN AMI AU LIEU DE TEXTER
+Thème: communication
+Fichier: daily_challenge_comm_12_complete_fr.mp3
+Caractères: 721
+--------------------------------------------------
+Instructions. Aujourd'hui, appelle ton ami au téléphone au lieu d'envoyer des messages. Parle vraiment avec ta voix ! Objectif. Parler vraiment avec sa voix crée une connection beaucoup plus FORTE que les messages ! Tu entends les émotions, tu peux rire ensemble, c'est VIVANT. Les vraies relations se construisent avec de vraies conversations. Conseils. Si tu appelles tes amis au lieu de texter pendant une semaine, tu verras comme vos amitiés deviennent plus profondes et vraies. Impact à long terme. Premièrement, Tes amitiés seront plus profondes et vraies. Deuxièmement, Tu seras plus à l'aise pour parler. Troisièmement, Tu développeras de meilleures compétences sociales. Quatrièmement, Tu te sentiras moins seul.
+
+[23] [COMM-13-FR] DÉFENDS QUELQU'UN
+Thème: communication
+Fichier: daily_challenge_comm_13_complete_fr.mp3
+Caractères: 815
+--------------------------------------------------
+Instructions. Aujourd'hui, si tu vois quelqu'un se faire embêter ou critiquer injustement, défends cette personne gentiment mais fermement. Exemple : "Ce n'est pas gentil de dire ça" "Arrête, laisse-le tranquille". Objectif. Défendre quelqu'un qui en a besoin est un acte de VRAI COURAGE ! Tu as montré que tu es quelqu'un de bien qui se lève pour ce qui est juste. Les gens ont besoin de personnes comme toi dans leur vie. Conseils. Si tu défends les autres quand c'est nécessaire pendant une semaine, tu développeras un courage incroyable et les gens te respecteront énormément. Impact à long terme. Premièrement, Les gens te respecteront et te feront confiance. Deuxièmement, Tu développeras un courage immense. Troisièmement, Tu seras vu comme un vrai ami. Quatrièmement, Tu créeras un environnement plus juste.
+
+[24] [COMM-15-FR] PARLE À UN ADULTE DE CONFIANCE
+Thème: communication
+Fichier: daily_challenge_comm_15_complete_fr.mp3
+Caractères: 757
+--------------------------------------------------
+Instructions. Aujourd'hui, parle à un adulte de confiance (parent, grand-parent, prof) d'une chose qui te préoccupe ou te tracasse. Objectif. Parler de ce qui te préoccupe à un adulte de confiance est SUPER INTELLIGENT ! Tu n'es pas seul et les adultes ont souvent des solutions ou peuvent t'aider à te sentir mieux. C'est ça demander du soutien quand on en a besoin. Conseils. Si tu parles à un adulte de confiance quand quelque chose te tracasse pendant une semaine, tu te sentiras beaucoup moins seul et stressé. Impact à long terme. Premièrement, Tu te sentiras moins seul avec tes problèmes. Deuxièmement, Tu trouveras des solutions plus facilement. Troisièmement, Tu développeras des relations de confiance. Quatrièmement, Tu géreras mieux ton stress.
+
+[25] [CONC-01-FR] PAS DE TÉLÉPHONE PENDANT 2H
+Thème: concentration
+Fichier: daily_challenge_conc_01_complete_fr.mp3
+Caractères: 756
+--------------------------------------------------
+Instructions. Aujourd'hui, éteins ton téléphone (ou mets-le dans une autre pièce) pendant 2 HEURES COMPLÈTES. Fais autre chose ! Idées : Joue Lis Dessine Parle avec ta famille. Objectif. Les gens qui fabriquent les téléphones veulent que tu passes du temps dessus pour devenir dépendant du téléphone. Quand tu t'éteins, ton cerveau respire et tu te reconnectes à la vraie vie. Liberté = pouvoir ! Conseils. Si tu te déconnectes 2 heures par jour pendant une semaine, tu réaliseras combien de temps tu gagnes et comme tu te sens mieux. Se déconnecter = vivre ! Impact à long terme. Premièrement, Tu auras plus de temps libre. Deuxièmement, Tu seras plus présent. Troisièmement, Tu auras une meilleure concentration. Quatrièmement, Tu te sentiras plus libre.
+
+[26] [CONC-02-FR] POMODORO 25 MINUTES
+Thème: concentration
+Fichier: daily_challenge_conc_02_complete_fr.mp3
+Caractères: 701
+--------------------------------------------------
+Instructions. Aujourd'hui, travaille ou étudie pendant 25 minutes NON-STOP. Puis prends une pause de 5 minutes. Technique : Règle un chrono à 25 minutes Travaille SANS interruptions Pause 5 minutes Répète ! Objectif. La technique Pomodoro est utilisée par les MEILLEURS élèves et les gens les plus intelligents. 25 minutes = concentration maximale. C'est une méthode scientifiquement prouvée ! Conseils. Si tu utilises Pomodoro pendant une semaine, tu accompliras 3 fois plus en moins de temps. Productivité = technique ! Impact à long terme. Premièrement, Tu accompliras beaucoup plus. Deuxièmement, Tu concentreras mieux. Troisièmement, Tu seras moins fatigué. Quatrièmement, Tu adoreras travailler.
+
+[27] [CONC-03-FR] UNE SEULE APP À LA FOIS
+Thème: concentration
+Fichier: daily_challenge_conc_03_complete_fr.mp3
+Caractères: 702
+--------------------------------------------------
+Instructions. Aujourd'hui, quand tu utilises des écrans, utilise UNE SEULE app/jeu à la fois. Pas de changement ! Exemple : Si tu joues , SEULEMENT jouer Si tu regardes , SEULEMENT regarder Termine avant de changer ! Objectif. Changer constamment DÉTRUIT ta concentration. Se concentrer sur une chose à la fois te fait en profiter PLUS. Mono-tâche = plaisir ! Conseils. Si tu fais une seule chose à la fois pendant une semaine, tu profiteras plus de ce que tu fais et tu te concentreras mieux. Focus = qualité ! Impact à long terme. Premièrement, Tu profiteras plus de ce que tu fais. Deuxièmement, Tu te concentreras mieux. Troisièmement, Tu seras moins dispersé. Quatrièmement, Tu finiras les choses.
+
+[28] [CONC-04-FR] MÉDITATION 5 MINUTES
+Thème: concentration
+Fichier: daily_challenge_conc_04_complete_fr.mp3
+Caractères: 747
+--------------------------------------------------
+Instructions. Aujourd'hui, assieds-toi tranquillement pendant 5 minutes et concentre-toi sur ta RESPIRATION. Rien d'autre. Technique : Assieds-toi confortablement Ferme les yeux Respire calmement Si ton esprit pense à autre chose, reviens à la respiration. Objectif. La méditation est un ENTRAÎNEMENT pour ton CERVEAU. 5 minutes par jour = super concentration. Les champions méditent avant de compétitionner ! Conseils. Si tu médites 5 minutes par jour pendant une semaine, tu seras beaucoup plus calme et tu te concentreras mieux. Méditation = super-pouvoir ! Impact à long terme. Premièrement, Tu seras beaucoup plus calme. Deuxièmement, Tu te concentreras mieux. Troisièmement, Tu seras moins stressé. Quatrièmement, Ton esprit sera plus clair.
+
+[29] [CONC-05-FR] TERMINE AVANT DE COMMENCER
+Thème: concentration
+Fichier: daily_challenge_conc_05_complete_fr.mp3
+Caractères: 672
+--------------------------------------------------
+Instructions. Aujourd'hui, TERMINE ce que tu fais avant de commencer quelque chose de nouveau. Pas d'interruptions ! Exemples : Termine ton jeu avant de manger Termine tes devoirs avant de jouer Termine ton dessin avant de regarder. Objectif. Finir avant de commencer est une habitude de GAGNANT. Ton cerveau adore compléter les choses. Complétion = satisfaction ! Conseils. Si tu termines avant de commencer pendant une semaine, tu accompliras beaucoup plus. Complétion = pouvoir ! Impact à long terme. Premièrement, Tu accompliras beaucoup plus. Deuxièmement, Tu te sentiras plus satisfait. Troisièmement, Tu te concentreras mieux. Quatrièmement, Tu seras plus efficace.
+
+[30] [CONC-06-FR] NETTOIE TON ESPACE DE TRAVAIL
+Thème: concentration
+Fichier: daily_challenge_conc_06_complete_fr.mp3
+Caractères: 644
+--------------------------------------------------
+Instructions. Aujourd'hui, avant de travailler ou jouer, NETTOIE complètement ton espace de travail. Rien sur la table sauf ce dont tu as besoin ! Objectif. Un espace propre = un esprit clair. Quand ton espace de travail est propre, ton cerveau se concentre MIEUX. C'est un secret de productivité ! Conseils. Si tu nettoies ton espace de travail avant de travailler pendant une semaine, tu te concentreras beaucoup mieux. Ordre = clarté ! Impact à long terme. Premièrement, Tu te concentreras beaucoup mieux. Deuxièmement, Tu seras plus efficace. Troisièmement, Tu te sentiras plus calme. Quatrièmement, Tu trouveras les choses plus facilement.
+
+[31] [CONC-07-FR] PAS DE MUSIQUE EN TRAVAILLANT
+Thème: concentration
+Fichier: daily_challenge_conc_07_complete_fr.mp3
+Caractères: 566
+--------------------------------------------------
+Instructions. Aujourd'hui, travaille ou étudie dans le SILENCE COMPLET. Pas de musique, pas de TV, pas de sons ! Objectif. Le silence permet à ton cerveau de travailler au MAXIMUM. La musique divise ton attention. Essaie et vois la différence ! Conseils. Si tu travailles dans le silence pendant une semaine, tu verras que tu te concentres beaucoup mieux. Silence = performance ! Impact à long terme. Premièrement, Tu te concentreras beaucoup mieux. Deuxièmement, Tu apprendras plus vite. Troisièmement, Tu feras moins d'erreurs. Quatrièmement, Tu finiras plus vite.
+
+[32] [CONC-08-FR] CONCENTRE-TOI SUR L'INTERLOCUTEUR
+Thème: concentration
+Fichier: daily_challenge_conc_08_complete_fr.mp3
+Caractères: 564
+--------------------------------------------------
+Instructions. Aujourd'hui, quand quelqu'un te parle, regarde-le et concentre-toi SEULEMENT sur ce qu'il dit. Rien d'autre ! Objectif. Se concentrer sur une personne c'est montrer du RESPECT. Tu comprends aussi mieux et tu retiens plus. Attention = pouvoir ! Conseils. Si tu te concentres sur les interlocuteurs pendant une semaine, tu comprendras mieux et les gens t'apprécieront. Focus = respect ! Impact à long terme. Premièrement, Tu comprendras mieux. Deuxièmement, Tu retiendras plus. Troisièmement, Les gens t'apprécieront. Quatrièmement, Tu apprendras plus.
+
+[33] [CONC-09-FR] DEVOIRS UNE MATIÈRE À LA FOIS
+Thème: concentration
+Fichier: daily_challenge_conc_09_complete_fr.mp3
+Caractères: 668
+--------------------------------------------------
+Instructions. Aujourd'hui, fais tes devoirs UNE MATIÈRE à la fois. Termine-en une avant d'en commencer une autre ! Ordre : 1. Choisis une matière 2. Termine-la COMPLÈTEMENT 3. Puis passe à la suivante. Objectif. Faire une tâche à la fois te rend 5 fois plus efficace. Ton cerveau adore se concentrer sur UNE chose. C'est le secret des excellents élèves ! Conseils. Si tu fais une tâche à la fois pendant une semaine, tu finiras tes devoirs beaucoup plus vite. Focus = vitesse ! Impact à long terme. Premièrement, Tu finiras tes devoirs plus vite. Deuxièmement, Tu feras moins d'erreurs. Troisièmement, Tu comprendras mieux. Quatrièmement, Tu auras plus de temps libre.
+
+[34] [CONC-10-FR] FIXE UN OBJECTIF DE CONCENTRATION
+Thème: concentration
+Fichier: daily_challenge_conc_10_complete_fr.mp3
+Caractères: 708
+--------------------------------------------------
+Instructions. Aujourd'hui, avant de commencer une activité, dis À VOIX HAUTE : "Je vais me concentrer sur ça pendant X minutes." Exemple : "Je vais me concentrer sur les maths pendant 20 minutes" "Je vais me concentrer sur ce jeu pendant 30 minutes". Objectif. Annoncer ton intention PROGRAMME ton cerveau. Quand tu le dis, tu t'engages et tu le fais. C'est une technique de champion ! Conseils. Si tu fixes des objectifs de concentration pendant une semaine, tu te concentreras beaucoup mieux. Intention = action ! Impact à long terme. Premièrement, Tu te concentreras beaucoup mieux. Deuxièmement, Tu respecteras tes engagements. Troisièmement, Tu seras plus discipliné. Quatrièmement, Tu accompliras plus.
+
+[35] [CONC-11-FR] OBSERVE LES DÉTAILS
+Thème: concentration
+Fichier: daily_challenge_conc_11_complete_fr.mp3
+Caractères: 592
+--------------------------------------------------
+Instructions. Aujourd'hui, choisis un objet et observe-le pendant 2 minutes. Remarque TOUS les détails (couleurs, formes, texture...). Objectif. Observer les détails entraîne ton ATTENTION. C'est un exercice de moine. Ton muscle de concentration devient plus fort ! Conseils. Si tu pratiques l'observation pendant une semaine, ton attention sera beaucoup plus aiguisée. Observation = concentration ! Impact à long terme. Premièrement, Ton attention sera plus aiguisée. Deuxièmement, Tu remarqueras plus de choses. Troisièmement, Tu seras plus présent. Quatrièmement, Tu te concentreras mieux.
+
+[36] [CONC-12-FR] COMPTE JUSQU'À 100
+Thème: concentration
+Fichier: daily_challenge_conc_12_complete_fr.mp3
+Caractères: 592
+--------------------------------------------------
+Instructions. Aujourd'hui, compte de un à 100 À VOIX HAUTE sans faire d'erreurs. Si tu fais une erreur, recommence ! Objectif. Compter jusqu'à 100 nécessite une concentration TOTALE. C'est un exercice simple mais puissant. Ton cerveau apprend à rester concentré ! Conseils. Si tu fais des exercices de concentration pendant une semaine, ta concentration s'améliorera considérablement. Pratique = maîtrise ! Impact à long terme. Premièrement, Ta concentration s'améliorera. Deuxièmement, Tu seras plus patient. Troisièmement, Tu feras moins d'erreurs. Quatrièmement, Ton esprit sera plus fort.
+
+[37] [CONC-13-FR] LIS SANS RELIRE
+Thème: concentration
+Fichier: daily_challenge_conc_13_complete_fr.mp3
+Caractères: 588
+--------------------------------------------------
+Instructions. Aujourd'hui, quand tu lis, lis CHAQUE phrase une seule fois. Ne relis pas. Concentre-toi AU MAXIMUM la première fois ! Objectif. Lire sans relire te force à te concentrer AU MAXIMUM. Ton cerveau apprend à se concentrer intensément. C'est de l'entraînement cérébral ! Conseils. Si tu lis avec une concentration maximale pendant une semaine, tu liras plus vite et tu retiendras plus. Focus = efficacité ! Impact à long terme. Premièrement, Tu liras plus vite. Deuxièmement, Tu retiendras plus. Troisièmement, Ta concentration s'améliorera. Quatrièmement, Tu aimeras plus lire.
+
+[38] [CONC-14-FR] MOMENT DE SILENCE
+Thème: concentration
+Fichier: daily_challenge_conc_14_complete_fr.mp3
+Caractères: 618
+--------------------------------------------------
+Instructions. Aujourd'hui, passe 30 minutes en SILENCE TOTAL (pas de parole, pas de sons). Juste être. Ce que tu peux faire : Lire Dessiner Réfléchir Observer. Objectif. Le silence est PUISSANT. Il calme ton cerveau et te recharge. Les grands penseurs recherchent le silence. C'est là que vient la clarté ! Conseils. Si tu pratiques le silence pendant une semaine, tu seras beaucoup plus calme et ton esprit plus clair. Silence = clarté ! Impact à long terme. Premièrement, Tu seras beaucoup plus calme. Deuxièmement, Ton esprit sera plus clair. Troisièmement, Tu penseras mieux. Quatrièmement, Tu seras plus paisible.
+
+[39] [CONC-15-FR] PUZZLE OU JEU DE MÉMOIRE
+Thème: concentration
+Fichier: daily_challenge_conc_15_complete_fr.mp3
+Caractères: 641
+--------------------------------------------------
+Instructions. Aujourd'hui, fais un puzzle, jeu de mémoire ou jeu de concentration pendant AU MOINS 15 minutes. Exemples : Puzzle Memory Sudoku Cherche les différences. Objectif. Les jeux de concentration ENTRAÎNENT ton cerveau comme le sport entraîne ton corps. Ils rendent ton attention plus forte. C'est un entraînement amusant ! Conseils. Si tu joues à des jeux de concentration pendant une semaine, ton focus s'améliorera considérablement. Jeux = entraînement ! Impact à long terme. Premièrement, Ton focus s'améliorera. Deuxièmement, Ton cerveau sera plus vif. Troisièmement, Tu te concentreras mieux. Quatrièmement, Tu t'amuseras plus.
+
+[40] [CONF-04-FR] FAIS-LE TOI-MÊME
+Thème: confidence
+Fichier: daily_challenge_conf_04_complete_fr.mp3
+Caractères: 722
+--------------------------------------------------
+Instructions. Aujourd'hui, fais quelque chose SEUL que tu demandes habituellement à quelqu'un de t'aider à faire (attacher tes chaussures, préparer ton goûter, résoudre un problème...). Objectif. Quand tu fais les choses toi-même, tu découvres que tu es CAPABLE. L'autonomie est un super-pouvoir. Chaque fois que tu fais quelque chose seul, tu deviens plus fort et plus confiant. Conseils. Si tu fais plus de choses seul pendant une semaine, tu seras étonné de voir à quel point tu es capable. Indépendance = pouvoir ! Impact à long terme. Premièrement, Tu deviendras beaucoup plus indépendant. Deuxièmement, Tu seras fier de toi. Troisièmement, Tu auras moins besoin d'aide. Quatrièmement, Tu auras plus confiance en toi.
+
+[41] [CONF-06-FR] CHOISIS POUR LE GROUPE
+Thème: confidence
+Fichier: daily_challenge_conf_06_complete_fr.mp3
+Caractères: 670
+--------------------------------------------------
+Instructions. Cette semaine, quand ton groupe doit prendre une décision (à quel jeu jouer, où aller...), PROPOSE ce que TOI tu veux au moins 2 fois. Ose donner ton avis et défends-le gentiment ! Objectif. Oser proposer quelque chose au groupe, c'est montrer que tu as des idées et que tu assumes ! Les leaders sont ceux qui proposent des choses. Conseils. Continue à proposer tes idées. Plus tu le fais, plus les autres te verront comme quelqu'un qui a de bonnes idées ! Impact à long terme. Premièrement, Tu deviendras un leader naturel. Deuxièmement, Les gens écouteront tes idées. Troisièmement, Tu auras plus d'influence. Quatrièmement, Tu te sentiras plus confiant.
+
+[42] [CONF-07-FR] PERFORME EN PUBLIC
+Thème: confidence
+Fichier: daily_challenge_conf_07_complete_fr.mp3
+Caractères: 717
+--------------------------------------------------
+Instructions. Cette semaine, fais quelque chose devant plusieurs personnes au moins une fois (chante, danse, raconte une blague, présente quelque chose, lis à voix haute...). Prépare-toi pendant la semaine et lance-toi ! Objectif. Performer en public, c'est le COURAGE MAXIMUM. Quand tu oses le faire, tu surmontes ta plus grande peur et plus rien ne peut t'arrêter après ! Conseils. Continue à te mettre en avant. Le trac diminue avec la pratique et tu deviendras de plus en plus à l'aise ! Impact à long terme. Premièrement, Tu deviendras super à l'aise en public. Deuxièmement, Les gens admireront ton courage. Troisièmement, Tu auras moins peur du jugement. Quatrièmement, Tu oseras faire des choses plus grandes.
+
+[43] [CONF-08-FR] DIS CE DANS QUOI TU ES BON
+Thème: confidence
+Fichier: daily_challenge_conf_08_complete_fr.mp3
+Caractères: 658
+--------------------------------------------------
+Instructions. Cette semaine, quand l'occasion se présente, parle de tes talents et de ce que tu fais bien. Au moins 2 fois, dis à quelqu'un 3 choses dans lesquelles tu es bon. Sans être timide ! Objectif. Parler de ce que tu fais bien, ce n'est pas être vantard. C'est être honnête avec toi-même et les autres. Les gens confiants connaissent leurs forces ! Conseils. Continue à reconnaître tes qualités. Plus tu le fais, plus tu auras confiance en toi ! Impact à long terme. Premièrement, Tu auras une meilleure estime de toi. Deuxièmement, Les gens te respecteront plus. Troisièmement, Tu te sentiras plus confiant. Quatrièmement, Tu oseras viser plus haut.
+
+[44] [CONF-09-FR] PORTE QUELQUE CHOSE QUE TU AIMES
+Thème: confidence
+Fichier: daily_challenge_conf_09_complete_fr.mp3
+Caractères: 632
+--------------------------------------------------
+Instructions. Cette semaine, porte chaque jour un vêtement ou accessoire que tu aimes vraiment, même si c'est différent ou "pas cool" selon les autres. Assume ton style ! Objectif. Porter ce que TU aimes, c'est montrer qui tu es vraiment. Les gens les plus cool sont ceux qui assument leur style ! Conseils. Continue à exprimer ta personnalité. Plus tu assumes ton style, plus les autres te respecteront pour ça ! Impact à long terme. Premièrement, Tu te sentiras plus libre d'être toi-même. Deuxièmement, Tu attireras de vrais amis. Troisièmement, Les gens te verront comme original. Quatrièmement, Tu auras moins peur du jugement.
+
+[45] [CONF-10-FR] DIRIGE UNE ACTIVITÉ
+Thème: confidence
+Fichier: daily_challenge_conf_10_complete_fr.mp3
+Caractères: 650
+--------------------------------------------------
+Instructions. Cette semaine, propose de diriger une activité avec tes amis ou ta famille (organiser un jeu, expliquer les règles, diriger une équipe...). Prends les commandes au moins une fois ! Objectif. Diriger une activité, c'est montrer que tu peux prendre des responsabilités. Les leaders se forment en osant diriger ! Conseils. Continue à prendre des initiatives. Plus tu diriges, plus tu deviens un leader naturel ! Impact à long terme. Premièrement, Tu deviendras un leader naturel. Deuxièmement, Les gens te voudront dans leur équipe. Troisièmement, Tu te sentiras plus confiant. Quatrièmement, Tu développeras des compétences de leadership.
+
+[46] [CONF-11-FR] FILME-TOI
+Thème: confidence
+Fichier: daily_challenge_conf_11_complete_fr.mp3
+Caractères: 682
+--------------------------------------------------
+Instructions. Aujourd'hui, filme-toi en train de faire quelque chose (expliquer quelque chose, montrer un talent, raconter une histoire...) et regarde-toi. Objectif. Se regarder en vidéo est PUISSANT. Tu te vois comme les autres te voient et tu réalises que tu es mieux que ce que tu penses ! C'est un outil que les champions utilisent. Conseils. Si tu te filmes pendant une semaine, tu deviendras beaucoup plus à l'aise avec ton image et tu progresseras plus vite. Auto-observation = progrès ! Impact à long terme. Premièrement, Tu seras plus à l'aise avec ton image. Deuxièmement, Tu verras tes forces. Troisièmement, Tu progresseras plus vite. Quatrièmement, Tu seras moins gêné.
+
+[47] [CONF-12-FR] CÉLÈBRE UNE RÉUSSITE
+Thème: confidence
+Fichier: daily_challenge_conf_12_complete_fr.mp3
+Caractères: 807
+--------------------------------------------------
+Instructions. Aujourd'hui, quand tu réussis quelque chose (même petit), CÉLÈBRE-le ! Dis "Oui !" avec un geste de victoire. Exemples : Devoirs terminés , 👊 "Oui, je l'ai fait !" Gagné un jeu , 🙌 "Je suis le meilleur !" Bonne note , ✌️ "Génial !". Objectif. Célébrer tes réussites PROGRAMME ton cerveau pour le succès. Quand tu célèbres, tu dis à ton cerveau "Je suis capable !" et ça te donne envie de réussir encore plus. Les champions célèbrent ! Conseils. Si tu célèbres chaque succès pendant une semaine, tu te sentiras beaucoup plus confiant et motivé. Le succès attire plus de succès ! Impact à long terme. Premièrement, Tu te sentiras beaucoup plus motivé. Deuxièmement, Tu auras une meilleure estime de toi. Troisièmement, Tu réussiras plus souvent. Quatrièmement, Tu auras une mentalité de gagnant.
+
+[48] [custom_3349674a-c221-4fa7-949c-b6ccc9b47974_1763372666521] aide une mamie
+Thème: creativite
+Fichier: daily_challenge_custom_3349674a_c221_4fa7_949c_b6ccc9b47974_1763372666521_complete_fr.mp3
+Caractères: 132
+--------------------------------------------------
+Instructions. Ca fait du bien. Objectif. Perlimpinpin. Conseils. Oui I. Impact à long terme. Premièrement, Yo-yo. Deuxièmement, Iuo.
+
+[49] [custom_3349674a-c221-4fa7-949c-b6ccc9b47974_1763592216956] Skyppy's Best Friend Today!
+Thème: empathie
+Fichier: daily_challenge_custom_3349674a_c221_4fa7_949c_b6ccc9b47974_1763592216956_complete_fr.mp3
+Caractères: 848
+--------------------------------------------------
+Instructions. Today, your challenge is to be the BEST friend to Skyppy! Spend 30 minutes doing things that Skyppy loves, like playing fetch (gently!), giving him a soft brush, or just sitting quietly beside him and giving him gentle pets. Think about how Skyppy feels and try to make him happy. Objectif. Understanding and caring for animals helps you develop empathy, which is a superpower for building strong friendships and being a good person. Treating Skyppy kindly will make him feel safe and loved. Conseils. Before you do something with Skyppy, ask yourself: 'Would Skyppy like this?' If the answer is no, find something else fun to do together that he will enjoy. Impact à long terme. Premièrement, Strengthen your bond with Skyppy. Deuxièmement, Develop stronger empathy skills. Troisièmement, Become a more caring and responsible person.
+
+[50] [DIV-01-FR] GOÛTE UN NOUVEL ALIMENT
+Thème: personal_growth
+Fichier: daily_challenge_div_01_complete_fr.mp3
+Caractères: 574
+--------------------------------------------------
+Instructions. Aujourd'hui, goûte un aliment que tu n'as JAMAIS essayé ou que tu as dit ne pas aimer. Objectif. Essayer de nouvelles choses ouvre des PORTES. Tes goûts changent et tu pourrais découvrir que tu adores ! Ouverture = croissance ! Conseils. Si tu essaies de nouveaux aliments pendant une semaine, tu découvriras plein de choses que tu aimes. Ouverture = richesse ! Impact à long terme. Premièrement, Tu découvriras de nouvelles choses que tu aimes. Deuxièmement, Tu seras plus ouvert. Troisièmement, Tu mangeras plus varié. Quatrièmement, Tu seras plus courageux.
+
+[51] [DIV-02-FR] LIS PENDANT 15 MINUTES
+Thème: personal_growth
+Fichier: daily_challenge_div_02_complete_fr.mp3
+Caractères: 617
+--------------------------------------------------
+Instructions. Aujourd'hui, lis un livre (ou BD, manga...) pendant AU MOINS 15 minutes. Règle un chrono ! Objectif. La lecture développe ton CERVEAU comme rien d'autre. 15 minutes par jour = 100 livres par an ! C'est une super habitude qui développe ton imagination et ta concentration! Conseils. Si tu lis 15 minutes par jour pendant une semaine, tu aimeras plus et ton cerveau sera plus vif. Lecture = pouvoir ! Impact à long terme. Premièrement, Ton cerveau sera plus vif. Deuxièmement, Tu apprendras plus vite. Troisièmement, Tu auras un vocabulaire plus riche. Quatrièmement, Tu auras une meilleure concentration.
+
+[52] [DIV-03-FR] BOIS 6 VERRES D'EAU
+Thème: health
+Fichier: daily_challenge_div_03_complete_fr.mp3
+Caractères: 564
+--------------------------------------------------
+Instructions. Aujourd'hui, bois AU MOINS 6 verres d'eau. Note-les sur papier ! Format : 💧💧💧💧💧💧. Objectif. L'eau est le CARBURANT de ton cerveau. Quand tu es bien hydraté, tu penses mieux et tu as plus d'énergie. 80% de ton cerveau est de l'eau ! Conseils. Si tu bois assez d'eau pendant une semaine, tu auras plus d'énergie et une meilleure concentration. Hydratation = performance ! Impact à long terme. Premièrement, Tu auras plus d'énergie. Deuxièmement, Tu te concentreras mieux. Troisièmement, Tu seras en meilleure santé. Quatrièmement, Tu te sentiras mieux.
+
+[53] [DIV-04-FR] BOUGE PENDANT 20 MINUTES
+Thème: health
+Fichier: daily_challenge_div_04_complete_fr.mp3
+Caractères: 570
+--------------------------------------------------
+Instructions. Aujourd'hui, bouge ton corps pendant 20 minutes (cours, saute, danse, sport, joue dehors...). Objectif. Bouger ton corps te donne de l'ÉNERGIE. L'exercice libère des endorphines (hormones du bonheur). Les athlètes réussissent parce qu'ils bougent ! Conseils. Si tu bouges 20 minutes par jour pendant une semaine, tu te sentiras beaucoup plus énergique et heureux. Mouvement = vie ! Impact à long terme. Premièrement, Tu auras plus d'énergie. Deuxièmement, Tu seras plus heureux. Troisièmement, Tu seras en meilleure santé. Quatrièmement, Tu dormiras mieux.
+
+[54] [DIV-05-FR] APPRENDS QUELQUE CHOSE DE NOUVEAU
+Thème: personal_growth
+Fichier: daily_challenge_div_05_complete_fr.mp3
+Caractères: 693
+--------------------------------------------------
+Instructions. Aujourd'hui, apprends UNE NOUVELLE chose (un mot, un fait, une technique, une compétence...). Exemples : Un mot dans une autre langue Comment quelque chose fonctionne Un tour de magie Un fait sur les animaux. Objectif. Apprendre quelque chose de nouveau chaque jour te rend PLUS INTELLIGENT. En un an = 365 nouvelles choses ! La curiosité est le moteur du succès ! Conseils. Si tu apprends quelque chose de nouveau chaque jour pendant une semaine, ton cerveau sera super vif. Apprendre = grandir ! Impact à long terme. Premièrement, Tu seras plus intelligent. Deuxièmement, Ton cerveau sera plus vif. Troisièmement, Tu seras plus intéressant. Quatrièmement, Tu aimeras apprendre.
+
+[55] [DIV-06-FR] RÉVEILLE-TOI SANS SNOOZE
+Thème: personal_growth
+Fichier: daily_challenge_div_06_complete_fr.mp3
+Caractères: 618
+--------------------------------------------------
+Instructions. Aujourd'hui, réveille-toi à la PREMIÈRE alarme. Pas de bouton snooze ! Technique : Mets l'alarme Mets le téléphone loin du lit Lève-toi immédiatement Commence la journée ! Objectif. Le snooze DÉTRUIT ton matin. Se lever du premier coup = commencer fort. Élan matinal = journée réussie ! Conseils. Si tu te réveilles à la première alarme pendant une semaine, tu auras beaucoup plus d'énergie et des journées productives. Discipline = succès ! Impact à long terme. Premièrement, Plus d'énergie. Deuxièmement, Meilleurs matins. Troisièmement, Journées plus productives. Quatrièmement, Discipline plus forte.
+
+[56] [DIV-07-FR] ÉTIRE-TOI 5 MINUTES
+Thème: health
+Fichier: daily_challenge_div_07_complete_fr.mp3
+Caractères: 538
+--------------------------------------------------
+Instructions. Aujourd'hui, étire ton corps pendant 5 minutes (matin ou soir). Étirements de base : Bras Jambes Dos Cou. Objectif. Les étirements gardent ton corps FLEXIBLE et en santé. 5 minutes = moins de douleurs, meilleure humeur. Les athlètes s'étirent ! Conseils. Si tu t'étires chaque jour pendant une semaine, tu te sentiras beaucoup mieux dans ton corps. Flexibilité = santé ! Impact à long terme. Premièrement, Moins de douleurs. Deuxièmement, Meilleure flexibilité. Troisièmement, Te sentir mieux. Quatrièmement, Plus d'énergie.
+
+[57] [DIV-08-FR] PAS DE SUCRERIES AUJOURD'HUI
+Thème: health
+Fichier: daily_challenge_div_08_complete_fr.mp3
+Caractères: 541
+--------------------------------------------------
+Instructions. Aujourd'hui, ne mange AUCUNE sucrerie/bonbon (chocolat, bonbons, biscuits, soda...). Alternatives : Fruits Noix Eau repas sains. Objectif. Le sucre est ADDICTIF. Passer une journée sans montre que tu es plus fort que la tentation. Contrôle = pouvoir ! Conseils. Si tu limites le sucre pendant une semaine, tu auras plus d'énergie et une meilleure santé. Santé = richesse ! Impact à long terme. Premièrement, Plus d'énergie. Deuxièmement, Meilleure santé. Troisièmement, Moins d'addiction. Quatrièmement, Self-control plus fort.
+
+[58] [DIV-09-FR] ENSEIGNE QUELQUE CHOSE À QUELQU'UN
+Thème: personal_growth
+Fichier: daily_challenge_div_09_complete_fr.mp3
+Caractères: 598
+--------------------------------------------------
+Instructions. Aujourd'hui, enseigne à quelqu'un (parent, frère/sœur, ami) quelque chose que TU sais faire. Exemples : Une astuce de jeu Comment faire quelque chose Une compétence Une information. Objectif. Enseigner montre ta VALEUR et aide les autres. Quand tu enseignes, tu apprends MIEUX. Enseigner = maîtriser ! Conseils. Si tu enseignes régulièrement, tu deviendras un expert et tu gagneras en confiance. Enseigner = influence ! Impact à long terme. Premièrement, Tu deviendras un expert. Deuxièmement, Plus de confiance. Troisièmement, Tu aideras les autres. Quatrièmement, Tu seras valorisé.
+
+[59] [DIV-10-FR] FAIS-TOI UN COMPLIMENT
+Thème: personal_growth
+Fichier: daily_challenge_div_10_complete_fr.mp3
+Caractères: 569
+--------------------------------------------------
+Instructions. Aujourd'hui, regarde-toi dans le miroir et fais-toi 3 compliments SINCÈRES. Exemples : "Je suis bon en..." "J'aime mon..." "Je suis fier de...". Objectif. Se faire des compliments n'est PAS arrogant, c'est SAIN. Tu dois t'aimer en premier. Amour de soi = force ! Conseils. Si tu te fais des compliments chaque jour pendant une semaine, ton estime de toi montera en flèche. Amour de soi = fondation ! Impact à long terme. Premièrement, Bien meilleure estime de soi. Deuxièmement, Plus de confiance. Troisièmement, Amour de soi. Quatrièmement, Plus heureux.
+
+[60] [DIV-11-FR] ÉCOUTE DE LA MUSIQUE EN PLEINE CONSCIENCE
+Thème: personal_growth
+Fichier: daily_challenge_div_11_complete_fr.mp3
+Caractères: 642
+--------------------------------------------------
+Instructions. Aujourd'hui, écoute UNE CHANSON avec TOUTE ton attention. Pas de multitâche. Juste écouter. Processus : Choisis une chanson Ferme les yeux Concentre-toi sur la musique Remarque tout. Objectif. Écouter en pleine conscience c'est de la MÉDITATION. Tu apprécies la musique plus et tu entraînes ta concentration. Présence = richesse ! Conseils. Si tu pratiques la pleine conscience chaque jour, tu profiteras beaucoup plus de la vie. Présence = bonheur ! Impact à long terme. Premièrement, Tu profiteras plus des choses. Deuxièmement, Meilleure concentration. Troisièmement, Plus de présence. Quatrièmement, Expériences plus riches.
+
+[61] [DIV-12-FR] ÉCRIS 3 OBJECTIFS
+Thème: personal_growth
+Fichier: daily_challenge_div_12_complete_fr.mp3
+Caractères: 637
+--------------------------------------------------
+Instructions. Aujourd'hui, écris 3 OBJECTIFS que tu veux atteindre (cette semaine, ce mois, cette année). Format : 1. Objectif court terme (cette semaine) 2. Objectif moyen terme (ce mois) 3. Objectif long terme (cette année). Objectif. Les objectifs te donnent une DIRECTION. Quand tu les écris, tu as 10 fois plus de chances de les atteindre. Objectifs = succès ! Conseils. Si tu fixes des objectifs régulièrement, tu accompliras TELLEMENT plus. Objectifs = accomplissement ! Impact à long terme. Premièrement, Tu accompliras beaucoup plus. Deuxièmement, Direction claire. Troisièmement, Plus de motivation. Quatrièmement, Vie réussie.
+
+[62] [DIV-13-FR] DOUCHE FROIDE
+Thème: personal_growth
+Fichier: daily_challenge_div_13_complete_fr.mp3
+Caractères: 527
+--------------------------------------------------
+Instructions. Aujourd'hui, prends une douche froide pendant AU MOINS 30 secondes (ou termine ta douche avec 30 secondes froid). Objectif. Les douches froides construisent la FORCE MENTALE. Si tu peux faire ça, tu peux tout faire. Inconfort = croissance ! Conseils. Si tu prends des douches froides pendant une semaine, tu deviendras mentalement FORT. Discipline = invincibilité ! Impact à long terme. Premièrement, Force mentale. Deuxièmement, Plus de discipline. Troisièmement, Bienfaits pour la santé. Quatrièmement, Courage.
+
+[63] [DIV-14-FR] LISTE DE GRATITUDE
+Thème: personal_growth
+Fichier: daily_challenge_div_14_complete_fr.mp3
+Caractères: 575
+--------------------------------------------------
+Instructions. Aujourd'hui, écris une liste de 10 CHOSES pour lesquelles tu es reconnaissant. Exemples : Famille Santé Maison Amis Nourriture Opportunités ... Objectif. La gratitude est LA CLÉ du bonheur. Quand tu te concentres sur ce que tu as, tu te sens RICHE. Gratitude = abondance ! Conseils. Si tu pratiques la gratitude chaque jour pendant une semaine, tu deviendras beaucoup plus heureux. Gratitude = bonheur ! Impact à long terme. Premièrement, Beaucoup plus heureux. Deuxièmement, Plus positif. Troisièmement, Tu apprécies plus. Quatrièmement, Tu te sens plus riche.
+
+[64] [DIV-15-FR] ACTE DE GENTILLESSE ALÉATOIRE
+Thème: personal_growth
+Fichier: daily_challenge_div_15_complete_fr.mp3
+Caractères: 664
+--------------------------------------------------
+Instructions. Aujourd'hui, fais UN acte de gentillesse pour un inconnu ou une connaissance. Exemples : Tiens la porte Aide à porter quelque chose Fais un compliment Ramasse quelque chose tombé. Objectif. La gentillesse aléatoire crée des VAGUES. Tu ne sais jamais à quel point tu impactes la journée de quelqu'un. Gentillesse = pouvoir ! Conseils. Si tu fais de la gentillesse aléatoire chaque jour, tu rendras le monde meilleur et tu te sentiras incroyable. Gentillesse = sens ! Impact à long terme. Premièrement, Tu rendras le monde meilleur. Deuxièmement, Tu te sentiras incroyable. Troisièmement, Tu inspireras les autres. Quatrièmement, Tu créeras des vagues.
+
+[65] [DIV-16-FR] ACTE DE GENTILLESSE ALÉATOIRE
+Thème: personal_growth
+Fichier: daily_challenge_div_16_complete_fr.mp3
+Caractères: 683
+--------------------------------------------------
+Instructions. Aujourd'hui, fais UN acte de gentillesse aléatoire pour un étranger ou une connaissance. Exemples : Tiens la porte Aide à porter quelque chose Fais un compliment Ramasse quelque chose qui est tombé. Objectif. La gentillesse aléatoire crée des ONDES. Tu ne sais jamais à quel point tu influences la journée de quelqu'un. Gentillesse = pouvoir ! Conseils. Si tu fais de la gentillesse aléatoire chaque jour, tu rendras le monde meilleur et tu te sentiras incroyable. Gentillesse = sens ! Impact à long terme. Premièrement, Tu rendras le monde meilleur. Deuxièmement, Tu te sentiras incroyable. Troisièmement, Tu inspireras les autres. Quatrièmement, Tu créeras des ondes.
+
+[66] [DIV-17-FR] RÉFLEXION DU SOIR
+Thème: personal_growth
+Fichier: daily_challenge_div_17_complete_fr.mp3
+Caractères: 682
+--------------------------------------------------
+Instructions. Aujourd'hui, avant de te coucher, écris ou pense : Qu'est-ce qui s'est bien passé aujourd'hui ? Qu'ai-je appris ? Que vais-je améliorer demain ? Réflexion : Ce qui s'est bien passé Ce que j'ai appris Ce que je vais améliorer. Objectif. La réflexion quotidienne est ce que font les gens qui GRANDISSENT. Quand tu réfléchis, tu apprends de chaque jour. Réflexion = sagesse ! Conseils. Si tu réfléchis chaque soir pendant une semaine, tu progresseras incroyablement vite. Réflexion = accélération ! Impact à long terme. Premièrement, Tu progresseras très vite. Deuxièmement, Tu apprendras de tout. Troisièmement, Tu te connaîtras mieux. Quatrièmement, Tu deviendras sage.
+
+[67] [EMO-02-FR] RESPIRE PROFONDÉMENT
+Thème: emotions
+Fichier: daily_challenge_emo_02_complete_fr.mp3
+Caractères: 727
+--------------------------------------------------
+Instructions. Cette semaine, quand tu sens la colère ou le stress monter, ARRÊTE-TOI et respire PROFONDÉMENT 5 fois. Compte dans ta tête. Pratique cette technique au moins 3 fois dans la semaine, même quand tout va bien, pour t'entraîner ! Objectif. La respiration profonde dit à ton cerveau "CALME-TOI". C'est l'outil le plus puissant contre la colère et le stress. Et tu l'as toujours avec toi ! Conseils. Continue à utiliser la respiration. Plus tu pratiques, plus ça devient automatique dans les moments difficiles ! Impact à long terme. Premièrement, Tu seras beaucoup plus calme. Deuxièmement, Tu contrôleras mieux ta colère. Troisièmement, Tu prendras de meilleures décisions. Quatrièmement, Tu te sentiras plus en paix.
+
+[68] [EMO-03-FR] ATTENDS AVANT DE RÉAGIR
+Thème: emotions
+Fichier: daily_challenge_emo_03_complete_fr.mp3
+Caractères: 686
+--------------------------------------------------
+Instructions. Cette semaine, quand tu as envie de crier, frapper ou répondre méchamment, ATTENDS 10 secondes avant de réagir. Compte lentement jusqu'à 10 dans ta tête. Fais-le à chaque fois que tu sens la colère monter ! Objectif. Attendre 10 secondes permet à ton cerveau de reprendre le contrôle. Les champions de la maîtrise de soi utilisent cette technique ! Conseils. Continue à pratiquer les 10 secondes. Ça deviendra un réflexe et tu éviteras beaucoup de problèmes ! Impact à long terme. Premièrement, Tu prendras de meilleures décisions. Deuxièmement, Tu auras moins de regrets. Troisièmement, Les gens respecteront ta maîtrise de soi. Quatrièmement, Tu auras moins de conflits.
+
+[69] [EMO-04-FR] TIENS UN JOURNAL D'ÉMOTIONS
+Thème: emotions
+Fichier: daily_challenge_emo_04_complete_fr.mp3
+Caractères: 649
+--------------------------------------------------
+Instructions. Cette semaine, chaque soir (ou quand tu as une émotion forte), écris sur papier ou tablette ce que tu as ressenti dans la journée. Note au moins 3 émotions par jour pendant 5 jours. Objectif. Écrire ses émotions, c'est les sortir de ta tête. Ça te libère et t'aide à mieux les comprendre. C'est comme parler à un ami qui ne juge jamais ! Conseils. Continue ton journal d'émotions. C'est un outil puissant pour mieux te connaître ! Impact à long terme. Premièrement, Tu te sentiras plus léger. Deuxièmement, Tu te comprendras mieux. Troisièmement, Tes émotions feront moins mal. Quatrièmement, Tu auras moins d'explosions émotionnelles.
+
+[70] [EMO-05-FR] TROUVE TES DÉCLENCHEURS
+Thème: emotions
+Fichier: daily_challenge_emo_05_complete_fr.mp3
+Caractères: 684
+--------------------------------------------------
+Instructions. Cette semaine, quand tu ressens une émotion forte, demande-toi : "Qu'est-ce qui m'a fait ressentir ça exactement ?" Note tes déclencheurs (ce qui te met en colère, ce qui te rend triste, etc.) pendant toute la semaine. Objectif. Connaître tes déclencheurs te donne un SUPER-POUVOIR : tu peux anticiper et te préparer ! C'est comme connaître les pièges d'un jeu vidéo. Conseils. Continue à identifier tes déclencheurs. Bientôt tu pourras les voir venir et mieux réagir ! Impact à long terme. Premièrement, Tu anticiperas tes émotions. Deuxièmement, Tu les contrôleras mieux. Troisièmement, Tu te connaîtras mieux. Quatrièmement, Tu auras moins de surprises émotionnelles.
+
+[71] [EMO-07-FR] CRÉE TA ROUTINE ANTI-STRESS
+Thème: emotions
+Fichier: daily_challenge_emo_07_complete_fr.mp3
+Caractères: 731
+--------------------------------------------------
+Instructions. Cette semaine, quand tu te sens stressé ou triste, fais une activité qui te CALME (dessiner, écouter de la musique, jouer, sortir dehors...). Identifie 3 activités qui marchent pour toi et utilise-les au moins 4 fois dans la semaine. Objectif. Avoir des activités qui te calment, c'est avoir une BOÎTE À OUTILS contre le stress. Plus tu as d'outils, mieux tu gères les moments difficiles ! Conseils. Continue à utiliser tes activités anti-stress. Elles sont tes alliées pour la vie ! Impact à long terme. Premièrement, Tu auras des outils pour te sentir mieux. Deuxièmement, Tu seras moins submergé par les émotions. Troisièmement, Tu te sentiras plus calme plus souvent. Quatrièmement, Tu sauras prendre soin de toi.
+
+[72] [EMO-08-FR] PRATIQUE LA PENSÉE POSITIVE
+Thème: emotions
+Fichier: daily_challenge_emo_08_complete_fr.mp3
+Caractères: 690
+--------------------------------------------------
+Instructions. Cette semaine, chaque jour, dis À VOIX HAUTE 3 choses POSITIVES sur toi ou sur ta journée. Fais-le le matin ou le soir, pendant 5 jours. Exemples : "Je suis bon en...", "J'ai réussi à...", "J'ai aimé quand...". Objectif. Ce que tu te dis à toi-même influence comment tu te sens ! En te disant des choses positives, tu programmes ton cerveau pour être plus heureux. Conseils. Continue à te dire des choses positives chaque jour. Ton cerveau va s'habituer à voir le bon côté des choses ! Impact à long terme. Premièrement, Tu seras plus optimiste. Deuxièmement, Tu te sentiras plus heureux. Troisièmement, Tu attireras plus de positivité. Quatrièmement, Tu rebondiras plus vite.
+
+[73] [EMO-09-FR] ACCEPTE TES ÉMOTIONS
+Thème: emotions
+Fichier: daily_challenge_emo_09_complete_fr.mp3
+Caractères: 692
+--------------------------------------------------
+Instructions. Cette semaine, quand tu ressens une émotion (même négative), dis-toi : "C'est OK de ressentir ça. C'est normal." Ne te juge pas. Pratique cette acceptation à chaque émotion forte pendant toute la semaine. Objectif. Accepter ses émotions ne veut pas dire les laisser te contrôler. Ça veut dire les reconnaître sans se juger. C'est la base de l'intelligence émotionnelle ! Conseils. Continue à accepter tes émotions sans te juger. C'est la clé d'une bonne santé émotionnelle ! Impact à long terme. Premièrement, Tu te sentiras moins coupable. Deuxièmement, Tes émotions feront moins mal. Troisièmement, Tu seras plus gentil avec toi-même. Quatrièmement, Tu te sentiras plus libre.
+
+[74] [EMO-10-FR] SOURIS CHAQUE JOUR
+Thème: emotions
+Fichier: daily_challenge_emo_10_complete_fr.mp3
+Caractères: 628
+--------------------------------------------------
+Instructions. Cette semaine, chaque matin en te réveillant, regarde-toi dans le miroir et SOURIS pendant 30 secondes. Même si c'est forcé ! Fais-le tous les jours pendant 7 jours. Objectif. Sourire (même forcé) dit à ton cerveau "Je suis heureux !" et ton cerveau y CROIT. Ça s'appelle le feedback facial. Les champions l'utilisent ! Conseils. Continue à sourire chaque matin. C'est une habitude simple qui change ta journée ! Impact à long terme. Premièrement, Tu te sentiras plus heureux. Deuxièmement, Tu seras plus positif. Troisièmement, Tu auras de meilleures journées. Quatrièmement, Tu seras moins affecté par le stress.
+
+[75] [FAM-01-FR] AIDE À LA MAISON
+Thème: family
+Fichier: daily_challenge_fam_01_complete_fr.mp3
+Caractères: 662
+--------------------------------------------------
+Instructions. Aujourd'hui, aide à la maison SANS qu'on te le demande (vaisselle, rangement, table, corvées...). Exemples : Mets/débarrasse la table Fais la vaisselle Range ta chambre Sors les poubelles. Objectif. Aider sans qu'on te le demande montre de la MATURITÉ. Ta famille t'appréciera et t'aimera plus. Contribution = amour ! Conseils. Si tu aides de façon proactive pendant une semaine, ta famille sera plus heureuse et tu te sentiras valorisé. Aider = appartenance ! Impact à long terme. Premièrement, Ta famille t'aimera plus. Deuxièmement, Tu te sentiras valorisé. Troisièmement, Tu seras plus mature. Quatrièmement, La vie de famille sera plus facile.
+
+[76] [FAM-02-FR] PARLE AVEC TES PARENTS
+Thème: family
+Fichier: daily_challenge_fam_02_complete_fr.mp3
+Caractères: 708
+--------------------------------------------------
+Instructions. Aujourd'hui, aie une VRAIE conversation avec un parent pendant 15 minutes (sur sa journée, sa vie, ses rêves...). Questions : "Comment s'est passée ta journée ?" "Tu faisais quoi à mon âge ?" "C'est quoi ton rêve ?". Objectif. Tes parents ont des VIES et des histoires. Quand tu demandes, ils se sentent valorisés et vous vous connectez. Connexion = amour ! Conseils. Si tu parles avec tes parents chaque jour pendant une semaine, votre lien sera beaucoup plus fort. Communication = connexion ! Impact à long terme. Premièrement, Vous aurez des liens plus forts. Deuxièmement, Tu les connaîtras mieux. Troisièmement, Ils se sentiront valorisés. Quatrièmement, Vous aurez une meilleure relation.
+
+[77] [FAM-03-FR] JOUE AVEC ton frère/ta sœur
+Thème: family
+Fichier: daily_challenge_fam_03_complete_fr.mp3
+Caractères: 652
+--------------------------------------------------
+Instructions. Aujourd'hui, joue avec ton frère/ta sœur pendant AU MOINS 30 minutes. Fais quelque chose qu'IL/ELLE veut ! Règles : Laisse-le/la choisir Pas de disputes Sois patient Amusez-vous ensemble. Objectif. Les frères et sœurs sont tes PREMIERS amis. Quand vous jouez ensemble gentiment, vous créez des souvenirs pour toujours. Amour fraternel = spécial ! Conseils. Si tu joues avec tes frères et sœurs régulièrement, votre lien sera incassable. Frères et sœurs = amis pour la vie ! Impact à long terme. Premièrement, Lien fraternel plus fort. Deuxièmement, Moins de conflits. Troisièmement, Meilleurs souvenirs. Quatrièmement, Amitié pour la vie.
+
+[78] [FAM-04-FR] REPAS EN FAMILLE
+Thème: family
+Fichier: daily_challenge_fam_04_complete_fr.mp3
+Caractères: 657
+--------------------------------------------------
+Instructions. Aujourd'hui, mange AU MOINS un repas tous ensemble en famille (pas d'écrans, pas de distractions !). À table : Tout le monde présent Parlez ensemble Partagez votre journée Profitez du moment. Objectif. Les repas en famille créent les liens LES PLUS FORTS. Quand vous mangez ensemble et parlez, vous vous connectez profondément. Repas = amour ! Conseils. Si vous mangez ensemble pendant une semaine, votre famille sera beaucoup plus proche et heureuse. Ensemble = fort ! Impact à long terme. Premièrement, Famille beaucoup plus proche. Deuxièmement, Meilleure communication. Troisièmement, Liens plus forts. Quatrièmement, Maison plus heureuse.
+
+[79] [FAM-05-FR] DIS JE T'AIME
+Thème: family
+Fichier: daily_challenge_fam_05_complete_fr.mp3
+Caractères: 592
+--------------------------------------------------
+Instructions. Aujourd'hui, dis à AU MOINS un membre de la famille "Je t'aime" (parent, frère/sœur, grand-parent...). Objectif. Dire "Je t'aime" est PUISSANT. La famille a besoin de l'entendre. Ne suppose pas qu'ils le savent, DIS-le leur. Mots = amour ! Conseils. Si tu exprimes ton amour chaque jour pendant une semaine, vos liens familiaux seront incroyablement forts. Expression = connexion ! Impact à long terme. Premièrement, Liens familiaux beaucoup plus forts. Deuxièmement, Plus d'amour à la maison. Troisièmement, Tout le monde se sent valorisé. Quatrièmement, Famille plus heureuse.
+
+[80] [FAM-06-FR] FAIS LA PAIX AVEC TON FRÈRE/SŒUR
+Thème: family
+Fichier: daily_challenge_fam_06_complete_fr.mp3
+Caractères: 662
+--------------------------------------------------
+Instructions. Aujourd'hui, si tu te disputes avec ton frère/ta sœur, fais le premier pas pour FAIRE LA PAIX. Actions : Dis pardon si nécessaire Propose de parler Propose de jouer ensemble Fais un câlin. Objectif. Faire le premier pas pour faire la paix montre de la FORCE, pas de la faiblesse. Les frères et sœurs c'est pour toujours, les disputes sont temporaires ! Conseils. Si tu fais la paix rapidement, tu auras moins de conflits et un amour fraternel plus fort. Paix = force ! Impact à long terme. Premièrement, Moins de conflits fraternels. Deuxièmement, Lien fraternel plus fort. Troisièmement, Plus de paix à la maison. Quatrièmement, Meilleure famille.
+
+[81] [FAM-07-FR] REMERCIE TES PARENTS
+Thème: family
+Fichier: daily_challenge_fam_07_complete_fr.mp3
+Caractères: 674
+--------------------------------------------------
+Instructions. Aujourd'hui, remercie tes parents pour quelque chose de spécifique qu'ils font pour toi. Exemples : "Merci d'avoir cuisiné" "Merci de m'avoir emmené à..." "Merci de m'avoir aidé avec...". Objectif. Les parents font TELLEMENT sans demander de remerciements. Quand tu les remercies, ils se sentent VALORISÉS. Gratitude = amour ! Conseils. Si tu remercies tes parents chaque jour pendant une semaine, ils seront tellement heureux et votre lien plus fort. Gratitude = bonheur ! Impact à long terme. Premièrement, Les parents seront plus heureux. Deuxièmement, Liens familiaux plus forts. Troisièmement, Plus d'amour à la maison. Quatrièmement, Tu apprécieras plus.
+
+[82] [FAM-08-FR] OBÉIS DU PREMIER COUP
+Thème: family
+Fichier: daily_challenge_fam_08_complete_fr.mp3
+Caractères: 604
+--------------------------------------------------
+Instructions. Aujourd'hui, quand un parent te demande de faire quelque chose, fais-le DU PREMIER COUP. Pas de disputes, pas de "plus tard" ! Objectif. Obéir du premier coup montre du RESPECT et de la maturité. Ça rend la vie plus facile pour tout le monde. Respect = amour ! Conseils. Si tu obéis du premier coup pendant une semaine, il y aura beaucoup moins de conflits à la maison. Coopération = paix ! Impact à long terme. Premièrement, Moins de conflits à la maison. Deuxièmement, Plus de confiance des parents. Troisièmement, Plus de liberté plus tard. Quatrièmement, Meilleure atmosphère familiale.
+
+[83] [FAM-09-FR] SOIRÉE JEUX EN FAMILLE
+Thème: family
+Fichier: daily_challenge_fam_09_complete_fr.mp3
+Caractères: 643
+--------------------------------------------------
+Instructions. Aujourd'hui, suggère et organise une SOIRÉE JEUX EN FAMILLE (jeu de société, cartes, charades...). Ton rôle : Suggère l'idée Choisis le jeu Rassemble tout le monde Dirige le jeu. Objectif. Les soirées jeux en famille créent LES MEILLEURS souvenirs. Quand tu organises, tu rassembles tout le monde. Initiative = leadership ! Conseils. Si tu organises des activités familiales régulièrement, votre famille sera super proche. Initiative = liens ! Impact à long terme. Premièrement, Souvenirs de famille incroyables. Deuxièmement, Famille beaucoup plus proche. Troisièmement, Plus de fun à la maison. Quatrièmement, Liens plus forts.
+
+[84] [FAM-10-FR] MONTRE TON TRAVAIL
+Thème: family
+Fichier: daily_challenge_fam_10_complete_fr.mp3
+Caractères: 540
+--------------------------------------------------
+Instructions. Aujourd'hui, montre à tes parents quelque chose que tu as créé ou appris (devoirs, dessin, projet, nouvelle compétence...). Objectif. Partager ton travail avec la famille les rend FIERS et impliqués dans ta vie. Ils veulent voir ! Partage = connexion ! Conseils. Si tu partages ton travail régulièrement, les parents seront plus impliqués et fiers. Partage = liens ! Impact à long terme. Premièrement, Parents plus impliqués. Deuxièmement, Ils seront fiers. Troisièmement, Connexion plus forte. Quatrièmement, Plus de soutien.
+
+[85] [FAM-11-FR] PAS DE DISPUTES AUJOURD'HUI
+Thème: family
+Fichier: daily_challenge_fam_11_complete_fr.mp3
+Caractères: 644
+--------------------------------------------------
+Instructions. Aujourd'hui, si tu n'es pas d'accord avec un parent, EXPLIQUE calmement au lieu de te disputer. Technique : "Je comprends mais..." "Je peux expliquer mon point de vue ?" Reste calme Pas de cris. Objectif. Expliquer calmement est 100 fois plus efficace que se disputer. Les parents écoutent les enfants calmes. Maturité = influence ! Conseils. Si tu communiques calmement pendant une semaine, tu obtiendras ce que tu veux PLUS souvent. Calme = pouvoir ! Impact à long terme. Premièrement, Les parents écouteront plus. Deuxièmement, Tu auras plus de liberté. Troisièmement, Moins de conflits. Quatrièmement, Meilleure communication.
+
+[86] [FAM-12-FR] APPELLE TES GRANDS-PARENTS
+Thème: family
+Fichier: daily_challenge_fam_12_complete_fr.mp3
+Caractères: 692
+--------------------------------------------------
+Instructions. Aujourd'hui, appelle (ou vidéo-appelle) tes grands-parents. Demande-leur des choses sur leur vie ! Questions : "Comment allez-vous ?" "Vous faisiez quoi quand vous étiez jeunes ?" "Racontez-moi une histoire". Objectif. Les grands-parents ADORENT avoir de tes nouvelles. Leurs histoires sont des trésors. Chaque appel les rend incroyablement heureux ! Conseils. Si tu appelles tes grands-parents chaque semaine, tu auras des histoires incroyables et des liens super forts. Connexion = trésor ! Impact à long terme. Premièrement, Histoires incroyables. Deuxièmement, Liens super forts. Troisièmement, Les grands-parents seront tellement heureux. Quatrièmement, Souvenirs précieux.
+
+[87] [FAM-13-FR] SURPRENDS TA FAMILLE
+Thème: family
+Fichier: daily_challenge_fam_13_complete_fr.mp3
+Caractères: 680
+--------------------------------------------------
+Instructions. Aujourd'hui, fais quelque chose de GENTIL pour surprendre ta famille (dessine une carte, nettoie sans qu'on te le demande, prépare le petit déjeuner...). Idées : Dessine une carte Prépare le petit déjeuner Nettoie sans qu'on te le demande Prépare une surprise. Objectif. Les surprises montrent que tu PENSES à la famille. Les petits gestes créent de grands sentiments. Générosité = amour ! Conseils. Si tu surprends la famille régulièrement, ta maison sera remplie d'amour. Surprises = bonheur ! Impact à long terme. Premièrement, La famille sera touchée. Deuxièmement, Plus d'amour à la maison. Troisièmement, Liens plus forts. Quatrièmement, Famille plus heureuse.
+
+[88] [FAM-14-FR] PARTAGE TES SENTIMENTS
+Thème: family
+Fichier: daily_challenge_fam_14_complete_fr.mp3
+Caractères: 670
+--------------------------------------------------
+Instructions. Aujourd'hui, partage avec un parent ce que tu RESSENS à propos de quelque chose (heureux, triste, inquiet, excité...). Exemples : "Je me sens triste parce que..." "Je suis inquiet à propos de..." "Je suis excité car...". Objectif. Partager tes sentiments crée de la PROXIMITÉ. Les parents veulent savoir comment tu te sens. Vulnérabilité = connexion ! Conseils. Si tu partages tes sentiments régulièrement, ta famille te comprendra mieux et te soutiendra plus. Expression = amour ! Impact à long terme. Premièrement, Ta famille te comprendra mieux. Deuxièmement, Plus de soutien. Troisièmement, Connexion plus profonde. Quatrièmement, Tu te sentiras mieux.
+
+[89] [FAM-15-FR] ÉCRIS UNE LETTRE À TA FAMILLE
+Thème: family
+Fichier: daily_challenge_fam_15_complete_fr.mp3
+Caractères: 613
+--------------------------------------------------
+Instructions. Aujourd'hui, écris une petite LETTRE (ou note) à un membre de ta famille pour lui dire pourquoi tu l'aimes. Objectif. Les lettres écrites sont des TRÉSORS pour toujours. Quand tu écris pourquoi tu aimes quelqu'un, ils le gardent toujours. Mots écrits = amour éternel ! Conseils. Si tu écris des lettres d'amour à ta famille, ils les garderont pour toujours et vous serez incroyablement proches. Écrire = immortaliser ! Impact à long terme. Premièrement, Ils garderont la lettre pour toujours. Deuxièmement, Liens incroyablement forts. Troisièmement, Amour exprimé. Quatrièmement, Souvenirs éternels.
+
+[90] [ORG-02-FR] RANGE 10 MINUTES PAR JOUR
+Thème: organization
+Fichier: daily_challenge_org_02_complete_fr.mp3
+Caractères: 600
+--------------------------------------------------
+Instructions. Cette semaine, range ta chambre (ou ton espace) pendant EXACTEMENT 10 minutes chaque jour. Mets un minuteur et GO ! Fais-le 5 jours sur 7. Objectif. Un espace rangé = un esprit clair. Ranger 10 minutes par jour, c'est plus efficace qu'un grand rangement une fois par mois ! Conseils. Continue les 10 minutes de rangement quotidien. Tu verras que ton espace restera toujours propre ! Impact à long terme. Premièrement, Tu auras une chambre plus propre. Deuxièmement, Tu te sentiras plus calme. Troisièmement, Tu trouveras les choses plus facilement. Quatrièmement, Tu travailleras mieux.
+
+[91] [ORG-03-FR] PRÉPARE TON SAC LA VEILLE
+Thème: organization
+Fichier: daily_challenge_org_03_complete_fr.mp3
+Caractères: 585
+--------------------------------------------------
+Instructions. Cette semaine, prépare ton sac d'école (ou d'activité) LA VEILLE AU SOIR, chaque soir avant de te coucher. Vérifie que tu as tout. Fais-le 5 jours de suite. Objectif. Préparer son sac la veille, c'est éviter le stress du matin et ne rien oublier. Les gens organisés font ça automatiquement ! Conseils. Continue à préparer ton sac la veille. Tes matins seront beaucoup plus calmes ! Impact à long terme. Premièrement, Tu auras des matins plus calmes. Deuxièmement, Tu n'oublieras rien. Troisièmement, Tu seras moins stressé. Quatrièmement, Tu commenceras la journée mieux.
+
+[92] [ORG-04-FR] UNE TÂCHE À LA FOIS
+Thème: organization
+Fichier: daily_challenge_org_04_complete_fr.mp3
+Caractères: 738
+--------------------------------------------------
+Instructions. Cette semaine, quand tu fais quelque chose (devoirs, jeu, lecture...), concentre-toi sur UNE SEULE CHOSE à la fois. Pas de téléphone, pas de distractions. Chronomètre-toi : 25 minutes de concentration, 5 minutes de pause. Fais 3 sessions par jour. Objectif. Le multitâche est un MYTHE. Ton cerveau ne peut se concentrer que sur une chose à la fois. Ceux qui réussissent le mieux se concentrent à 100% sur une tâche ! Conseils. Continue à faire une chose à la fois. Ta concentration va s'améliorer énormément ! Impact à long terme. Premièrement, Tu seras beaucoup plus efficace. Deuxièmement, Tu accompliras plus en moins de temps. Troisièmement, Tu feras moins d'erreurs. Quatrièmement, Tu profiteras plus de ce que tu fais.
+
+[93] [ORG-05-FR] FIXE DES LIMITES DE TEMPS
+Thème: organization
+Fichier: daily_challenge_org_05_complete_fr.mp3
+Caractères: 668
+--------------------------------------------------
+Instructions. Cette semaine, quand tu fais une activité (jouer, devoirs, écrans...), fixe une LIMITE DE TEMPS avant de commencer. Utilise un minuteur. Fais-le pour au moins 2 activités par jour pendant 5 jours. Objectif. Fixer des limites de temps t'aide à mieux gérer ton temps et à ne pas te laisser absorber. C'est toi qui contrôles le temps, pas l'inverse ! Conseils. Continue à fixer des limites de temps. Tu auras plus de temps pour tout ce que tu veux faire ! Impact à long terme. Premièrement, Tu contrôleras mieux ton temps. Deuxièmement, Tu feras des choses plus variées. Troisièmement, Tu respecteras tes engagements. Quatrièmement, Tu seras plus équilibré.
+
+[94] [ORG-07-FR] FAIS LE PLUS DUR EN PREMIER
+Thème: organization
+Fichier: daily_challenge_org_07_complete_fr.mp3
+Caractères: 647
+--------------------------------------------------
+Instructions. Cette semaine, commence chaque journée par la tâche la plus difficile ou celle que tu as le moins envie de faire. Une fois faite, le reste sera facile ! Fais-le 5 jours sur 7. Objectif. Faire le plus dur en premier s'appelle "manger la grenouille". Après, tout semble facile ! C'est le secret des gens super productifs. Conseils. Continue à faire le plus dur en premier. Tes journées seront beaucoup plus productives ! Impact à long terme. Premièrement, Ton espace sera toujours rangé. Deuxièmement, Tu perdras moins de temps à ranger. Troisièmement, Tu trouveras les choses plus facilement. Quatrièmement, Tu te sentiras plus calme.
+
+[95] [ORG-08-FR] UTILISE DES CHECKLISTS
+Thème: organization
+Fichier: daily_challenge_org_08_complete_fr.mp3
+Caractères: 633
+--------------------------------------------------
+Instructions. Cette semaine, crée une checklist pour au moins 2 activités (préparer ton sac, routine du matin, devoirs...). Coche chaque élément quand c'est fait. Utilise tes checklists pendant toute la semaine. Objectif. Les checklists sont utilisées par les pilotes d'avion, les chirurgiens, les astronautes... Elles t'aident à ne rien oublier et à tout faire ! Conseils. Continue à utiliser des checklists. C'est un outil simple mais super puissant ! Impact à long terme. Premièrement, Tu accompliras beaucoup plus. Deuxièmement, Tu te sentiras satisfait. Troisièmement, Tu n'oublieras rien. Quatrièmement, Tu seras plus organisé.
+
+[96] [PROB-02-FR] DEMANDE CONSEIL
+Thème: problem_solving
+Fichier: daily_challenge_prob_02_complete_fr.mp3
+Caractères: 693
+--------------------------------------------------
+Instructions. Cette semaine, quand tu as un problème difficile, demande conseil à au moins 2 personnes différentes (parent, prof, ami plus âgé...). Compare leurs réponses et choisis la meilleure ! Objectif. Demander conseil aux bonnes personnes est une marque d'INTELLIGENCE, pas de faiblesse. Les meilleurs leaders s'entourent de conseillers ! Conseils. Continue à demander conseil. Tu bénéficieras de l'expérience des autres et éviteras beaucoup d'erreurs ! Impact à long terme. Premièrement, Tu trouveras des solutions plus vite. Deuxièmement, Tu apprendras de l'expérience des autres. Troisièmement, Les gens t'apprécieront pour ton humilité. Quatrièmement, Tu éviteras beaucoup d'erreurs.
+
+[97] [PROB-03-FR] DÉCOMPOSE LES PROBLÈMES
+Thème: problem_solving
+Fichier: daily_challenge_prob_03_complete_fr.mp3
+Caractères: 663
+--------------------------------------------------
+Instructions. Cette semaine, si tu as un gros problème ou une grosse tâche, décompose-la en petits morceaux plus faciles. Écris les étapes et fais-les une par une. Pratique sur au moins 2 gros problèmes. Objectif. Un gros problème devient FACILE quand tu le coupes en petits morceaux. C'est comme manger un éléphant : une bouchée à la fois ! Conseils. Continue à décomposer les gros problèmes. Plus rien ne te semblera insurmontable ! Impact à long terme. Premièrement, Tu ne seras plus submergé par les gros problèmes. Deuxièmement, Tu accompliras plus de choses. Troisièmement, Tu te sentiras plus capable. Quatrièmement, Tu développeras une pensée stratégique.
+
+[98] [PROB-04-FR] ESSAIE AUTREMENT
+Thème: problem_solving
+Fichier: daily_challenge_prob_04_complete_fr.mp3
+Caractères: 619
+--------------------------------------------------
+Instructions. Cette semaine, si quelque chose ne marche pas, essaie d'une façon DIFFÉRENTE au lieu d'abandonner ou de répéter la même chose. Fais au moins 2 tentatives différentes avant de demander de l'aide. Objectif. Les gens qui réussissent ne font pas toujours la même chose. Ils CHANGENT d'approche jusqu'à trouver ce qui marche ! Conseils. Continue à essayer différentes approches. Tu deviendras super adaptable et créatif ! Impact à long terme. Premièrement, Tu abandonneras moins. Deuxièmement, Tu trouveras plus de solutions. Troisièmement, Tu deviendras plus créatif. Quatrièmement, Tu réussiras plus souvent.
+
+[99] [PROB-05-FR] APPRENDS DE TES ERREURS
+Thème: problem_solving
+Fichier: daily_challenge_prob_05_complete_fr.mp3
+Caractères: 708
+--------------------------------------------------
+Instructions. Cette semaine, chaque fois que tu fais une erreur, demande-toi : "Qu'est-ce que j'ai appris ? Comment faire mieux la prochaine fois ?" Note au moins 3 leçons apprises de tes erreurs cette semaine. Objectif. Les erreurs sont des PROFESSEURS. Chaque erreur t'apprend quelque chose si tu prends le temps d'y réfléchir. Les champions font tous des erreurs, mais ils APPRENNENT ! Conseils. Continue à apprendre de tes erreurs. Tu progresseras beaucoup plus vite que les autres ! Impact à long terme. Premièrement, Tu progresseras beaucoup plus vite. Deuxièmement, Tu auras moins peur des erreurs. Troisièmement, Tu deviendras plus intelligent. Quatrièmement, Tu développeras un esprit de croissance.
+
+[100] [PROB-06-FR] UTILISE LES RESSOURCES DISPONIBLES
+Thème: problem_solving
+Fichier: daily_challenge_prob_06_complete_fr.mp3
+Caractères: 766
+--------------------------------------------------
+Instructions. Aujourd'hui, quand tu as un problème, utilise TOUTES les ressources disponibles (internet, livres, personnes, apps...). Exemples : Cherche sur YouTube Demande à un adulte Regarde dans un livre Utilise une app. Objectif. Les ressources sont PARTOUT. Les gens intelligents utilisent tous les outils disponibles. Tu vis à une époque où tu peux tout apprendre. Utilise-le ! Conseils. Si tu utilises toutes les ressources pendant une semaine, tu résoudras les problèmes beaucoup plus vite et tu deviendras super débrouillard. Ressources = pouvoir ! Impact à long terme. Premièrement, Tu résoudras les problèmes plus vite. Deuxièmement, Tu seras plus indépendant. Troisièmement, Tu apprendras plus. Quatrièmement, On te verra comme quelqu'un de débrouillard.
+
+[101] [PROB-07-FR] TESTE TA SOLUTION
+Thème: problem_solving
+Fichier: daily_challenge_prob_07_complete_fr.mp3
+Caractères: 760
+--------------------------------------------------
+Instructions. Aujourd'hui, quand tu penses avoir une solution, TESTE-la d'abord en petit avant de tout faire. Exemple : Tu penses que X va marcher , Essaie juste un peu Si ça marche , Continue ! Si ça marche pas , Change avant de perdre du temps. Objectif. Tester avant de tout faire, c'est MALIN ! Tu évites de perdre du temps et de l'énergie si ça marche pas. Les scientifiques testent toujours. Test = intelligence ! Conseils. Si tu testes tes solutions pendant une semaine, tu éviteras beaucoup d'erreurs et tu seras beaucoup plus efficace. Tester = économiser ! Impact à long terme. Premièrement, Tu éviteras beaucoup d'erreurs. Deuxièmement, Tu seras plus efficace. Troisièmement, Tu perdras moins de temps. Quatrièmement, Tu deviendras plus stratégique.
+
+[102] [PROB-08-FR] RESTE CALME
+Thème: problem_solving
+Fichier: daily_challenge_prob_08_complete_fr.mp3
+Caractères: 752
+--------------------------------------------------
+Instructions. Aujourd'hui, quand tu as un problème, respire profondément 3 fois AVANT de réagir ou décider. Technique : 1. Problème apparaît 2. Respire 3 fois profondément 3. PUIS pense à la solution. Objectif. Le calme est un SUPER-POUVOIR pour résoudre les problèmes. Quand tu paniques, ton cerveau ne pense pas bien. Quand tu es calme, les solutions viennent facilement. Calme = clarté ! Conseils. Si tu restes calme face aux problèmes pendant une semaine, tu les résoudras beaucoup mieux et tu seras moins stressé. Respirer = résoudre ! Impact à long terme. Premièrement, Tu résoudras mieux les problèmes. Deuxièmement, Tu seras moins stressé. Troisièmement, Tu prendras de meilleures décisions. Quatrièmement, Les gens t'admireront pour ton calme.
+
+[103] [SCREEN-02-FR] JOURNÉE SANS TON JEU PRÉFÉRÉ
+Thème: screens
+Fichier: daily_challenge_screen_02_complete_fr.mp3
+Caractères: 625
+--------------------------------------------------
+Instructions. Cette semaine, choisis 2 jours où tu ne joueras PAS DU TOUT à ton jeu préféré. Fais autre chose à la place ! Note ce que tu as fait ces jours-là. Objectif. Savoir se passer de ton jeu préféré montre que TU contrôles le jeu, pas l'inverse. C'est un super-pouvoir de maîtrise de soi ! Conseils. Continue à faire des pauses de ton jeu préféré. Tu découvriras d'autres activités cool et tu garderas le contrôle ! Impact à long terme. Premièrement, Tu seras plus équilibré. Deuxièmement, Tu profiteras plus quand tu joueras. Troisièmement, Tu découvriras d'autres activités. Quatrièmement, Tu auras plus de contrôle.
+
+[104] [SCREEN-03-FR] LIMITE TON TEMPS D'ÉCRAN
+Thème: screens
+Fichier: daily_challenge_screen_03_complete_fr.mp3
+Caractères: 641
+--------------------------------------------------
+Instructions. Cette semaine, limite ton temps d'écran TOTAL (hors école) à 2 HEURES maximum par jour. Utilise un minuteur ou une app pour compter. Fais-le pendant 5 jours sur 7. Objectif. Limiter ton temps d'écran te libère du temps pour PLEIN d'autres choses. Les gens qui gèrent leurs écrans réussissent mieux ! Conseils. Continue à limiter ton temps d'écran. Tu auras plus de temps pour des activités qui t'enrichissent vraiment ! Impact à long terme. Premièrement, Tu accompliras beaucoup plus. Deuxièmement, Tu te sentiras plus équilibré. Troisièmement, Tu auras des activités plus variées. Quatrièmement, Tu auras un meilleur contrôle.
+
+[105] [SCREEN-05-FR] SUPPRIME UNE APP
+Thème: screens
+Fichier: daily_challenge_screen_05_complete_fr.mp3
+Caractères: 718
+--------------------------------------------------
+Instructions. Aujourd'hui, supprime (ou cache) UNE app de les écrans qui te fait perdre du temps. Critères : Quelle app tu utilises le PLUS ? Laquelle t'apporte le MOINS ? Supprime-la pendant une semaine ! Objectif. Supprimer une app tentante, c'est être FORT. Tu choisis ce qui est bon pour toi plutôt que ce qui est facile. Ça c'est la maturité ! Conseils. Si tu supprimes les apps qui font perdre du temps pendant une semaine, tu verras combien de temps tu gagnes et comme tu te sens mieux. Moins = plus ! Impact à long terme. Premièrement, Tu auras beaucoup plus de temps. Deuxièmement, Tu seras plus productif. Troisièmement, Tu te sentiras plus en contrôle. Quatrièmement, Tu feras des choses plus intéressantes.
+
+[106] [SCREEN-06-FR] TEMPS DEHORS
+Thème: screens
+Fichier: daily_challenge_screen_06_complete_fr.mp3
+Caractères: 602
+--------------------------------------------------
+Instructions. Aujourd'hui, passe AU MOINS une heure dehors SANS écrans. Idées : Joue au parc Fais du vélo Marche Sport. Objectif. La nature RECHARGE ton cerveau. une heure dehors = meilleure humeur, meilleure santé, meilleures idées. Les humains ont besoin de nature ! Conseils. Si tu passes une heure dehors chaque jour pendant une semaine, tu te sentiras beaucoup plus heureux et en meilleure santé. Nature = médecine ! Impact à long terme. Premièrement, Tu te sentiras plus heureux. Deuxièmement, Tu seras en meilleure santé. Troisièmement, Tu auras plus d'énergie. Quatrièmement, Tu dormiras mieux.
+
+[107] [SCREEN-07-FR] REMPLACE L'ÉCRAN PAR UNE ACTIVITÉ
+Thème: screens
+Fichier: daily_challenge_screen_07_complete_fr.mp3
+Caractères: 740
+--------------------------------------------------
+Instructions. Aujourd'hui, quand tu veux utiliser des écrans, fais une AUTRE activité d'abord pendant 15 minutes. Puis décide si tu veux toujours les écrans. Alternatives : Lire Dessiner Jouer Construire quelque chose. Objectif. Souvent tu prends les écrans par HABITUDE, pas par réel désir. Quand tu fais autre chose d'abord, tu réalises que tu n'as pas toujours besoin d'écrans ! Conseils. Si tu essaies des alternatives avant les écrans pendant une semaine, tu découvriras que tu aimes d'autres choses PLUS. Variété = richesse ! Impact à long terme. Premièrement, Tu découvriras d'autres activités que tu adores. Deuxièmement, Tu utiliseras moins les écrans. Troisièmement, Tu seras plus créatif. Quatrièmement, Tu auras plus de variété.
+
+[108] [SCREEN-08-FR] MINUTEUR D'ÉCRAN
+Thème: screens
+Fichier: daily_challenge_screen_08_complete_fr.mp3
+Caractères: 650
+--------------------------------------------------
+Instructions. Aujourd'hui, mets un minuteur AVANT d'utiliser les écrans. Quand ça sonne, ARRÊTE immédiatement ! Technique : Décide de la durée (ex: 30 minutes) Mets le minuteur Quand ça sonne , STOP. Objectif. Utiliser un minuteur te rend CONSCIENT du temps. Tu décides avant, pas après. Ça c'est prendre le contrôle ! Conseils. Si tu utilises des minuteurs pendant une semaine, tu contrôleras beaucoup mieux ton temps d'écran. Conscience = contrôle ! Impact à long terme. Premièrement, Tu contrôleras mieux ton temps. Deuxièmement, Tu respecteras tes limites. Troisièmement, Tu seras plus discipliné. Quatrièmement, Tu feras des choses plus variées.
+
+[109] [SCREEN-09-FR] PAS D'ÉCRANS LE MATIN
+Thème: screens
+Fichier: daily_challenge_screen_09_complete_fr.mp3
+Caractères: 678
+--------------------------------------------------
+Instructions. Aujourd'hui, n'utilise PAS les écrans ni d'écrans pendant la PREMIÈRE HEURE après le réveil. Routine matinale : Se lever Se préparer Petit déjeuner Préparer la journée PUIS écrans si tu veux. Objectif. Commencer la journée avec les écrans PROGRAMME ton cerveau pour la distraction. Commencer sans = journée productive. Matin = élan ! Conseils. Si tu sautes les écrans le matin pendant une semaine, tes journées seront beaucoup plus productives. Matin = ton de la journée ! Impact à long terme. Premièrement, Tu seras plus productif. Deuxièmement, Tu auras de meilleurs matins. Troisièmement, Tu seras plus concentré. Quatrièmement, Tu te sentiras plus en contrôle.
+
+[110] [SCREEN-10-FR] COMPTE TES DÉVERROUILLAGES
+Thème: screens
+Fichier: daily_challenge_screen_10_complete_fr.mp3
+Caractères: 680
+--------------------------------------------------
+Instructions. Aujourd'hui, chaque fois que tu déverrouilles ton téléphone, fais une marque sur papier. Compte à la fin ! Format : | | | | | | ... Total = ? Objectif. Compter te rend CONSCIENT. La plupart des gens déverrouillent 100+ fois par jour sans s'en rendre compte ! La conscience est la première étape du changement ! Conseils. Si tu traces ton utilisation du téléphone pendant une semaine, tu deviendras beaucoup plus conscient et tu l'utiliseras moins. Conscience = changement ! Impact à long terme. Premièrement, Tu seras plus conscient. Deuxièmement, Tu utiliseras moins le téléphone. Troisièmement, Tu seras plus intentionnel. Quatrièmement, Tu auras plus de contrôle.
+
+[111] [SCREEN-11-FR] MODE NIVEAUX DE GRIS
+Thème: screens
+Fichier: daily_challenge_screen_11_complete_fr.mp3
+Caractères: 724
+--------------------------------------------------
+Instructions. Aujourd'hui, mets ton téléphone en mode NIVEAUX DE GRIS (noir et blanc). Utilise-le toute la journée comme ça ! Comment : iPhone : Réglages > Accessibilité > Affichage Android : Paramètres > Accessibilité > Couleur. Objectif. Les couleurs rendent les apps ADDICTIVES. En niveaux de gris, elles sont ennuyeuses et tu les utilises moins. C'est un hack de cerveau ! Conseils. Si tu utilises les niveaux de gris pendant une semaine, tu utiliseras ton téléphone beaucoup moins sans effort. Ennuyeux = liberté ! Impact à long terme. Premièrement, Tu utiliseras beaucoup moins ton téléphone. Deuxièmement, Les apps seront moins tentantes. Troisièmement, Tu te sentiras plus libre. Quatrièmement, Tu seras moins accro.
+
+[112] [SCREEN-12-FR] TÉLÉPHONE DANS UNE AUTRE PIÈCE
+Thème: screens
+Fichier: daily_challenge_screen_12_complete_fr.mp3
+Caractères: 593
+--------------------------------------------------
+Instructions. Aujourd'hui, quand tu fais tes devoirs ou que tu lis, mets ton téléphone dans une AUTRE PIÈCE. Pas juste silencieux, LOIN ! Objectif. Même voir ton téléphone DISTRAIT ton cerveau. Dans une autre pièce = 10 fois meilleure concentration. Distance = pouvoir ! Conseils. Si tu te sépares de ton téléphone pendant le travail pendant une semaine, ta productivité va exploser. Distance = focus ! Impact à long terme. Premièrement, Tu seras 10 fois plus concentré. Deuxièmement, Tu travailleras beaucoup plus vite. Troisièmement, Tu seras moins tenté. Quatrièmement, Tu accompliras plus.
+
+[113] [SCREEN-13-FR] PAS DE LECTURE AUTOMATIQUE
+Thème: screens
+Fichier: daily_challenge_screen_13_complete_fr.mp3
+Caractères: 700
+--------------------------------------------------
+Instructions. Aujourd'hui, désactive la LECTURE AUTOMATIQUE sur YouTube/Netflix. CHOISIS consciemment quoi regarder ensuite ! Paramètres : YouTube : Paramètres > Lecture automatique Netflix : Paramètres du compte > Lecture. Objectif. La lecture automatique te PIÈGE. Tu regardes 10 vidéos au lieu d'1 ! Quand tu choisis, tu reprends le contrôle. Choix = liberté ! Conseils. Si tu désactives la lecture automatique pendant une semaine, tu regarderas beaucoup moins et choisiras mieux. Intention = contrôle ! Impact à long terme. Premièrement, Tu regarderas beaucoup moins. Deuxièmement, Tu choisiras du meilleur contenu. Troisièmement, Tu auras plus de temps. Quatrièmement, Tu seras plus en contrôle.
+
+[114] [SCREEN-14-FR] NOTIFICATIONS OFF
+Thème: screens
+Fichier: daily_challenge_screen_14_complete_fr.mp3
+Caractères: 604
+--------------------------------------------------
+Instructions. Aujourd'hui, désactive TOUTES les notifications de les écrans et autres apps non essentielles. Garde seulement : Messages/SMS Appels Alarmes. Objectif. Chaque notification CASSE ta concentration. Sans notifications = paix mentale et focus. Silence = pouvoir ! Conseils. Si tu désactives les notifications pendant une semaine, tu seras beaucoup plus concentré et paisible. Silence = productivité ! Impact à long terme. Premièrement, Tu seras beaucoup plus concentré. Deuxièmement, Tu auras la paix mentale. Troisièmement, Tu seras moins distrait. Quatrièmement, Tu contrôleras ton attention.
+
+[115] [SCREEN-15-FR] JOURNÉE ÉCRAN-FREE
+Thème: screens
+Fichier: daily_challenge_screen_15_complete_fr.mp3
+Caractères: 695
+--------------------------------------------------
+Instructions. Aujourd'hui, passe TOUTE UNE JOURNÉE sans écrans de divertissement (garde juste pour urgences). Alternatives : Lis Joue dehors Vois ton ami Fais ton activité préférée Crée quelque chose. Objectif. Une journée sans écrans te montre que tu n'en as PAS BESOIN. Tu découvres qu'il y a TELLEMENT à faire ! C'est libérateur ! Conseils. Si tu fais une journée écran-free chaque semaine pendant un mois, tu te sentiras tellement plus libre et équilibré. Vraie vie = meilleure vie ! Impact à long terme. Premièrement, Tu découvriras que tu n'en as pas besoin. Deuxièmement, Tu te sentiras plus libre. Troisièmement, Tu feras plein d'autres activités. Quatrièmement, Tu seras plus équilibré.
+
+[116] [SOC-02-FR] DÉFENDS QUELQU'UN
+Thème: social
+Fichier: daily_challenge_soc_02_complete_fr.mp3
+Caractères: 645
+--------------------------------------------------
+Instructions. Cette semaine, si tu vois quelqu'un se faire embêter ou critiquer, DÉFENDS-le (sans violence). Dis quelque chose pour le soutenir ou va chercher un adulte si c'est grave. Sois vigilant toute la semaine ! Objectif. Défendre quelqu'un qui ne peut pas se défendre, c'est du COURAGE. Les vrais héros sont ceux qui osent parler pour les autres ! Conseils. Continue à défendre les autres. Tu seras respecté et tu feras la différence ! Impact à long terme. Premièrement, Tu seras respecté et admiré. Deuxièmement, Tu créeras des amitiés fortes. Troisièmement, On te verra comme quelqu'un de courageux. Quatrièmement, Tu seras fier de toi.
+
+[117] [SOC-04-FR] ORGANISE UNE ACTIVITÉ
+Thème: social
+Fichier: daily_challenge_soc_04_complete_fr.mp3
+Caractères: 628
+--------------------------------------------------
+Instructions. Cette semaine, organise une activité avec plusieurs amis (un jeu, un sport, un projet, une sortie...). Prends l'initiative, propose une date et un lieu, et rassemble les gens ! Objectif. Organiser une activité, c'est être un LEADER. Les gens adorent ceux qui proposent des choses et rassemblent les autres ! Conseils. Continue à organiser des activités. Tu deviendras la personne vers qui tout le monde se tourne pour s'amuser ! Impact à long terme. Premièrement, Tu deviendras un leader naturel. Deuxièmement, Les gens te suivront. Troisièmement, Tu auras plus d'influence. Quatrièmement, Tu te sentiras confiant.
+
+[118] [SOC-06-FR] SOIS UN MÉDIATEUR
+Thème: social
+Fichier: daily_challenge_soc_06_complete_fr.mp3
+Caractères: 661
+--------------------------------------------------
+Instructions. Cette semaine, si tu vois deux amis ou camarades se disputer, essaie de faire la PAIX entre eux. Écoute les deux côtés et aide-les à trouver un compromis. Sois vigilant aux conflits autour de toi ! Objectif. Être médiateur, c'est une compétence de LEADER. Tu aides les gens à résoudre leurs problèmes au lieu de les laisser empirer ! Conseils. Continue à aider les gens à faire la paix. C'est une compétence précieuse pour toute ta vie ! Impact à long terme. Premièrement, On te verra comme quelqu'un de sage. Deuxièmement, Les gens te feront confiance. Troisièmement, Tu auras moins de conflits autour de toi. Quatrièmement, Tu te sentiras utile.
+
+[119] [SOC-07-FR] MONTRE QUE TU ÉCOUTES
+Thème: social
+Fichier: daily_challenge_soc_07_complete_fr.mp3
+Caractères: 690
+--------------------------------------------------
+Instructions. Cette semaine, souviens-toi et mentionne quelque chose de personnel sur au moins 3 personnes différentes (ce qu'ils aiment, ce qu'ils ont fait, ce qu'ils t'ont dit...). "Comment s'est passé ton match ?" ou "Tu as terminé ton dessin ?". Objectif. Se souvenir de ce que les gens te disent montre que tu les ÉCOUTES vraiment. C'est la façon la plus puissante de créer des liens ! Conseils. Continue à écouter et te souvenir. Les gens se sentiront importants et t'aimeront beaucoup ! Impact à long terme. Premièrement, Tu auras des amitiés plus profondes. Deuxièmement, Les gens se sentiront importants. Troisièmement, Tu seras apprécié. Quatrièmement, Tu créeras des liens forts.
+
+[120] [SOC-08-FR] CRÉE UN GROUPE
+Thème: social
+Fichier: daily_challenge_soc_08_complete_fr.mp3
+Caractères: 608
+--------------------------------------------------
+Instructions. Cette semaine, crée un groupe pour quelque chose : un jeu, un projet, un club de lecture, une équipe sportive... Invite plusieurs personnes et organise la première rencontre ! Objectif. Créer un groupe, c'est rassembler les gens autour d'un intérêt commun. C'est comme ça que naissent les meilleures aventures ! Conseils. Continue à créer des groupes. Tu seras toujours entouré de gens qui partagent tes passions ! Impact à long terme. Premièrement, Tu seras un leader reconnu. Deuxièmement, Tu auras plein d'amis. Troisièmement, Tu auras plus d'influence. Quatrièmement, Tu créeras des choses.
+
+[121] [SOC-09-FR] SOURIS CHAQUE JOUR
+Thème: social
+Fichier: daily_challenge_soc_09_complete_fr.mp3
+Caractères: 674
+--------------------------------------------------
+Instructions. Cette semaine, souris sincèrement à au moins 5 personnes différentes chaque jour (camarades, famille, inconnus...). Compte-les ! Objectif : 35 sourires en 7 jours. Objectif. Un sourire est PUISSANT. Il change l'humeur des gens et te rend accessible. Les gens adorent ceux qui sourient. C'est gratuit et magique ! Conseils. Continue à sourire aux gens. Tu verras les gens te sourire en retour et être plus gentils. Sourire = aimant à gens ! Impact à long terme. Premièrement, Les gens seront plus gentils avec toi. Deuxièmement, Tu te feras des amis plus facilement. Troisièmement, Tu te sentiras plus heureux. Quatrièmement, Tu illumineras la journée des gens.
+
+[122] [SOC-10-FR] INVITE UN AMI
+Thème: social
+Fichier: daily_challenge_soc_10_complete_fr.mp3
+Caractères: 607
+--------------------------------------------------
+Instructions. Cette semaine, invite un ami ou quelqu'un d'autre à venir chez toi (pour jouer, travailler, manger, regarder un film...). Planifie le moment et prépare une activité sympa ! Objectif. Inviter quelqu'un chez toi, c'est lui montrer qu'il est important pour toi. C'est comme ça qu'on construit des amitiés solides ! Conseils. Continue à inviter des gens chez toi. Ton cercle d'amis va grandir et se renforcer ! Impact à long terme. Premièrement, Tu auras des amitiés plus fortes. Deuxièmement, Tu t'amuseras plus. Troisièmement, Les gens t'inviteront aussi. Quatrièmement, Tu te sentiras connecté.
+
