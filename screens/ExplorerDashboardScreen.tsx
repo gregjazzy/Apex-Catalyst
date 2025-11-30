@@ -937,49 +937,41 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                 <>
                             {/* NOUVEAU HEADER PREMIUM 2025 - COMPACT */}
                             <View style={{
-                                backgroundColor: isIPhone ? 'rgba(255, 255, 255, 0.98)' : 'rgba(255, 255, 255, 0.95)',
-                                borderRadius: isIPhone ? 14 : getBorderRadius(isLargeScreen ? 20 : 16, deviceType),
-                                padding: isIPhone ? 10 : getSpacing(isLargeScreen ? 16 : (isPhone ? 12 : 10), deviceType),
-                                marginBottom: isIPhone ? 10 : getSpacing(isLargeScreen ? 20 : (isPhone ? 16 : 12), deviceType),
-                                ...(isIPhone ? {
-                                    shadowColor: '#64748B',
-                                    shadowOffset: { width: 0, height: 2 },
-                                    shadowOpacity: 0.06,
-                                    shadowRadius: 8,
-                                    elevation: 3,
-                                } : ApexTheme2025.shadows.md),
+                                backgroundColor: 'rgba(255, 255, 255, 0.95)',
+                                borderRadius: getBorderRadius(isLargeScreen ? 20 : 16, deviceType),
+                                padding: getSpacing(isLargeScreen ? 16 : (isPhone ? 12 : 10), deviceType),
+                                marginBottom: getSpacing(isLargeScreen ? 20 : (isPhone ? 16 : 12), deviceType),
+                                ...ApexTheme2025.shadows.md,
                             }}>
                                 {/* Row unique: Avatar + Stats + Actions */}
                                 <View style={{
                                     flexDirection: 'row',
                                     alignItems: 'center',
                                     justifyContent: 'space-between',
-                                    gap: isIPhone ? 6 : (isLargeScreen ? 16 : 8),
+                                    gap: isLargeScreen ? 16 : 8,
                                 }}>
                                     {/* Avatar + Name (compact) */}
                                     <View style={{ flexDirection: 'row', alignItems: 'center', flex: isLargeScreen ? 0 : 0 }}>
                                         <Image 
                                             source={require('../assets/explorer-mascot.png')}
                                             style={{
-                                                width: isIPhone ? 36 : getFontSize(isLargeScreen ? 60 : (isPhone ? 44 : 40), deviceType),
-                                                height: isIPhone ? 36 : getFontSize(isLargeScreen ? 60 : (isPhone ? 44 : 40), deviceType),
+                                                width: getFontSize(isLargeScreen ? 60 : (isPhone ? 44 : 40), deviceType),
+                                                height: getFontSize(isLargeScreen ? 60 : (isPhone ? 44 : 40), deviceType),
                                                 resizeMode: 'contain',
-                                                marginRight: isIPhone ? 8 : (isLargeScreen ? 12 : 8),
+                                                marginRight: isLargeScreen ? 12 : 8,
                                             }}
                                         />
                                         <View>
                                             <Text style={{
-                                                fontSize: isIPhone ? 10 : getFontSize(isLargeScreen ? 14 : (isPhone ? 10 : 9), deviceType),
-                                                fontFamily: isIPhone ? 'PlusJakartaSans_500Medium' : undefined,
-                                                color: isIPhone ? '#64748B' : ApexTheme2025.colors.gray500,
+                                                fontSize: getFontSize(isLargeScreen ? 14 : (isPhone ? 10 : 9), deviceType),
+                                                color: ApexTheme2025.colors.gray500,
                                             }}>
                                                 {t('dashboard.greeting')}
                                             </Text>
                                             <Text style={{
-                                                fontSize: isIPhone ? 14 : getFontSize(isLargeScreen ? 20 : (isPhone ? 14 : 13), deviceType),
-                                                fontFamily: isIPhone ? 'PlusJakartaSans_700Bold' : undefined,
-                                                fontWeight: isIPhone ? undefined : '700',
-                                                color: isIPhone ? '#1F2937' : ApexTheme2025.colors.gray900,
+                                                fontSize: getFontSize(isLargeScreen ? 20 : (isPhone ? 14 : 13), deviceType),
+                                                fontWeight: '700',
+                                                color: ApexTheme2025.colors.gray900,
                                             }} numberOfLines={1}>
                                                 {userName}
                                             </Text>
@@ -987,28 +979,26 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                     </View>
 
                                     {/* Stats compactes */}
-                                    <View style={{ flexDirection: 'row', gap: isIPhone ? 5 : (isLargeScreen ? 12 : 6), flex: 1, justifyContent: 'center' }}>
+                                    <View style={{ flexDirection: 'row', gap: isLargeScreen ? 12 : 6, flex: 1, justifyContent: 'center' }}>
                                         {/* XP */}
                                         <View style={{
-                                            backgroundColor: isIPhone ? '#EEF2FF' : (ApexTheme2025.colors.primary + '20'),
-                                            borderRadius: isIPhone ? 10 : getBorderRadius(isLargeScreen ? 14 : 10, deviceType),
-                                            paddingHorizontal: isIPhone ? 8 : (isLargeScreen ? 14 : 8),
-                                            paddingVertical: isIPhone ? 3 : (isLargeScreen ? 8 : 4),
+                                            backgroundColor: ApexTheme2025.colors.primary + '20',
+                                            borderRadius: getBorderRadius(isLargeScreen ? 14 : 10, deviceType),
+                                            paddingHorizontal: isLargeScreen ? 14 : 8,
+                                            paddingVertical: isLargeScreen ? 8 : 4,
                                             alignItems: 'center',
                                         }}>
                                             <Text style={{
-                                                fontSize: isIPhone ? 14 : getFontSize(isLargeScreen ? 26 : (isPhone ? 16 : 14), deviceType),
-                                                fontFamily: isIPhone ? 'PlusJakartaSans_800ExtraBold' : undefined,
-                                                fontWeight: isIPhone ? undefined : '800',
-                                                color: isIPhone ? '#4F46E5' : ApexTheme2025.colors.primary,
+                                                fontSize: getFontSize(isLargeScreen ? 26 : (isPhone ? 16 : 14), deviceType),
+                                                fontWeight: '800',
+                                                color: ApexTheme2025.colors.primary,
                                             }}>
                                                 {totalXP}
                                             </Text>
                                             <Text style={{
-                                                fontSize: isIPhone ? 8 : getFontSize(isLargeScreen ? 13 : 9, deviceType),
-                                                fontFamily: isIPhone ? 'PlusJakartaSans_600SemiBold' : undefined,
-                                                color: isIPhone ? '#64748B' : ApexTheme2025.colors.gray600,
-                                                fontWeight: isIPhone ? undefined : '600',
+                                                fontSize: getFontSize(isLargeScreen ? 13 : 9, deviceType),
+                                                color: ApexTheme2025.colors.gray600,
+                                                fontWeight: '600',
                                             }}>
                                                 XP
                                             </Text>
@@ -1024,22 +1014,22 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                         navigation.navigate('Badges' as never);
                                     }}
                                             style={{
-                                                backgroundColor: isIPhone ? '#ECFDF5' : 'rgba(16, 185, 129, 0.05)',
-                                                borderRadius: isIPhone ? 10 : getBorderRadius(isLargeScreen ? 14 : 10, deviceType),
-                                                borderWidth: isIPhone ? 1 : 2,
-                                                borderColor: isIPhone ? '#D1FAE5' : 'rgba(16, 185, 129, 0.15)',
-                                                paddingHorizontal: isIPhone ? 6 : (isLargeScreen ? 14 : 8),
-                                                paddingVertical: isIPhone ? 3 : (isLargeScreen ? 8 : 4),
+                                                backgroundColor: 'rgba(16, 185, 129, 0.05)',
+                                                borderRadius: getBorderRadius(isLargeScreen ? 14 : 10, deviceType),
+                                                borderWidth: 2,
+                                                borderColor: 'rgba(16, 185, 129, 0.15)',
+                                                paddingHorizontal: isLargeScreen ? 14 : 8,
+                                                paddingVertical: isLargeScreen ? 8 : 4,
                                                 alignItems: 'center',
                                                 position: 'relative',
                                                 shadowColor: '#10B981',
-                                                shadowOffset: { width: 0, height: isIPhone ? 1 : 2 },
-                                                shadowOpacity: isIPhone ? 0.08 : 0.12,
-                                                shadowRadius: isIPhone ? 2 : 3,
-                                                elevation: isIPhone ? 1 : 2,
+                                                shadowOffset: { width: 0, height: 2 },
+                                                shadowOpacity: 0.12,
+                                                shadowRadius: 3,
+                                                elevation: 2,
                                             }}
                                         >
-                                            <Trophy size={isIPhone ? 16 : (isLargeScreen ? 24 : (isPhone ? 18 : 16))} color="#10B981" strokeWidth={2.5} />
+                                            <Trophy size={isLargeScreen ? 24 : (isPhone ? 18 : 16)} color="#10B981" strokeWidth={2.5} />
                                     {unseenBadgesCount > 0 && (
                                                 <View style={{
                                                     position: 'absolute',
@@ -1105,19 +1095,19 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                         <TouchableOpacity 
                                             onPress={logout}
                                             style={{
-                                                width: isIPhone ? 28 : (isLargeScreen ? 42 : 32),
-                                                height: isIPhone ? 28 : (isLargeScreen ? 42 : 32),
-                                                borderRadius: isIPhone ? 14 : (isLargeScreen ? 21 : 16),
-                                                backgroundColor: isIPhone ? '#F3F4F6' : ApexTheme2025.colors.gray100,
+                                                width: isLargeScreen ? 42 : 32,
+                                                height: isLargeScreen ? 42 : 32,
+                                                borderRadius: isLargeScreen ? 21 : 16,
+                                                backgroundColor: ApexTheme2025.colors.gray100,
                                                 justifyContent: 'center',
                                                 alignItems: 'center',
                                             }}
                                         >
                                             <View style={{
-                                                width: isIPhone ? 5 : (isLargeScreen ? 8 : 6),
-                                                height: isIPhone ? 5 : (isLargeScreen ? 8 : 6),
-                                                borderRadius: isIPhone ? 2.5 : (isLargeScreen ? 4 : 3),
-                                                backgroundColor: isIPhone ? '#374151' : ApexTheme2025.colors.gray700,
+                                                width: isLargeScreen ? 8 : 6,
+                                                height: isLargeScreen ? 8 : 6,
+                                                borderRadius: isLargeScreen ? 4 : 3,
+                                                backgroundColor: ApexTheme2025.colors.gray700,
                                             }} />
                                         </TouchableOpacity>
                             </View>
@@ -1126,12 +1116,12 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                 
                             {/* MINI BANNIÈRE HALL OF FAME (avec bouton inviter si solo + compact) */}
                             <View style={{
-                                backgroundColor: isIPhone ? '#FFFBEB' : 'rgba(255, 215, 0, 0.15)',
-                                borderRadius: isIPhone ? 12 : getBorderRadius(isLargeScreen ? 16 : 12, deviceType),
-                                padding: isIPhone ? 8 : getSpacing(isLargeScreen ? 14 : (isPhone ? 10 : 8), deviceType),
-                                marginBottom: isIPhone ? 10 : getSpacing(isLargeScreen ? 20 : (isPhone ? 16 : 12), deviceType),
+                                backgroundColor: 'rgba(255, 215, 0, 0.15)',
+                                borderRadius: getBorderRadius(isLargeScreen ? 16 : 12, deviceType),
+                                padding: getSpacing(isLargeScreen ? 14 : (isPhone ? 10 : 8), deviceType),
+                                marginBottom: getSpacing(isLargeScreen ? 20 : (isPhone ? 16 : 12), deviceType),
                                 borderWidth: 1,
-                                borderColor: isIPhone ? '#FDE68A' : 'rgba(255, 215, 0, 0.3)',
+                                borderColor: 'rgba(255, 215, 0, 0.3)',
                                 flexDirection: 'row',
                                 alignItems: 'center',
                                 justifyContent: 'space-between',
@@ -1139,43 +1129,41 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                 <TouchableOpacity
                                     onPress={() => navigation.navigate('HallOfFame' as never)}
                                     activeOpacity={0.8}
-                                    style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: isIPhone ? 8 : (isLargeScreen ? 12 : 8) }}
+                                    style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: isLargeScreen ? 12 : 8 }}
                                 >
                                     <View style={{
-                                        width: isIPhone ? 34 : (isLargeScreen ? 48 : 40),
-                                        height: isIPhone ? 34 : (isLargeScreen ? 48 : 40),
-                                        borderRadius: isIPhone ? 17 : (isLargeScreen ? 24 : 20),
-                                        backgroundColor: isIPhone ? '#FEF3C7' : 'rgba(255, 215, 0, 0.25)',
-                                        borderWidth: isIPhone ? 1 : 2,
-                                        borderColor: isIPhone ? '#FCD34D' : 'rgba(255, 215, 0, 0.4)',
+                                        width: isLargeScreen ? 48 : 40,
+                                        height: isLargeScreen ? 48 : 40,
+                                        borderRadius: isLargeScreen ? 24 : 20,
+                                        backgroundColor: 'rgba(255, 215, 0, 0.25)',
+                                        borderWidth: 2,
+                                        borderColor: 'rgba(255, 215, 0, 0.4)',
                                         justifyContent: 'center',
                                         alignItems: 'center',
                                         shadowColor: '#FFD700',
-                                        shadowOffset: { width: 0, height: isIPhone ? 1 : 2 },
-                                        shadowOpacity: isIPhone ? 0.1 : 0.15,
-                                        shadowRadius: isIPhone ? 2 : 4,
-                                        elevation: isIPhone ? 1 : 2,
+                                        shadowOffset: { width: 0, height: 2 },
+                                        shadowOpacity: 0.15,
+                                        shadowRadius: 4,
+                                        elevation: 2,
                                     }}>
-                                        <Crown size={isIPhone ? 18 : (isLargeScreen ? 28 : 22)} color="#F59E0B" strokeWidth={2} />
+                                        <Crown size={isLargeScreen ? 28 : 22} color="#FFD700" strokeWidth={2} />
                                     </View>
                                     <View style={{ flex: 1 }}>
                                         <Text style={{
-                                            fontSize: isIPhone ? 11 : getFontSize(isLargeScreen ? 18 : (isPhone ? 13 : 12), deviceType),
-                                            fontFamily: isIPhone ? 'PlusJakartaSans_700Bold' : undefined,
-                                            fontWeight: isIPhone ? undefined : '700',
-                                            color: isIPhone ? '#1F2937' : ApexTheme2025.colors.gray900,
+                                            fontSize: getFontSize(isLargeScreen ? 18 : (isPhone ? 13 : 12), deviceType),
+                                            fontWeight: '700',
+                                            color: ApexTheme2025.colors.gray900,
                                         }}>
                                             {t('dashboard.hall_of_fame')}
                                         </Text>
                                         <Text style={{
-                                            fontSize: isIPhone ? 10 : getFontSize(isLargeScreen ? 15 : (isPhone ? 11 : 10), deviceType),
-                                            fontFamily: isIPhone ? 'PlusJakartaSans_400Regular' : undefined,
-                                            color: isIPhone ? '#6B7280' : ApexTheme2025.colors.gray600,
+                                            fontSize: getFontSize(isLargeScreen ? 15 : (isPhone ? 11 : 10), deviceType),
+                                            color: ApexTheme2025.colors.gray600,
                                         }}>
                                             {totalXP} XP • {t('dashboard.see_leaderboard')}
                                         </Text>
                                     </View>
-                                    <Text style={{ fontSize: isIPhone ? 16 : (isLargeScreen ? 24 : 18), color: isIPhone ? '#9CA3AF' : ApexTheme2025.colors.gray400 }}>›</Text>
+                                    <Text style={{ fontSize: isLargeScreen ? 24 : 18, color: ApexTheme2025.colors.gray400 }}>›</Text>
                                 </TouchableOpacity>
                                 
                                 {/* Bouton Inviter (mode compact) - apparaît avec spring animation */}
@@ -1325,107 +1313,101 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                         {/* Titre de section */}
                         <Text style={{
                             fontSize: isIPadPortrait ? 22 : 18,
-                            fontWeight: isIPhone ? undefined : '700',
-                            color: isIPhone ? '#1F2937' : ApexTheme2025.colors.gray900,
-                            marginBottom: isIPhone ? 10 : (isLargeScreen ? 12 : 16),
-                            paddingHorizontal: isIPhone ? 2 : 4,
-                            fontFamily: isIPhone ? 'PlusJakartaSans_700Bold' : (isIPadPortrait ? 'PlusJakartaSans_700Bold' : undefined),
+                            fontWeight: '700',
+                            color: ApexTheme2025.colors.gray900,
+                            marginBottom: isLargeScreen ? 12 : 16,
+                            paddingHorizontal: 4,
+                            fontFamily: isIPadPortrait ? 'PlusJakartaSans_700Bold' : undefined,
                         }}>
                             {t('dashboard.daily_activities')}
                                 </Text>
                         
-                        {/* Cartes côte à côte sur iPad (paysage ET portrait) et iPhone, empilées sur mobile */}
+                        {/* Cartes côte à côte sur iPad (paysage ET portrait), empilées sur mobile */}
                         <View style={{
-                            flexDirection: isIPhone ? 'row' : (isLargeScreen ? 'row' : 'column'),
-                            gap: isIPhone ? 10 : (isIPadPortrait ? 16 : 12),
+                            flexDirection: isLargeScreen ? 'row' : 'column',
+                            gap: isIPadPortrait ? 16 : 12,
                         }}>
                             {/* Speed Challenges */}
                         <TouchableOpacity
                             style={{
-                                    flex: isIPhone ? 1 : (isLargeScreen ? 1 : undefined),
+                                    flex: isLargeScreen ? 1 : undefined,
                                 backgroundColor: '#FFFFFF',
-                                borderRadius: isIPhone ? 14 : (isIPadPortrait ? 20 : 16),
-                                    paddingVertical: isIPhone ? 14 : (isIPadPortrait ? 24 : 24),
-                                    paddingHorizontal: isIPhone ? 12 : (isIPadPortrait ? 20 : 20),
-                                flexDirection: isIPhone ? 'column' : 'row',
+                                borderRadius: isIPadPortrait ? 20 : 16,
+                                    paddingVertical: isIPadPortrait ? 24 : 24,
+                                    paddingHorizontal: isIPadPortrait ? 20 : 20,
+                                flexDirection: 'row',
                                 alignItems: 'center',
-                                    gap: isIPhone ? 10 : (isIPadPortrait ? 16 : 16),
-                                    minHeight: isIPhone ? 90 : (isIPadPortrait ? 100 : 100),
-                                    shadowColor: isIPhone ? '#64748B' : '#000',
-                                shadowOffset: { width: 0, height: isIPhone ? 1 : 2 },
-                                    shadowOpacity: isIPhone ? 0.06 : 0.08,
-                                shadowRadius: isIPhone ? 4 : 8,
-                                elevation: isIPhone ? 2 : 3,
+                                    gap: isIPadPortrait ? 16 : 16,
+                                    minHeight: isIPadPortrait ? 100 : 100,
+                                    shadowColor: '#000',
+                                shadowOffset: { width: 0, height: 2 },
+                                    shadowOpacity: 0.08,
+                                shadowRadius: 8,
+                                elevation: 3,
                             }}
                                 onPress={handleGoToSpeedDrills}
                                 activeOpacity={0.7}
                         >
                                 {/* Icône */}
                             <View style={{
-                                    width: isIPhone ? 44 : (isIPadPortrait ? 52 : 56),
-                                    height: isIPhone ? 44 : (isIPadPortrait ? 52 : 56),
-                                    borderRadius: isIPhone ? 22 : (isIPadPortrait ? 26 : 28),
-                                    backgroundColor: isIPhone ? '#FEF3C7' : 'rgba(245, 158, 11, 0.25)',
-                                    borderWidth: isIPhone ? 1 : 2,
-                                    borderColor: isIPhone ? '#FCD34D' : 'rgba(245, 158, 11, 0.4)',
+                                    width: isIPadPortrait ? 52 : 56,
+                                    height: isIPadPortrait ? 52 : 56,
+                                    borderRadius: isIPadPortrait ? 26 : 28,
+                                    backgroundColor: 'rgba(245, 158, 11, 0.25)',
+                                    borderWidth: 2,
+                                    borderColor: 'rgba(245, 158, 11, 0.4)',
                                 justifyContent: 'center',
                                 alignItems: 'center',
                                     shadowColor: '#F59E0B',
-                                    shadowOffset: { width: 0, height: isIPhone ? 1 : 3 },
-                                    shadowOpacity: isIPhone ? 0.1 : 0.2,
-                                    shadowRadius: isIPhone ? 2 : 5,
-                                    elevation: isIPhone ? 1 : 3,
+                                    shadowOffset: { width: 0, height: 3 },
+                                    shadowOpacity: 0.2,
+                                    shadowRadius: 5,
+                                    elevation: 3,
                             }}>
-                                    <Zap size={isIPhone ? 22 : 28} color="#F59E0B" strokeWidth={2.5} />
+                                    <Zap size={28} color="#F59E0B" strokeWidth={2.5} />
                             </View>
                                 
                                 {/* Contenu */}
-                                <View style={{ flex: isIPhone ? undefined : 1, alignItems: isIPhone ? 'center' : undefined }}>
+                                <View style={{ flex: 1 }}>
                                 <Text style={{
-                                        fontSize: isIPhone ? 13 : 19,
-                                    fontWeight: isIPhone ? undefined : '700',
-                                    fontFamily: isIPhone ? 'PlusJakartaSans_700Bold' : undefined,
-                                    color: isIPhone ? '#1F2937' : ApexTheme2025.colors.gray900,
-                                        marginBottom: isIPhone ? 2 : 5,
-                                        textAlign: isIPhone ? 'center' : undefined,
+                                        fontSize: 19,
+                                    fontWeight: '700',
+                                    color: ApexTheme2025.colors.gray900,
+                                        marginBottom: 5,
                                 }}>
                                         {t('speed_drills.title')}
                                 </Text>
-                                {!isIPhone && (
                                 <Text style={{
                                         fontSize: 16,
                                     color: ApexTheme2025.colors.gray600,
                                 }}>
                                         {t('speed_drills.train')}
                                 </Text>
-                                )}
                             </View>
                                 
                                 {/* Badge notification + Flèche */}
-                                {!isIPhone && (
                                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
                                     <Text style={{ fontSize: 18, color: ApexTheme2025.colors.gray400 }}>›</Text>
                                 </View>
-                                )}
                             </TouchableOpacity>
 
                             {/* Défi Quotidien */}
                             <TouchableOpacity 
                                 style={{
-                                    flex: isIPhone ? 1 : (isLargeScreen ? 1 : undefined),
+                                    flex: isLargeScreen ? 1 : undefined,
                                     backgroundColor: '#FFFFFF',
-                                    borderRadius: isIPhone ? 14 : (isIPadPortrait ? 20 : 16),
-                                    paddingVertical: isIPhone ? 14 : (isIPadPortrait ? 24 : 24),
-                                    paddingHorizontal: isIPhone ? 12 : (isIPadPortrait ? 20 : 20),
-                                    flexDirection: isIPhone ? 'column' : 'row',
+                                    borderRadius: isIPadPortrait ? 20 : 16,
+                                    paddingVertical: isIPadPortrait ? 24 : 24,
+                                    paddingHorizontal: isIPadPortrait ? 20 : 20,
+                                    flexDirection: 'row',
                                     alignItems: 'center',
-                                    gap: isIPhone ? 10 : (isIPadPortrait ? 16 : 16),
-                                    minHeight: isIPhone ? 90 : (isIPadPortrait ? 100 : 100),
-                                    shadowColor: isIPhone ? '#64748B' : '#000',
-                                shadowOffset: { width: 0, height: isIPhone ? 1 : 2 },
-                                    shadowOpacity: isIPhone ? 0.06 : 0.08,
-                                    shadowRadius: isIPhone ? 4 : 8,
-                                    elevation: isIPhone ? 2 : 3,
+                                    gap: isIPadPortrait ? 16 : 16,
+                                    minHeight: isIPadPortrait ? 100 : 100,
+                                    shadowColor: '#000',
+                                shadowOffset: { width: 0, height: 2 },
+                                    shadowOpacity: 0.08,
+                                    shadowRadius: 8,
+                                    elevation: 3,
                                 }}
                                 onPress={async () => {
                                     // Marquer le défi comme vu
@@ -1439,27 +1421,26 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                             >
                                 {/* Icône */}
                                 <View style={{
-                                    width: isIPhone ? 44 : (isIPadPortrait ? 52 : 56),
-                                    height: isIPhone ? 44 : (isIPadPortrait ? 52 : 56),
-                                    borderRadius: isIPhone ? 22 : (isIPadPortrait ? 26 : 28),
-                                    backgroundColor: isIPhone ? '#EEF2FF' : 'rgba(59, 130, 246, 0.05)',
-                                    borderWidth: isIPhone ? 1 : 2,
-                                    borderColor: isIPhone ? '#C7D2FE' : 'rgba(59, 130, 246, 0.15)',
+                                    width: isIPadPortrait ? 52 : 56,
+                                    height: isIPadPortrait ? 52 : 56,
+                                    borderRadius: isIPadPortrait ? 26 : 28,
+                                    backgroundColor: 'rgba(59, 130, 246, 0.05)',
+                                    borderWidth: 2,
+                                    borderColor: 'rgba(59, 130, 246, 0.15)',
                                     justifyContent: 'center',
                                     alignItems: 'center',
                                     shadowColor: '#3B82F6',
-                                    shadowOffset: { width: 0, height: isIPhone ? 1 : 3 },
-                                    shadowOpacity: isIPhone ? 0.1 : 0.2,
-                                    shadowRadius: isIPhone ? 2 : 5,
-                                    elevation: isIPhone ? 1 : 3,
+                                    shadowOffset: { width: 0, height: 3 },
+                                    shadowOpacity: 0.2,
+                                    shadowRadius: 5,
+                                    elevation: 3,
                                 }}>
-                                    <Target size={isIPhone ? 22 : 28} color="#3B82F6" strokeWidth={2.5} />
+                                    <Target size={28} color="#3B82F6" strokeWidth={2.5} />
                                 </View>
                                 
                                 {/* Contenu */}
-                                <View style={{ flex: isIPhone ? undefined : 1, alignItems: isIPhone ? 'center' : undefined }}>
+                                <View style={{ flex: 1 }}>
                                     {/* Label Violet: Weekly ou Daily + Rappel check-in */}
-                                    {!isIPhone && (
                                     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 5 }}>
                                         <Text
                                             style={{
@@ -1488,25 +1469,22 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                             </View>
                                         )}
                                     </View>
-                                    )}
                                     
                                     <Text style={{
-                                        fontSize: isIPhone ? 13 : (isIPadPortrait ? 21 : 19),
-                                        fontWeight: isIPhone ? undefined : '700',
-                                        fontFamily: isIPhone ? 'PlusJakartaSans_700Bold' : (isIPadPortrait ? 'PlusJakartaSans_700Bold' : undefined),
-                                        color: isIPhone ? '#1F2937' : ApexTheme2025.colors.gray900,
+                                        fontSize: isIPadPortrait ? 21 : 19,
+                                        fontWeight: '700',
+                                        fontFamily: isIPadPortrait ? 'PlusJakartaSans_700Bold' : undefined,
+                                        color: ApexTheme2025.colors.gray900,
                                         marginBottom: 0,
-                                        textAlign: isIPhone ? 'center' : undefined,
                                     }}>
                                         {participateInLiveShow ? t('daily_challenge.show_title') : t('daily_challenge.weekly_title')}
                                     </Text>
                                     
                                     {/* ✨ NOUVEAU : Toggle Défi Show sous le texte */}
-                                    {!isIPhone && (
                                     <View style={{
                                         flexDirection: 'row',
                                         alignItems: 'center',
-                                        flexWrap: 'wrap', // Permet le retour à la ligne si trop large
+                                        flexWrap: 'wrap',
                                         marginTop: 10,
                                         paddingTop: 8,
                                         borderTopWidth: 1,
@@ -1514,7 +1492,7 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                         opacity: (hasParentPriorityChallenge || !isSoloExplorer) ? 0.4 : 1,
                                     }}>
                                         <Text style={{
-                                            fontSize: 14, // Augmenté de 12 à 14
+                                            fontSize: 14,
                                             color: (hasParentPriorityChallenge || !isSoloExplorer) ? ApexTheme2025.colors.gray400 : ApexTheme2025.colors.gray600,
                                             marginRight: 8,
                                             fontWeight: '600',
@@ -1528,22 +1506,22 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                             trackColor={{ false: '#D1D5DB', true: '#A78BFA' }}
                                             thumbColor={participateInLiveShow ? '#7C3AED' : '#F3F4F6'}
                                             ios_backgroundColor="#D1D5DB"
-                                            style={{ transform: [{ scaleX: 0.8 }, { scaleY: 0.8 }] }} // Augmenté de 0.7 à 0.8
+                                            style={{ transform: [{ scaleX: 0.8 }, { scaleY: 0.8 }] }}
                                         />
                                         
                                         {/* 🔥 NOUVEAU : Décompte si Défi Show activé et < 3 jours */}
                                         {(() => {
                                             const today = new Date();
-                                            const dayOfWeek = today.getDay(); // 0 = Dimanche
+                                            const dayOfWeek = today.getDay();
                                             const daysUntilSunday = dayOfWeek === 0 ? 0 : (7 - dayOfWeek);
                                             
                                             if (participateInLiveShow && !hasParentPriorityChallenge && daysUntilSunday <= 3) {
                                                 return (
                                                     <Text style={{
-                                                        fontSize: 13, // Augmenté de 11 à 13
+                                                        fontSize: 13,
                                                         color: daysUntilSunday === 0 ? '#EF4444' : '#F59E0B',
                                                         fontWeight: '700',
-                                                        marginLeft: 8, // Augmenté de 6 à 8
+                                                        marginLeft: 8,
                                                     }}>
                                                         {daysUntilSunday === 0 ? `🔴 ${t('global.today')}` : `🔥 ${daysUntilSunday}${t('global.days_short')}`}
                                                     </Text>
@@ -1552,13 +1530,10 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                             return null;
                                         })()}
                                     </View>
-                                    )}
                                 </View>
                                 
                                 {/* Flèche */}
-                                {!isIPhone && (
                                 <Text style={{ fontSize: 18, color: ApexTheme2025.colors.gray400 }}>›</Text>
-                                )}
                         </TouchableOpacity>
                         </View>
                     </Animatable.View>
