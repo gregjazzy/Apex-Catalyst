@@ -29,7 +29,9 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
   
   // Pour la page d'accueil, on considère iPad et Desktop comme "large screen"
   // MAIS en mode portrait sur iPad, on utilise le layout vertical comme sur mobile
-  const isLargeScreen = (isTablet || isDesktop) && !isPortrait;
+  // FIX: Détection plus robuste basée sur les dimensions réelles
+  const isActuallyLandscape = screenWidth > screenHeight && screenWidth > 900;
+  const isLargeScreen = (isTablet || isDesktop || screenWidth > 900) && isActuallyLandscape;
   
   // Image de fond : toujours visible sur iPad/Desktop (même en portrait)
   const showBackgroundImage = isTablet || isDesktop;
@@ -172,8 +174,8 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
           locations={[0, 0.3, 0.7, 1]}
           style={{ flex: 1, overflow: 'visible' }}
         >
-          {/* Sélecteur de langue pour Desktop Web uniquement */}
-          {isWeb && isLargeScreen && (
+          {/* Sélecteur de langue pour iPad paysage et Desktop */}
+          {isLargeScreen && (
             <TouchableOpacity 
               onPress={() => {
                 const currentLang = i18n.language.substring(0, 2);
@@ -182,23 +184,31 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
               }}
               style={{ 
                 position: 'absolute',
-                top: 40,
-                right: 40,
+                top: 50,
+                right: 32,
                 zIndex: 100,
-                padding: 10,
-                backgroundColor: 'rgba(255, 255, 255, 0.2)',
+                flexDirection: 'row',
+                alignItems: 'center',
+                gap: 8,
+                paddingVertical: 10,
+                paddingHorizontal: 16,
+                backgroundColor: 'rgba(255, 255, 255, 0.95)',
                 borderRadius: 30,
-                borderWidth: 1,
-                borderColor: 'rgba(255, 255, 255, 0.4)',
                 shadowColor: '#000',
                 shadowOffset: { width: 0, height: 2 },
                 shadowOpacity: 0.1,
-                shadowRadius: 4,
-                backdropFilter: 'blur(10px)',
+                shadowRadius: 8,
               }}
             >
-              <Text style={{ fontSize: 28 }}>
+              <Text style={{ fontSize: 24 }}>
                 {i18n.language.substring(0, 2) === 'fr' ? '🇫🇷' : '🇬🇧'}
+              </Text>
+              <Text style={{ 
+                fontSize: 15, 
+                fontWeight: '600', 
+                color: '#374151',
+              }}>
+                {i18n.language.substring(0, 2) === 'fr' ? 'FR' : 'EN'}
               </Text>
             </TouchableOpacity>
           )}
@@ -623,13 +633,13 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
           style={{ flex: 1 }}
         >
       <SafeAreaView style={[styles.safeArea, { backgroundColor: 'transparent' }]}>
-            {/* Bouton Retour pour iPad */}
+            {/* Bouton Retour pour iPad - positionné sous la barre d'état */}
             {isLargeScreen && (
               <TouchableOpacity 
                 onPress={() => setStep('role_choice')}
                 style={{
                   position: 'absolute',
-                  top: 20,
+                  top: 50,
                   left: 32,
                   zIndex: 10,
                   backgroundColor: 'rgba(255, 255, 255, 0.95)',
@@ -652,6 +662,45 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
                   fontWeight: '600',
                 }}>
                   {t('auth.back_button')}
+                </Text>
+              </TouchableOpacity>
+            )}
+            
+            {/* Sélecteur de langue pour iPad paysage */}
+            {isLargeScreen && (
+              <TouchableOpacity 
+                onPress={() => {
+                  const currentLang = i18n.language.substring(0, 2);
+                  const nextLang = currentLang === 'fr' ? 'en' : 'fr';
+                  i18n.changeLanguage(nextLang);
+                }}
+                style={{ 
+                  position: 'absolute',
+                  top: 50,
+                  right: 32,
+                  zIndex: 10,
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  gap: 8,
+                  paddingVertical: 10,
+                  paddingHorizontal: 16,
+                  backgroundColor: 'rgba(255, 255, 255, 0.95)',
+                  borderRadius: 30,
+                  shadowColor: '#000',
+                  shadowOffset: { width: 0, height: 2 },
+                  shadowOpacity: 0.1,
+                  shadowRadius: 8,
+                }}
+              >
+                <Text style={{ fontSize: 24 }}>
+                  {i18n.language.substring(0, 2) === 'fr' ? '🇫🇷' : '🇬🇧'}
+                </Text>
+                <Text style={{ 
+                  fontSize: 15, 
+                  fontWeight: '600', 
+                  color: '#374151',
+                }}>
+                  {i18n.language.substring(0, 2) === 'fr' ? 'FR' : 'EN'}
                 </Text>
               </TouchableOpacity>
             )}
@@ -1143,13 +1192,13 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
           style={{ flex: 1 }}
         >
       <SafeAreaView style={[styles.safeArea, { backgroundColor: 'transparent' }]}>
-            {/* Bouton Retour pour iPad */}
+            {/* Bouton Retour pour iPad - positionné sous la barre d'état */}
             {isLargeScreen && (
               <TouchableOpacity 
                 onPress={() => setStep('role_choice')}
                 style={{
                   position: 'absolute',
-                  top: 20,
+                  top: 50,
                   left: 32,
                   zIndex: 10,
                   backgroundColor: 'rgba(255, 255, 255, 0.95)',
@@ -1172,6 +1221,45 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
                   fontWeight: '600',
                 }}>
                   {t('auth.back_button')}
+                </Text>
+              </TouchableOpacity>
+            )}
+            
+            {/* Sélecteur de langue pour iPad paysage */}
+            {isLargeScreen && (
+              <TouchableOpacity 
+                onPress={() => {
+                  const currentLang = i18n.language.substring(0, 2);
+                  const nextLang = currentLang === 'fr' ? 'en' : 'fr';
+                  i18n.changeLanguage(nextLang);
+                }}
+                style={{ 
+                  position: 'absolute',
+                  top: 50,
+                  right: 32,
+                  zIndex: 10,
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  gap: 8,
+                  paddingVertical: 10,
+                  paddingHorizontal: 16,
+                  backgroundColor: 'rgba(255, 255, 255, 0.95)',
+                  borderRadius: 30,
+                  shadowColor: '#000',
+                  shadowOffset: { width: 0, height: 2 },
+                  shadowOpacity: 0.1,
+                  shadowRadius: 8,
+                }}
+              >
+                <Text style={{ fontSize: 24 }}>
+                  {i18n.language.substring(0, 2) === 'fr' ? '🇫🇷' : '🇬🇧'}
+                </Text>
+                <Text style={{ 
+                  fontSize: 15, 
+                  fontWeight: '600', 
+                  color: '#374151',
+                }}>
+                  {i18n.language.substring(0, 2) === 'fr' ? 'FR' : 'EN'}
                 </Text>
               </TouchableOpacity>
             )}
