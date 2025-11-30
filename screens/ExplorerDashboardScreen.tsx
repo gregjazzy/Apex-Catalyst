@@ -34,7 +34,8 @@ const BlockSeparator: React.FC<{
     completedCount: number;
     t: any;
     isIPadLandscape?: boolean;
-}> = ({ block, moduleCount, completedCount, t, isIPadLandscape = false }) => {
+    isIPadPortrait?: boolean;
+}> = ({ block, moduleCount, completedCount, t, isIPadLandscape = false, isIPadPortrait = false }) => {
     const blockTitle = t(block.titleKey);
     
     // Map des icônes Lucide
@@ -121,7 +122,76 @@ const BlockSeparator: React.FC<{
         );
     }
     
-    // Version originale (mobile)
+    // Version iPad Portrait - design intermédiaire (plus grand que mobile, cohérent avec paysage)
+    if (isIPadPortrait) {
+        return (
+            <View style={{
+                marginTop: 8,
+                marginBottom: 20,
+                paddingVertical: 18,
+                paddingHorizontal: 22,
+                backgroundColor: '#FFFFFF',
+                borderRadius: 18,
+                borderWidth: 1,
+                borderColor: '#E2E8F0',
+                shadowColor: '#64748B',
+                shadowOffset: { width: 0, height: 2 },
+                shadowOpacity: 0.06,
+                shadowRadius: 8,
+                elevation: 2,
+            }}>
+                <View style={{
+                    flexDirection: 'row',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                }}>
+                    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14, flex: 1 }}>
+                        <View style={{
+                            width: 44,
+                            height: 44,
+                            borderRadius: 12,
+                            backgroundColor: block.color + '15',
+                            borderWidth: 2,
+                            borderColor: block.color + '30',
+                            justifyContent: 'center',
+                            alignItems: 'center',
+                        }}>
+                            <IconComponent size={22} color={block.color} strokeWidth={2.5} />
+                        </View>
+                        <Text style={{
+                            fontSize: 18,
+                            fontFamily: 'PlusJakartaSans_700Bold',
+                            color: '#1F2937',
+                        }}>{blockTitle}</Text>
+                    </View>
+                    
+                    {/* Badge de progression */}
+                    <View style={{
+                        backgroundColor: completedCount === moduleCount ? '#F0FDF4' : '#F8FAFC',
+                        paddingHorizontal: 14,
+                        paddingVertical: 8,
+                        borderRadius: 10,
+                        borderWidth: 1,
+                        borderColor: completedCount === moduleCount ? '#BBF7D0' : '#E2E8F0',
+                        flexDirection: 'row',
+                        alignItems: 'center',
+                        gap: 6,
+                    }}>
+                        {completedCount === moduleCount && (
+                            <Check size={16} color="#16A34A" strokeWidth={3} />
+                        )}
+                        <Text style={{
+                            fontSize: 15,
+                            fontFamily: 'PlusJakartaSans_700Bold',
+                            color: completedCount === moduleCount ? '#16A34A' : '#64748B',
+                        }}>{completedCount}/{moduleCount}</Text>
+                    </View>
+                </View>
+            </View>
+        );
+    }
+    
+    // Version originale (mobile - iPhone/Android)
     return (
         <View style={styles.blockSeparator}>
             <View style={styles.separatorContent}>
@@ -420,6 +490,10 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
     const { t, i18n } = useTranslation();
     const { deviceType, isPhone, isTablet, isDesktop } = useResponsive();
     const isLargeScreen = isTablet || isDesktop;
+    
+    // 📱 iPad Portrait : tablette en mode portrait (optimisations spécifiques)
+    const { width: screenWidth, height: screenHeight } = Dimensions.get('window');
+    const isIPadPortrait = (isTablet || screenWidth >= 768) && screenHeight > screenWidth;
     const [modules, setModules] = useState<Module[]>([]);
     const [badges, setBadges] = useState<EarnedBadge[]>([]);
     const [speedDrillStats, setSpeedDrillStats] = useState<SpeedDrillStats | null>(null);
@@ -490,20 +564,11 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
         return () => subscription?.remove();
     }, [isSidebarCollapsed]);
     
-    // Animation du sidebar avec LayoutAnimation pour un rendu plus fluide
+    // Animation du sidebar - optimisée
     useEffect(() => {
-        // Configurer l'animation native du layout
-        LayoutAnimation.configureNext({
-            duration: 250,
-            update: {
-                type: LayoutAnimation.Types.easeInEaseOut,
-                property: LayoutAnimation.Properties.scaleXY,
-            },
-        });
-        
         Animated.timing(sidebarWidth, {
             toValue: isSidebarCollapsed ? 70 : 240,
-            duration: 250,
+            duration: 180, // Réduit pour moins de lag perçu
             useNativeDriver: false,
         }).start();
     }, [isSidebarCollapsed, sidebarWidth]);
@@ -1171,28 +1236,30 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                         </Animatable.View>
                     )}
                     
-                    {/* TITRE PRINCIPAL - UNIQUEMENT IPAD */}
+                    {/* TITRE PRINCIPAL - IPAD (paysage ET portrait) */}
                     {isLargeScreen && (
                         <View style={{
-                            marginBottom: 28,
-                            paddingBottom: 20,
+                            marginBottom: isIPadPortrait ? 24 : 28,
+                            paddingBottom: isIPadPortrait ? 16 : 20,
                             borderBottomWidth: 1,
                             borderBottomColor: ApexTheme2025.colors.gray200,
                         }}>
                             <Text style={{
-                                fontSize: 36,
+                                fontSize: isIPadPortrait ? 30 : 36,
                                 fontWeight: '800',
                                 color: ApexTheme2025.colors.gray900,
                                 marginBottom: 6,
                                 letterSpacing: -0.5,
+                                fontFamily: 'PlusJakartaSans_800ExtraBold',
                             }}>
                                 {t('mentor.dashboard')}
                             </Text>
                             <Text style={{
-                                fontSize: 17,
+                                fontSize: isIPadPortrait ? 15 : 17,
                                 color: ApexTheme2025.colors.gray600,
                                 fontWeight: '500',
                                 letterSpacing: 0.2,
+                                fontFamily: 'PlusJakartaSans_500Medium',
                             }}>
                                 {t('dashboard.welcome_message') || 'Bienvenue dans ton espace d\'apprentissage'}
                             </Text>
@@ -1242,32 +1309,33 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                     <Animatable.View animation="fadeIn" delay={300} style={{ marginBottom: isLargeScreen ? 12 : 24 }}>
                         {/* Titre de section */}
                         <Text style={{
-                            fontSize: 18,
+                            fontSize: isIPadPortrait ? 22 : 18,
                             fontWeight: '700',
                             color: ApexTheme2025.colors.gray900,
                             marginBottom: isLargeScreen ? 12 : 16,
                             paddingHorizontal: 4,
+                            fontFamily: isIPadPortrait ? 'PlusJakartaSans_700Bold' : undefined,
                         }}>
                             {t('dashboard.daily_activities')}
                                 </Text>
                         
-                        {/* Cartes côte à côte sur iPad, empilées sur iPhone */}
+                        {/* Cartes côte à côte sur iPad (paysage ET portrait), empilées sur mobile */}
                         <View style={{
                             flexDirection: isLargeScreen ? 'row' : 'column',
-                            gap: 12,
+                            gap: isIPadPortrait ? 16 : 12,
                         }}>
                             {/* Speed Challenges */}
                         <TouchableOpacity
                             style={{
                                     flex: isLargeScreen ? 1 : undefined,
                                 backgroundColor: '#FFFFFF',
-                                borderRadius: 16,
-                                    paddingVertical: 24, // Augmenté pour plus de hauteur
-                                    paddingHorizontal: 20,
+                                borderRadius: isIPadPortrait ? 20 : 16,
+                                    paddingVertical: isIPadPortrait ? 24 : 24,
+                                    paddingHorizontal: isIPadPortrait ? 20 : 20,
                                 flexDirection: 'row',
                                 alignItems: 'center',
-                                    gap: 16,
-                                    minHeight: 100, // Hauteur minimum garantie
+                                    gap: isIPadPortrait ? 16 : 16,
+                                    minHeight: isIPadPortrait ? 100 : 100,
                                     shadowColor: '#000',
                                 shadowOffset: { width: 0, height: 2 },
                                     shadowOpacity: 0.08,
@@ -1279,9 +1347,9 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                         >
                                 {/* Icône */}
                             <View style={{
-                                    width: 56,
-                                    height: 56,
-                                    borderRadius: 28,
+                                    width: isIPadPortrait ? 52 : 56,
+                                    height: isIPadPortrait ? 52 : 56,
+                                    borderRadius: isIPadPortrait ? 26 : 28,
                                     backgroundColor: 'rgba(245, 158, 11, 0.25)',
                                     borderWidth: 2,
                                     borderColor: 'rgba(245, 158, 11, 0.4)',
@@ -1325,13 +1393,13 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                 style={{
                                     flex: isLargeScreen ? 1 : undefined,
                                     backgroundColor: '#FFFFFF',
-                                    borderRadius: 16,
-                                    paddingVertical: 24, // Augmenté pour plus de hauteur
-                                    paddingHorizontal: 20,
+                                    borderRadius: isIPadPortrait ? 20 : 16,
+                                    paddingVertical: isIPadPortrait ? 24 : 24,
+                                    paddingHorizontal: isIPadPortrait ? 20 : 20,
                                     flexDirection: 'row',
                                     alignItems: 'center',
-                                    gap: 16,
-                                    minHeight: 100, // Hauteur minimum garantie
+                                    gap: isIPadPortrait ? 16 : 16,
+                                    minHeight: isIPadPortrait ? 100 : 100,
                                     shadowColor: '#000',
                                 shadowOffset: { width: 0, height: 2 },
                                     shadowOpacity: 0.08,
@@ -1350,9 +1418,9 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                             >
                                 {/* Icône */}
                                 <View style={{
-                                    width: 56,
-                                    height: 56,
-                                    borderRadius: 28,
+                                    width: isIPadPortrait ? 52 : 56,
+                                    height: isIPadPortrait ? 52 : 56,
+                                    borderRadius: isIPadPortrait ? 26 : 28,
                                     backgroundColor: 'rgba(59, 130, 246, 0.05)',
                                     borderWidth: 2,
                                     borderColor: 'rgba(59, 130, 246, 0.15)',
@@ -1373,9 +1441,10 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 5 }}>
                                         <Text
                                             style={{
-                                                fontSize: 16,
+                                                fontSize: isIPadPortrait ? 18 : 16,
                                                 color: ApexTheme2025.colors.primary,
                                                 fontWeight: '600',
+                                                fontFamily: isIPadPortrait ? 'PlusJakartaSans_600SemiBold' : undefined,
                                             }}
                                         >
                                             {participateInLiveShow ? t('daily_challenge.weekly_label') : t('daily_challenge.daily_label')}
@@ -1399,10 +1468,11 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                     </View>
                                     
                                     <Text style={{
-                                        fontSize: 19,
+                                        fontSize: isIPadPortrait ? 21 : 19,
                                         fontWeight: '700',
                                         color: ApexTheme2025.colors.gray900,
                                         marginBottom: 0,
+                                        fontFamily: isIPadPortrait ? 'PlusJakartaSans_700Bold' : undefined,
                                     }}>
                                         {participateInLiveShow ? t('daily_challenge.show_title') : t('daily_challenge.weekly_title')}
                                     </Text>
@@ -1524,6 +1594,7 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                     completedCount={completedInBlock}
                                     t={t}
                                     isIPadLandscape={isLargeScreen && !isPortrait}
+                                    isIPadPortrait={isIPadPortrait}
                                 />
                                 
                                 {/* Tous les modules du bloc (toujours visibles) */}

@@ -36,6 +36,9 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
   // Image de fond : toujours visible sur iPad/Desktop (même en portrait)
   const showBackgroundImage = isTablet || isDesktop;
   
+  // Sélecteur de langue visible sur iPad (portrait ET paysage) et Desktop
+  const showLanguageSelector = isTablet || isDesktop || screenWidth >= 768;
+  
   // États
   const [step, setStep] = useState<'role_choice' | 'explorer' | 'mentor'>('role_choice');
   const [mentorMode, setMentorMode] = useState<'login' | 'signup'>('login');
@@ -174,8 +177,8 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
           locations={[0, 0.3, 0.7, 1]}
           style={{ flex: 1, overflow: 'visible' }}
         >
-          {/* Sélecteur de langue pour iPad paysage et Desktop */}
-          {isLargeScreen && (
+          {/* Sélecteur de langue pour iPad (portrait ET paysage) et Desktop */}
+          {showLanguageSelector && (
             <TouchableOpacity 
               onPress={() => {
                 const currentLang = i18n.language.substring(0, 2);
@@ -666,8 +669,8 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
               </TouchableOpacity>
             )}
             
-            {/* Sélecteur de langue pour iPad paysage */}
-            {isLargeScreen && (
+            {/* Sélecteur de langue pour iPad (portrait ET paysage) et Desktop */}
+            {showLanguageSelector && (
               <TouchableOpacity 
                 onPress={() => {
                   const currentLang = i18n.language.substring(0, 2);
@@ -1225,8 +1228,8 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
               </TouchableOpacity>
             )}
             
-            {/* Sélecteur de langue pour iPad paysage */}
-            {isLargeScreen && (
+            {/* Sélecteur de langue pour iPad (portrait ET paysage) et Desktop */}
+            {showLanguageSelector && (
               <TouchableOpacity 
                 onPress={() => {
                   const currentLang = i18n.language.substring(0, 2);

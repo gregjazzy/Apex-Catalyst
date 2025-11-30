@@ -1230,6 +1230,61 @@ export const createExplorerProfile = async (mentorId: string, name: string): Pro
 };
 
 /**
+ * Délie un explorateur du mentor (met mentor_id à NULL).
+ * L'explorateur devient autonome et peut être relié à un autre mentor plus tard.
+ */
+export const unlinkExplorer = async (explorerUuid: string): Promise<boolean> => {
+    const { error } = await supabase
+        .from('explorers')
+        .update({ mentor_id: null, is_solo: true })
+        .eq('explorer_uuid', explorerUuid);
+
+    if (error) {
+        console.error("Erreur lors du délinkage de l'explorateur:", error);
+        throw new Error("Impossible de délier l'explorateur.");
+    }
+    
+    return true;
+};
+
+/**
+ * Supprime définitivement un explorateur et toutes ses données.
+ * À utiliser avec précaution !
+ */
+export const deleteExplorer = async (explorerUuid: string): Promise<boolean> => {
+    // D'abord supprimer la progression
+    await supabase
+        .from('explorer_progress')
+        .delete()
+        .eq('user_id', explorerUuid);
+    
+    // Supprimer les réponses aux défis quotidiens
+    await supabase
+        .from('daily_challenge_responses')
+        .delete()
+        .eq('explorer_id', explorerUuid);
+    
+    // Supprimer les stats speed drill
+    await supabase
+        .from('speed_drill_stats')
+        .delete()
+        .eq('explorer_id', explorerUuid);
+    
+    // Enfin supprimer l'explorateur
+    const { error } = await supabase
+        .from('explorers')
+        .delete()
+        .eq('explorer_uuid', explorerUuid);
+
+    if (error) {
+        console.error("Erreur lors de la suppression de l'explorateur:", error);
+        throw new Error("Impossible de supprimer l'explorateur.");
+    }
+    
+    return true;
+};
+
+/**
  * Récupère la progression d'un défi spécifique pour un explorateur.
  */
 export const fetchExplorerProgressForDefi = async (

@@ -22,9 +22,10 @@ const DailyReportScreen: React.FC<DailyReportScreenProps> = ({ navigation, route
     const [rating, setRating] = useState<number | null>(null);
     const [submitting, setSubmitting] = useState(false);
     
-    // Détection iPad paysage
+    // Détection iPad paysage et portrait
     const { width, height } = useWindowDimensions();
     const isIPadLandscape = width >= 1024 && width > height;
+    const isIPadPortrait = width >= 768 && height > width && !isIPadLandscape;
     
 
     const handleSubmit = async () => {
@@ -67,7 +68,9 @@ const DailyReportScreen: React.FC<DailyReportScreenProps> = ({ navigation, route
     };
 
     // ============ RENDU iPad PAYSAGE ============
-    if (isIPadLandscape) {
+    // Rendu iPad (paysage ET portrait)
+    const isIPad = isIPadLandscape || isIPadPortrait;
+    if (isIPad) {
         return (
             <SafeAreaView style={iPadStyles.safeArea}>
                 <ScrollView 
@@ -83,10 +86,10 @@ const DailyReportScreen: React.FC<DailyReportScreenProps> = ({ navigation, route
                         <Text style={iPadStyles.subtitle}>{t('daily_challenge.report_subtitle')}</Text>
                     </View>
 
-                    {/* Layout 2 colonnes */}
-                    <View style={iPadStyles.columns}>
+                    {/* Layout 2 colonnes (paysage) ou 1 colonne (portrait) */}
+                    <View style={[iPadStyles.columns, isIPadPortrait && { flexDirection: 'column' }]}>
                         {/* Colonne gauche */}
-                        <View style={iPadStyles.leftColumn}>
+                        <View style={[iPadStyles.leftColumn, isIPadPortrait && { flex: undefined, marginRight: 0, marginBottom: 0 }]}>
                             {/* Question 1 */}
                             <View style={iPadStyles.questionCard}>
                                 <View style={iPadStyles.questionHeader}>
@@ -97,7 +100,7 @@ const DailyReportScreen: React.FC<DailyReportScreenProps> = ({ navigation, route
                                 </View>
                                 <TextInputWithVoice
                                     containerStyle={{ flex: 1 }}
-                                    style={iPadStyles.textInput}
+                                    style={[iPadStyles.textInput, isIPadPortrait && { minHeight: 120 }]}
                                     placeholder={t('daily_challenge.what_did_placeholder')}
                                     multiline
                                     value={whatDid}
@@ -116,7 +119,7 @@ const DailyReportScreen: React.FC<DailyReportScreenProps> = ({ navigation, route
                                 </View>
                                 <TextInputWithVoice
                                     containerStyle={{ flex: 1 }}
-                                    style={iPadStyles.textInput}
+                                    style={[iPadStyles.textInput, isIPadPortrait && { minHeight: 120 }]}
                                     placeholder={t('daily_challenge.how_went_placeholder')}
                                     multiline
                                     value={howWent}
@@ -127,7 +130,7 @@ const DailyReportScreen: React.FC<DailyReportScreenProps> = ({ navigation, route
                         </View>
 
                         {/* Colonne droite */}
-                        <View style={iPadStyles.rightColumn}>
+                        <View style={[iPadStyles.rightColumn, isIPadPortrait && { flex: undefined }]}>
                             {/* Question 3 */}
                             <View style={iPadStyles.questionCard}>
                                 <View style={iPadStyles.questionHeader}>
@@ -138,7 +141,7 @@ const DailyReportScreen: React.FC<DailyReportScreenProps> = ({ navigation, route
                                 </View>
                                 <TextInputWithVoice
                                     containerStyle={{ flex: 1 }}
-                                    style={iPadStyles.textInput}
+                                    style={[iPadStyles.textInput, isIPadPortrait && { minHeight: 120 }]}
                                     placeholder={t('daily_challenge.what_learned_placeholder')}
                                     multiline
                                     value={whatLearned}

@@ -24,6 +24,7 @@ const ExplorerSettingsScreen: React.FC<Props> = ({ navigation }) => {
   const { user } = useAuth();
   const { width, height } = useWindowDimensions();
   const isIPadLandscape = Platform.OS === 'ios' && width > 900 && width > height;
+  const isIPadPortrait = Platform.OS === 'ios' && width >= 768 && height > width && !isIPadLandscape;
   const [participateInLiveShow, setParticipateInLiveShow] = useState(true);
   const [ageLevel, setAgeLevel] = useState<AgeLevel>('explorer');
   const [loading, setLoading] = useState(true);
@@ -297,8 +298,9 @@ const ExplorerSettingsScreen: React.FC<Props> = ({ navigation }) => {
     </>
   );
 
-  // LAYOUT iPad PAYSAGE
-  if (isIPadLandscape) {
+  // LAYOUT iPad (PAYSAGE + PORTRAIT)
+  const isIPad = isIPadLandscape || isIPadPortrait;
+  if (isIPad) {
     return (
       <SafeAreaView style={[styles.safeArea, { backgroundColor: '#F8FAFC' }]}>
         <ScrollView 
@@ -376,15 +378,17 @@ const ExplorerSettingsScreen: React.FC<Props> = ({ navigation }) => {
               elevation: 8,
               overflow: 'hidden'
             }}>
-              {/* Contenu 2 colonnes */}
-              <View style={{ flexDirection: 'row' }}>
+              {/* Contenu 2 colonnes (paysage) ou 1 colonne (portrait) */}
+              <View style={{ flexDirection: isIPadLandscape ? 'row' : 'column' }}>
                 
-                {/* Colonne gauche - Âge */}
+                {/* Section Âge */}
                 <View style={{ 
-                  flex: 1, 
+                  flex: isIPadLandscape ? 1 : undefined, 
                   padding: 36,
-                  borderRightWidth: 1,
-                  borderRightColor: '#F1F5F9'
+                  borderRightWidth: isIPadLandscape ? 1 : 0,
+                  borderRightColor: '#F1F5F9',
+                  borderBottomWidth: isIPadPortrait ? 1 : 0,
+                  borderBottomColor: '#F1F5F9'
                 }}>
                   <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 28 }}>
                     <View style={{ 
@@ -494,9 +498,9 @@ const ExplorerSettingsScreen: React.FC<Props> = ({ navigation }) => {
                   </View>
                 </View>
 
-                {/* Colonne droite - Live Show */}
+                {/* Section Live Show */}
                 <View style={{ 
-                  flex: 1, 
+                  flex: isIPadLandscape ? 1 : undefined, 
                   padding: 36,
                   justifyContent: 'space-between'
                 }}>

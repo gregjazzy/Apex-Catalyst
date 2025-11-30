@@ -41,6 +41,7 @@ const HallOfFameScreen: React.FC<HallOfFameScreenProps> = ({ route }) => {
     const { user } = useAuth();
     const { width, height } = useWindowDimensions();
     const isIPadLandscape = Platform.OS === 'ios' && width > 900 && width > height;
+    const isIPadPortrait = Platform.OS === 'ios' && width >= 768 && height > width && !isIPadLandscape;
     const [loading, setLoading] = useState(true);
     const [selectedTab, setSelectedTab] = useState<TabType>(route?.params?.initialTab || 'xp');
     const [xpLeaderboard, setXpLeaderboard] = useState<LeaderboardEntry[]>([]);
@@ -291,7 +292,9 @@ const HallOfFameScreen: React.FC<HallOfFameScreenProps> = ({ route }) => {
     }
 
     // LAYOUT iPad PAYSAGE
-    if (isIPadLandscape) {
+    // Layout iPad (paysage ET portrait)
+    const isIPad = isIPadLandscape || isIPadPortrait;
+    if (isIPad) {
         return (
             <LinearGradient colors={['#667eea', '#764ba2']} style={[styles.container, { paddingTop: 20 }]}>
                 {/* Header pleine largeur */}
@@ -331,10 +334,10 @@ const HallOfFameScreen: React.FC<HallOfFameScreenProps> = ({ route }) => {
                     <View style={{ width: 52 }} />
                 </View>
 
-                {/* Contenu 2 colonnes */}
-                <View style={{ flex: 1, flexDirection: 'row', paddingHorizontal: 32, gap: 24 }}>
-                    {/* Colonne gauche - Stats + Tabs */}
-                    <View style={{ width: 320 }}>
+                {/* Contenu 2 colonnes (paysage) ou 1 colonne (portrait) */}
+                <View style={{ flex: 1, flexDirection: isIPadLandscape ? 'row' : 'column', paddingHorizontal: 32, gap: 24 }}>
+                    {/* Stats + Tabs */}
+                    <View style={{ width: isIPadLandscape ? 320 : '100%' }}>
                         {/* User Stats Card */}
                         {userStats && (
                             <View style={{ 

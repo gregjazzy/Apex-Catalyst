@@ -331,7 +331,7 @@ const AppContent: React.FC = () => {
               headerBackVisible: false,
               headerStyle: { backgroundColor: '#F9FAFB' },
               headerShadowVisible: false,
-              headerTintColor: '#4F46E5',
+              headerTintColor: '#1F2937',
               headerLeft: () => (
                 <TouchableOpacity 
                   onPress={() => navigation.goBack()} 

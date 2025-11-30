@@ -81,6 +81,9 @@ const DailyChallengeScreen: React.FC<DailyChallengeScreenProps> = ({ navigation 
     // 📱 Détection iPad paysage uniquement (width >= 1024 et paysage)
     const isIPadLandscape = width >= 1024 && width > height;
     
+    // 📱 Détection iPad portrait (tablette en mode portrait)
+    const isIPadPortrait = width >= 768 && height > width && !isIPadLandscape;
+    
     const [challenge, setChallenge] = useState<DailyChallenge | null>(null);
     const [loading, setLoading] = useState(true);
     
@@ -395,7 +398,409 @@ const DailyChallengeScreen: React.FC<DailyChallengeScreenProps> = ({ navigation 
     }
 
     // ═══════════════════════════════════════════════════════════════
-    // 📱 VERSION MOBILE - Design original (iPhone, iPad portrait, Android)
+    // 📱 VERSION iPAD PORTRAIT - Design adapté (cohérent avec paysage)
+    // ═══════════════════════════════════════════════════════════════
+    if (isIPadPortrait) {
+        return (
+            <SafeAreaView style={{ flex: 1, backgroundColor: '#F9FAFB' }}>
+                <ScrollView 
+                    contentContainerStyle={{ 
+                        padding: 32,
+                        paddingBottom: 60,
+                    }}
+                    showsVerticalScrollIndicator={false}
+                >
+                    {/* Header iPad Portrait */}
+                    <View style={{ 
+                        flexDirection: 'row', 
+                        justifyContent: 'space-between', 
+                        alignItems: 'flex-start',
+                        marginBottom: 28,
+                    }}>
+                        <View style={{ flex: 1 }}>
+                            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 8 }}>
+                                <Ionicons name="calendar-outline" size={20} color="#6B7280" />
+                                <Text style={{ 
+                                    fontSize: 16, 
+                                    color: '#6B7280',
+                                    fontFamily: 'PlusJakartaSans_500Medium',
+                                }}>
+                                    {new Date().toLocaleDateString(i18n.language === 'en' ? 'en-US' : 'fr-FR', { 
+                                        weekday: 'long', day: 'numeric', month: 'long' 
+                                    })}
+                                </Text>
+                            </View>
+                            <Text style={{ 
+                                fontSize: 32, 
+                                fontWeight: '800', 
+                                color: '#1F2937',
+                                fontFamily: 'PlusJakartaSans_800ExtraBold',
+                            }}>
+                                {t('daily_challenge.title')}
+                            </Text>
+                            {isPriority && showEpisode && (
+                                <View style={{ 
+                                    backgroundColor: '#FEF3C7', 
+                                    paddingHorizontal: 14, 
+                                    paddingVertical: 6,
+                                    borderRadius: 20,
+                                    alignSelf: 'flex-start',
+                                    marginTop: 10,
+                                }}>
+                                    <Text style={{ fontSize: 14, color: '#D97706', fontWeight: '600' }}>
+                                        🎬 {showEpisode}
+                                    </Text>
+                                </View>
+                            )}
+                        </View>
+                        <View style={{ 
+                            backgroundColor: '#4F46E5', 
+                            paddingHorizontal: 18, 
+                            paddingVertical: 10,
+                            borderRadius: 16,
+                            flexDirection: 'row',
+                            alignItems: 'center',
+                            gap: 6,
+                        }}>
+                            <Spark size={18} color="#FFFFFF" />
+                            <Text style={{ fontSize: 22, fontWeight: '700', color: '#FFFFFF' }}>
+                                {challenge.xp_earned || 30}
+                            </Text>
+                            <Text style={{ fontSize: 14, color: 'rgba(255,255,255,0.8)', fontWeight: '500' }}>XP</Text>
+                        </View>
+                    </View>
+
+                    {/* Card du défi - Design Premium */}
+                    <Animated.View style={[
+                        { transform: [{ scale: isPriority ? blinkAnim : 1 }] }
+                    ]}>
+                        <View style={{
+                            backgroundColor: '#FFFFFF',
+                            borderRadius: 24,
+                            overflow: 'hidden',
+                            marginBottom: 24,
+                            shadowColor: '#4F46E5',
+                            shadowOffset: { width: 0, height: 8 },
+                            shadowOpacity: 0.15,
+                            shadowRadius: 24,
+                            elevation: 8,
+                        }}>
+                            {/* Bande colorée en haut */}
+                            <LinearGradient
+                                colors={
+                                    isPriority 
+                                        ? ['#F59E0B', '#EF4444']
+                                        : isCompleted 
+                                            ? ['#10B981', '#059669']
+                                            : ['#4F46E5', '#7C3AED']
+                                }
+                                start={{ x: 0, y: 0 }}
+                                end={{ x: 1, y: 0 }}
+                                style={{ height: 6 }}
+                            />
+                            <View style={{ padding: 28, alignItems: 'center' }}>
+                                {isPriority && (
+                                    <Text style={{ 
+                                        fontSize: 13, 
+                                        color: '#F59E0B', 
+                                        fontWeight: '700',
+                                        letterSpacing: 1,
+                                        marginBottom: 12,
+                                    }}>
+                                        ⭐ DÉFI LIVE SHOW ⭐
+                                    </Text>
+                                )}
+                                <View style={{
+                                    width: 72,
+                                    height: 72,
+                                    borderRadius: 36,
+                                    backgroundColor: isPriority ? '#FEF3C7' : isCompleted ? '#D1FAE5' : '#EEF2FF',
+                                    justifyContent: 'center',
+                                    alignItems: 'center',
+                                    marginBottom: 16,
+                                }}>
+                                    <DoubleChevronUp 
+                                        size={36} 
+                                        color={isPriority ? '#F59E0B' : isCompleted ? '#10B981' : '#4F46E5'} 
+                                    />
+                                </View>
+                                <Text style={{ 
+                                    fontSize: 22, 
+                                    fontWeight: '700', 
+                                    color: '#1F2937',
+                                    textAlign: 'center',
+                                    fontFamily: 'PlusJakartaSans_700Bold',
+                                    lineHeight: 30,
+                                }}>
+                                    {challenge.title}
+                                </Text>
+                            </View>
+                        </View>
+                    </Animated.View>
+
+                    {/* Check-in hebdomadaire */}
+                    {!isCompleted && challenge?.id && (
+                        <View style={{ marginBottom: 24 }}>
+                            <WeeklyCheckin
+                                challengeId={challenge.id}
+                                checkins={dailyCheckins}
+                                onCheckin={handleCheckin}
+                                weekStartDate={weekStartDate}
+                            />
+                        </View>
+                    )}
+
+                    {/* Instructions */}
+                    <View style={{
+                        backgroundColor: '#FFFFFF',
+                        borderRadius: 20,
+                        padding: 24,
+                        marginBottom: 16,
+                        borderLeftWidth: 4,
+                        borderLeftColor: '#4F46E5',
+                        shadowColor: '#000',
+                        shadowOffset: { width: 0, height: 2 },
+                        shadowOpacity: 0.05,
+                        shadowRadius: 8,
+                        elevation: 2,
+                    }}>
+                        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 14 }}>
+                            <View style={{
+                                width: 36,
+                                height: 36,
+                                borderRadius: 18,
+                                backgroundColor: '#EEF2FF',
+                                justifyContent: 'center',
+                                alignItems: 'center',
+                            }}>
+                                <Ionicons name="document-text" size={18} color="#4F46E5" />
+                            </View>
+                            <Text style={{ 
+                                fontSize: 18, 
+                                fontWeight: '700', 
+                                color: '#1F2937',
+                                fontFamily: 'PlusJakartaSans_700Bold',
+                            }}>
+                                {t('daily_challenge.instructions')}
+                            </Text>
+                            <View style={{ flex: 1 }} />
+                            <AudioSection
+                                metadata={{
+                                    templateId: challenge.template_id,
+                                    contentType: 'daily_challenge_complete'
+                                }}
+                                textContent={`${challenge.title}. Instructions. ${challenge.description}. Goal. ${challenge.lecon_strategique || ''}. Tips. ${challenge.conseil_continuite || ''}`}
+                                playbackRate={i18n.language.startsWith('fr') ? 1.15 : 1.0}
+                            />
+                        </View>
+                        <Text style={{ 
+                            fontSize: 17, 
+                            color: '#374151', 
+                            lineHeight: 26,
+                            fontFamily: 'PlusJakartaSans_400Regular',
+                        }}>
+                            {challenge.description}
+                        </Text>
+                    </View>
+
+                    {/* Objectif */}
+                    {challenge.lecon_strategique && (
+                        <View style={{
+                            backgroundColor: '#FFFFFF',
+                            borderRadius: 20,
+                            padding: 24,
+                            marginBottom: 16,
+                            borderLeftWidth: 4,
+                            borderLeftColor: '#10B981',
+                            shadowColor: '#000',
+                            shadowOffset: { width: 0, height: 2 },
+                            shadowOpacity: 0.05,
+                            shadowRadius: 8,
+                            elevation: 2,
+                        }}>
+                            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 14 }}>
+                                <View style={{
+                                    width: 36,
+                                    height: 36,
+                                    borderRadius: 18,
+                                    backgroundColor: '#D1FAE5',
+                                    justifyContent: 'center',
+                                    alignItems: 'center',
+                                }}>
+                                    <Ionicons name="flag" size={18} color="#10B981" />
+                                </View>
+                                <Text style={{ 
+                                    fontSize: 18, 
+                                    fontWeight: '700', 
+                                    color: '#1F2937',
+                                    fontFamily: 'PlusJakartaSans_700Bold',
+                                }}>
+                                    {t('daily_challenge.goal')}
+                                </Text>
+                            </View>
+                            <Text style={{ 
+                                fontSize: 17, 
+                                color: '#374151', 
+                                lineHeight: 26,
+                                fontFamily: 'PlusJakartaSans_400Regular',
+                            }}>
+                                {challenge.lecon_strategique}
+                            </Text>
+                        </View>
+                    )}
+
+                    {/* Conseils */}
+                    {challenge.conseil_continuite && (
+                        <View style={{
+                            backgroundColor: '#FFFFFF',
+                            borderRadius: 20,
+                            padding: 24,
+                            marginBottom: 16,
+                            borderLeftWidth: 4,
+                            borderLeftColor: '#F59E0B',
+                            shadowColor: '#000',
+                            shadowOffset: { width: 0, height: 2 },
+                            shadowOpacity: 0.05,
+                            shadowRadius: 8,
+                            elevation: 2,
+                        }}>
+                            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 14 }}>
+                                <View style={{
+                                    width: 36,
+                                    height: 36,
+                                    borderRadius: 18,
+                                    backgroundColor: '#FEF3C7',
+                                    justifyContent: 'center',
+                                    alignItems: 'center',
+                                }}>
+                                    <Ionicons name="bulb" size={18} color="#F59E0B" />
+                                </View>
+                                <Text style={{ 
+                                    fontSize: 18, 
+                                    fontWeight: '700', 
+                                    color: '#1F2937',
+                                    fontFamily: 'PlusJakartaSans_700Bold',
+                                }}>
+                                    {t('daily_challenge.tips')}
+                                </Text>
+                            </View>
+                            <Text style={{ 
+                                fontSize: 17, 
+                                color: '#374151', 
+                                lineHeight: 26,
+                                fontFamily: 'PlusJakartaSans_400Regular',
+                            }}>
+                                • {challenge.conseil_continuite}
+                            </Text>
+                        </View>
+                    )}
+
+                    {/* Impact à long terme */}
+                    {challenge.impact_long_terme && (
+                        <View style={{
+                            backgroundColor: '#FFFFFF',
+                            borderRadius: 20,
+                            padding: 24,
+                            marginBottom: 24,
+                            borderLeftWidth: 4,
+                            borderLeftColor: '#8B5CF6',
+                            shadowColor: '#000',
+                            shadowOffset: { width: 0, height: 2 },
+                            shadowOpacity: 0.05,
+                            shadowRadius: 8,
+                            elevation: 2,
+                        }}>
+                            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 14 }}>
+                                <View style={{
+                                    width: 36,
+                                    height: 36,
+                                    borderRadius: 18,
+                                    backgroundColor: '#EDE9FE',
+                                    justifyContent: 'center',
+                                    alignItems: 'center',
+                                }}>
+                                    <Ionicons name="star" size={18} color="#8B5CF6" />
+                                </View>
+                                <Text style={{ 
+                                    fontSize: 18, 
+                                    fontWeight: '700', 
+                                    color: '#1F2937',
+                                    fontFamily: 'PlusJakartaSans_700Bold',
+                                }}>
+                                    {t('daily_challenge.long_term_impact')}
+                                </Text>
+                            </View>
+                            <Text style={{ 
+                                fontSize: 17, 
+                                color: '#374151', 
+                                lineHeight: 26,
+                                fontFamily: 'PlusJakartaSans_400Regular',
+                            }}>
+                                {formatImpactLongTerme(challenge.impact_long_terme)}
+                            </Text>
+                        </View>
+                    )}
+
+                    {/* Bouton d'action */}
+                    {isCompleted ? (
+                        <View style={{
+                            backgroundColor: '#D1FAE5',
+                            paddingVertical: 18,
+                            borderRadius: 16,
+                            alignItems: 'center',
+                            flexDirection: 'row',
+                            justifyContent: 'center',
+                            gap: 10,
+                        }}>
+                            <Ionicons name="checkmark-circle" size={26} color="#10B981" />
+                            <Text style={{ 
+                                fontSize: 18, 
+                                fontWeight: '700', 
+                                color: '#10B981',
+                                fontFamily: 'PlusJakartaSans_700Bold',
+                            }}>
+                                {t('daily_challenge.completed_badge')}
+                            </Text>
+                        </View>
+                    ) : (
+                        <TouchableOpacity onPress={handleStartChallenge}>
+                            <LinearGradient
+                                colors={['#4F46E5', '#7C3AED']}
+                                start={{ x: 0, y: 0 }}
+                                end={{ x: 1, y: 0 }}
+                                style={{
+                                    paddingVertical: 18,
+                                    borderRadius: 16,
+                                    alignItems: 'center',
+                                    flexDirection: 'row',
+                                    justifyContent: 'center',
+                                    gap: 10,
+                                    shadowColor: '#4F46E5',
+                                    shadowOffset: { width: 0, height: 4 },
+                                    shadowOpacity: 0.3,
+                                    shadowRadius: 8,
+                                    elevation: 4,
+                                }}
+                            >
+                                <Ionicons name="rocket" size={24} color="#FFFFFF" />
+                                <Text style={{ 
+                                    fontSize: 18, 
+                                    fontWeight: '700', 
+                                    color: '#FFFFFF',
+                                    fontFamily: 'PlusJakartaSans_700Bold',
+                                }}>
+                                    {t('daily_challenge.submit_report')}
+                                </Text>
+                            </LinearGradient>
+                        </TouchableOpacity>
+                    )}
+                </ScrollView>
+            </SafeAreaView>
+        );
+    }
+
+    // ═══════════════════════════════════════════════════════════════
+    // 📱 VERSION MOBILE - Design original (iPhone, Android)
     // ═══════════════════════════════════════════════════════════════
     return (
         <SafeAreaView style={styles.safeArea}>

@@ -37,9 +37,10 @@ const DefiListScreen: React.FC<DefiListScreenProps> = ({ navigation, route }) =>
     const { moduleId, moduleTitle, defis: initialDefis } = route.params;
     const [defis, setDefis] = useState<Defi[]>(initialDefis || []);
     
-    // Détection iPad paysage
+    // Détection iPad paysage et portrait
     const { width: screenWidth, height: screenHeight } = useWindowDimensions();
     const isIPadLandscape = screenWidth >= 1024 && screenWidth > screenHeight && Platform.OS !== 'web';
+    const isIPadPortrait = screenWidth >= 768 && screenHeight > screenWidth && !isIPadLandscape && Platform.OS !== 'web';
 
     // Met à jour le titre de la navigation (laissé pour la compatibilité mobile)
     React.useLayoutEffect(() => {
@@ -153,8 +154,9 @@ const DefiListScreen: React.FC<DefiListScreenProps> = ({ navigation, route }) =>
     const progressPercent = totalCount > 0 ? (completedCount / totalCount) * 100 : 0;
     const totalXP = completedCount * 100;
 
-    // ============ RENDU iPad PAYSAGE ============
-    if (isIPadLandscape) {
+    // ============ RENDU iPad (PAYSAGE + PORTRAIT) ============
+    const isIPad = isIPadLandscape || isIPadPortrait;
+    if (isIPad) {
         const renderIPadDefiItem = ({ item, index }: { item: Defi; index: number }) => {
             const isCompleted = item.status === 'completed';
             const isLocked = item.status === 'locked';
@@ -166,7 +168,7 @@ const DefiListScreen: React.FC<DefiListScreenProps> = ({ navigation, route }) =>
                     animation="fadeInUp"
                     delay={index * 40}
                     duration={350}
-                    style={iPadStyles.defiItemWrapper}
+                    style={[iPadStyles.defiItemWrapper, isIPadPortrait && { width: '100%', marginBottom: 16 }]}
                 >
                     <TouchableOpacity 
                         style={[iPadStyles.defiItem, isLocked && iPadStyles.defiItemLocked]}
@@ -239,11 +241,12 @@ const DefiListScreen: React.FC<DefiListScreenProps> = ({ navigation, route }) =>
 
                     {/* Liste des défis */}
                     <FlatList
+                        key={isIPadLandscape ? 'landscape-2col' : 'portrait-1col'}
                         data={defis}
                         keyExtractor={(item) => item.id}
                         renderItem={renderIPadDefiItem}
-                        numColumns={2}
-                        columnWrapperStyle={iPadStyles.row}
+                        numColumns={isIPadLandscape ? 2 : 1}
+                        columnWrapperStyle={isIPadLandscape ? iPadStyles.row : undefined}
                         contentContainerStyle={iPadStyles.listContent}
                         showsVerticalScrollIndicator={false}
                     />

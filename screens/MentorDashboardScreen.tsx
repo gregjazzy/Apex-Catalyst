@@ -15,7 +15,7 @@ import { DiscussionModal } from '../components/DiscussionModal';
 import { ExplorerCreationModal } from '../components/ExplorerCreationModal';
 import { MentorEvaluationModal } from '../components/MentorEvaluationModal';
 import { DailyChallengeViewModal } from '../components/DailyChallengeViewModal';
-import { fetchMentorExplorers, ExplorerProfile, fetchExplorerProgress, ExplorerProgressItem, fetchAllExplorerSpeedDrillStats, SpeedDrillStats, hasParentCompletedQuestionnaire, fetchExplorerRecentChallenges, ExplorerDailyChallenge } from '../services/dataService';
+import { fetchMentorExplorers, ExplorerProfile, fetchExplorerProgress, ExplorerProgressItem, fetchAllExplorerSpeedDrillStats, SpeedDrillStats, hasParentCompletedQuestionnaire, fetchExplorerRecentChallenges, ExplorerDailyChallenge, unlinkExplorer, deleteExplorer } from '../services/dataService';
 import PremiumTheme from '../config/premiumTheme';
 
 const { width } = Dimensions.get('window');
@@ -35,7 +35,12 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
   const { t, i18n } = useTranslation();
   const { user, logout } = useAuth();
   const { isTablet, isDesktop } = useResponsive();
+  const { width: screenWidth, height: screenHeight } = useWindowDimensions();
   const isLargeScreen = isTablet || isDesktop;
+  const isIPadPortrait = (isTablet || screenWidth >= 768) && screenHeight > screenWidth;
+  const isIPadLandscape = (isTablet || screenWidth >= 1024) && screenWidth > screenHeight;
+  // Pour le mentor dashboard, on utilise le layout avec sidebar uniquement en paysage
+  const showSidebarLayout = isLargeScreen && !isIPadPortrait;
   const [explorersWithProgress, setExplorersWithProgress] = useState<ExplorerProfileWithProgress[]>([]);
   const [loading, setLoading] = useState(true);
   const [isCreationModalVisible, setIsCreationModalVisible] = useState(false);
@@ -158,7 +163,7 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
 
   // Gérer le header selon l'état sélectionné (mobile uniquement)
   useEffect(() => {
-    if (isLargeScreen) return; // Pas de header sur iPad
+    if (showSidebarLayout) return; // Pas de header sur iPad paysage
     
     if (selectedExplorerId && selectedExplorer) {
       // Header pour page de détails explorateur
@@ -168,7 +173,7 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
         headerBackVisible: false,
         headerTransparent: false,
         headerStyle: {
-          backgroundColor: '#FFFFFF',
+          backgroundColor: isIPadPortrait ? '#F8FAFC' : '#FFFFFF',
         },
         headerLeft: () => (
           <TouchableOpacity 
@@ -184,7 +189,8 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
             <Text style={{ fontSize: 44, color: '#000000', fontWeight: '400', marginTop: -17 }}>‹</Text>
           </TouchableOpacity>
         ),
-        headerRight: () => (
+        // En iPad portrait, le bouton Personnaliser est dans le contenu, pas dans le header
+        headerRight: isIPadPortrait ? undefined : () => (
           <TouchableOpacity
             style={{
               marginRight: 16,
@@ -234,7 +240,7 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
         ),
       });
     }
-  }, [selectedExplorerId, selectedExplorer, navigation, t, isLargeScreen]);
+  }, [selectedExplorerId, selectedExplorer, navigation, t, showSidebarLayout, isIPadPortrait]);
 
   // Calculer le nombre total de soumissions en attente
   const totalPendingCount = useMemo(() => {
@@ -566,7 +572,26 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
         <Text style={styles.explorerID}>{t('mentor.explorer_login_id') || "PIN"}: {item.pin_code}</Text>
         
         <TouchableOpacity 
-          style={styles.personalizeBadge}
+          style={[
+            styles.personalizeBadge,
+            isIPadPortrait && {
+              backgroundColor: '#4F46E5',
+              paddingVertical: 16,
+              paddingHorizontal: 24,
+              marginTop: 16,
+              borderRadius: 16,
+              borderWidth: 0,
+              flexDirection: 'row',
+              justifyContent: 'center',
+              alignItems: 'center',
+              gap: 10,
+              shadowColor: '#4F46E5',
+              shadowOffset: { width: 0, height: 4 },
+              shadowOpacity: 0.3,
+              shadowRadius: 8,
+              elevation: 6,
+            }
+          ]}
           onPress={() => {
             navigation.navigate('AdvancedSettings', {
               explorerId: item.explorer_uuid,
@@ -575,8 +600,16 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
             });
           }}
         >
-          <Text style={styles.personalizeBadgeText}>
-            ✨ {t('mentor.customize')}
+          {isIPadPortrait && <Ionicons name="sparkles" size={22} color="#FFFFFF" />}
+          <Text style={[
+            styles.personalizeBadgeText,
+            isIPadPortrait && {
+              fontSize: 17,
+              fontFamily: 'PlusJakartaSans_700Bold',
+              color: '#FFFFFF',
+            }
+          ]}>
+            {isIPadPortrait ? t('mentor.customize') : `✨ ${t('mentor.customize')}`}
           </Text>
         </TouchableOpacity>
         
@@ -943,9 +976,9 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
           gap: 12,
         }}>
           {/* XP Total */}
-          <View style={{ 
+            <View style={{
             flex: 1, 
-            alignItems: 'center',
+              alignItems: 'center',
             backgroundColor: '#F8FAFC',
             borderRadius: 12,
             paddingVertical: 12,
@@ -970,9 +1003,9 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
         </View>
 
           {/* Défis Validés / Total */}
-          <View style={{ 
+            <View style={{
             flex: 1, 
-            alignItems: 'center',
+              alignItems: 'center',
             backgroundColor: '#F8FAFC',
             borderRadius: 12,
             paddingVertical: 12,
@@ -997,9 +1030,9 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
           </View>
 
           {/* Progression Globale */}
-          <View style={{ 
+            <View style={{
             flex: 1, 
-            alignItems: 'center',
+              alignItems: 'center',
             backgroundColor: progressPercent >= 80 ? '#F0FDF4' : progressPercent >= 50 ? '#FEFCE8' : '#F8FAFC',
             borderRadius: 12,
             paddingVertical: 12,
@@ -1219,7 +1252,7 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
   const renderListHeader = () => (
     <>
       {/* HEADER - Uniquement pour mobile */}
-      {!isLargeScreen && (
+      {!showSidebarLayout && (
         <View style={{ marginTop: 0, marginBottom: 12 }}>
           <Text style={{
             fontSize: 24,
@@ -1245,7 +1278,7 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
           backgroundColor: '#FFFFFF',
           borderRadius: 16,
           padding: 16,
-          marginBottom: isLargeScreen ? 32 : 24,
+          marginBottom: showSidebarLayout ? 32 : 24,
           borderLeftWidth: 6,
           borderLeftColor: '#F59E0B',
           shadowColor: '#000',
@@ -1289,7 +1322,7 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
       )}
 
       {/* Header section explorateurs - uniquement mobile */}
-      {!isLargeScreen && (
+      {!showSidebarLayout && (
         <View style={{
           flexDirection: 'row',
           justifyContent: 'space-between',
@@ -1332,8 +1365,8 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
 
   return (
     <SafeAreaView style={styles.safeArea}>
-      {isLargeScreen ? (
-        // ========== VERSION iPad PREMIUM avec SIDEBAR ==========
+      {isLargeScreen && !isIPadPortrait ? (
+        // ========== VERSION iPad PAYSAGE PREMIUM avec SIDEBAR ==========
         <View style={{ flex: 1, backgroundColor: '#F9FAFB' }}>
           {/* LAYOUT AVEC SIDEBAR */}
           <View style={{ flex: 1, flexDirection: 'row' }}>
@@ -1565,7 +1598,7 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
               }}
           >
                 <Ionicons name="arrow-back-circle-outline" size={18} color="#94A3B8" />
-                <Text style={{
+              <Text style={{
                   fontSize: 14,
                   fontFamily: 'PlusJakartaSans_500Medium',
                   color: '#94A3B8',
@@ -1651,8 +1684,703 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
           </ScrollView>
           </View>
         </View>
+      ) : isIPadPortrait ? (
+        // ========== VERSION iPad PORTRAIT PREMIUM ==========
+        selectedExplorer ? (
+          // Afficher les détails de l'explorateur sélectionné - VERSION iPad PORTRAIT
+          <ScrollView 
+            style={{ flex: 1, backgroundColor: '#F8FAFC' }} 
+            contentContainerStyle={{ padding: 32, paddingBottom: 60 }}
+            showsVerticalScrollIndicator={false}
+          >
+            {/* Header avec nom et bouton Personnaliser proéminent */}
+            <View style={{ 
+              backgroundColor: '#FFFFFF', 
+              borderRadius: 20, 
+              padding: 28,
+              marginBottom: 24,
+              shadowColor: '#000',
+              shadowOffset: { width: 0, height: 2 },
+              shadowOpacity: 0.05,
+              shadowRadius: 8,
+              elevation: 2,
+            }}>
+              <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 20 }}>
+                <View style={{ flex: 1 }}>
+                  <Text style={{ 
+                    fontSize: 32, 
+                    fontFamily: 'PlusJakartaSans_800ExtraBold', 
+                    color: '#1F2937',
+                    marginBottom: 4,
+                  }}>
+                    {selectedExplorer.name}
+                  </Text>
+                  <Text style={{ fontSize: 15, fontFamily: 'PlusJakartaSans_500Medium', color: '#94A3B8' }}>
+                    PIN: {selectedExplorer.pin_code}
+                  </Text>
+                </View>
+                {selectedExplorer.progress.filter(p => p.evaluationStatus === 'SOUMIS').length > 0 && (
+                  <View style={{
+                    backgroundColor: '#FEF3C7',
+                    borderRadius: 12,
+                    paddingHorizontal: 14,
+                    paddingVertical: 8,
+                    flexDirection: 'row',
+                    alignItems: 'center',
+                    gap: 6,
+                  }}>
+                    <Ionicons name="time" size={18} color="#B45309" />
+                    <Text style={{ fontSize: 15, fontFamily: 'PlusJakartaSans_700Bold', color: '#92400E' }}>
+                      {selectedExplorer.progress.filter(p => p.evaluationStatus === 'SOUMIS').length} à évaluer
+                    </Text>
+                  </View>
+                )}
+              </View>
+
+              {/* Stats en ligne sobres */}
+              <View style={{ flexDirection: 'row', gap: 16, marginBottom: 24 }}>
+                <View style={{ flex: 1, backgroundColor: '#F8FAFC', borderRadius: 14, padding: 16, alignItems: 'center' }}>
+                  <Text style={{ fontSize: 26, fontFamily: 'PlusJakartaSans_700Bold', color: '#1F2937' }}>
+                    {selectedExplorer.xp_total}
+                  </Text>
+                  <Text style={{ fontSize: 13, fontFamily: 'PlusJakartaSans_500Medium', color: '#64748B' }}>XP</Text>
+                </View>
+                <View style={{ flex: 1, backgroundColor: '#F8FAFC', borderRadius: 14, padding: 16, alignItems: 'center' }}>
+                  <Text style={{ fontSize: 26, fontFamily: 'PlusJakartaSans_700Bold', color: '#1F2937' }}>
+                    {selectedExplorer.progress.length}
+                  </Text>
+                  <Text style={{ fontSize: 13, fontFamily: 'PlusJakartaSans_500Medium', color: '#64748B' }}>Complétés</Text>
+                </View>
+                <View style={{ flex: 1, backgroundColor: '#F8FAFC', borderRadius: 14, padding: 16, alignItems: 'center' }}>
+                  <Text style={{ fontSize: 26, fontFamily: 'PlusJakartaSans_700Bold', color: '#1F2937' }}>
+                    {selectedExplorer.progress.filter(p => p.evaluationStatus === 'VALIDE' || p.evaluationStatus === 'COMPLETION_IMMEDIATE').length}
+                  </Text>
+                  <Text style={{ fontSize: 13, fontFamily: 'PlusJakartaSans_500Medium', color: '#64748B' }}>Validés</Text>
+                </View>
+              </View>
+
+              {/* GROS Bouton Personnaliser */}
+              <TouchableOpacity 
+                style={{
+                  backgroundColor: '#4F46E5',
+                  paddingVertical: 18,
+                  paddingHorizontal: 28,
+                  borderRadius: 16,
+                  flexDirection: 'row',
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                  gap: 10,
+                  shadowColor: '#4F46E5',
+                  shadowOffset: { width: 0, height: 4 },
+                  shadowOpacity: 0.25,
+                  shadowRadius: 8,
+                  elevation: 4,
+                }}
+                onPress={() => {
+                  navigation.navigate('AdvancedSettings', {
+                    explorerId: selectedExplorer.explorer_uuid,
+                    explorerName: selectedExplorer.name,
+                    hasQuestionnaire: selectedExplorer.hasParentQuestionnaire,
+                  });
+                }}
+              >
+                <Ionicons name="sparkles" size={22} color="#FFFFFF" />
+                <Text style={{ fontSize: 17, fontFamily: 'PlusJakartaSans_700Bold', color: '#FFFFFF' }}>
+                  {t('mentor.customize')}
+                </Text>
+              </TouchableOpacity>
+            </View>
+
+            {/* Section Défis Quotidiens */}
+            <View style={{ marginBottom: 24 }}>
+              <Text style={{ 
+                fontSize: 20, 
+                fontFamily: 'PlusJakartaSans_700Bold', 
+                color: '#1F2937',
+                marginBottom: 16,
+              }}>
+                Défis quotidiens
+              </Text>
+              {selectedExplorer.recentChallenges && selectedExplorer.recentChallenges.length > 0 ? (
+                <View style={{ gap: 12 }}>
+                  {selectedExplorer.recentChallenges.map((challenge) => (
+                    <TouchableOpacity 
+                      key={challenge.id}
+                      style={{
+                        backgroundColor: '#FFFFFF',
+                        borderRadius: 16,
+                        padding: 20,
+                        flexDirection: 'row',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                        shadowColor: '#000',
+                        shadowOffset: { width: 0, height: 1 },
+                        shadowOpacity: 0.04,
+                        shadowRadius: 4,
+                        elevation: 1,
+                      }}
+                      onPress={() => {
+                        setSelectedDailyChallenge(challenge);
+                        setIsDailyChallengeModalVisible(true);
+                      }}
+                    >
+                      <View style={{ flex: 1 }}>
+                        <Text style={{ fontSize: 16, fontFamily: 'PlusJakartaSans_600SemiBold', color: '#1F2937', marginBottom: 4 }}>
+                          {challenge.title}
+                        </Text>
+                        <Text style={{ fontSize: 14, fontFamily: 'PlusJakartaSans_500Medium', color: '#94A3B8' }}>
+                          {new Date(challenge.challenge_date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })}
+                        </Text>
+                      </View>
+                      <View style={{
+                        backgroundColor: challenge.status === 'completed' ? '#ECFDF5' : '#FFFBEB',
+                        paddingHorizontal: 12,
+                        paddingVertical: 6,
+                        borderRadius: 8,
+                      }}>
+                        <Text style={{ 
+                          fontSize: 13, 
+                          fontFamily: 'PlusJakartaSans_600SemiBold', 
+                          color: challenge.status === 'completed' ? '#059669' : '#B45309' 
+                        }}>
+                          {challenge.status === 'completed' ? 'Complété' : 'En cours'}
+                        </Text>
+                      </View>
+                    </TouchableOpacity>
+                  ))}
+        </View>
       ) : (
-        // ========== VERSION MOBILE (inchangé) ==========
+                <View style={{ backgroundColor: '#FFFFFF', borderRadius: 16, padding: 32, alignItems: 'center' }}>
+                  <Text style={{ fontSize: 15, fontFamily: 'PlusJakartaSans_500Medium', color: '#94A3B8' }}>
+                    Aucun défi quotidien
+                  </Text>
+                </View>
+              )}
+            </View>
+
+            {/* Section Progrès Récents */}
+            <View>
+              <Text style={{ 
+                fontSize: 20, 
+                fontFamily: 'PlusJakartaSans_700Bold', 
+                color: '#1F2937',
+                marginBottom: 16,
+              }}>
+                Progrès récents
+              </Text>
+              {selectedExplorer.progress.length > 0 ? (
+                <View style={{ gap: 12 }}>
+                  {(() => {
+                    const pending = selectedExplorer.progress.filter(p => 
+                      p.evaluationStatus === 'SOUMIS' || p.evaluationStatus === 'REVISION_DEMANDEE'
+                    );
+                    const validated = selectedExplorer.progress.filter(p => 
+                      p.evaluationStatus === 'VALIDE' || p.evaluationStatus === 'COMPLETION_IMMEDIATE'
+                    ).slice(0, 3);
+                    return [...pending, ...validated].map((progress) => (
+                      <TouchableOpacity 
+                        key={progress.id}
+                        style={{
+                          backgroundColor: progress.evaluationStatus === 'SOUMIS' ? '#FFFBEB' : '#FFFFFF',
+                          borderRadius: 16,
+                          padding: 20,
+                          borderLeftWidth: progress.evaluationStatus === 'SOUMIS' ? 4 : 0,
+                          borderLeftColor: '#F59E0B',
+                          shadowColor: '#000',
+                          shadowOffset: { width: 0, height: 1 },
+                          shadowOpacity: 0.04,
+                          shadowRadius: 4,
+                          elevation: 1,
+                        }}
+                        onPress={() => {
+                          const moduleId = progress.moduleId;
+                          const defiId = progress.defiId;
+                          setCurrentProgressItem(progress);
+                          setCurrentDefiTitle(`${moduleId.toUpperCase()}/${defiId.toUpperCase().replace('DEFI', 'D')}`);
+                          setIsEvaluationModalVisible(true);
+                        }}
+                      >
+                        <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+                          <View style={{ flex: 1 }}>
+                            <Text style={{ fontSize: 16, fontFamily: 'PlusJakartaSans_600SemiBold', color: '#1F2937', marginBottom: 4 }}>
+                              {progress.moduleId.toUpperCase()}/{progress.defiId.toUpperCase().replace('DEFI', 'D')}
+                            </Text>
+                            <Text style={{ fontSize: 14, fontFamily: 'PlusJakartaSans_500Medium', color: '#94A3B8' }}>
+                              {new Date(progress.completedAt).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' })}
+                            </Text>
+                          </View>
+                          {progress.evaluationStatus === 'SOUMIS' ? (
+                            <TouchableOpacity
+                              style={{
+                                backgroundColor: '#F59E0B',
+                                paddingHorizontal: 16,
+                                paddingVertical: 10,
+                                borderRadius: 10,
+                              }}
+                              onPress={() => {
+                                setCurrentProgressItem(progress);
+                                setCurrentDefiTitle(`${progress.moduleId.toUpperCase()}/${progress.defiId.toUpperCase().replace('DEFI', 'D')}`);
+                                setIsEvaluationModalVisible(true);
+                              }}
+                            >
+                              <Text style={{ fontSize: 14, fontFamily: 'PlusJakartaSans_700Bold', color: '#FFFFFF' }}>
+                                Évaluer
+                              </Text>
+                            </TouchableOpacity>
+                          ) : (
+                            <View style={{
+                              backgroundColor: '#ECFDF5',
+                              paddingHorizontal: 12,
+                              paddingVertical: 6,
+                              borderRadius: 8,
+                            }}>
+                              <Text style={{ fontSize: 13, fontFamily: 'PlusJakartaSans_600SemiBold', color: '#059669' }}>
+                                Validé
+                              </Text>
+                            </View>
+                          )}
+                        </View>
+                      </TouchableOpacity>
+                    ));
+                  })()}
+                </View>
+              ) : (
+                <View style={{ backgroundColor: '#FFFFFF', borderRadius: 16, padding: 32, alignItems: 'center' }}>
+                  <Text style={{ fontSize: 15, fontFamily: 'PlusJakartaSans_500Medium', color: '#94A3B8' }}>
+                    Aucun progrès enregistré
+                  </Text>
+                </View>
+              )}
+            </View>
+          </ScrollView>
+        ) : (
+        <ScrollView 
+          style={{ flex: 1, backgroundColor: '#F8FAFC' }} 
+          contentContainerStyle={{ padding: 32, paddingBottom: 60 }}
+          showsVerticalScrollIndicator={false}
+        >
+          {/* Header Premium iPad Portrait */}
+          <View style={{ marginBottom: 32 }}>
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 24 }}>
+              <View>
+                <Text style={{
+                  fontSize: 34,
+                  fontFamily: 'PlusJakartaSans_800ExtraBold',
+                  color: '#1F2937',
+                  marginBottom: 6,
+                }}>
+                  {t('mentor.dashboard')}
+                </Text>
+                <Text style={{
+                  fontSize: 16,
+                  fontFamily: 'PlusJakartaSans_500Medium',
+                  color: '#64748B',
+                }}>
+                  Suivez la progression de vos explorateurs
+                </Text>
+              </View>
+            </View>
+
+            {/* KPIs en ligne - tons sobres */}
+            <View style={{ flexDirection: 'row', gap: 16, marginBottom: 24 }}>
+              {/* Explorateurs */}
+              <View style={{
+                flex: 1,
+                backgroundColor: '#FFFFFF',
+                borderRadius: 16,
+                padding: 18,
+                flexDirection: 'row',
+                alignItems: 'center',
+                gap: 14,
+                shadowColor: '#000',
+                shadowOffset: { width: 0, height: 2 },
+                shadowOpacity: 0.04,
+                shadowRadius: 6,
+                elevation: 2,
+              }}>
+                <View style={{
+                  width: 44,
+                  height: 44,
+                  borderRadius: 12,
+                  backgroundColor: '#F1F5F9',
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                }}>
+                  <Ionicons name="people" size={22} color="#64748B" />
+                </View>
+                <View>
+                  <Text style={{ fontSize: 24, fontFamily: 'PlusJakartaSans_700Bold', color: '#1F2937' }}>
+                    {totalExplorers}
+                  </Text>
+                  <Text style={{ fontSize: 13, fontFamily: 'PlusJakartaSans_500Medium', color: '#94A3B8' }}>
+                    {t('mentor.explorers')}
+                  </Text>
+                </View>
+              </View>
+
+              {/* XP Total */}
+              <View style={{
+                flex: 1,
+                backgroundColor: '#FFFFFF',
+                borderRadius: 16,
+                padding: 18,
+                flexDirection: 'row',
+                alignItems: 'center',
+                gap: 14,
+                shadowColor: '#000',
+                shadowOffset: { width: 0, height: 2 },
+                shadowOpacity: 0.04,
+                shadowRadius: 6,
+                elevation: 2,
+              }}>
+                <View style={{
+                  width: 44,
+                  height: 44,
+                  borderRadius: 12,
+                  backgroundColor: '#F1F5F9',
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                }}>
+                  <Ionicons name="star" size={22} color="#64748B" />
+                </View>
+                <View>
+                  <Text style={{ fontSize: 24, fontFamily: 'PlusJakartaSans_700Bold', color: '#1F2937' }}>
+                    {totalXP}
+                  </Text>
+                  <Text style={{ fontSize: 13, fontFamily: 'PlusJakartaSans_500Medium', color: '#94A3B8' }}>
+                    XP Total
+                  </Text>
+                </View>
+              </View>
+
+              {/* À évaluer */}
+              {totalPendingCount > 0 && (
+                <View style={{
+                  flex: 1,
+                  backgroundColor: '#FFFBEB',
+                  borderRadius: 16,
+                  padding: 18,
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  gap: 14,
+                  borderWidth: 1,
+                  borderColor: '#FDE68A',
+                  shadowColor: '#000',
+                  shadowOffset: { width: 0, height: 2 },
+                  shadowOpacity: 0.04,
+                  shadowRadius: 6,
+                  elevation: 2,
+                }}>
+                  <View style={{
+                    width: 44,
+                    height: 44,
+                    borderRadius: 12,
+                    backgroundColor: '#FEF3C7',
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                  }}>
+                    <Ionicons name="time" size={22} color="#B45309" />
+                  </View>
+                  <View>
+                    <Text style={{ fontSize: 24, fontFamily: 'PlusJakartaSans_700Bold', color: '#92400E' }}>
+                      {totalPendingCount}
+                    </Text>
+                    <Text style={{ fontSize: 13, fontFamily: 'PlusJakartaSans_500Medium', color: '#B45309' }}>
+                      À évaluer
+                    </Text>
+                  </View>
+                </View>
+              )}
+            </View>
+          </View>
+
+          {/* Section Explorateurs */}
+          <View style={{ marginBottom: 20 }}>
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
+              <Text style={{
+                fontSize: 22,
+                fontFamily: 'PlusJakartaSans_700Bold',
+                color: '#1F2937',
+              }}>
+                Vos Explorateurs
+              </Text>
+              <TouchableOpacity 
+                onPress={() => setIsCreationModalVisible(true)}
+                style={{
+                  backgroundColor: '#10B981',
+                  paddingVertical: 14,
+                  paddingHorizontal: 24,
+                  borderRadius: 14,
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  gap: 8,
+                  shadowColor: '#10B981',
+                  shadowOffset: { width: 0, height: 4 },
+                  shadowOpacity: 0.25,
+                  shadowRadius: 8,
+                  elevation: 4,
+                }}
+              >
+                <Ionicons name="add" size={22} color="#FFFFFF" />
+                <Text style={{ fontSize: 16, fontFamily: 'PlusJakartaSans_700Bold', color: '#FFFFFF' }}>
+                  Ajouter
+                </Text>
+              </TouchableOpacity>
+            </View>
+
+            {/* Grille 2 colonnes d'explorateurs */}
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 20 }}>
+              {explorersWithProgress.length > 0 ? (
+                explorersWithProgress.map((explorer) => {
+                  const pendingCount = explorer.progress.filter(
+                    p => p.evaluationStatus === 'SOUMIS' || p.evaluationStatus === 'REVISION_DEMANDEE'
+                  ).length;
+                  
+                  return (
+                    <TouchableOpacity
+                      key={explorer.explorer_uuid}
+                      style={{
+                        width: '48%',
+                        backgroundColor: '#FFFFFF',
+                        borderRadius: 24,
+                        padding: 24,
+                        shadowColor: '#000',
+                        shadowOffset: { width: 0, height: 4 },
+                        shadowOpacity: 0.08,
+                        shadowRadius: 12,
+                        elevation: 4,
+                        borderTopWidth: 4,
+                        borderTopColor: pendingCount > 0 ? '#F59E0B' : '#4F46E5',
+                      }}
+                      onPress={() => setSelectedExplorerId(explorer.explorer_uuid)}
+                      activeOpacity={0.7}
+                    >
+                      {/* Header carte */}
+                      <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 16 }}>
+                        <View style={{
+                          width: 56,
+                          height: 56,
+                          borderRadius: 16,
+                          backgroundColor: pendingCount > 0 ? '#FEF3C7' : '#E0E7FF',
+                          justifyContent: 'center',
+                          alignItems: 'center',
+                          marginRight: 14,
+                        }}>
+                          <Ionicons 
+                            name="person" 
+                            size={28} 
+                            color={pendingCount > 0 ? '#D97706' : '#4F46E5'} 
+                          />
+                        </View>
+                        <View style={{ flex: 1 }}>
+                          <Text style={{
+                            fontSize: 20,
+                            fontFamily: 'PlusJakartaSans_700Bold',
+                            color: '#1F2937',
+                            marginBottom: 2,
+                          }}>
+                            {explorer.name}
+                          </Text>
+                          <Text style={{
+                            fontSize: 14,
+                            fontFamily: 'PlusJakartaSans_500Medium',
+                            color: '#94A3B8',
+                          }}>
+                            PIN: {explorer.pin_code}
+                          </Text>
+                        </View>
+                        {pendingCount > 0 && (
+                          <View style={{
+                            backgroundColor: '#F59E0B',
+                            borderRadius: 12,
+                            paddingHorizontal: 12,
+                            paddingVertical: 6,
+                            marginRight: 8,
+                          }}>
+                            <Text style={{ 
+                              fontSize: 14, 
+                              fontFamily: 'PlusJakartaSans_700Bold', 
+                              color: '#FFFFFF' 
+                            }}>
+                              {pendingCount}
+                            </Text>
+                          </View>
+                        )}
+                        {/* Menu options */}
+                        <TouchableOpacity
+                          onPress={() => {
+                            Alert.alert(
+                              explorer.name,
+                              "Que souhaitez-vous faire ?",
+                              [
+                                {
+                                  text: "Délier",
+                                  onPress: () => {
+                                    Alert.alert(
+                                      "Délier l'explorateur ?",
+                                      `${explorer.name} deviendra autonome et pourra être relié à un autre mentor.`,
+                                      [
+                                        { text: "Annuler", style: "cancel" },
+                                        { 
+                                          text: "Délier", 
+                                          style: "destructive",
+                                          onPress: async () => {
+                                            try {
+                                              await unlinkExplorer(explorer.explorer_uuid);
+                                              Alert.alert("Succès", `${explorer.name} a été délié.`);
+                                              loadExplorers();
+                                            } catch (e) {
+                                              Alert.alert("Erreur", "Impossible de délier l'explorateur.");
+                                            }
+                                          }
+                                        }
+                                      ]
+                                    );
+                                  }
+                                },
+                                {
+                                  text: "Supprimer",
+                                  style: "destructive",
+                                  onPress: () => {
+                                    Alert.alert(
+                                      "Supprimer définitivement ?",
+                                      `Toutes les données de ${explorer.name} seront perdues. Cette action est irréversible.`,
+                                      [
+                                        { text: "Annuler", style: "cancel" },
+                                        { 
+                                          text: "Supprimer", 
+                                          style: "destructive",
+                                          onPress: async () => {
+                                            try {
+                                              await deleteExplorer(explorer.explorer_uuid);
+                                              Alert.alert("Succès", `${explorer.name} a été supprimé.`);
+                                              loadExplorers();
+                                            } catch (e) {
+                                              Alert.alert("Erreur", "Impossible de supprimer l'explorateur.");
+                                            }
+                                          }
+                                        }
+                                      ]
+                                    );
+                                  }
+                                },
+                                { text: "Annuler", style: "cancel" }
+                              ]
+                            );
+                          }}
+                          style={{
+                            width: 36,
+                            height: 36,
+                            borderRadius: 10,
+                            backgroundColor: '#F1F5F9',
+                            justifyContent: 'center',
+                            alignItems: 'center',
+                          }}
+                        >
+                          <Ionicons name="ellipsis-vertical" size={18} color="#64748B" />
+                        </TouchableOpacity>
+                      </View>
+
+                      {/* Stats */}
+                      <View style={{ 
+                        flexDirection: 'row', 
+                        justifyContent: 'space-between',
+                        backgroundColor: '#F8FAFC',
+                        borderRadius: 14,
+                        padding: 14,
+                        marginBottom: 16,
+                      }}>
+                        <View style={{ alignItems: 'center' }}>
+                          <Text style={{ fontSize: 22, fontFamily: 'PlusJakartaSans_800ExtraBold', color: '#4F46E5' }}>
+                            {explorer.xp_total || 0}
+                          </Text>
+                          <Text style={{ fontSize: 12, fontFamily: 'PlusJakartaSans_500Medium', color: '#64748B' }}>
+                            XP
+                          </Text>
+                        </View>
+                        <View style={{ width: 1, backgroundColor: '#E2E8F0' }} />
+                        <View style={{ alignItems: 'center' }}>
+                          <Text style={{ fontSize: 22, fontFamily: 'PlusJakartaSans_800ExtraBold', color: '#10B981' }}>
+                            {explorer.progress.filter(p => p.evaluationStatus === 'VALIDE' || p.evaluationStatus === 'COMPLETION_IMMEDIATE').length}
+                          </Text>
+                          <Text style={{ fontSize: 12, fontFamily: 'PlusJakartaSans_500Medium', color: '#64748B' }}>
+                            Validés
+                          </Text>
+                        </View>
+                        <View style={{ width: 1, backgroundColor: '#E2E8F0' }} />
+                        <View style={{ alignItems: 'center' }}>
+                          <Text style={{ fontSize: 22, fontFamily: 'PlusJakartaSans_800ExtraBold', color: '#F59E0B' }}>
+                            {pendingCount}
+                          </Text>
+                          <Text style={{ fontSize: 12, fontFamily: 'PlusJakartaSans_500Medium', color: '#64748B' }}>
+                            En attente
+                          </Text>
+                        </View>
+                      </View>
+
+                      {/* Bouton Personnaliser */}
+                      <TouchableOpacity 
+                        style={{
+                          backgroundColor: '#4F46E5',
+                          paddingVertical: 14,
+                          paddingHorizontal: 20,
+                          borderRadius: 14,
+                          flexDirection: 'row',
+                          justifyContent: 'center',
+                          alignItems: 'center',
+                          gap: 8,
+                        }}
+                        onPress={() => {
+                          navigation.navigate('AdvancedSettings', {
+                            explorerId: explorer.explorer_uuid,
+                            explorerName: explorer.name,
+                            hasQuestionnaire: explorer.hasParentQuestionnaire,
+                          });
+                        }}
+                      >
+                        <Ionicons name="sparkles" size={18} color="#FFFFFF" />
+                        <Text style={{ fontSize: 15, fontFamily: 'PlusJakartaSans_600SemiBold', color: '#FFFFFF' }}>
+                          {t('mentor.customize')}
+                        </Text>
+                      </TouchableOpacity>
+                    </TouchableOpacity>
+                  );
+                })
+              ) : (
+                <View style={{
+                  width: '100%',
+                  padding: 60,
+                  alignItems: 'center',
+                  backgroundColor: '#FFFFFF',
+                  borderRadius: 24,
+                }}>
+                  <Ionicons name="people-outline" size={48} color="#D1D5DB" />
+                  <Text style={{
+                    fontSize: 18,
+                    fontFamily: 'PlusJakartaSans_600SemiBold',
+                    color: '#9CA3AF',
+                    marginTop: 16,
+                    textAlign: 'center',
+                  }}>
+                    {t('mentor.no_explorers')}
+                  </Text>
+                  <Text style={{
+                    fontSize: 14,
+                    fontFamily: 'PlusJakartaSans_500Medium',
+                    color: '#D1D5DB',
+                    marginTop: 8,
+                    textAlign: 'center',
+                  }}>
+                    Cliquez sur "Ajouter" pour créer votre premier explorateur
+                  </Text>
+                </View>
+              )}
+            </View>
+          </View>
+        </ScrollView>
+        )
+      ) : (
+        // ========== VERSION MOBILE (iPhone) ==========
         <>
       {/* Si un explorateur est sélectionné → afficher ses détails plein écran */}
       {selectedExplorer ? (

@@ -47,6 +47,7 @@ const SpeedDrillScreen: React.FC<SpeedDrillScreenProps> = ({ navigation }) => {
     const { user } = useAuth(); // NOUVEAU : Récupérer l'utilisateur pour sauvegarder
     const { width: windowWidth, height: windowHeight } = useWindowDimensions();
     const isIPadLandscape = Platform.OS === 'ios' && windowWidth > 900 && windowWidth > windowHeight;
+    const isIPadPortrait = Platform.OS === 'ios' && windowWidth >= 768 && windowHeight > windowWidth && !isIPadLandscape;
     const inputRef = useRef<TextInputType>(null);
     
     // Configuration
@@ -346,16 +347,19 @@ const SpeedDrillScreen: React.FC<SpeedDrillScreenProps> = ({ navigation }) => {
         const setupMessage = getMascotMessageForContext('speedDrillStart');
         
         // LAYOUT iPad PAYSAGE
-        if (isIPadLandscape) {
+        // iPad (paysage ET portrait)
+        const isIPad = isIPadLandscape || isIPadPortrait;
+        if (isIPad) {
             return (
                 <SafeAreaView style={[styles.safeArea, { backgroundColor: '#F8FAFC' }]}>
-                    <View style={{ flex: 1, flexDirection: 'row', padding: 32, gap: 32 }}>
-                        {/* Colonne gauche - Mascotte et description */}
+                    <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
+                    <View style={{ flex: 1, flexDirection: isIPadLandscape ? 'row' : 'column', padding: 32, gap: 24 }}>
+                        {/* Mascotte et description */}
                         <View style={{ 
-                            flex: 1, 
+                            flex: isIPadLandscape ? 1 : undefined, 
                             backgroundColor: '#FFFFFF',
                             borderRadius: 28,
-                            padding: 40,
+                            padding: isIPadPortrait ? 28 : 40,
                             justifyContent: 'center',
                             alignItems: 'center',
                             shadowColor: '#6366F1',
@@ -575,6 +579,7 @@ const SpeedDrillScreen: React.FC<SpeedDrillScreenProps> = ({ navigation }) => {
                             </TouchableOpacity>
                         </View>
                     </View>
+                    </ScrollView>
                 </SafeAreaView>
             );
         }
@@ -728,7 +733,9 @@ const SpeedDrillScreen: React.FC<SpeedDrillScreenProps> = ({ navigation }) => {
         const progress = timeLeft / 60;
         
         // LAYOUT iPad PAYSAGE
-        if (isIPadLandscape) {
+        // iPad (paysage ET portrait)
+        const isIPad = isIPadLandscape || isIPadPortrait;
+        if (isIPad) {
             return (
                 <SafeAreaView style={[styles.safeArea, { backgroundColor: '#F8FAFC' }]}>
                     <ConfettiAnimation active={showConfetti} count={60} duration={2500} />

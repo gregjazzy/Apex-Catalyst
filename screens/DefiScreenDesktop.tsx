@@ -811,7 +811,7 @@ const workStyles = StyleSheet.create({
         borderWidth: 1,
         borderColor: '#E5E7EB',
         fontSize: 16,
-        minHeight: 200,
+        minHeight: 280,
         textAlignVertical: 'top',
     },
 });
