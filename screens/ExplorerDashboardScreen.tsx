@@ -1367,7 +1367,7 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                 {/* Contenu */}
                                 <View style={{ flex: 1 }}>
                                 <Text style={{
-                                        fontSize: 19,
+                                        fontSize: 17,
                                     fontWeight: '700',
                                     color: ApexTheme2025.colors.gray900,
                                         marginBottom: 5,
@@ -1375,7 +1375,7 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                         {t('speed_drills.title')}
                                 </Text>
                                 <Text style={{
-                                        fontSize: 16,
+                                        fontSize: 14,
                                     color: ApexTheme2025.colors.gray600,
                                 }}>
                                         {t('speed_drills.train')}
@@ -1441,7 +1441,7 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 5 }}>
                                         <Text
                                             style={{
-                                                fontSize: isIPadPortrait ? 18 : 16,
+                                                fontSize: isIPadPortrait ? 18 : 14,
                                                 color: ApexTheme2025.colors.primary,
                                                 fontWeight: '600',
                                                 fontFamily: isIPadPortrait ? 'PlusJakartaSans_600SemiBold' : undefined,
@@ -1468,7 +1468,7 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                     </View>
                                     
                                     <Text style={{
-                                        fontSize: isIPadPortrait ? 21 : 19,
+                                        fontSize: isIPadPortrait ? 21 : 17,
                                         fontWeight: '700',
                                         fontFamily: isIPadPortrait ? 'PlusJakartaSans_700Bold' : undefined,
                                         color: ApexTheme2025.colors.gray900,
