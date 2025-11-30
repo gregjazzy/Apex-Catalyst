@@ -1,11 +1,13 @@
-// screens/DailyReportScreen.tsx - Rapport du défi quotidien (MOBILE)
+// screens/DailyReportScreen.tsx - Rapport du défi quotidien (MOBILE + iPad)
 
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Alert, ActivityIndicator } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Alert, ActivityIndicator, useWindowDimensions } from 'react-native';
 import { TextInputWithVoice } from '../components/TextInputWithVoice';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useTranslation } from 'react-i18next';
+import { LinearGradient } from 'expo-linear-gradient';
+import { Ionicons } from '@expo/vector-icons';
 import { submitDailyReport } from '../services/dailyChallengeService';
 
 type DailyReportScreenProps = NativeStackScreenProps<any, 'DailyReport'>;
@@ -19,6 +21,11 @@ const DailyReportScreen: React.FC<DailyReportScreenProps> = ({ navigation, route
     const [whatLearned, setWhatLearned] = useState('');
     const [rating, setRating] = useState<number | null>(null);
     const [submitting, setSubmitting] = useState(false);
+    
+    // Détection iPad paysage
+    const { width, height } = useWindowDimensions();
+    const isIPadLandscape = width >= 1024 && width > height;
+    
 
     const handleSubmit = async () => {
         if (!whatDid.trim() || !howWent.trim() || !whatLearned.trim() || rating === null) {
@@ -59,6 +66,153 @@ const DailyReportScreen: React.FC<DailyReportScreenProps> = ({ navigation, route
         }
     };
 
+    // ============ RENDU iPad PAYSAGE ============
+    if (isIPadLandscape) {
+        return (
+            <SafeAreaView style={iPadStyles.safeArea}>
+                <ScrollView 
+                    contentContainerStyle={iPadStyles.scrollContent}
+                    showsVerticalScrollIndicator={false}
+                >
+                    {/* Header */}
+                    <View style={iPadStyles.header}>
+                        <View style={iPadStyles.titleRow}>
+                            <Ionicons name="document-text" size={28} color="#4F46E5" />
+                            <Text style={iPadStyles.title}>{t('daily_challenge.report_title')}</Text>
+                        </View>
+                        <Text style={iPadStyles.subtitle}>{t('daily_challenge.report_subtitle')}</Text>
+                    </View>
+
+                    {/* Layout 2 colonnes */}
+                    <View style={iPadStyles.columns}>
+                        {/* Colonne gauche */}
+                        <View style={iPadStyles.leftColumn}>
+                            {/* Question 1 */}
+                            <View style={iPadStyles.questionCard}>
+                                <View style={iPadStyles.questionHeader}>
+                                    <View style={iPadStyles.questionNumber}>
+                                        <Text style={iPadStyles.questionNumberText}>1</Text>
+                                    </View>
+                                    <Text style={iPadStyles.questionTitle}>{t('daily_challenge.what_did')}</Text>
+                                </View>
+                                <TextInputWithVoice
+                                    containerStyle={{ flex: 1 }}
+                                    style={iPadStyles.textInput}
+                                    placeholder={t('daily_challenge.what_did_placeholder')}
+                                    multiline
+                                    value={whatDid}
+                                    onChangeText={setWhatDid}
+                                    onVoiceResult={(text) => setWhatDid(prev => prev ? `${prev} ${text}` : text)}
+                                />
+                            </View>
+
+                            {/* Question 2 */}
+                            <View style={iPadStyles.questionCard}>
+                                <View style={iPadStyles.questionHeader}>
+                                    <View style={[iPadStyles.questionNumber, { backgroundColor: '#10B981' }]}>
+                                        <Text style={iPadStyles.questionNumberText}>2</Text>
+                                    </View>
+                                    <Text style={iPadStyles.questionTitle}>{t('daily_challenge.how_went')}</Text>
+                                </View>
+                                <TextInputWithVoice
+                                    containerStyle={{ flex: 1 }}
+                                    style={iPadStyles.textInput}
+                                    placeholder={t('daily_challenge.how_went_placeholder')}
+                                    multiline
+                                    value={howWent}
+                                    onChangeText={setHowWent}
+                                    onVoiceResult={(text) => setHowWent(prev => prev ? `${prev} ${text}` : text)}
+                                />
+                            </View>
+                        </View>
+
+                        {/* Colonne droite */}
+                        <View style={iPadStyles.rightColumn}>
+                            {/* Question 3 */}
+                            <View style={iPadStyles.questionCard}>
+                                <View style={iPadStyles.questionHeader}>
+                                    <View style={[iPadStyles.questionNumber, { backgroundColor: '#F59E0B' }]}>
+                                        <Text style={iPadStyles.questionNumberText}>3</Text>
+                                    </View>
+                                    <Text style={iPadStyles.questionTitle}>{t('daily_challenge.what_learned')}</Text>
+                                </View>
+                                <TextInputWithVoice
+                                    containerStyle={{ flex: 1 }}
+                                    style={iPadStyles.textInput}
+                                    placeholder={t('daily_challenge.what_learned_placeholder')}
+                                    multiline
+                                    value={whatLearned}
+                                    onChangeText={setWhatLearned}
+                                    onVoiceResult={(text) => setWhatLearned(prev => prev ? `${prev} ${text}` : text)}
+                                />
+                            </View>
+
+                            {/* Auto-évaluation */}
+                            <View style={iPadStyles.ratingCard}>
+                                <View style={iPadStyles.ratingHeader}>
+                                    <Ionicons name="star" size={22} color="#D97706" />
+                                    <Text style={iPadStyles.ratingTitle}>{t('daily_challenge.self_rating')}</Text>
+                                </View>
+                                <View style={iPadStyles.ratingButtons}>
+                                    {[1, 2, 3, 4, 5].map((star) => (
+                                        <TouchableOpacity
+                                            key={star}
+                                            style={[
+                                                iPadStyles.ratingButton,
+                                                rating === star && iPadStyles.ratingButtonSelected,
+                                            ]}
+                                            onPress={() => setRating(star)}
+                                        >
+                                            <Text style={[
+                                                iPadStyles.ratingButtonText,
+                                                rating === star && iPadStyles.ratingButtonTextSelected,
+                                            ]}>
+                                                {star}
+                                            </Text>
+                                        </TouchableOpacity>
+                                    ))}
+                                </View>
+                                <View style={iPadStyles.ratingLabels}>
+                                    <View style={iPadStyles.ratingLabelRow}>
+                                        <Ionicons name="sad-outline" size={18} color="#78350F" />
+                                        <Text style={iPadStyles.ratingLabel}>{t('daily_challenge.rating_not_good')}</Text>
+                                    </View>
+                                    <View style={iPadStyles.ratingLabelRow}>
+                                        <Ionicons name="happy-outline" size={18} color="#78350F" />
+                                        <Text style={iPadStyles.ratingLabel}>{t('daily_challenge.rating_very_good')}</Text>
+                                    </View>
+                                </View>
+                            </View>
+
+                            {/* Bouton soumission */}
+                            <TouchableOpacity
+                                style={[iPadStyles.submitButton, submitting && iPadStyles.submitButtonDisabled]}
+                                onPress={handleSubmit}
+                                disabled={submitting}
+                                activeOpacity={0.8}
+                            >
+                                <LinearGradient
+                                    colors={['#4F46E5', '#7C3AED']}
+                                    style={iPadStyles.submitGradient}
+                                >
+                                    {submitting ? (
+                                        <ActivityIndicator color="#fff" />
+                                    ) : (
+                                        <>
+                                            <Ionicons name="paper-plane" size={20} color="#fff" />
+                                            <Text style={iPadStyles.submitButtonText}>{t('daily_challenge.submit')}</Text>
+                                        </>
+                                    )}
+                                </LinearGradient>
+                            </TouchableOpacity>
+                        </View>
+                    </View>
+                </ScrollView>
+            </SafeAreaView>
+        );
+    }
+
+    // ============ RENDU MOBILE ============
     return (
         <SafeAreaView style={styles.safeArea}>
             <ScrollView contentContainerStyle={styles.scrollContent}>
@@ -227,6 +381,197 @@ const styles = StyleSheet.create({
     },
     disabledButton: { backgroundColor: '#9CA3AF', opacity: 0.6 },
     submitButtonText: { fontSize: 18, fontWeight: 'bold', color: '#fff' },
+});
+
+// ============ STYLES iPad PAYSAGE - Pleine page ============
+const iPadStyles = StyleSheet.create({
+    safeArea: { 
+        flex: 1, 
+        backgroundColor: '#F9FAFB',
+    },
+    scrollContent: { 
+        flexGrow: 1,
+        padding: 32,
+        paddingHorizontal: 40,
+    },
+    header: {
+        marginBottom: 24,
+    },
+    titleRow: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 12,
+        marginBottom: 6,
+    },
+    title: { 
+        fontSize: 34, 
+        fontFamily: 'PlusJakartaSans_700Bold',
+        color: '#1F2937',
+    },
+    subtitle: { 
+        fontSize: 18, 
+        fontFamily: 'PlusJakartaSans_400Regular',
+        color: '#6B7280',
+        marginLeft: 44,
+    },
+    columns: {
+        flex: 1,
+        flexDirection: 'row',
+        gap: 32,
+    },
+    leftColumn: {
+        flex: 1,
+        gap: 20,
+    },
+    rightColumn: {
+        flex: 1,
+        gap: 20,
+    },
+    questionCard: {
+        flex: 1,
+        backgroundColor: '#fff',
+        borderRadius: 20,
+        padding: 24,
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 8 },
+        shadowOpacity: 0.1,
+        shadowRadius: 16,
+        elevation: 8,
+        // Structure flex pour que l'input prenne tout l'espace
+        display: 'flex',
+    },
+    questionHeader: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 14,
+        marginBottom: 16,
+        flexShrink: 0,
+    },
+    questionNumber: {
+        width: 38,
+        height: 38,
+        borderRadius: 19,
+        backgroundColor: '#4F46E5',
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+    questionNumberText: {
+        fontSize: 18,
+        fontFamily: 'PlusJakartaSans_700Bold',
+        color: '#fff',
+    },
+    questionTitle: { 
+        fontSize: 20, 
+        fontFamily: 'PlusJakartaSans_600SemiBold',
+        color: '#1F2937',
+        flex: 1,
+    },
+    textInput: {
+        flex: 1,
+        backgroundColor: '#F9FAFB',
+        borderRadius: 14,
+        padding: 18,
+        fontSize: 17,
+        fontFamily: 'PlusJakartaSans_400Regular',
+        color: '#1F2937',
+        borderWidth: 1,
+        borderColor: '#E5E7EB',
+        textAlignVertical: 'top',
+    },
+    ratingCard: {
+        backgroundColor: '#FFFBEB',
+        borderRadius: 20,
+        padding: 24,
+        borderWidth: 1,
+        borderColor: '#FDE68A',
+    },
+    ratingHeader: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: 10,
+        marginBottom: 20,
+    },
+    ratingTitle: { 
+        fontSize: 20, 
+        fontFamily: 'PlusJakartaSans_600SemiBold',
+        color: '#92400E',
+    },
+    ratingButtons: {
+        flexDirection: 'row',
+        justifyContent: 'center',
+        gap: 16,
+        marginBottom: 16,
+    },
+    ratingButton: {
+        width: 60,
+        height: 60,
+        borderRadius: 30,
+        backgroundColor: '#fff',
+        justifyContent: 'center',
+        alignItems: 'center',
+        borderWidth: 2,
+        borderColor: '#E5E7EB',
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.06,
+        shadowRadius: 6,
+        elevation: 3,
+    },
+    ratingButtonSelected: {
+        backgroundColor: '#4F46E5',
+        borderColor: '#4F46E5',
+        shadowColor: '#4F46E5',
+        shadowOpacity: 0.35,
+    },
+    ratingButtonText: { 
+        fontSize: 24, 
+        fontFamily: 'PlusJakartaSans_700Bold',
+        color: '#6B7280',
+    },
+    ratingButtonTextSelected: { 
+        color: '#fff',
+    },
+    ratingLabels: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        paddingHorizontal: 8,
+    },
+    ratingLabelRow: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 6,
+    },
+    ratingLabel: { 
+        fontSize: 15, 
+        fontFamily: 'PlusJakartaSans_500Medium',
+        color: '#78350F',
+    },
+    submitButton: {
+        borderRadius: 16,
+        overflow: 'hidden',
+        shadowColor: '#4F46E5',
+        shadowOffset: { width: 0, height: 8 },
+        shadowOpacity: 0.35,
+        shadowRadius: 16,
+        elevation: 10,
+    },
+    submitButtonDisabled: {
+        opacity: 0.6,
+    },
+    submitGradient: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: 10,
+        paddingVertical: 20,
+        paddingHorizontal: 32,
+    },
+    submitButtonText: { 
+        fontSize: 19, 
+        fontFamily: 'PlusJakartaSans_700Bold',
+        color: '#fff',
+    },
 });
 
 export default DailyReportScreen;

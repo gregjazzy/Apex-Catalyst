@@ -9,6 +9,7 @@ import { useTranslation } from 'react-i18next';
 
 interface TextInputWithVoiceProps extends TextInputProps {
     onVoiceResult?: (text: string) => void;
+    containerStyle?: any;
 }
 
 // Typage Web Speech API
@@ -33,6 +34,7 @@ declare global {
 export const TextInputWithVoice: React.FC<TextInputWithVoiceProps> = ({ 
     onVoiceResult,
     value,
+    containerStyle,
     ...props 
 }) => {
     const { t, i18n } = useTranslation();
@@ -127,7 +129,7 @@ export const TextInputWithVoice: React.FC<TextInputWithVoiceProps> = ({
     };
 
     return (
-        <View style={styles.container}>
+        <View style={[styles.container, containerStyle]}>
             <TextInput
                 ref={inputRef}
                 {...props}

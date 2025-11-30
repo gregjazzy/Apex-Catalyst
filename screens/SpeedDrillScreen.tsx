@@ -1,7 +1,7 @@
 // /screens/SpeedDrillScreen.tsx
 
-import React, { useState, useEffect, useCallback } from 'react';
-import { View, Text, StyleSheet, Platform, Dimensions, TextInput, ScrollView, TouchableOpacity, Alert, Image } from 'react-native';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
+import { View, Text, StyleSheet, Platform, Dimensions, TextInput, ScrollView, TouchableOpacity, Alert, Image, useWindowDimensions, TextInput as TextInputType } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -9,6 +9,7 @@ import * as Animatable from 'react-native-animatable';
 import * as Haptics from 'expo-haptics';
 import { useTranslation } from 'react-i18next';
 import { BarChart3 } from 'lucide-react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { useAuth } from '../hooks/useAuth';
 import { saveSpeedDrillSession } from '../services/dataService';
 import PremiumTheme from '../config/premiumTheme';
@@ -44,6 +45,9 @@ type GameState = 'setup' | 'playing' | 'results' | 'review';
 const SpeedDrillScreen: React.FC<SpeedDrillScreenProps> = ({ navigation }) => {
     const { t } = useTranslation();
     const { user } = useAuth(); // NOUVEAU : Récupérer l'utilisateur pour sauvegarder
+    const { width: windowWidth, height: windowHeight } = useWindowDimensions();
+    const isIPadLandscape = Platform.OS === 'ios' && windowWidth > 900 && windowWidth > windowHeight;
+    const inputRef = useRef<TextInputType>(null);
     
     // Configuration
     const [difficulty, setDifficulty] = useState<DifficultyLevel>('easy');
@@ -288,6 +292,10 @@ const SpeedDrillScreen: React.FC<SpeedDrillScreenProps> = ({ navigation }) => {
                 setCurrentQuestionIndex(currentQuestionIndex + 1);
                 setUserAnswer('');
                 setFeedback(null);
+                // Refocus sur l'input pour la prochaine question
+                setTimeout(() => {
+                    inputRef.current?.focus();
+                }, 100);
             } else {
                 endGame();
             }
@@ -337,6 +345,241 @@ const SpeedDrillScreen: React.FC<SpeedDrillScreenProps> = ({ navigation }) => {
     if (gameState === 'setup') {
         const setupMessage = getMascotMessageForContext('speedDrillStart');
         
+        // LAYOUT iPad PAYSAGE
+        if (isIPadLandscape) {
+            return (
+                <SafeAreaView style={[styles.safeArea, { backgroundColor: '#F8FAFC' }]}>
+                    <View style={{ flex: 1, flexDirection: 'row', padding: 32, gap: 32 }}>
+                        {/* Colonne gauche - Mascotte et description */}
+                        <View style={{ 
+                            flex: 1, 
+                            backgroundColor: '#FFFFFF',
+                            borderRadius: 28,
+                            padding: 40,
+                            justifyContent: 'center',
+                            alignItems: 'center',
+                            shadowColor: '#6366F1',
+                            shadowOffset: { width: 0, height: 8 },
+                            shadowOpacity: 0.1,
+                            shadowRadius: 24,
+                            elevation: 8
+                        }}>
+                            <LinearGradient
+                                colors={['#6366F1', '#8B5CF6']}
+                                style={{
+                                    width: 140,
+                                    height: 140,
+                                    borderRadius: 70,
+                                    justifyContent: 'center',
+                                    alignItems: 'center',
+                                    marginBottom: 28
+                                }}
+                            >
+                                <Image
+                                    source={require('../assets/explorer-mascot.png')}
+                                    style={{ width: 110, height: 110, resizeMode: 'contain' }}
+                                />
+                            </LinearGradient>
+                            
+                            <Text style={{ 
+                                fontSize: 32, 
+                                fontFamily: 'PlusJakartaSans_800ExtraBold',
+                                color: '#1F2937',
+                                marginBottom: 16,
+                                textAlign: 'center'
+                            }}>
+                                Speed Drill
+                            </Text>
+                            
+                            <Text style={{ 
+                                fontSize: 18, 
+                                fontFamily: 'PlusJakartaSans_400Regular',
+                                color: '#6B7280',
+                                textAlign: 'center',
+                                lineHeight: 28,
+                                paddingHorizontal: 20
+                            }}>
+                                {t('speed_drills.description')}
+                            </Text>
+                            
+                            <View style={{ 
+                                flexDirection: 'row', 
+                                gap: 16, 
+                                marginTop: 32,
+                                flexWrap: 'wrap',
+                                justifyContent: 'center'
+                            }}>
+                                <View style={{ 
+                                    backgroundColor: '#EEF2FF', 
+                                    paddingHorizontal: 20, 
+                                    paddingVertical: 12, 
+                                    borderRadius: 12,
+                                    flexDirection: 'row',
+                                    alignItems: 'center'
+                                }}>
+                                    <Ionicons name="time" size={20} color="#6366F1" style={{ marginRight: 8 }} />
+                                    <Text style={{ fontSize: 16, fontFamily: 'PlusJakartaSans_600SemiBold', color: '#4F46E5' }}>
+                                        60 secondes
+                                    </Text>
+                                </View>
+                                <View style={{ 
+                                    backgroundColor: '#FEF3C7', 
+                                    paddingHorizontal: 20, 
+                                    paddingVertical: 12, 
+                                    borderRadius: 12,
+                                    flexDirection: 'row',
+                                    alignItems: 'center'
+                                }}>
+                                    <Ionicons name="help-circle" size={20} color="#D97706" style={{ marginRight: 8 }} />
+                                    <Text style={{ fontSize: 16, fontFamily: 'PlusJakartaSans_600SemiBold', color: '#B45309' }}>
+                                        10 questions
+                                    </Text>
+                                </View>
+                            </View>
+                        </View>
+
+                        {/* Colonne droite - Configuration */}
+                        <View style={{ 
+                            flex: 1, 
+                            backgroundColor: '#FFFFFF',
+                            borderRadius: 28,
+                            padding: 40,
+                            shadowColor: '#000',
+                            shadowOffset: { width: 0, height: 8 },
+                            shadowOpacity: 0.08,
+                            shadowRadius: 24,
+                            elevation: 8
+                        }}>
+                            {/* Section Difficulty */}
+                            <View style={{ marginBottom: 36 }}>
+                                <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 20 }}>
+                                    <View style={{ 
+                                        width: 48, 
+                                        height: 48, 
+                                        borderRadius: 14, 
+                                        backgroundColor: '#FEF3C7',
+                                        justifyContent: 'center',
+                                        alignItems: 'center',
+                                        marginRight: 14
+                                    }}>
+                                        <Ionicons name="speedometer" size={26} color="#D97706" />
+                                    </View>
+                                    <Text style={{ fontSize: 22, fontFamily: 'PlusJakartaSans_700Bold', color: '#1F2937' }}>
+                                        {t('speed_drills.level')}
+                                    </Text>
+                                </View>
+                                
+                                <View style={{ flexDirection: 'row', gap: 12 }}>
+                                    {(['easy', 'medium', 'hard'] as DifficultyLevel[]).map((level) => (
+                                        <TouchableOpacity
+                                            key={level}
+                                            style={{
+                                                flex: 1,
+                                                paddingVertical: 18,
+                                                paddingHorizontal: 16,
+                                                borderRadius: 16,
+                                                borderWidth: 3,
+                                                borderColor: difficulty === level ? '#6366F1' : '#E5E7EB',
+                                                backgroundColor: difficulty === level ? '#EEF2FF' : '#F9FAFB',
+                                                alignItems: 'center'
+                                            }}
+                                            onPress={() => setDifficulty(level)}
+                                            activeOpacity={0.7}
+                                        >
+                                            <Text style={{
+                                                fontSize: 17,
+                                                fontFamily: difficulty === level ? 'PlusJakartaSans_700Bold' : 'PlusJakartaSans_500Medium',
+                                                color: difficulty === level ? '#4F46E5' : '#6B7280'
+                                            }}>
+                                                {t(`speed_drills.${level}`)}
+                                            </Text>
+                                        </TouchableOpacity>
+                                    ))}
+                                </View>
+                            </View>
+
+                            {/* Section Operation Type */}
+                            <View style={{ marginBottom: 36 }}>
+                                <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 20 }}>
+                                    <View style={{ 
+                                        width: 48, 
+                                        height: 48, 
+                                        borderRadius: 14, 
+                                        backgroundColor: '#E0E7FF',
+                                        justifyContent: 'center',
+                                        alignItems: 'center',
+                                        marginRight: 14
+                                    }}>
+                                        <Ionicons name="calculator" size={26} color="#4F46E5" />
+                                    </View>
+                                    <Text style={{ fontSize: 22, fontFamily: 'PlusJakartaSans_700Bold', color: '#1F2937' }}>
+                                        {t('speed_drills.type_math')}
+                                    </Text>
+                                </View>
+                                
+                                <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
+                                    {(['multiplication', 'division', 'addition', 'subtraction'] as OperationType[]).map((type) => (
+                                        <TouchableOpacity
+                                            key={type}
+                                            style={{
+                                                paddingVertical: 16,
+                                                paddingHorizontal: 24,
+                                                borderRadius: 16,
+                                                borderWidth: 3,
+                                                borderColor: operationType === type ? '#6366F1' : '#E5E7EB',
+                                                backgroundColor: operationType === type ? '#EEF2FF' : '#F9FAFB'
+                                            }}
+                                            onPress={() => setOperationType(type)}
+                                            activeOpacity={0.7}
+                                        >
+                                            <Text style={{
+                                                fontSize: 17,
+                                                fontFamily: operationType === type ? 'PlusJakartaSans_700Bold' : 'PlusJakartaSans_500Medium',
+                                                color: operationType === type ? '#4F46E5' : '#6B7280'
+                                            }}>
+                                                {t(`speed_drills.${type}`)}
+                                            </Text>
+                                        </TouchableOpacity>
+                                    ))}
+                                </View>
+                            </View>
+
+                            {/* Bouton Start */}
+                            <TouchableOpacity onPress={startGame} activeOpacity={0.8} style={{ marginTop: 'auto' }}>
+                                <LinearGradient
+                                    colors={['#6366F1', '#8B5CF6']}
+                                    start={{ x: 0, y: 0 }}
+                                    end={{ x: 1, y: 1 }}
+                                    style={{
+                                        paddingVertical: 22,
+                                        borderRadius: 20,
+                                        alignItems: 'center',
+                                        flexDirection: 'row',
+                                        justifyContent: 'center',
+                                        shadowColor: '#6366F1',
+                                        shadowOffset: { width: 0, height: 8 },
+                                        shadowOpacity: 0.4,
+                                        shadowRadius: 16,
+                                        elevation: 8
+                                    }}
+                                >
+                                    <Ionicons name="flash" size={26} color="#FFFFFF" style={{ marginRight: 12 }} />
+                                    <Text style={{ 
+                                        fontSize: 20,
+                                        fontFamily: 'PlusJakartaSans_700Bold',
+                                        color: '#FFFFFF'
+                                    }}>
+                                        {t('speed_drills.start_button')}
+                                    </Text>
+                                </LinearGradient>
+                            </TouchableOpacity>
+                        </View>
+                    </View>
+                </SafeAreaView>
+            );
+        }
+        
+        // LAYOUT MOBILE (original)
         return (
             <SafeAreaView style={styles.safeArea}>
                 <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
@@ -484,6 +727,210 @@ const SpeedDrillScreen: React.FC<SpeedDrillScreenProps> = ({ navigation }) => {
         const currentQuestion = questions[currentQuestionIndex];
         const progress = timeLeft / 60;
         
+        // LAYOUT iPad PAYSAGE
+        if (isIPadLandscape) {
+            return (
+                <SafeAreaView style={[styles.safeArea, { backgroundColor: '#F8FAFC' }]}>
+                    <ConfettiAnimation active={showConfetti} count={60} duration={2500} />
+                    <View style={{ flex: 1, flexDirection: 'row', padding: 32, gap: 32 }}>
+                        {/* Colonne gauche - Timer et Score */}
+                        <View style={{ 
+                            width: 280,
+                            backgroundColor: '#FFFFFF',
+                            borderRadius: 28,
+                            padding: 32,
+                            alignItems: 'center',
+                            justifyContent: 'space-between',
+                            shadowColor: '#6366F1',
+                            shadowOffset: { width: 0, height: 8 },
+                            shadowOpacity: 0.1,
+                            shadowRadius: 24,
+                            elevation: 8
+                        }}>
+                            {/* Badge Question */}
+                            <View style={{
+                                backgroundColor: '#4F46E5',
+                                paddingHorizontal: 24,
+                                paddingVertical: 12,
+                                borderRadius: 30
+                            }}>
+                                <Text style={{ 
+                                    fontSize: 18, 
+                                    fontFamily: 'PlusJakartaSans_700Bold', 
+                                    color: '#FFFFFF' 
+                                }}>
+                                    {currentQuestionIndex + 1} / {questions.length}
+                                </Text>
+                            </View>
+
+                            {/* Timer */}
+                            <View style={{ alignItems: 'center' }}>
+                                <CircularTimer
+                                    duration={60}
+                                    size={180}
+                                    progress={progress}
+                                    timeLeft={timeLeft}
+                                    strokeWidth={14}
+                                    showTime
+                                />
+                            </View>
+
+                            {/* Score */}
+                            <View style={{ 
+                                backgroundColor: '#D1FAE5', 
+                                paddingHorizontal: 28, 
+                                paddingVertical: 16, 
+                                borderRadius: 16,
+                                flexDirection: 'row',
+                                alignItems: 'center'
+                            }}>
+                                <Ionicons name="checkmark-circle" size={28} color="#059669" style={{ marginRight: 10 }} />
+                                <Text style={{ 
+                                    fontSize: 20, 
+                                    fontFamily: 'PlusJakartaSans_700Bold', 
+                                    color: '#065F46' 
+                                }}>
+                                    {correctAnswers} {t('speed_drills.correct') || 'bonnes réponses'}
+                                </Text>
+                            </View>
+                        </View>
+
+                        {/* Colonne droite - Question et Réponse */}
+                        <View style={{ 
+                            flex: 1,
+                            backgroundColor: '#FFFFFF',
+                            borderRadius: 28,
+                            padding: 48,
+                            justifyContent: 'center',
+                            alignItems: 'center',
+                            shadowColor: '#000',
+                            shadowOffset: { width: 0, height: 8 },
+                            shadowOpacity: 0.08,
+                            shadowRadius: 24,
+                            elevation: 8
+                        }}>
+                            {/* Question */}
+                            <Animatable.View 
+                                key={currentQuestionIndex} 
+                                animation="fadeInUp" 
+                                duration={400}
+                                style={{ marginBottom: 48 }}
+                            >
+                                <Text style={{ 
+                                    fontSize: 72, 
+                                    fontFamily: 'PlusJakartaSans_800ExtraBold', 
+                                    color: '#1F2937',
+                                    textAlign: 'center'
+                                }}>
+                                    {currentQuestion.num1} {getOperationSymbol(currentQuestion.operation)} {currentQuestion.num2} = ?
+                                </Text>
+                            </Animatable.View>
+
+                            {/* Input */}
+                            <View style={{ width: '100%', maxWidth: 500, alignItems: 'center' }}>
+                                <Text style={{ 
+                                    fontSize: 18, 
+                                    fontFamily: 'PlusJakartaSans_600SemiBold', 
+                                    color: '#6B7280',
+                                    marginBottom: 16
+                                }}>
+                                    {t('speed_drills.your_answer')}
+                                </Text>
+                                <TextInput
+                                    ref={inputRef}
+                                    style={{
+                                        width: '100%',
+                                        height: 80,
+                                        borderWidth: 3,
+                                        borderColor: feedback === 'correct' ? '#10B981' : feedback === 'incorrect' ? '#EF4444' : '#E5E7EB',
+                                        borderRadius: 20,
+                                        fontSize: 48,
+                                        fontFamily: 'PlusJakartaSans_700Bold',
+                                        textAlign: 'center',
+                                        backgroundColor: feedback === 'correct' ? '#ECFDF5' : feedback === 'incorrect' ? '#FEF2F2' : '#F9FAFB',
+                                        color: '#1F2937'
+                                    }}
+                                    value={userAnswer}
+                                    onChangeText={setUserAnswer}
+                                    keyboardType="numeric"
+                                    placeholder="..."
+                                    placeholderTextColor="#9CA3AF"
+                                    autoFocus
+                                    editable={!feedback}
+                                    onSubmitEditing={submitAnswer}
+                                />
+                                
+                                {feedback && (
+                                    <Animatable.View 
+                                        animation={feedback === 'correct' ? 'bounceIn' : 'shake'}
+                                        style={{ 
+                                            flexDirection: 'row', 
+                                            alignItems: 'center', 
+                                            marginTop: 16,
+                                            backgroundColor: feedback === 'correct' ? '#D1FAE5' : '#FEE2E2',
+                                            paddingHorizontal: 20,
+                                            paddingVertical: 12,
+                                            borderRadius: 12
+                                        }}
+                                    >
+                                        <Ionicons 
+                                            name={feedback === 'correct' ? 'checkmark-circle' : 'close-circle'} 
+                                            size={28} 
+                                            color={feedback === 'correct' ? '#059669' : '#DC2626'} 
+                                            style={{ marginRight: 10 }}
+                                        />
+                                        <Text style={{ 
+                                            fontSize: 20, 
+                                            fontFamily: 'PlusJakartaSans_700Bold', 
+                                            color: feedback === 'correct' ? '#065F46' : '#991B1B'
+                                        }}>
+                                            {t(`speed_drills.${feedback}`)}
+                                        </Text>
+                                    </Animatable.View>
+                                )}
+                            </View>
+
+                            {/* Bouton Valider */}
+                            <TouchableOpacity
+                                style={{ width: '100%', maxWidth: 500, marginTop: 32, opacity: feedback ? 0.6 : 1 }}
+                                onPress={submitAnswer}
+                                disabled={!!feedback}
+                                activeOpacity={0.8}
+                            >
+                                <LinearGradient
+                                    colors={feedback ? ['#9CA3AF', '#6B7280'] : ['#6366F1', '#8B5CF6']}
+                                    start={{ x: 0, y: 0 }}
+                                    end={{ x: 1, y: 1 }}
+                                    style={{
+                                        paddingVertical: 22,
+                                        borderRadius: 20,
+                                        alignItems: 'center',
+                                        flexDirection: 'row',
+                                        justifyContent: 'center'
+                                    }}
+                                >
+                                    <Ionicons 
+                                        name={feedback ? 'hourglass' : 'checkmark-done'} 
+                                        size={26} 
+                                        color="#FFFFFF" 
+                                        style={{ marginRight: 12 }} 
+                                    />
+                                    <Text style={{ 
+                                        fontSize: 20, 
+                                        fontFamily: 'PlusJakartaSans_700Bold', 
+                                        color: '#FFFFFF' 
+                                    }}>
+                                        {feedback ? t('speed_drills.wait') || 'Patientez...' : t('speed_drills.submit_answer')}
+                                    </Text>
+                                </LinearGradient>
+                            </TouchableOpacity>
+                        </View>
+                    </View>
+                </SafeAreaView>
+            );
+        }
+        
+        // LAYOUT MOBILE (original)
         return (
             <SafeAreaView style={styles.safeArea}>
                 <ConfettiAnimation active={showConfetti} count={60} duration={2500} />
@@ -525,6 +972,7 @@ const SpeedDrillScreen: React.FC<SpeedDrillScreenProps> = ({ navigation }) => {
                     <View style={styles.answerContainer}>
                         <Text style={styles.answerLabel}>{t('speed_drills.your_answer')}</Text>
                         <TextInput
+                            ref={inputRef}
                             style={[
                                 styles.answerInput, 
                                 feedback === 'correct' && styles.answerInputCorrect, 
@@ -630,6 +1078,229 @@ const SpeedDrillScreen: React.FC<SpeedDrillScreenProps> = ({ navigation }) => {
     // Message de la mascotte basé sur les performances
     const performanceMessage = getMascotMessageForPerformance(accuracy, timeTaken);
 
+    // Couleur selon le score
+    const getScoreColor = () => {
+        if (accuracy >= 80) return '#10B981';
+        if (accuracy >= 60) return '#F59E0B';
+        return '#EF4444';
+    };
+
+    // LAYOUT iPad PAYSAGE
+    if (isIPadLandscape) {
+        return (
+            <SafeAreaView style={[styles.safeArea, { backgroundColor: '#F8FAFC' }]}>
+                <ConfettiAnimation active={showConfetti} count={60} duration={2500} />
+                <View style={{ flex: 1, flexDirection: 'row', padding: 32, gap: 32 }}>
+                    {/* Colonne gauche - Mascotte et Message */}
+                    <View style={{ 
+                        flex: 1,
+                        backgroundColor: '#FFFFFF',
+                        borderRadius: 28,
+                        padding: 40,
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        shadowColor: '#6366F1',
+                        shadowOffset: { width: 0, height: 8 },
+                        shadowOpacity: 0.1,
+                        shadowRadius: 24,
+                        elevation: 8
+                    }}>
+                        <Mascot 
+                            mood={performanceMessage.mood}
+                            message={performanceMessage.message}
+                            size="large"
+                            showBubble={true}
+                            animated={true}
+                        />
+                        
+                        <View style={{ marginTop: 32, alignItems: 'center' }}>
+                            <Text style={{ 
+                                fontSize: 36, 
+                                fontFamily: 'PlusJakartaSans_800ExtraBold', 
+                                color: '#1F2937',
+                                marginBottom: 12
+                            }}>
+                                {t('speed_drills.game_over')}
+                            </Text>
+                            <Text style={{ 
+                                fontSize: 20, 
+                                fontFamily: 'PlusJakartaSans_500Medium', 
+                                color: '#6B7280'
+                            }}>
+                                {t('speed_drills.results_title')}
+                            </Text>
+                        </View>
+                    </View>
+
+                    {/* Colonne droite - Stats et Boutons */}
+                    <View style={{ 
+                        flex: 1,
+                        backgroundColor: '#FFFFFF',
+                        borderRadius: 28,
+                        padding: 40,
+                        shadowColor: '#000',
+                        shadowOffset: { width: 0, height: 8 },
+                        shadowOpacity: 0.08,
+                        shadowRadius: 24,
+                        elevation: 8
+                    }}>
+                        {/* Stats en grille */}
+                        <View style={{ flexDirection: 'row', gap: 20, marginBottom: 36 }}>
+                            {/* Score */}
+                            <View style={{ 
+                                flex: 1,
+                                backgroundColor: '#F0FDF4',
+                                borderRadius: 20,
+                                padding: 24,
+                                alignItems: 'center',
+                                borderWidth: 2,
+                                borderColor: '#BBF7D0'
+                            }}>
+                                <Ionicons name="checkmark-circle" size={40} color="#10B981" />
+                                <Text style={{ 
+                                    fontSize: 42, 
+                                    fontFamily: 'PlusJakartaSans_800ExtraBold', 
+                                    color: '#065F46',
+                                    marginTop: 12
+                                }}>
+                                    {correctAnswers}/{questions.length}
+                                </Text>
+                                <Text style={{ 
+                                    fontSize: 16, 
+                                    fontFamily: 'PlusJakartaSans_500Medium', 
+                                    color: '#059669'
+                                }}>
+                                    Score
+                                </Text>
+                            </View>
+
+                            {/* Précision */}
+                            <View style={{ 
+                                flex: 1,
+                                backgroundColor: accuracy >= 80 ? '#F0FDF4' : accuracy >= 60 ? '#FFFBEB' : '#FEF2F2',
+                                borderRadius: 20,
+                                padding: 24,
+                                alignItems: 'center',
+                                borderWidth: 2,
+                                borderColor: accuracy >= 80 ? '#BBF7D0' : accuracy >= 60 ? '#FDE68A' : '#FECACA'
+                            }}>
+                                <Ionicons name="analytics" size={40} color={getScoreColor()} />
+                                <Text style={{ 
+                                    fontSize: 42, 
+                                    fontFamily: 'PlusJakartaSans_800ExtraBold', 
+                                    color: getScoreColor(),
+                                    marginTop: 12
+                                }}>
+                                    {accuracy}%
+                                </Text>
+                                <Text style={{ 
+                                    fontSize: 16, 
+                                    fontFamily: 'PlusJakartaSans_500Medium', 
+                                    color: getScoreColor()
+                                }}>
+                                    Précision
+                                </Text>
+                            </View>
+
+                            {/* Temps */}
+                            <View style={{ 
+                                flex: 1,
+                                backgroundColor: '#EEF2FF',
+                                borderRadius: 20,
+                                padding: 24,
+                                alignItems: 'center',
+                                borderWidth: 2,
+                                borderColor: '#C7D2FE'
+                            }}>
+                                <Ionicons name="time" size={40} color="#6366F1" />
+                                <Text style={{ 
+                                    fontSize: 42, 
+                                    fontFamily: 'PlusJakartaSans_800ExtraBold', 
+                                    color: '#4338CA',
+                                    marginTop: 12
+                                }}>
+                                    {timeTaken}s
+                                </Text>
+                                <Text style={{ 
+                                    fontSize: 16, 
+                                    fontFamily: 'PlusJakartaSans_500Medium', 
+                                    color: '#6366F1'
+                                }}>
+                                    Temps
+                                </Text>
+                            </View>
+                        </View>
+
+                        {/* Boutons */}
+                        <View style={{ gap: 16, marginTop: 'auto' }}>
+                            {mistakes.length > 0 && (
+                                <TouchableOpacity 
+                                    onPress={() => setGameState('review')}
+                                    style={{
+                                        backgroundColor: '#FEF3C7',
+                                        paddingVertical: 20,
+                                        borderRadius: 16,
+                                        alignItems: 'center',
+                                        borderWidth: 2,
+                                        borderColor: '#FDE68A'
+                                    }}
+                                >
+                                    <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                                        <Ionicons name="school" size={24} color="#D97706" style={{ marginRight: 10 }} />
+                                        <Text style={{ fontSize: 18, fontFamily: 'PlusJakartaSans_700Bold', color: '#92400E' }}>
+                                            {t('speed_drills.review_button')}
+                                        </Text>
+                                    </View>
+                                    <Text style={{ fontSize: 14, fontFamily: 'PlusJakartaSans_500Medium', color: '#B45309', marginTop: 4 }}>
+                                        {t('speed_drills.mistakes_count', { count: mistakes.length })}
+                                    </Text>
+                                </TouchableOpacity>
+                            )}
+                            
+                            <TouchableOpacity onPress={startGame}>
+                                <LinearGradient
+                                    colors={['#F97316', '#EA580C']}
+                                    start={{ x: 0, y: 0 }}
+                                    end={{ x: 1, y: 1 }}
+                                    style={{
+                                        paddingVertical: 20,
+                                        borderRadius: 16,
+                                        alignItems: 'center',
+                                        flexDirection: 'row',
+                                        justifyContent: 'center'
+                                    }}
+                                >
+                                    <Ionicons name="refresh" size={24} color="#FFFFFF" style={{ marginRight: 10 }} />
+                                    <Text style={{ fontSize: 18, fontFamily: 'PlusJakartaSans_700Bold', color: '#FFFFFF' }}>
+                                        {t('speed_drills.play_again')}
+                                    </Text>
+                                </LinearGradient>
+                            </TouchableOpacity>
+                            
+                            <TouchableOpacity 
+                                onPress={() => navigation.goBack()}
+                                style={{
+                                    backgroundColor: '#F1F5F9',
+                                    paddingVertical: 18,
+                                    borderRadius: 16,
+                                    alignItems: 'center',
+                                    flexDirection: 'row',
+                                    justifyContent: 'center'
+                                }}
+                            >
+                                <Ionicons name="arrow-back" size={22} color="#64748B" style={{ marginRight: 10 }} />
+                                <Text style={{ fontSize: 16, fontFamily: 'PlusJakartaSans_600SemiBold', color: '#64748B' }}>
+                                    {t('speed_drills.back_to_dashboard')}
+                                </Text>
+                            </TouchableOpacity>
+                        </View>
+                    </View>
+                </View>
+            </SafeAreaView>
+        );
+    }
+
+    // LAYOUT MOBILE (original)
     return (
         <SafeAreaView style={styles.safeArea}>
             <ScrollView contentContainerStyle={styles.scrollContent}>

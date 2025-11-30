@@ -1,13 +1,14 @@
 // /screens/DefiListScreen.tsx
 
 import React, { useState, useCallback } from 'react';
-import { View, Text, StyleSheet, Platform, Dimensions, TouchableOpacity, FlatList, Image } from 'react-native';
+import { View, Text, StyleSheet, Platform, Dimensions, TouchableOpacity, FlatList, Image, useWindowDimensions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { LinearGradient } from 'expo-linear-gradient';
 import * as Animatable from 'react-native-animatable';
 import { useTranslation } from 'react-i18next';
 import { useFocusEffect } from '@react-navigation/native';
+import { Ionicons } from '@expo/vector-icons';
 import { Defi, fetchModulesWithProgress } from '../services/dataService';
 import { useAuth } from '../hooks/useAuth';
 import { useResponsive } from '../hooks/useResponsive';
@@ -35,6 +36,10 @@ const DefiListScreen: React.FC<DefiListScreenProps> = ({ navigation, route }) =>
     const isLargeScreen = isTablet || isDesktop;
     const { moduleId, moduleTitle, defis: initialDefis } = route.params;
     const [defis, setDefis] = useState<Defi[]>(initialDefis || []);
+    
+    // Détection iPad paysage
+    const { width: screenWidth, height: screenHeight } = useWindowDimensions();
+    const isIPadLandscape = screenWidth >= 1024 && screenWidth > screenHeight && Platform.OS !== 'web';
 
     // Met à jour le titre de la navigation (laissé pour la compatibilité mobile)
     React.useLayoutEffect(() => {
@@ -148,6 +153,106 @@ const DefiListScreen: React.FC<DefiListScreenProps> = ({ navigation, route }) =>
     const progressPercent = totalCount > 0 ? (completedCount / totalCount) * 100 : 0;
     const totalXP = completedCount * 100;
 
+    // ============ RENDU iPad PAYSAGE ============
+    if (isIPadLandscape) {
+        const renderIPadDefiItem = ({ item, index }: { item: Defi; index: number }) => {
+            const isCompleted = item.status === 'completed';
+            const isLocked = item.status === 'locked';
+            const statusText = t(`defi.${item.status}`);
+            const statusColor = isCompleted ? '#10B981' : isLocked ? '#9CA3AF' : '#4F46E5';
+            
+            return (
+                <Animatable.View
+                    animation="fadeInUp"
+                    delay={index * 40}
+                    duration={350}
+                    style={iPadStyles.defiItemWrapper}
+                >
+                    <TouchableOpacity 
+                        style={[iPadStyles.defiItem, isLocked && iPadStyles.defiItemLocked]}
+                        onPress={() => handleDefiPress(item.id, item.title)}
+                        disabled={isLocked}
+                        activeOpacity={0.7}
+                    >
+                        {/* Badge numéro */}
+                        <View style={[
+                            iPadStyles.defiBadge,
+                            { backgroundColor: isCompleted ? '#D1FAE5' : isLocked ? '#F3F4F6' : '#EEF2FF' }
+                        ]}>
+                            <Text style={[iPadStyles.defiBadgeText, { color: statusColor }]}>
+                                {item.id.toUpperCase().replace('DEFI', 'D')}
+                            </Text>
+                        </View>
+                        
+                        {/* Contenu */}
+                        <View style={iPadStyles.defiContent}>
+                            <Text style={[iPadStyles.defiTitle, isLocked && { color: '#9CA3AF' }]} numberOfLines={2}>
+                                {item.title}
+                            </Text>
+                            <View style={iPadStyles.defiMeta}>
+                                <View style={[iPadStyles.statusBadge, { backgroundColor: `${statusColor}15` }]}>
+                                    <Text style={[iPadStyles.statusText, { color: statusColor }]}>{statusText}</Text>
+                                </View>
+                                {!isLocked && (
+                                    <Text style={iPadStyles.xpText}>
+                                        {isCompleted ? item.xpValue : 0}/{item.xpValue} XP
+                                    </Text>
+                                )}
+                            </View>
+                        </View>
+                        
+                        {/* Flèche */}
+                        {!isLocked && (
+                            <Ionicons name="chevron-forward" size={24} color="#9CA3AF" />
+                        )}
+                    </TouchableOpacity>
+                </Animatable.View>
+            );
+        };
+
+        return (
+            <SafeAreaView style={iPadStyles.safeArea}>
+                <View style={iPadStyles.container}>
+                    {/* Header compact */}
+                    <View style={iPadStyles.header}>
+                        <View style={iPadStyles.headerLeft}>
+                            <Image
+                                source={require('../assets/explorer-mascot.png')}
+                                style={iPadStyles.mascot}
+                            />
+                            <View style={iPadStyles.headerText}>
+                                <Text style={iPadStyles.moduleTitle}>{moduleTitle}</Text>
+                                <Text style={iPadStyles.moduleSubtitle}>
+                                    {completedCount}/{totalCount} {t('modules.defis_completed', 'défis complétés')}
+                                </Text>
+                            </View>
+                        </View>
+                        <View style={iPadStyles.headerRight}>
+                            <View style={iPadStyles.progressCircle}>
+                                <Text style={iPadStyles.progressText}>{Math.round(progressPercent)}%</Text>
+                            </View>
+                            <View style={iPadStyles.xpBadge}>
+                                <Text style={iPadStyles.xpBadgeText}>{totalXP} XP</Text>
+                            </View>
+                        </View>
+                    </View>
+
+                    {/* Liste des défis */}
+                    <FlatList
+                        data={defis}
+                        keyExtractor={(item) => item.id}
+                        renderItem={renderIPadDefiItem}
+                        numColumns={2}
+                        columnWrapperStyle={iPadStyles.row}
+                        contentContainerStyle={iPadStyles.listContent}
+                        showsVerticalScrollIndicator={false}
+                    />
+                </View>
+            </SafeAreaView>
+        );
+    }
+
+    // ============ RENDU STANDARD ============
     return (
         <SafeAreaView style={styles.safeArea}>
             {isLargeScreen ? (
@@ -565,6 +670,156 @@ const styles = StyleSheet.create({
         fontSize: PremiumTheme.typography.fontSize.xxl,
         color: PremiumTheme.colors.gray,
         marginLeft: PremiumTheme.spacing.sm,
+    },
+});
+
+// ============ STYLES iPad PAYSAGE - Optimisé ============
+const iPadStyles = StyleSheet.create({
+    safeArea: {
+        flex: 1,
+        backgroundColor: '#F9FAFB',
+    },
+    container: {
+        flex: 1,
+        paddingHorizontal: 48,
+        paddingTop: 24,
+    },
+    header: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        backgroundColor: '#fff',
+        borderRadius: 24,
+        padding: 28,
+        marginBottom: 28,
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 8 },
+        shadowOpacity: 0.1,
+        shadowRadius: 16,
+        elevation: 8,
+    },
+    headerLeft: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        flex: 1,
+    },
+    mascot: {
+        width: 80,
+        height: 80,
+        resizeMode: 'contain',
+        marginRight: 20,
+    },
+    headerText: {
+        flex: 1,
+    },
+    moduleTitle: {
+        fontSize: 28,
+        fontFamily: 'PlusJakartaSans_700Bold',
+        color: '#1F2937',
+        marginBottom: 6,
+    },
+    moduleSubtitle: {
+        fontSize: 17,
+        fontFamily: 'PlusJakartaSans_500Medium',
+        color: '#6B7280',
+    },
+    headerRight: {
+        alignItems: 'center',
+        marginLeft: 24,
+    },
+    progressCircle: {
+        width: 80,
+        height: 80,
+        borderRadius: 40,
+        backgroundColor: '#EEF2FF',
+        justifyContent: 'center',
+        alignItems: 'center',
+        borderWidth: 4,
+        borderColor: '#4F46E5',
+        marginBottom: 10,
+    },
+    progressText: {
+        fontSize: 22,
+        fontFamily: 'PlusJakartaSans_700Bold',
+        color: '#4F46E5',
+    },
+    xpBadge: {
+        backgroundColor: '#FEF3C7',
+        paddingHorizontal: 16,
+        paddingVertical: 6,
+        borderRadius: 14,
+    },
+    xpBadgeText: {
+        fontSize: 15,
+        fontFamily: 'PlusJakartaSans_700Bold',
+        color: '#D97706',
+    },
+    listContent: {
+        paddingBottom: 50,
+    },
+    row: {
+        justifyContent: 'space-between',
+        marginBottom: 20,
+    },
+    defiItemWrapper: {
+        width: '48%',
+    },
+    defiItem: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        backgroundColor: '#fff',
+        borderRadius: 24,
+        padding: 28,
+        minHeight: 130,
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 8 },
+        shadowOpacity: 0.1,
+        shadowRadius: 16,
+        elevation: 8,
+    },
+    defiItemLocked: {
+        opacity: 0.5,
+    },
+    defiBadge: {
+        width: 64,
+        height: 64,
+        borderRadius: 32,
+        justifyContent: 'center',
+        alignItems: 'center',
+        marginRight: 20,
+    },
+    defiBadgeText: {
+        fontSize: 24,
+        fontFamily: 'PlusJakartaSans_700Bold',
+    },
+    defiContent: {
+        flex: 1,
+    },
+    defiTitle: {
+        fontSize: 22,
+        fontFamily: 'PlusJakartaSans_600SemiBold',
+        color: '#1F2937',
+        marginBottom: 12,
+        lineHeight: 30,
+    },
+    defiMeta: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 16,
+    },
+    statusBadge: {
+        paddingHorizontal: 14,
+        paddingVertical: 6,
+        borderRadius: 10,
+    },
+    statusText: {
+        fontSize: 16,
+        fontFamily: 'PlusJakartaSans_600SemiBold',
+    },
+    xpText: {
+        fontSize: 16,
+        fontFamily: 'PlusJakartaSans_700Bold',
+        color: '#F59E0B',
     },
 });
 

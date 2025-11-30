@@ -7,9 +7,11 @@ import {
     TouchableOpacity,
     ActivityIndicator,
     Platform,
+    useWindowDimensions,
 } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { LinearGradient } from 'expo-linear-gradient';
+import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../hooks/useAuth';
 import { useResponsive } from '../hooks/useResponsive';
@@ -37,7 +39,8 @@ const HallOfFameScreen: React.FC<HallOfFameScreenProps> = ({ route }) => {
     const { t } = useTranslation();
     const navigation = useNavigation();
     const { user } = useAuth();
-    const { isLargeScreen } = useResponsive();
+    const { width, height } = useWindowDimensions();
+    const isIPadLandscape = Platform.OS === 'ios' && width > 900 && width > height;
     const [loading, setLoading] = useState(true);
     const [selectedTab, setSelectedTab] = useState<TabType>(route?.params?.initialTab || 'xp');
     const [xpLeaderboard, setXpLeaderboard] = useState<LeaderboardEntry[]>([]);
@@ -74,7 +77,8 @@ const HallOfFameScreen: React.FC<HallOfFameScreenProps> = ({ route }) => {
         <View style={styles.leaderboardContainer}>
             {xpLeaderboard.map((entry, index) => {
                 const isCurrentUser = entry.user_id === user?.id;
-                const medalEmoji = index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : '';
+                const medalColors = ['#FFD700', '#C0C0C0', '#CD7F32'];
+                const hasMedal = index < 3;
                 
                 return (
                     <View
@@ -82,23 +86,74 @@ const HallOfFameScreen: React.FC<HallOfFameScreenProps> = ({ route }) => {
                         style={[
                             styles.leaderboardRow,
                             isCurrentUser && styles.currentUserRow,
-                            isLargeScreen && { paddingVertical: 18, paddingHorizontal: 24 }
+                            isIPadLandscape && { 
+                                paddingVertical: 20, 
+                                paddingHorizontal: 28,
+                                borderRadius: 20,
+                                marginBottom: 14
+                            }
                         ]}
                     >
-                        <Text style={[styles.rank, isLargeScreen && { fontSize: 24, width: 60 }]}>
-                            {medalEmoji || `#${entry.rank}`}
-                        </Text>
+                        {hasMedal ? (
+                            <View style={[
+                                isIPadLandscape && { 
+                                    width: 52, 
+                                    height: 52, 
+                                    borderRadius: 26, 
+                                    backgroundColor: medalColors[index],
+                                    justifyContent: 'center',
+                                    alignItems: 'center',
+                                    marginRight: 18
+                                }
+                            ]}>
+                                <Ionicons 
+                                    name="trophy" 
+                                    size={isIPadLandscape ? 28 : 24} 
+                                    color={isIPadLandscape ? '#FFFFFF' : medalColors[index]} 
+                                />
+                            </View>
+                        ) : (
+                            <Text style={[
+                                styles.rank, 
+                                isIPadLandscape && { 
+                                    fontSize: 22, 
+                                    width: 52, 
+                                    fontFamily: 'PlusJakartaSans_700Bold',
+                                    color: '#FFFFFF'
+                                }
+                            ]}>
+                                #{entry.rank}
+                            </Text>
+                        )}
                         <View style={styles.userInfo}>
-                            <Text style={[styles.userName, isCurrentUser && styles.currentUserText, isLargeScreen && { fontSize: 18 }]}>
+                            <Text style={[
+                                styles.userName, 
+                                isCurrentUser && styles.currentUserText, 
+                                isIPadLandscape && { fontSize: 20, fontFamily: 'PlusJakartaSans_700Bold' }
+                            ]}>
                                 {entry.user_name} {isCurrentUser && '(Toi)'}
                             </Text>
-                            <Text style={[styles.userSubtext, isLargeScreen && { fontSize: 14 }]}>
+                            <Text style={[
+                                styles.userSubtext, 
+                                isIPadLandscape && { fontSize: 15, fontFamily: 'PlusJakartaSans_400Regular' }
+                            ]}>
                                 {entry.completed_modules} {t('hall_of_fame.modules_completed')}
                             </Text>
                         </View>
-                        <Text style={[styles.userXP, isCurrentUser && styles.currentUserText, isLargeScreen && { fontSize: 20 }]}>
-                            {entry.xp} XP
-                        </Text>
+                        <View style={isIPadLandscape ? { 
+                            backgroundColor: 'rgba(255,255,255,0.2)', 
+                            paddingHorizontal: 16, 
+                            paddingVertical: 10, 
+                            borderRadius: 12 
+                        } : undefined}>
+                            <Text style={[
+                                styles.userXP, 
+                                isCurrentUser && styles.currentUserText, 
+                                isIPadLandscape && { fontSize: 20, fontFamily: 'PlusJakartaSans_800ExtraBold' }
+                            ]}>
+                                {entry.xp} XP
+                            </Text>
+                        </View>
                     </View>
                 );
             })}
@@ -109,7 +164,8 @@ const HallOfFameScreen: React.FC<HallOfFameScreenProps> = ({ route }) => {
         <View style={styles.leaderboardContainer}>
             {streakLeaderboard.map((entry, index) => {
                 const isCurrentUser = entry.user_id === user?.id;
-                const medalEmoji = index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : '';
+                const hasMedal = index < 3;
+                const medalColors = ['#FFD700', '#C0C0C0', '#CD7F32'];
                 
                 return (
                     <View
@@ -117,23 +173,74 @@ const HallOfFameScreen: React.FC<HallOfFameScreenProps> = ({ route }) => {
                         style={[
                             styles.leaderboardRow,
                             isCurrentUser && styles.currentUserRow,
-                            isLargeScreen && { paddingVertical: 18, paddingHorizontal: 24 }
+                            isIPadLandscape && { 
+                                paddingVertical: 20, 
+                                paddingHorizontal: 28,
+                                borderRadius: 20,
+                                marginBottom: 14
+                            }
                         ]}
                     >
-                        <Text style={[styles.rank, isLargeScreen && { fontSize: 24, width: 60 }]}>
-                            {medalEmoji || `#${index + 1}`}
-                        </Text>
+                        {hasMedal ? (
+                            <View style={[
+                                isIPadLandscape && { 
+                                    width: 52, 
+                                    height: 52, 
+                                    borderRadius: 26, 
+                                    backgroundColor: medalColors[index],
+                                    justifyContent: 'center',
+                                    alignItems: 'center',
+                                    marginRight: 18
+                                }
+                            ]}>
+                                <Ionicons 
+                                    name="flame" 
+                                    size={isIPadLandscape ? 28 : 24} 
+                                    color={isIPadLandscape ? '#FFFFFF' : medalColors[index]} 
+                                />
+                            </View>
+                        ) : (
+                            <Text style={[
+                                styles.rank, 
+                                isIPadLandscape && { 
+                                    fontSize: 22, 
+                                    width: 52, 
+                                    fontFamily: 'PlusJakartaSans_700Bold',
+                                    color: '#FFFFFF'
+                                }
+                            ]}>
+                                #{index + 1}
+                            </Text>
+                        )}
                         <View style={styles.userInfo}>
-                            <Text style={[styles.userName, isCurrentUser && styles.currentUserText, isLargeScreen && { fontSize: 18 }]}>
+                            <Text style={[
+                                styles.userName, 
+                                isCurrentUser && styles.currentUserText, 
+                                isIPadLandscape && { fontSize: 20, fontFamily: 'PlusJakartaSans_700Bold' }
+                            ]}>
                                 {entry.user_name} {isCurrentUser && '(Toi)'}
                             </Text>
-                            <Text style={[styles.userSubtext, isLargeScreen && { fontSize: 14 }]}>
+                            <Text style={[
+                                styles.userSubtext, 
+                                isIPadLandscape && { fontSize: 15, fontFamily: 'PlusJakartaSans_400Regular' }
+                            ]}>
                                 🔥 {t('hall_of_fame.current')}: {entry.current_streak} {t('hall_of_fame.days')}
                             </Text>
                         </View>
-                        <Text style={[styles.userXP, isCurrentUser && styles.currentUserText, isLargeScreen && { fontSize: 20 }]}>
-                            🔥 {entry.longest_streak}
-                        </Text>
+                        <View style={isIPadLandscape ? { 
+                            backgroundColor: 'rgba(255,140,0,0.3)', 
+                            paddingHorizontal: 16, 
+                            paddingVertical: 10, 
+                            borderRadius: 12 
+                        } : undefined}>
+                            <Text style={[
+                                styles.userXP, 
+                                isCurrentUser && styles.currentUserText, 
+                                isIPadLandscape && { fontSize: 20, fontFamily: 'PlusJakartaSans_800ExtraBold' }
+                            ]}>
+                                🔥 {entry.longest_streak}
+                            </Text>
+                        </View>
                     </View>
                 );
             })}
@@ -183,15 +290,198 @@ const HallOfFameScreen: React.FC<HallOfFameScreenProps> = ({ route }) => {
         );
     }
 
+    // LAYOUT iPad PAYSAGE
+    if (isIPadLandscape) {
+        return (
+            <LinearGradient colors={['#667eea', '#764ba2']} style={[styles.container, { paddingTop: 20 }]}>
+                {/* Header pleine largeur */}
+                <View style={{ 
+                    flexDirection: 'row', 
+                    alignItems: 'center', 
+                    justifyContent: 'space-between',
+                    paddingHorizontal: 40,
+                    paddingVertical: 16,
+                    marginBottom: 20
+                }}>
+                    <TouchableOpacity 
+                        onPress={() => navigation.goBack()} 
+                        style={{ 
+                            width: 52, 
+                            height: 52, 
+                            borderRadius: 16, 
+                            backgroundColor: 'rgba(255,255,255,0.2)',
+                            justifyContent: 'center',
+                            alignItems: 'center'
+                        }}
+                    >
+                        <Ionicons name="chevron-back" size={28} color="#FFFFFF" />
+                    </TouchableOpacity>
+                    
+                    <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                        <Ionicons name="trophy" size={36} color="#FFD700" style={{ marginRight: 12 }} />
+                        <Text style={{ 
+                            fontSize: 32, 
+                            fontFamily: 'PlusJakartaSans_800ExtraBold', 
+                            color: '#FFFFFF' 
+                        }}>
+                            {t('hall_of_fame.title')}
+                        </Text>
+                    </View>
+                    
+                    <View style={{ width: 52 }} />
+                </View>
+
+                {/* Contenu 2 colonnes */}
+                <View style={{ flex: 1, flexDirection: 'row', paddingHorizontal: 32, gap: 24 }}>
+                    {/* Colonne gauche - Stats + Tabs */}
+                    <View style={{ width: 320 }}>
+                        {/* User Stats Card */}
+                        {userStats && (
+                            <View style={{ 
+                                backgroundColor: 'rgba(255,255,255,0.15)', 
+                                borderRadius: 24, 
+                                padding: 28,
+                                marginBottom: 24
+                            }}>
+                                <Text style={{ 
+                                    fontSize: 20, 
+                                    fontFamily: 'PlusJakartaSans_700Bold', 
+                                    color: '#FFFFFF',
+                                    marginBottom: 20,
+                                    textAlign: 'center'
+                                }}>
+                                    {t('hall_of_fame.your_stats')}
+                                </Text>
+                                
+                                <View style={{ gap: 16 }}>
+                                    <View style={{ 
+                                        backgroundColor: 'rgba(255,255,255,0.1)', 
+                                        borderRadius: 16, 
+                                        padding: 20,
+                                        flexDirection: 'row',
+                                        alignItems: 'center',
+                                        justifyContent: 'space-between'
+                                    }}>
+                                        <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                                            <Ionicons name="podium" size={28} color="#FFD700" style={{ marginRight: 12 }} />
+                                            <Text style={{ fontSize: 16, fontFamily: 'PlusJakartaSans_500Medium', color: '#FFFFFF' }}>
+                                                {t('hall_of_fame.xp_rank')}
+                                            </Text>
+                                        </View>
+                                        <Text style={{ fontSize: 28, fontFamily: 'PlusJakartaSans_800ExtraBold', color: '#FFD700' }}>
+                                            #{userStats.xpRank}
+                                        </Text>
+                                    </View>
+                                    
+                                    <View style={{ 
+                                        backgroundColor: 'rgba(255,255,255,0.1)', 
+                                        borderRadius: 16, 
+                                        padding: 20,
+                                        flexDirection: 'row',
+                                        alignItems: 'center',
+                                        justifyContent: 'space-between'
+                                    }}>
+                                        <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                                            <Ionicons name="star" size={28} color="#A78BFA" style={{ marginRight: 12 }} />
+                                            <Text style={{ fontSize: 16, fontFamily: 'PlusJakartaSans_500Medium', color: '#FFFFFF' }}>
+                                                XP Total
+                                            </Text>
+                                        </View>
+                                        <Text style={{ fontSize: 28, fontFamily: 'PlusJakartaSans_800ExtraBold', color: '#A78BFA' }}>
+                                            {userStats.xp}
+                                        </Text>
+                                    </View>
+                                    
+                                    <View style={{ 
+                                        backgroundColor: 'rgba(255,255,255,0.1)', 
+                                        borderRadius: 16, 
+                                        padding: 20,
+                                        flexDirection: 'row',
+                                        alignItems: 'center',
+                                        justifyContent: 'space-between'
+                                    }}>
+                                        <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                                            <Ionicons name="flame" size={28} color="#F97316" style={{ marginRight: 12 }} />
+                                            <Text style={{ fontSize: 16, fontFamily: 'PlusJakartaSans_500Medium', color: '#FFFFFF' }}>
+                                                {t('hall_of_fame.best_streak')}
+                                            </Text>
+                                        </View>
+                                        <Text style={{ fontSize: 28, fontFamily: 'PlusJakartaSans_800ExtraBold', color: '#F97316' }}>
+                                            {userStats.longestStreak}
+                                        </Text>
+                                    </View>
+                                </View>
+                            </View>
+                        )}
+
+                        {/* Tabs verticaux */}
+                        <View style={{ gap: 12 }}>
+                            <TouchableOpacity
+                                style={{ 
+                                    backgroundColor: selectedTab === 'xp' ? 'rgba(255,255,255,0.3)' : 'rgba(255,255,255,0.1)',
+                                    borderRadius: 16,
+                                    padding: 20,
+                                    flexDirection: 'row',
+                                    alignItems: 'center'
+                                }}
+                                onPress={() => setSelectedTab('xp')}
+                            >
+                                <Ionicons name="trophy" size={28} color={selectedTab === 'xp' ? '#FFD700' : '#FFFFFF'} style={{ marginRight: 14 }} />
+                                <Text style={{ 
+                                    fontSize: 18, 
+                                    fontFamily: selectedTab === 'xp' ? 'PlusJakartaSans_700Bold' : 'PlusJakartaSans_500Medium', 
+                                    color: '#FFFFFF' 
+                                }}>
+                                    {t('hall_of_fame.xp_tab')}
+                                </Text>
+                            </TouchableOpacity>
+                            
+                            <TouchableOpacity
+                                style={{ 
+                                    backgroundColor: selectedTab === 'streaks' ? 'rgba(255,255,255,0.3)' : 'rgba(255,255,255,0.1)',
+                                    borderRadius: 16,
+                                    padding: 20,
+                                    flexDirection: 'row',
+                                    alignItems: 'center'
+                                }}
+                                onPress={() => setSelectedTab('streaks')}
+                            >
+                                <Ionicons name="flame" size={28} color={selectedTab === 'streaks' ? '#F97316' : '#FFFFFF'} style={{ marginRight: 14 }} />
+                                <Text style={{ 
+                                    fontSize: 18, 
+                                    fontFamily: selectedTab === 'streaks' ? 'PlusJakartaSans_700Bold' : 'PlusJakartaSans_500Medium', 
+                                    color: '#FFFFFF' 
+                                }}>
+                                    {t('hall_of_fame.streaks_tab')}
+                                </Text>
+                            </TouchableOpacity>
+                        </View>
+                    </View>
+
+                    {/* Colonne droite - Leaderboard */}
+                    <ScrollView 
+                        style={{ flex: 1 }} 
+                        showsVerticalScrollIndicator={false}
+                        contentContainerStyle={{ paddingBottom: 40 }}
+                    >
+                        {selectedTab === 'xp' && renderXPLeaderboard()}
+                        {selectedTab === 'streaks' && renderStreakLeaderboard()}
+                    </ScrollView>
+                </View>
+            </LinearGradient>
+        );
+    }
+
+    // LAYOUT MOBILE (original)
     return (
         <LinearGradient colors={['#667eea', '#764ba2']} style={styles.container}>
             <View style={Platform.OS === 'web' ? styles.webContainer : { flex: 1 }}>
             {/* Header */}
             <View style={styles.header}>
                 <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
-                    <Text style={styles.backButtonText}>←</Text>
+                    <Ionicons name="chevron-back" size={24} color="#FFFFFF" />
                 </TouchableOpacity>
-                <Text style={styles.headerTitle}>👑 {t('hall_of_fame.title')}</Text>
+                <Text style={styles.headerTitle}>🏆 {t('hall_of_fame.title')}</Text>
                 <View style={styles.placeholder} />
             </View>
 

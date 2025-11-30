@@ -1,10 +1,13 @@
 // screens/DailyChallengeScreen.tsx - Écran du défi quotidien (MOBILE)
 
 import React, { useState, useEffect, useRef } from 'react';
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity, ActivityIndicator, Alert, Animated } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, ActivityIndicator, Alert, Animated, useWindowDimensions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { LinearGradient } from 'expo-linear-gradient';
+import { Ionicons } from '@expo/vector-icons';
+import { DoubleChevronUp } from '../components/icons/DoubleChevronUp';
+import { Spark } from '../components/icons/Spark';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../hooks/useAuth';
 import { getTodayDailyChallenge, generateDailyChallenge, DailyChallenge, getDailyCheckins, addDailyCheckin, getWeekStartDate, DailyCheckinEntry } from '../services/dailyChallengeService';
@@ -73,6 +76,11 @@ const formatImpactLongTerme = (impact: any): string => {
 const DailyChallengeScreen: React.FC<DailyChallengeScreenProps> = ({ navigation }) => {
     const { t, i18n } = useTranslation();
     const { user } = useAuth();
+    const { width, height } = useWindowDimensions();
+    
+    // 📱 Détection iPad paysage uniquement (width >= 1024 et paysage)
+    const isIPadLandscape = width >= 1024 && width > height;
+    
     const [challenge, setChallenge] = useState<DailyChallenge | null>(null);
     const [loading, setLoading] = useState(true);
     
@@ -192,6 +200,203 @@ const DailyChallengeScreen: React.FC<DailyChallengeScreenProps> = ({ navigation 
     const isPriority = (challenge as any).isPriority || false;
     const showEpisode = (challenge as any).showEpisode;
 
+    // ═══════════════════════════════════════════════════════════════
+    // 🖥️ VERSION iPAD PAYSAGE - Layout 2 colonnes (couleurs cohérentes)
+    // ═══════════════════════════════════════════════════════════════
+    if (isIPadLandscape) {
+        return (
+            <SafeAreaView style={styles.iPadSafeArea}>
+                <ScrollView 
+                    contentContainerStyle={styles.iPadScrollContent}
+                    showsVerticalScrollIndicator={false}
+                >
+                    {/* Header iPad */}
+                    <View style={styles.iPadHeader}>
+                        <View>
+                            <Text style={styles.iPadDateText}>
+                                📅 {new Date().toLocaleDateString(i18n.language === 'en' ? 'en-US' : 'fr-FR', { 
+                                    weekday: 'long', day: 'numeric', month: 'long' 
+                                })}
+                            </Text>
+                            <Text style={styles.iPadHeaderTitle}>{t('daily_challenge.title')}</Text>
+                            {isPriority && showEpisode && (
+                                <View style={styles.iPadPriorityBadge}>
+                                    <Text style={styles.iPadPriorityBadgeText}>🎬 {showEpisode}</Text>
+                                </View>
+                            )}
+                        </View>
+                        <View style={styles.iPadXpBadge}>
+                            <Text style={styles.iPadXpValue}>{challenge.xp_earned || 30}</Text>
+                            <Text style={styles.iPadXpLabel}>XP</Text>
+                        </View>
+                    </View>
+
+                    {/* Layout 2 colonnes */}
+                    <View style={styles.iPadColumns}>
+                        {/* Colonne gauche : Défi + Checkin + Action */}
+                        <View style={styles.iPadLeftColumn}>
+                            {/* Conteneur avec fond pour cohérence */}
+                            <View style={styles.iPadLeftContainer}>
+                                {/* Card du défi - Design Premium avec relief */}
+                                <Animated.View style={[
+                                    styles.iPadChallengeCard,
+                                    { transform: [{ scale: isPriority ? blinkAnim : 1 }] }
+                                ]}>
+                                    {/* Bordure accent colorée en haut */}
+                                    <LinearGradient
+                                        colors={
+                                            isPriority 
+                                                ? ['#F59E0B', '#EF4444']
+                                                : isCompleted 
+                                                    ? ['#10B981', '#059669'] 
+                                                    : ['#4F46E5', '#7C3AED']
+                                        }
+                                        start={{ x: 0, y: 0 }}
+                                        end={{ x: 1, y: 0 }}
+                                        style={styles.iPadCardAccent}
+                                    />
+                                    
+                                    {/* Bandeau Priority */}
+                                    {isPriority && (
+                                        <View style={styles.iPadPriorityBadge}>
+                                            <Ionicons name="star" size={14} color="#D97706" />
+                                            <Text style={styles.iPadPriorityLabel}>DÉFI LIVE SHOW</Text>
+                                        </View>
+                                    )}
+                                    
+                                    {/* Icône Double Chevron Up */}
+                                    <View style={[
+                                        styles.iPadChallengeIcon,
+                                        isPriority && styles.iPadChallengeIconPriority,
+                                        isCompleted && styles.iPadChallengeIconCompleted,
+                                    ]}>
+                                        <DoubleChevronUp 
+                                            size={28} 
+                                            color={isPriority ? '#D97706' : isCompleted ? '#059669' : '#4F46E5'}
+                                        />
+                                    </View>
+                                    
+                                    {/* Titre du défi */}
+                                    <Text style={[
+                                        styles.iPadChallengeTitle,
+                                        isPriority && styles.iPadChallengeTitlePriority,
+                                        isCompleted && styles.iPadChallengeTitleCompleted,
+                                    ]}>
+                                        {challenge.title}
+                                    </Text>
+                                    
+                                    {/* Badge XP stylé avec icône Spark */}
+                                    <View style={[
+                                        styles.iPadCardXpBadge,
+                                        isPriority && styles.iPadCardXpBadgePriority,
+                                        isCompleted && styles.iPadCardXpBadgeCompleted,
+                                    ]}>
+                                        <Spark size={14} color="#fff" />
+                                        <Text style={[
+                                            styles.iPadCardXpText,
+                                            isPriority && styles.iPadCardXpTextPriority,
+                                            isCompleted && styles.iPadCardXpTextCompleted,
+                                        ]}>
+                                            {challenge.xp_earned || 30} XP
+                                        </Text>
+                                    </View>
+                                </Animated.View>
+
+                                {/* Weekly Checkin - Style iPad intégré */}
+                                {!isCompleted && challenge?.id && (
+                                    <WeeklyCheckin
+                                        challengeId={challenge.id}
+                                        checkins={dailyCheckins}
+                                        onCheckin={handleCheckin}
+                                        weekStartDate={weekStartDate}
+                                    />
+                                )}
+
+                                {/* Bouton d'action */}
+                                {isCompleted ? (
+                                    <View style={styles.iPadCompletedBadge}>
+                                        <Text style={styles.iPadCompletedText}>✅ {t('daily_challenge.completed_badge')}</Text>
+                                    </View>
+                                ) : (
+                                    <TouchableOpacity
+                                        style={styles.iPadStartButton}
+                                        onPress={handleStartChallenge}
+                                        activeOpacity={0.8}
+                                    >
+                                        <LinearGradient
+                                            colors={['#4F46E5', '#7C3AED']}
+                                            style={styles.iPadButtonGradient}
+                                        >
+                                            <Text style={styles.iPadButtonText}>✨ {t('daily_challenge.start_challenge')}</Text>
+                                        </LinearGradient>
+                                    </TouchableOpacity>
+                                )}
+                            </View>
+                        </View>
+
+                        {/* Colonne droite : Détails */}
+                        <View style={styles.iPadRightColumn}>
+                            {/* Instructions */}
+                            <View style={styles.iPadInstructionCard}>
+                                <View style={styles.iPadDetailHeader}>
+                                    <View style={styles.iPadTitleRow}>
+                                        <Ionicons name="document-text" size={20} color="#4F46E5" />
+                                        <Text style={styles.iPadInstructionTitle}>{t('daily_challenge.instructions')}</Text>
+                                    </View>
+                                    <AudioSection
+                                        metadata={{
+                                            templateId: challenge.template_id,
+                                            contentType: 'daily_challenge_complete'
+                                        }}
+                                        textContent={`${challenge.title}. Instructions. ${challenge.description}`}
+                                        playbackRate={i18n.language.startsWith('fr') ? 1.15 : 1.0}
+                                    />
+                                </View>
+                                <Text style={styles.iPadDetailText}>{challenge.description}</Text>
+                            </View>
+
+                            {/* Objectif */}
+                            {challenge.lecon_strategique && (
+                                <View style={styles.iPadGoalCard}>
+                                    <View style={styles.iPadTitleRow}>
+                                        <Ionicons name="trophy" size={20} color="#059669" />
+                                        <Text style={styles.iPadGoalTitle}>{t('daily_challenge.goal')}</Text>
+                                    </View>
+                                    <Text style={styles.iPadDetailText}>{challenge.lecon_strategique}</Text>
+                                </View>
+                            )}
+
+                            {/* Conseils */}
+                            {challenge.conseil_continuite && (
+                                <View style={styles.iPadTipsCard}>
+                                    <View style={styles.iPadTitleRow}>
+                                        <Ionicons name="bulb" size={20} color="#D97706" />
+                                        <Text style={styles.iPadTipsTitle}>{t('daily_challenge.tips')}</Text>
+                                    </View>
+                                    <Text style={styles.iPadTipsText}>• {challenge.conseil_continuite}</Text>
+                                </View>
+                            )}
+
+                            {/* Impact */}
+                            {challenge.impact_long_terme && (
+                                <View style={styles.iPadImpactCard}>
+                                    <View style={styles.iPadTitleRow}>
+                                        <Ionicons name="trending-up" size={20} color="#1E40AF" />
+                                        <Text style={styles.iPadImpactTitle}>{t('daily_challenge.long_term_impact')}</Text>
+                                    </View>
+                                    <Text style={styles.iPadImpactText}>{formatImpactLongTerme(challenge.impact_long_terme)}</Text>
+                                </View>
+                            )}
+                        </View>
+                    </View>
+                </ScrollView>
+            </SafeAreaView>
+        );
+    }
+
+    // ═══════════════════════════════════════════════════════════════
+    // 📱 VERSION MOBILE - Design original (iPhone, iPad portrait, Android)
+    // ═══════════════════════════════════════════════════════════════
     return (
         <SafeAreaView style={styles.safeArea}>
             <ScrollView contentContainerStyle={styles.scrollContent}>
@@ -308,6 +513,244 @@ const DailyChallengeScreen: React.FC<DailyChallengeScreenProps> = ({ navigation 
 };
 
 const styles = StyleSheet.create({
+    // ═══════════════════════════════════════════════════════════════
+    // 🖥️ STYLES iPAD PAYSAGE - Layout 2 colonnes (couleurs cohérentes)
+    // ═══════════════════════════════════════════════════════════════
+    iPadSafeArea: { flex: 1, backgroundColor: '#F9FAFB' },
+    iPadScrollContent: { padding: 32, paddingBottom: 50 },
+    
+    // Header iPad
+    iPadHeader: { 
+        flexDirection: 'row', 
+        justifyContent: 'space-between', 
+        alignItems: 'flex-start', 
+        marginBottom: 28,
+    },
+    iPadDateText: { fontSize: 14, fontFamily: 'PlusJakartaSans_500Medium', color: '#6B7280', marginBottom: 6 },
+    iPadHeaderTitle: { fontSize: 32, fontFamily: 'PlusJakartaSans_700Bold', color: '#1F2937' },
+    iPadPriorityBadge: {
+        backgroundColor: '#FEF3C7',
+        paddingHorizontal: 14,
+        paddingVertical: 6,
+        borderRadius: 16,
+        marginTop: 10,
+        alignSelf: 'flex-start',
+        borderWidth: 2,
+        borderColor: '#F59E0B',
+    },
+    iPadPriorityBadgeText: { fontSize: 13, fontWeight: 'bold', color: '#F59E0B' },
+    iPadXpBadge: { 
+        backgroundColor: '#EEF2FF', 
+        borderRadius: 16, 
+        paddingHorizontal: 20, 
+        paddingVertical: 12, 
+        alignItems: 'center',
+        borderWidth: 2,
+        borderColor: '#4F46E5',
+    },
+    iPadXpValue: { fontSize: 28, fontFamily: 'PlusJakartaSans_700Bold', color: '#4F46E5' },
+    iPadXpLabel: { fontSize: 11, fontFamily: 'PlusJakartaSans_600SemiBold', color: '#6366F1', marginTop: 2 },
+    
+    // Colonnes iPad - alignées en hauteur
+    iPadColumns: { flexDirection: 'row', gap: 40, alignItems: 'stretch' },
+    iPadLeftColumn: { flex: 4, maxWidth: 380 },
+    iPadRightColumn: { flex: 6, justifyContent: 'space-between' },
+    
+    // Conteneur colonne gauche - même hauteur que droite
+    iPadLeftContainer: {
+        flex: 1,
+        justifyContent: 'space-between',
+    },
+    
+    // Challenge Card iPad - Design avec relief 3D maximal
+    iPadChallengeCard: { 
+        backgroundColor: '#fff',
+        borderRadius: 24, 
+        padding: 28,
+        paddingTop: 36,
+        alignItems: 'center', 
+        // Ombre très forte pour effet carte flottante
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 30 },
+        shadowOpacity: 0.35,
+        shadowRadius: 50,
+        elevation: 30,
+        overflow: 'hidden',
+        borderWidth: 1,
+        borderColor: 'rgba(0, 0, 0, 0.08)',
+    },
+    iPadCardAccent: {
+        position: 'absolute',
+        top: 0,
+        left: 0,
+        right: 0,
+        height: 6,
+        borderTopLeftRadius: 24,
+        borderTopRightRadius: 24,
+    },
+    iPadPriorityBadge: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 6,
+        backgroundColor: '#FEF3C7',
+        paddingHorizontal: 14,
+        paddingVertical: 6,
+        borderRadius: 20,
+        marginBottom: 14,
+    },
+    iPadPriorityLabel: { 
+        fontSize: 11, 
+        fontWeight: '700', 
+        color: '#B45309', 
+        letterSpacing: 0.5,
+    },
+    iPadChallengeIcon: {
+        width: 56,
+        height: 56,
+        borderRadius: 28,
+        backgroundColor: '#EEF2FF',
+        justifyContent: 'center',
+        alignItems: 'center',
+        marginBottom: 16,
+    },
+    iPadChallengeIconPriority: {
+        backgroundColor: '#FEF3C7',
+    },
+    iPadChallengeIconCompleted: {
+        backgroundColor: '#D1FAE5',
+    },
+    iPadTitleRow: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 10,
+        marginBottom: 12,
+    },
+    iPadChallengeTitle: { 
+        fontSize: 20, 
+        fontFamily: 'PlusJakartaSans_700Bold',
+        color: '#1F2937', 
+        textAlign: 'center', 
+        marginBottom: 18, 
+        lineHeight: 28,
+        paddingHorizontal: 8,
+    },
+    iPadChallengeTitlePriority: {
+        color: '#B45309',
+    },
+    iPadChallengeTitleCompleted: {
+        color: '#047857',
+    },
+    iPadCardXpBadge: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 6,
+        backgroundColor: '#4F46E5',
+        paddingHorizontal: 18,
+        paddingVertical: 10,
+        borderRadius: 25,
+        shadowColor: '#4F46E5',
+        shadowOffset: { width: 0, height: 4 },
+        shadowOpacity: 0.3,
+        shadowRadius: 8,
+        elevation: 4,
+    },
+    iPadCardXpBadgePriority: {
+        backgroundColor: '#F59E0B',
+        shadowColor: '#F59E0B',
+    },
+    iPadCardXpBadgeCompleted: {
+        backgroundColor: '#10B981',
+        shadowColor: '#10B981',
+    },
+    iPadCardXpText: { fontSize: 15, fontFamily: 'PlusJakartaSans_800ExtraBold', color: '#fff', letterSpacing: 0.5 },
+    iPadCardXpTextPriority: { color: '#fff' },
+    iPadCardXpTextCompleted: { color: '#fff' },
+    iPadCheckinWrapper: { 
+        marginBottom: 20,
+        marginTop: 4,
+    },
+    
+    // Boutons iPad
+    iPadStartButton: { 
+        borderRadius: 16, 
+        overflow: 'hidden',
+        shadowColor: '#4F46E5',
+        shadowOffset: { width: 0, height: 4 },
+        shadowOpacity: 0.3,
+        shadowRadius: 8,
+        elevation: 5,
+    },
+    iPadButtonGradient: { 
+        padding: 18, 
+        alignItems: 'center',
+    },
+    iPadButtonText: { fontSize: 18, fontFamily: 'PlusJakartaSans_700Bold', color: '#fff', letterSpacing: 0.5 },
+    iPadCompletedBadge: { 
+        backgroundColor: '#fff', 
+        borderRadius: 16, 
+        padding: 20, 
+        alignItems: 'center',
+        flexDirection: 'row',
+        justifyContent: 'center',
+        gap: 10,
+        shadowColor: '#10B981',
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.15,
+        shadowRadius: 6,
+        elevation: 3,
+    },
+    iPadCompletedText: { fontSize: 18, fontWeight: '700', color: '#059669' },
+    
+    // Detail Cards iPad - texte plus grand pour meilleure lisibilité
+    iPadInstructionCard: { 
+        backgroundColor: '#fff', 
+        borderRadius: 16, 
+        padding: 22, 
+        marginBottom: 18,
+        borderLeftWidth: 4,
+        borderLeftColor: '#4F46E5',
+    },
+    iPadDetailHeader: { 
+        flexDirection: 'row', 
+        alignItems: 'center', 
+        justifyContent: 'space-between',
+        marginBottom: 16,
+    },
+    iPadInstructionTitle: { fontSize: 20, fontFamily: 'PlusJakartaSans_600SemiBold', color: '#1F2937' },
+    iPadDetailText: { fontSize: 17, fontFamily: 'PlusJakartaSans_400Regular', color: '#4B5563', lineHeight: 28 },
+    
+    // Goal Card iPad
+    iPadGoalCard: { 
+        backgroundColor: '#EEF2FF', 
+        borderRadius: 16, 
+        padding: 22, 
+        marginBottom: 18,
+    },
+    iPadGoalTitle: { fontSize: 20, fontFamily: 'PlusJakartaSans_600SemiBold', color: '#059669' },
+    
+    // Tips Card iPad
+    iPadTipsCard: { 
+        backgroundColor: '#FEF3C7', 
+        borderRadius: 16, 
+        padding: 22, 
+        marginBottom: 18,
+    },
+    iPadTipsTitle: { fontSize: 20, fontFamily: 'PlusJakartaSans_600SemiBold', color: '#D97706' },
+    iPadTipsText: { fontSize: 17, fontFamily: 'PlusJakartaSans_400Regular', color: '#78350F', lineHeight: 28 },
+    
+    // Impact Card iPad
+    iPadImpactCard: { 
+        backgroundColor: '#DBEAFE', 
+        borderRadius: 16, 
+        padding: 22, 
+        marginBottom: 18,
+    },
+    iPadImpactTitle: { fontSize: 20, fontFamily: 'PlusJakartaSans_600SemiBold', color: '#1E40AF' },
+    iPadImpactText: { fontSize: 17, fontFamily: 'PlusJakartaSans_400Regular', color: '#1E3A8A', lineHeight: 28 },
+
+    // ═══════════════════════════════════════════════════════════════
+    // 📱 STYLES MOBILE - Design original
+    // ═══════════════════════════════════════════════════════════════
     safeArea: { flex: 1, backgroundColor: '#F9FAFB' },
     loadingContainer: { flex: 1, justifyContent: 'center', alignItems: 'center' },
     scrollContent: { padding: 20, paddingBottom: 40 },

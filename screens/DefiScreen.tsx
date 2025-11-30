@@ -11,6 +11,7 @@ import { saveDefiProgress, fetchExplorerProgressForDefi, ExplorerProgressItem, g
 import { useAuth } from '../hooks/useAuth'; 
 import { useResponsive } from '../hooks/useResponsive';
 import { LinearGradient } from 'expo-linear-gradient';
+import { Ionicons } from '@expo/vector-icons';
 import { AudioSection } from '../components/AudioSection'; 
 import { TextInputWithVoice } from '../components/TextInputWithVoice'; 
 import { ApexTheme2025 } from '../config/premiumTheme2025'; 
@@ -329,7 +330,8 @@ const StrategicLessonModal: React.FC<StrategicLessonModalProps> = ({ visible, on
 const DefiScreen: React.FC<DefiScreenProps> = ({ navigation, route }) => {
     const { t } = useTranslation();
     const { user } = useAuth();
-    const { isLargeScreen } = useResponsive();
+    const { isTablet, isDesktop, isLandscape, width, height } = useResponsive();
+    const isLargeScreen = (isTablet || isDesktop) && isLandscape && width > 900;
     const { moduleId, defiId, defiTitle } = route.params;
     const [isBriefingVisible, setIsBriefingVisible] = useState(false);
     
@@ -647,24 +649,29 @@ const DefiScreen: React.FC<DefiScreenProps> = ({ navigation, route }) => {
                     <ScrollView 
                         style={{ 
                             flex: 0.4, 
-                            backgroundColor: 'rgba(255, 255, 255, 0.95)',
+                            backgroundColor: 'rgba(255, 255, 255, 0.98)',
                             borderRightWidth: 1,
                             borderRightColor: 'rgba(229, 231, 235, 0.5)',
                         }}
-                        contentContainerStyle={{ padding: 24 }}
+                        contentContainerStyle={{ padding: 32 }}
                         showsVerticalScrollIndicator={true}
                     >
+                        {/* Module Tag */}
+                        <Text style={[styles.moduleTag, { fontSize: 14, fontFamily: 'PlusJakartaSans_600SemiBold' }]}>
+                            {moduleId?.toUpperCase()}
+                        </Text>
+                        
                         {/* En-tête */}
-                        <Text style={[styles.header, { fontSize: 24, marginBottom: 20 }]}>
+                        <Text style={[styles.header, { fontSize: 30, marginBottom: 24, fontFamily: 'PlusJakartaSans_700Bold', lineHeight: 38 }]}>
                             {defiContent.titre || defiTitle}
                         </Text>
                         
                         {/* Alerte de statut */}
                         {statusInfo.message && (
-                            <View style={[styles.statusAlert, { borderLeftColor: statusInfo.color, marginBottom: 20 }]}>
-                                <Text style={styles.statusAlertText}>{statusInfo.message}</Text>
+                            <View style={[styles.statusAlert, { borderLeftColor: statusInfo.color, marginBottom: 24, borderRadius: 16, padding: 18 }]}>
+                                <Text style={[styles.statusAlertText, { fontSize: 16, fontFamily: 'PlusJakartaSans_600SemiBold' }]}>{statusInfo.message}</Text>
                                 {existingProgress?.attemptCount && existingProgress.attemptCount > 1 && (
-                                    <Text style={styles.attemptText}>
+                                    <Text style={[styles.attemptText, { fontSize: 14, fontFamily: 'PlusJakartaSans_500Medium' }]}>
                                         Tentative #{existingProgress.attemptCount}
                                     </Text>
                                 )}
@@ -673,10 +680,10 @@ const DefiScreen: React.FC<DefiScreenProps> = ({ navigation, route }) => {
                         
                         {/* Scénario */}
                         {defiContent.scenario && (
-                            <View style={{ marginBottom: 24 }}>
+                            <View style={{ marginBottom: 28, backgroundColor: '#F8FAFC', padding: 20, borderRadius: 16, borderLeftWidth: 4, borderLeftColor: '#6366F1' }}>
                                 <View style={styles.sectionHeader}>
-                                    <Text style={[styles.sectionTitle, { fontSize: 16 }]}>
-                                        {t('defi.scenario_title') || "Scénario"} :
+                                    <Text style={[styles.sectionTitle, { fontSize: 18, fontFamily: 'PlusJakartaSans_700Bold', color: '#4F46E5' }]}>
+                                        {t('defi.scenario_title') || "Scénario"}
                                     </Text>
                                     <View style={styles.audioButtonContainer}>
                                         <AudioSection
@@ -689,17 +696,17 @@ const DefiScreen: React.FC<DefiScreenProps> = ({ navigation, route }) => {
                                         />
                                     </View>
                                 </View>
-                                <Text style={[styles.scenarioText, { fontSize: 14, lineHeight: 22 }]}>
+                                <Text style={[styles.scenarioText, { fontSize: 17, lineHeight: 28, fontFamily: 'PlusJakartaSans_400Regular', color: '#374151' }]}>
                                     {defiContent.scenario}
                                 </Text>
                             </View>
                         )}
                         
                         {/* Instruction */}
-                        <View style={{ marginBottom: 24 }}>
+                        <View style={{ marginBottom: 28, backgroundColor: '#FEF3C7', padding: 20, borderRadius: 16, borderLeftWidth: 4, borderLeftColor: '#F59E0B' }}>
                             <View style={styles.sectionHeader}>
-                                <Text style={[styles.sectionTitle, { fontSize: 16 }]}>
-                                    {t('defi.instruction_title') || "Instruction"} :
+                                <Text style={[styles.sectionTitle, { fontSize: 18, fontFamily: 'PlusJakartaSans_700Bold', color: '#B45309' }]}>
+                                    {t('defi.instruction_title') || "Instruction"}
                                 </Text>
                                 <View style={styles.audioButtonContainer}>
                                     <AudioSection
@@ -712,7 +719,7 @@ const DefiScreen: React.FC<DefiScreenProps> = ({ navigation, route }) => {
                                     />
                                 </View>
                             </View>
-                            <Text style={[styles.instructionText, { fontSize: 14, lineHeight: 22 }]}>
+                            <Text style={[styles.instructionText, { fontSize: 17, lineHeight: 28, fontFamily: 'PlusJakartaSans_400Regular', color: '#78350F' }]}>
                                 {!isTextDefi ? defiContent.question : defiContent.instruction}
                             </Text>
                         </View>
@@ -722,13 +729,33 @@ const DefiScreen: React.FC<DefiScreenProps> = ({ navigation, route }) => {
                     <ScrollView 
                         style={{ 
                             flex: 0.6,
-                            backgroundColor: 'rgba(255, 255, 255, 0.85)',
+                            backgroundColor: '#F9FAFB',
                         }}
-                        contentContainerStyle={{ padding: 32 }}
+                        contentContainerStyle={{ padding: 40, paddingTop: 32 }}
                         showsVerticalScrollIndicator={true}
                     >
+                        {/* Titre Zone de travail */}
+                        <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 24 }}>
+                            <View style={{ width: 48, height: 48, borderRadius: 24, backgroundColor: '#10B981', justifyContent: 'center', alignItems: 'center', marginRight: 14 }}>
+                                <Ionicons name="pencil" size={24} color="#FFFFFF" />
+                            </View>
+                            <Text style={{ fontSize: 24, fontFamily: 'PlusJakartaSans_700Bold', color: '#1F2937' }}>
+                                {t('defi.work_area_title') || 'Zone de travail'}
+                            </Text>
+                        </View>
+                        
                         {/* Zone de travail */}
-                        <View style={[styles.workArea, { marginBottom: 24 }]}>
+                        <View style={[styles.workArea, { 
+                            marginBottom: 28, 
+                            backgroundColor: '#FFFFFF', 
+                            borderRadius: 20, 
+                            padding: 24,
+                            shadowColor: '#000',
+                            shadowOffset: { width: 0, height: 4 },
+                            shadowOpacity: 0.08,
+                            shadowRadius: 12,
+                            elevation: 4
+                        }]}>
                             <DefiContentRenderer 
                                 content={defiContent} 
                                 responseText={responseText}
@@ -746,12 +773,18 @@ const DefiScreen: React.FC<DefiScreenProps> = ({ navigation, route }) => {
                                 styles.feedbackBox,
                                 { 
                                     backgroundColor: quizFeedback === 'correct' ? '#D1FAE5' : '#FEE2E2',
-                                    marginBottom: 24
+                                    marginBottom: 28,
+                                    borderRadius: 16,
+                                    padding: 18
                                 }
                             ]}>
                                 <Text style={[
                                     styles.feedbackText,
-                                    { color: quizFeedback === 'correct' ? '#065F46' : '#991B1B' }
+                                    { 
+                                        color: quizFeedback === 'correct' ? '#065F46' : '#991B1B',
+                                        fontSize: 17,
+                                        fontFamily: 'PlusJakartaSans_600SemiBold'
+                                    }
                                 ]}>
                                     {quizFeedback === 'correct' 
                                         ? t('defi.correct_answer')
@@ -762,13 +795,24 @@ const DefiScreen: React.FC<DefiScreenProps> = ({ navigation, route }) => {
                         )}
 
                         {/* Boutons d'Action */}
-                        <View style={[styles.buttonRow, { flexDirection: 'row', gap: 12 }]}>
+                        <View style={[styles.buttonRow, { flexDirection: 'row', gap: 16 }]}>
                             {defiContent.briefing && (
                                 <TouchableOpacity
-                                    style={[styles.actionButton, { flex: 1, backgroundColor: '#3B82F6' }]}
+                                    style={[styles.actionButton, { 
+                                        flex: 1, 
+                                        backgroundColor: '#3B82F6',
+                                        borderRadius: 16,
+                                        paddingVertical: 18,
+                                        shadowColor: '#3B82F6',
+                                        shadowOffset: { width: 0, height: 6 },
+                                        shadowOpacity: 0.3,
+                                        shadowRadius: 10,
+                                        elevation: 6
+                                    }]}
                                     onPress={() => setIsBriefingVisible(true)}
                                 >
-                                    <Text style={styles.actionButtonText}>{t('defi.briefing_button')}</Text>
+                                    <Ionicons name="information-circle" size={22} color="#FFFFFF" style={{ marginRight: 8 }} />
+                                    <Text style={[styles.actionButtonText, { fontSize: 17, fontFamily: 'PlusJakartaSans_600SemiBold' }]}>{t('defi.briefing_button')}</Text>
                                 </TouchableOpacity>
                             )}
                             
@@ -778,25 +822,37 @@ const DefiScreen: React.FC<DefiScreenProps> = ({ navigation, route }) => {
                                     style={[
                                         styles.actionButton, 
                                         styles.submitButton,
-                                        { flex: 1, backgroundColor: '#3B82F6' },
+                                        { 
+                                            flex: 1, 
+                                            backgroundColor: '#10B981',
+                                            borderRadius: 16,
+                                            paddingVertical: 18,
+                                            shadowColor: '#10B981',
+                                            shadowOffset: { width: 0, height: 6 },
+                                            shadowOpacity: 0.3,
+                                            shadowRadius: 10,
+                                            elevation: 6
+                                        },
                                         (!canSubmit || submitting) && styles.disabledButton
                                     ]}
                                     onPress={handleSubmit}
                                     disabled={!canSubmit || submitting}
                                 >
+                                    <Ionicons name="rocket" size={22} color="#FFFFFF" style={{ marginRight: 8 }} />
                                     <Text style={[
                                         styles.actionButtonText,
+                                        { fontSize: 17, fontFamily: 'PlusJakartaSans_600SemiBold' },
                                         (!canSubmit || submitting) && styles.disabledButtonText
                                     ]}>
                                         {existingProgress?.evaluationStatus === 'REVISION_DEMANDEE'
-                                            ? t('defi.resubmit_button') || "📤 Soumettre à nouveau"
+                                            ? t('defi.resubmit_button') || "Soumettre à nouveau"
                                             : t('defi.submit_button') || "Soumettre le Défi"}
                                     </Text>
                                 </TouchableOpacity>
                             )}
                         </View>
 
-                        {submitting && <ActivityIndicator size="large" color="#3B82F6" style={{ marginVertical: 20 }} />}
+                        {submitting && <ActivityIndicator size="large" color="#10B981" style={{ marginVertical: 24 }} />}
                     </ScrollView>
                 </View>
                 </LinearGradient>

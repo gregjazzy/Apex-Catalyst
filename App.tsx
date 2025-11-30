@@ -1,8 +1,21 @@
 // /App.tsx (Le Point d'Entrée)
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { ActivityIndicator, View, Text, TouchableOpacity, Platform } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import * as SplashScreen from 'expo-splash-screen';
+import {
+  useFonts,
+  PlusJakartaSans_400Regular,
+  PlusJakartaSans_500Medium,
+  PlusJakartaSans_600SemiBold,
+  PlusJakartaSans_700Bold,
+  PlusJakartaSans_800ExtraBold,
+} from '@expo-google-fonts/plus-jakarta-sans';
+
+// Empêcher le splash screen de se cacher automatiquement
+SplashScreen.preventAutoHideAsync();
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { useTranslation } from 'react-i18next';
@@ -304,6 +317,7 @@ const AppContent: React.FC = () => {
             options={{ 
               headerTitle: t('daily_challenge.title'),
               headerBackVisible: true,
+              headerBackTitle: ' ',
               headerLeft: undefined, // Désactive le bouton custom, garde uniquement la flèche native iOS
               // Pas de boutons langue/déconnexion pendant un exercice pour éviter les distractions
               animation: 'slide_from_right',
@@ -312,25 +326,48 @@ const AppContent: React.FC = () => {
           <Stack.Screen 
             name="DailyReport" 
             component={(isWebDesktop ? DailyReportScreenDesktop : DailyReportScreen) as any}
-            options={{ 
+            options={({ navigation }) => ({ 
               headerTitle: t('daily_challenge.report_header'),
-              headerBackVisible: true,
+              headerBackVisible: false,
+              headerStyle: { backgroundColor: '#F9FAFB' },
+              headerShadowVisible: false,
+              headerTintColor: '#4F46E5',
+              headerLeft: () => (
+                <TouchableOpacity 
+                  onPress={() => navigation.goBack()} 
+                  style={{ padding: 8, marginLeft: -4 }}
+                  hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+                >
+                  <Ionicons name="chevron-back" size={28} color="#1F2937" />
+                </TouchableOpacity>
+              ),
               // Sur Desktop web : masquer le header car le bouton retour est dans le contenu
               headerShown: !isWebDesktop,
               animation: 'slide_from_right',
-            }}
+            })}
           />
           <Stack.Screen 
             name="DailyFeedback" 
             component={(isWebDesktop ? DailyFeedbackScreenDesktop : DailyFeedbackScreen) as any}
-            options={{ 
+            options={({ navigation }) => ({ 
               headerTitle: t('daily_challenge.ai_feedback'),
               headerBackVisible: false,
+              headerStyle: { backgroundColor: '#F0F4FF' },
+              headerShadowVisible: false,
+              headerLeft: () => (
+                <TouchableOpacity 
+                  onPress={() => navigation.goBack()} 
+                  style={{ padding: 8, marginLeft: -4 }}
+                  hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+                >
+                  <Ionicons name="chevron-back" size={28} color="#1F2937" />
+                </TouchableOpacity>
+              ),
               // Sur Desktop web : masquer le header car le bouton retour est dans le contenu
               headerShown: !isWebDesktop,
               animation: 'slide_from_bottom',
               presentation: 'modal',
-            }}
+            })}
           />
           <Stack.Screen 
             name="DailyReward" 
@@ -423,13 +460,29 @@ const AppContent: React.FC = () => {
 
 export default function App() {
   const [isReady, setIsReady] = useState(false);
+  
+  // Chargement des polices Plus Jakarta Sans
+  const [fontsLoaded] = useFonts({
+    PlusJakartaSans_400Regular,
+    PlusJakartaSans_500Medium,
+    PlusJakartaSans_600SemiBold,
+    PlusJakartaSans_700Bold,
+    PlusJakartaSans_800ExtraBold,
+  });
 
   useEffect(() => {
     // Simule la fin de l'initialisation après un court délai
     setTimeout(() => setIsReady(true), 50); 
   }, []);
 
-  if (!isReady) {
+  // Cacher le splash screen quand tout est prêt
+  const onLayoutRootView = useCallback(async () => {
+    if (fontsLoaded && isReady) {
+      await SplashScreen.hideAsync();
+    }
+  }, [fontsLoaded, isReady]);
+
+  if (!fontsLoaded || !isReady) {
     return (
       <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: '#F0F9FF' }}>
         <ActivityIndicator size="large" color="#6366F1" />
@@ -438,12 +491,14 @@ export default function App() {
   }
 
   return (
-    <NavigationContainer>
-      <AuthProvider> 
-        <AppContent />
-      </AuthProvider>
-      <StatusBar style="auto" />
-    </NavigationContainer>
+    <View style={{ flex: 1 }} onLayout={onLayoutRootView}>
+      <NavigationContainer>
+        <AuthProvider> 
+          <AppContent />
+        </AuthProvider>
+        <StatusBar style="auto" />
+      </NavigationContainer>
+    </View>
   );
 }
 

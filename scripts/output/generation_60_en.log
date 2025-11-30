@@ -1,0 +1,591 @@
+======================================================================
+🎙️ GÉNÉRATION TTS ELEVENLABS - 60 DÉFIS PRIORITAIRES EN
+======================================================================
+Voix: yM93hbw8Qtvdma2wCnJG
+Déjà générés: 0
+Défis prioritaires trouvés: 60
+À générer: 60
+✅ ElevenLabs initialisé
+
+----------------------------------------------------------------------
+
+[1/60] CRIT-02-EN
+   Niveau: challenger | Semaine: 1
+   Titre: SPOT A BIAS IN YOURSELF...
+   Caractères: 795
+   ⏳ Génération...
+   ✅ Audio généré: daily_challenge_crit_02_en.mp3
+   ⏳ Upload vers Supabase...
+   ❌ Erreur: {'statusCode': 404, 'error': Bucket not found, 'me
+
+[2/60] CREA-02-EN
+   Niveau: challenger | Semaine: 2
+   Titre: IMPOSSIBLE CONNECTIONS...
+   Caractères: 506
+   ⏳ Génération...
+   ✅ Audio généré: daily_challenge_crea_02_en.mp3
+   ⏳ Upload vers Supabase...
+   ❌ Erreur: {'statusCode': 404, 'error': Bucket not found, 'me
+
+[3/60] AFFI-06-EN
+   Niveau: challenger | Semaine: 3
+   Titre: SAY "I WAS WRONG"...
+   Caractères: 565
+   ⏳ Génération...
+   ✅ Audio généré: daily_challenge_affi_06_en.mp3
+   ⏳ Upload vers Supabase...
+   ❌ Erreur: {'statusCode': 404, 'error': Bucket not found, 'me
+
+[4/60] DIGI-01-EN
+   Niveau: challenger | Semaine: 4
+   Titre: AUDIT YOUR SCREEN TIME...
+   Caractères: 474
+   ⏳ Génération...
+   ✅ Audio généré: daily_challenge_digi_01_en.mp3
+   ⏳ Upload vers Supabase...
+   ❌ Erreur: {'statusCode': 404, 'error': Bucket not found, 'me
+
+[5/60] AFFI-09-EN
+   Niveau: challenger | Semaine: 5
+   Titre: START A CONVERSATION...
+   Caractères: 435
+   ⏳ Génération...
+   ✅ Audio généré: daily_challenge_affi_09_en.mp3
+   ⏳ Upload vers Supabase...
+   ❌ Erreur: {'statusCode': 404, 'error': Bucket not found, 'me
+
+[6/60] CRIT-03-EN
+   Niveau: challenger | Semaine: 6
+   Titre: DEFEND THE OPPOSITE VIEW...
+   Caractères: 540
+   ⏳ Génération...
+   ✅ Audio généré: daily_challenge_crit_03_en.mp3
+   ⏳ Upload vers Supabase...
+   ❌ Erreur: {'statusCode': 404, 'error': Bucket not found, 'me
+
+[7/60] DIGI-03-EN
+   Niveau: challenger | Semaine: 7
+   Titre: FIRST HOUR PHONE-FREE...
+   Caractères: 427
+   ⏳ Génération...
+   ✅ Audio généré: daily_challenge_digi_03_en.mp3
+   ⏳ Upload vers Supabase...
+   ❌ Erreur: {'statusCode': 404, 'error': Bucket not found, 'me
+
+[8/60] CREA-05-EN
+   Niveau: challenger | Semaine: 8
+   Titre: CREATIVE CONSTRAINT...
+   Caractères: 573
+   ⏳ Génération...
+   ✅ Audio généré: daily_challenge_crea_05_en.mp3
+   ⏳ Upload vers Supabase...
+   ❌ Erreur: {'statusCode': 404, 'error': Bucket not found, 'me
+
+[9/60] AFFI-01-EN
+   Niveau: challenger | Semaine: 9
+   Titre: SAY NO TO A SMALL REQUEST...
+   Caractères: 522
+   ⏳ Génération...
+   ✅ Audio généré: daily_challenge_affi_01_en.mp3
+   ⏳ Upload vers Supabase...
+   ❌ Erreur: {'statusCode': 404, 'error': Bucket not found, 'me
+
+[10/60] CRIT-06-EN
+   Niveau: challenger | Semaine: 10
+   Titre: ANALYZE AN AD...
+   Caractères: 513
+   ⏳ Génération...
+   ✅ Audio généré: daily_challenge_crit_06_en.mp3
+   ⏳ Upload vers Supabase...
+   ❌ Erreur: {'statusCode': 404, 'error': Bucket not found, 'me
+
+[11/60] DIGI-06-EN
+   Niveau: challenger | Semaine: 11
+   Titre: TRAIN YOUR ALGORITHM...
+   Caractères: 507
+   ⏳ Génération...
+   ✅ Audio généré: daily_challenge_digi_06_en.mp3
+   ⏳ Upload vers Supabase...
+   ❌ Erreur: {'statusCode': 404, 'error': Bucket not found, 'me
+
+[12/60] AFFI-04-EN
+   Niveau: challenger | Semaine: 12
+   Titre: ACCEPT A COMPLIMENT WITHOUT DEFLECTING...
+   Caractères: 511
+   ⏳ Génération...
+   ✅ Audio généré: daily_challenge_affi_04_en.mp3
+   ⏳ Upload vers Supabase...
+   ❌ Erreur: {'statusCode': 404, 'error': Bucket not found, 'me
+
+[13/60] CRIT-10-EN
+   Niveau: challenger | Semaine: 13
+   Titre: CREATE YOUR ANTI-MANIPULATION CHECKLIST...
+   Caractères: 491
+   ⏳ Génération...
+   ✅ Audio généré: daily_challenge_crit_10_en.mp3
+   ⏳ Upload vers Supabase...
+   ❌ Erreur: {'statusCode': 404, 'error': Bucket not found, 'me
+
+[14/60] AFFI-0   ❌ Erreur: headers: {'date': 'Sun, 30 Nov 2025 08:49:22 GMT',
+
+[18/60] CRIT-01-EN
+   Niveau: challenger | Semaine: 18
+   Titre: VERIFY A VIRAL INFO...
+   Caractères: 614
+   ⏳ Génération...
+   ❌ Erreur: headers: {'date': 'Sun, 30 Nov 2025 08:49:26 GMT',
+
+[19/60] DIGI-10-EN
+   Niveau: challenger | Semaine: 19
+   Titre: CREATE MORE, CONSUME LESS...
+   Caractères: 492
+   ⏳ Génération...
+   ❌ Erreur: headers: {'date': 'Sun, 30 Nov 2025 08:49:25 GMT',
+
+[20/60] AFFI-10-EN
+   Niveau: challenger | Semaine: 20
+   Titre: CELEBRATE A WIN...
+   Caractères: 396
+   ⏳ Génération...
+   ❌ Erreur: headers: {'date': 'Sun, 30 Nov 2025 08:49:26 GMT',
+
+[21/60] COMM-01-EN
+   Niveau: explorer | Semaine: 1
+   Titre: LISTEN WITH ATTENTION...
+   Caractères: 671
+   ⏳ Génération...
+   ❌ Erreur: headers: {'date': 'Sun, 30 Nov 2025 08:49:30 GMT',
+
+[22/60] CONF-02-EN
+   Niveau: explorer | Semaine: 2
+   Titre: RAISE YOUR HAND IN CLASS...
+   Caractères: 477
+   ⏳ Génération...
+   ❌ Erreur: headers: {'date': 'Sun, 30 Nov 2025 08:49:30 GMT',
+
+[23/60] SOC-03-EN
+   Niveau: explorer | Semaine: 3
+   Titre: SHARE EVERY DAY...
+   Caractères: 361
+   ⏳ Génération...
+   ❌ Erreur: headers: {'date': 'Sun, 30 Nov 2025 08:49:33 GMT',
+
+[24/60] SCREEN-01-EN
+   Niveau: explorer | Semaine: 4
+   Titre: NO SCREENS BEFORE BED...
+   Caractères: 411
+   ⏳ Génération...
+   ❌ Erreur: headers: {'date': 'Sun, 30 Nov 2025 08:49:38 GMT',
+
+[25/60] COMM-06-EN
+   Niveau: explorer | Semaine: 5
+   Titre: EXPRESS YOUR OPINION...
+   Caractères: 617
+   ⏳ Génération...
+   ❌ Erreur: headers: {'date': 'Sun, 30 Nov 2025 08:49:42 GMT',
+
+[26/60] PROB-01-EN
+   Niveau: explorer | Semaine: 6
+   Titre: FIND 3 SOLUTIONS...
+   Caractères: 411
+   ⏳ Génération...
+   ❌ Erreur: headers: {'date': 'Sun, 30 Nov 2025 08:49:42 GMT',
+
+[27/60] EMO-01-EN
+   Niveau: explorer | Semaine: 7
+   Titre: NAME YOUR EMOTIONS...
+   Caractères: 478
+   ⏳ Génération...
+   ❌ Erreur: headers: {'date': 'Sun, 30 Nov 2025 08:49:45 GMT',
+
+[28/60] CONF-01-EN
+   Niveau: explorer | Semaine: 8
+   Titre: TRY SOMETHING NEW...
+   Caractères: 587
+   ⏳ Génération...
+   ❌ Erreur: headers: {'date': 'Sun, 30 Nov 2025 08:49:50 GMT',
+
+[29/60] SOC-05-EN
+   Niveau: explorer | Semaine: 9
+   Titre: HELP SPONTANEOUSLY...
+   Caractères: 369
+   ⏳ Génération...
+   ❌ Erreur: headers: {'date': 'Sun, 30 Nov 2025 08:49:50 GMT',
+
+[30/60] ORG-01-EN
+   Niveau: explorer | Semaine: 10
+   Titre: PLAN YOUR DAYS...
+   Caractères: 369
+   ⏳ Génération...
+   ❌ Erreur: headers: {'date': 'Sun, 30 Nov 2025 08:49:54 GMT',
+
+[31/60] COMM-02-EN
+   Niveau: explorer | Semaine: 11
+   Titre: ASK 3 QUESTIONS...
+   Caractères: 665
+   ⏳ Génération...
+   ❌ Erreur: headers: {'date': 'Sun, 30 Nov 2025 08:49:57 GMT',
+
+[32/60] SCREEN-04-EN
+   Niveau: explorer | Semaine: 12
+   Titre: MEAL WITHOUT SCREEN...
+   Caractères: 464
+   ⏳ Génération...
+   ❌ Erreur: headers: {'date': 'Sun, 30 Nov 2025 08:49:57 GMT',
+
+[33/60] CONF-05-EN
+   Niveau: explorer | Semaine: 13
+   Titre: SHOW YOUR CREATION...
+   Caractères: 466
+   ⏳ Génération...
+   ❌ Erreur: headers: {'date': 'Sun, 30 Nov 2025 08:50:01 GMT',
+
+[34/60] SOC-01-EN
+   Niveau: explorer | Semaine: 14
+   Titre: INCLUDE SOMEONE...
+   Caractères: 400
+   ⏳ Génération...
+   ❌ Erreur: headers: {'date': 'Sun, 30 Nov 2025 08:50:04 GMT',
+
+[35/60] COMM-03-EN
+   Niveau: explorer | Semaine: 15
+   Titre: SAY THANK YOU 5 TIMES...
+   Caractères: 584
+   ⏳ Génération...
+   ✅ Audio généré: daily_challenge_comm_03_en.mp3
+   ⏳ Upload vers Supabase...
+   ✅ Upload réussi
+
+[36/60] EMO-06-EN
+   Niveau: explorer | Semaine: 16
+   Titre: TALK ABOUT HOW YOU FEEL...
+   Caractères: 472
+   ⏳ Génération...
+   ❌ Erreur: headers: {'date': 'Sun, 30 Nov 2025 08:50:22 GMT',
+
+[37/60] ORG-06-EN
+   Niveau: explorer | Semaine: 17
+   Titre: FINISH WHAT YOU START...
+   Caractères: 409
+   ⏳ Génération...
+   ❌ Erreur: headers: {'date': 'Sun, 30 Nov 2025 08:50:22 GMT',
+
+[38/60] COMM-14-EN
+   Niveau: explorer | Semaine: 18
+   Titre: APOLOGIZE SINCERELY...
+   Caractères: 508
+   ⏳ Génération...
+   ❌ Erreur: headers: {'date': 'Sun, 30 Nov 2025 08:50:22 GMT',
+
+[39/60] CONF-03-EN
+   Niveau: explorer | Semaine: 19
+   Titre: ACCEPT A CHALLENGE...
+   Caractères: 567
+   ⏳ Génération...
+   ❌ Erreur: headers: {'date': 'Sun, 30 Nov 2025 08:50:22 GMT',
+
+[40/60] COMM-07-EN
+   Niveau: explorer | Semaine: 20
+   Titre: COMPLIMENT 3 PEOPLE...
+   Caractères: 586
+   ⏳ Génération...
+   ❌ Erreur: headers: {'date': 'Sun, 30 Nov 2025 08:50:23 GMT',
+
+[41/60] FINA-04-EN
+   Niveau: leader | Semaine: 1
+   Titre: CONVERT PRICES TO HOURS WORKED...
+   Caractères: 454
+   ⏳ Génération...
+   ❌ Erreur: headers: {'date': 'Sun, 30 Nov 2025 08:50:23 GMT',
+
+[42/60] ORIE-05-EN
+   Niveau: leader | Semaine: 2
+   Titre: CREATE YOUR IKIGAI...
+   Caractères: 435
+   ⏳ Génération...
+   ❌ Erreur: headers: {'date': 'Sun, 30 Nov 2025 08:50:23 GMT',
+
+[43/60] LEAD-07-EN
+   Niveau: leader | Semaine: 3
+   Titre: MAKE A DECISION YOU'VE BEEN POSTPONING...
+   Caractères: 439
+   ⏳ Génération...
+   ❌ Erreur: headers: {'date': 'Sun, 30 Nov 2025 08:50:24 GMT',
+
+[44/60] PROF-04-EN
+   Niveau: leader | Semaine: 4
+   Titre: MAP YOUR NETWORK...
+   Caractères: 429
+   ⏳ Génération...
+   ❌ Erreur: headers: {'date': 'Sun, 30 Nov 2025 08:50:23 GMT',
+
+[45/60] ORIE-01-EN
+   Niveau: leader | Semaine: 5
+   Titre: IDENTIFY YOUR 5 CORE VALUES...
+   Caractères: 582
+   ⏳ Génération...
+   ❌ Erreur: headers: {'date': 'Sun, 30 Nov 2025 08:50:23 GMT',
+
+[46/60] LEAD-02-EN
+   Niveau: leader | Semaine: 6
+   Titre: SHARE AN IDEA THAT CHANGED YOU...
+   Caractères: 460
+   ⏳ Génération...
+   ❌ Erreur: headers: {'date': 'Sun, 30 Nov 2025 08:50:23 GMT',
+
+[47/60] FINA-03-EN
+   Niveau: leader | Semaine: 7
+   Titre: THE 48-HOUR CHALLENGE...
+   Caractères: 441
+   ⏳ Génération...
+   ❌ Erreur: headers: {'date': 'Sun, 30 Nov 2025 08:50:24 GMT',
+
+[48/60] ORIE-04-EN
+   Niveau: leader | Semaine: 8
+   Titre: INTERVIEW A PROFESSIONAL...
+   Caractères: 480
+   ⏳ Génération...
+   ❌ Erreur: headers: {'date': 'Sun, 30 Nov 2025 08:50:24 GMT',
+
+[49/60] LEAD-04-EN
+   Niveau: leader | Semaine: 9
+   Titre: GIVE CONSTRUCTIVE FEEDBACK...
+   Caractères: 445
+   ⏳ Génération...
+   ❌ Erreur: headers: {'date': 'Sun, 30 Nov 2025 08:50:25 GMT',
+
+[50/60] FINA-06-EN
+   Niveau: leader | Semaine: 10
+   Titre: SIMULATE COMPOUND INTEREST...
+   Caractères: 495
+   ⏳ Génération...
+   ❌ Erreur: headers: {'date': 'Sun, 30 Nov 2025 08:50:24 GMT',
+
+[51/60] PROF-02-EN
+   Niveau: leader | Semaine: 11
+   Titre: PREPARE YOUR ELEVATOR PITCH...
+   Caractères: 442
+   ⏳ Génération...
+   ❌ Erreur: headers: {'date': 'Sun, 30 Nov 2025 08:50:24 GMT',
+
+[52/60] ORIE-09-EN
+   Niveau: leader | Semaine: 12
+   Titre: IDENTIFY YOUR ANTI-CRITERIA...
+   Caractères: 433
+   ⏳ Génération...
+   ❌ Erreur: headers: {'date': 'Sun, 30 Nov 2025 08:50:25 GMT',
+
+[53/60] LEAD-03-EN
+   Niveau: leader | Semaine: 13
+   Titre: DELEGATE A TASK...
+   Caractères: 431
+   ⏳ Génération...
+   ❌ Erreur: headers: {'date': 'Sun, 30 Nov 2025 08:50:25 GMT',
+
+[54/60] FINA-02-EN
+   Niveau: leader | Semaine: 14
+   Titre: CREATE YOUR FIRST BUDGET...
+   Caractères: 443
+   ⏳ Génération...
+   ❌ Erreur: headers: {'date': 'Sun, 30 Nov 2025 08:50:25 GMT',
+
+[55/60] PROF-01-EN
+   Niveau: leader | Semaine: 15
+   Titre: CREATE OR UPDATE YOUR RESUME...
+   Caractères: 435
+   ⏳ Génération...
+   ❌ Erreur: headers: {'date': 'Sun, 30 Nov 2025 08:50:26 GMT',
+
+[56/60] LEAD-06-EN
+   Niveau: leader | Semaine: 16
+   Titre: ACKNOWLEDGE OTHERS' CONTRIBUTIONS...
+   Caractères: 455
+   ⏳ Génération...
+   ❌ Erreur: headers: {'date': 'Sun, 30 Nov 2025 08:50:26 GMT',
+
+[57/60] ORIE-06-EN
+   Niveau: leader | Semaine: 17
+   Titre: PLAN A, B, C...
+   Caractères: 417
+   ⏳ Génération...
+   ❌ Erreur: headers: {'date': 'Sun, 30 Nov 2025 08:50:26 GMT',
+
+[58/60] FINA-08-EN
+   Niveau: leader | Semaine: 18
+   Titre: NEGOTIATE SOMETHING...
+   Caractères: 467
+   ⏳ Génération...
+   ❌ Erreur: headers: {'date': 'Sun, 30 Nov 2025 08:50:26 GMT',
+
+[59/60] LEAD-09-EN
+   Niveau: leader | Semaine: 19
+   Titre: ASK FOR FEEDBACK ON YOUR LEADERSHIP...
+   Caractères: 446
+   ⏳ Génération...
+   ❌ Erreur: headers: {'date': 'Sun, 30 Nov 2025 08:50:27 GMT',
+
+[60/60] PROF-10-EN
+   Niveau: leader | Semaine: 20
+   Titre: PLAN YOUR FIRST 90 DAYS...
+   Caractères: 420
+   ⏳ Génération...
+   ❌ Erreur: headers: {'date': 'Sun, 30 Nov 2025 08:50:26 GMT',
+
+======================================================================
+📊 RÉSUMÉ
+======================================================================
+✅ Succès: 11
+❌ Erreurs: 49
+📁 Total générés: 11/60
+
+📝 Suivi sauvegardé: scripts/output/TTS_60_PRIORITAIRES_EN_TRACKING.json
+EDBACK ON YOUR LEADERSHIP...
+   Caractères: 446
+   ⏳ Génération...
+   ❌ Erreur: headers: {'date': 'Sun, 30 Nov 2025 08:50:14 GMT',
+
+[60/60] PROF-10-EN
+   Niveau: leader | Semaine: 20
+   Titre: PLAN YOUR FIRST 90 DAYS...
+   Caractères: 420
+   ⏳ Génération...
+   ❌ Erreur: headers: {'date': 'Sun, 30 Nov 2025 08:50:14 GMT',
+
+======================================================================
+📊 RÉSUMÉ
+======================================================================
+✅ Succès: 26
+❌ Erreurs: 34
+📁 Total générés: 26/60
+
+📝 Suivi sauvegardé: scripts/output/TTS_60_PRIORITAIRES_EN_TRACKING.json
+==========================
+✅ Succès: 30
+❌ Erreurs: 30
+📁 Total générés: 30/60
+
+📝 Suivi sauvegardé: scripts/output/TTS_60_PRIORITAIRES_EN_TRACKING.json
+ 'Sun, 30 Nov 2025 08:49:29 GMT',
+
+[50/60] FINA-06-EN
+   Niveau: leader | Semaine: 10
+   Titre: SIMULATE COMPOUND INTEREST...
+   Caractères: 495
+   ⏳ Génération...
+   ❌ Erreur: headers: {'date': 'Sun, 30 Nov 2025 08:49:32 GMT',
+
+[51/60] PROF-02-EN
+   Niveau: leader | Semaine: 11
+   Titre: PREPARE YOUR ELEVATOR PITCH...
+   Caractères: 442
+   ⏳ Génération...
+   ❌ Erreur: headers: {'date': 'Sun, 30 Nov 2025 08:49:32 GMT',
+
+[52/60] ORIE-09-EN
+   Niveau: leader | Semaine: 12
+   Titre: IDENTIFY YOUR ANTI-CRITERIA...
+   Caractères: 433
+   ⏳ Génération...
+   ❌ Erreur: headers: {'date': 'Sun, 30 Nov 2025 08:49:36 GMT',
+
+[53/60] LEAD-03-EN
+   Niveau: leader | Semaine: 13
+   Titre: DELEGATE A TASK...
+   Caractères: 431
+   ⏳ Génération...
+   ❌ Erreur: headers: {'date': 'Sun, 30 Nov 2025 08:49:40 GMT',
+
+[54/60] FINA-02-EN
+   Niveau: leader | Semaine: 14
+   Titre: CREATE YOUR FIRST BUDGET...
+   Caractères: 443
+   ⏳ Génération...
+   ❌ Erreur: headers: {'date': 'Sun, 30 Nov 2025 08:49:43 GMT',
+
+[55/60] PROF-01-EN
+   Niveau: leader | Semaine: 15
+   Titre: CREATE OR UPDATE YOUR RESUME...
+   Caractères: 435
+   ⏳ Génération...
+   ❌ Erreur: headers: {'date': 'Sun, 30 Nov 2025 08:49:47 GMT',
+
+[56/60] LEAD-06-EN
+   Niveau: leader | Semaine: 16
+   Titre: ACKNOWLEDGE OTHERS' CONTRIBUTIONS...
+   Caractères: 455
+   ⏳ Génération...
+   ❌ Erreur: headers: {'date': 'Sun, 30 Nov 2025 08:49:52 GMT',
+
+[57/60] ORIE-06-EN
+   Niveau: leader | Semaine: 17
+   Titre: PLAN A, B, C...
+   Caractères: 417
+   ⏳ Génération...
+   ❌ Erreur: headers: {'date': 'Sun, 30 Nov 2025 08:49:55 GMT',
+
+[58/60] FINA-08-EN
+   Niveau: leader | Semaine: 18
+   Titre: NEGOTIATE SOMETHING...
+   Caractères: 467
+   ⏳ Génération...
+   ❌ Erreur: headers: {'date': 'Sun, 30 Nov 2025 08:49:59 GMT',
+
+[59/60] LEAD-09-EN
+   Niveau: leader | Semaine: 19
+   Titre: ASK FOR FEEDBACK ON YOUR LEADERSHIP...
+   Caractères: 446
+   ⏳ Génération...
+   ❌ Erreur: headers: {'date': 'Sun, 30 Nov 2025 08:50:02 GMT',
+
+[60/60] PROF-10-EN
+   Niveau: leader | Semaine: 20
+   Titre: PLAN YOUR FIRST 90 DAYS...
+   Caractères: 420
+   ⏳ Génération...
+   ❌ Erreur: headers: {'date': 'Sun, 30 Nov 2025 08:50:06 GMT',
+
+======================================================================
+📊 RÉSUMÉ
+======================================================================
+✅ Succès: 0
+❌ Erreurs: 60
+📁 Total générés: 0/60
+
+📝 Suivi sauvegardé: scripts/output/TTS_60_PRIORITAIRES_EN_TRACKING.json
+7
+   Titre: PLAN A, B, C...
+   Caractères: 417
+   ⏳ Génération...
+   ✅ Audio généré: daily_challenge_orie_06_en.mp3
+   ⏳ Upload vers Supabase...
+   ❌ Erreur: {'statusCode': 404, 'error': Bucket not found, 'me
+
+[58/60] FINA-08-EN
+   Niveau: leader | Semaine: 18
+   Titre: NEGOTIATE SOMETHING...
+   Caractères: 467
+   ⏳ Génération...
+   ❌ Erreur: headers: {'date': 'Sun, 30 Nov 2025 08:49:12 GMT',
+
+[59/60] LEAD-09-EN
+   Niveau: leader | Semaine: 19
+   Titre: ASK FOR FEEDBACK ON YOUR LEADERSHIP...
+   Caractères: 446
+   ⏳ Génération...
+   ❌ Erreur: headers: {'date': 'Sun, 30 Nov 2025 08:49:17 GMT',
+
+[60/60] PROF-10-EN
+   Niveau: leader | Semaine: 20
+   Titre: PLAN YOUR FIRST 90 DAYS...
+   Caractères: 420
+   ⏳ Génération...
+   ❌ Erreur: headers: {'date': 'Sun, 30 Nov 2025 08:49:20 GMT',
+
+======================================================================
+📊 RÉSUMÉ
+======================================================================
+✅ Succès: 0
+❌ Erreurs: 60
+📁 Total générés: 0/60
+
+📝 Suivi sauvegardé: scripts/output/TTS_60_PRIORITAIRES_EN_TRACKING.json

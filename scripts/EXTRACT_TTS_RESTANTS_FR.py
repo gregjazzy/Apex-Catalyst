@@ -155,3 +155,4 @@ print(f"   → {output_dir}/TTS_RESTANTS_FR.txt")
 
 print("\n✅ Prêt pour génération TTS avec ElevenLabs !")
 
+

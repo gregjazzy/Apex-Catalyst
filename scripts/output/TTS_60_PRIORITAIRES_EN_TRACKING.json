@@ -1,0 +1,214 @@
+{
+  "generated": [
+    "CRIT-02-EN",
+    "CREA-02-EN",
+    "AFFI-06-EN",
+    "DIGI-01-EN",
+    "AFFI-09-EN",
+    "CRIT-03-EN",
+    "DIGI-03-EN",
+    "CREA-05-EN",
+    "AFFI-01-EN",
+    "CRIT-06-EN",
+    "COMM-03-EN"
+  ],
+  "failed": [
+    {
+      "id": "DIGI-06-EN",
+      "error": "headers: {'date': 'Sun, 30 Nov 2025 08:49:14 GMT', 'server': 'uvicorn', 'content-length': '174', 'co"
+    },
+    {
+      "id": "AFFI-04-EN",
+      "error": "headers: {'date': 'Sun, 30 Nov 2025 08:49:13 GMT', 'server': 'uvicorn', 'content-length': '174', 'co"
+    },
+    {
+      "id": "CRIT-10-EN",
+      "error": "headers: {'date': 'Sun, 30 Nov 2025 08:49:14 GMT', 'server': 'uvicorn', 'content-length': '174', 'co"
+    },
+    {
+      "id": "AFFI-07-EN",
+      "error": "headers: {'date': 'Sun, 30 Nov 2025 08:49:14 GMT', 'server': 'uvicorn', 'content-length': '174', 'co"
+    },
+    {
+      "id": "CRIT-04-EN",
+      "error": "headers: {'date': 'Sun, 30 Nov 2025 08:49:18 GMT', 'server': 'uvicorn', 'content-length': '174', 'co"
+    },
+    {
+      "id": "DIGI-04-EN",
+      "error": "headers: {'date': 'Sun, 30 Nov 2025 08:49:19 GMT', 'server': 'uvicorn', 'content-length': '174', 'co"
+    },
+    {
+      "id": "AFFI-03-EN",
+      "error": "headers: {'date': 'Sun, 30 Nov 2025 08:49:22 GMT', 'server': 'uvicorn', 'content-length': '174', 'co"
+    },
+    {
+      "id": "CRIT-01-EN",
+      "error": "headers: {'date': 'Sun, 30 Nov 2025 08:49:26 GMT', 'server': 'uvicorn', 'content-length': '174', 'co"
+    },
+    {
+      "id": "DIGI-10-EN",
+      "error": "headers: {'date': 'Sun, 30 Nov 2025 08:49:25 GMT', 'server': 'uvicorn', 'content-length': '174', 'co"
+    },
+    {
+      "id": "AFFI-10-EN",
+      "error": "headers: {'date': 'Sun, 30 Nov 2025 08:49:26 GMT', 'server': 'uvicorn', 'content-length': '174', 'co"
+    },
+    {
+      "id": "COMM-01-EN",
+      "error": "headers: {'date': 'Sun, 30 Nov 2025 08:49:30 GMT', 'server': 'uvicorn', 'content-length': '174', 'co"
+    },
+    {
+      "id": "CONF-02-EN",
+      "error": "headers: {'date': 'Sun, 30 Nov 2025 08:49:30 GMT', 'server': 'uvicorn', 'content-length': '174', 'co"
+    },
+    {
+      "id": "SOC-03-EN",
+      "error": "headers: {'date': 'Sun, 30 Nov 2025 08:49:33 GMT', 'server': 'uvicorn', 'content-length': '174', 'co"
+    },
+    {
+      "id": "SCREEN-01-EN",
+      "error": "headers: {'date': 'Sun, 30 Nov 2025 08:49:38 GMT', 'server': 'uvicorn', 'content-length': '174', 'co"
+    },
+    {
+      "id": "COMM-06-EN",
+      "error": "headers: {'date': 'Sun, 30 Nov 2025 08:49:42 GMT', 'server': 'uvicorn', 'content-length': '174', 'co"
+    },
+    {
+      "id": "PROB-01-EN",
+      "error": "headers: {'date': 'Sun, 30 Nov 2025 08:49:42 GMT', 'server': 'uvicorn', 'content-length': '174', 'co"
+    },
+    {
+      "id": "EMO-01-EN",
+      "error": "headers: {'date': 'Sun, 30 Nov 2025 08:49:45 GMT', 'server': 'uvicorn', 'content-length': '174', 'co"
+    },
+    {
+      "id": "CONF-01-EN",
+      "error": "headers: {'date': 'Sun, 30 Nov 2025 08:49:50 GMT', 'server': 'uvicorn', 'content-length': '174', 'co"
+    },
+    {
+      "id": "SOC-05-EN",
+      "error": "headers: {'date': 'Sun, 30 Nov 2025 08:49:50 GMT', 'server': 'uvicorn', 'content-length': '174', 'co"
+    },
+    {
+      "id": "ORG-01-EN",
+      "error": "headers: {'date': 'Sun, 30 Nov 2025 08:49:54 GMT', 'server': 'uvicorn', 'content-length': '174', 'co"
+    },
+    {
+      "id": "COMM-02-EN",
+      "error": "headers: {'date': 'Sun, 30 Nov 2025 08:49:57 GMT', 'server': 'uvicorn', 'content-length': '174', 'co"
+    },
+    {
+      "id": "SCREEN-04-EN",
+      "error": "headers: {'date': 'Sun, 30 Nov 2025 08:49:57 GMT', 'server': 'uvicorn', 'content-length': '174', 'co"
+    },
+    {
+      "id": "CONF-05-EN",
+      "error": "headers: {'date': 'Sun, 30 Nov 2025 08:50:01 GMT', 'server': 'uvicorn', 'content-length': '174', 'co"
+    },
+    {
+      "id": "SOC-01-EN",
+      "error": "headers: {'date': 'Sun, 30 Nov 2025 08:50:04 GMT', 'server': 'uvicorn', 'content-length': '174', 'co"
+    },
+    {
+      "id": "EMO-06-EN",
+      "error": "headers: {'date': 'Sun, 30 Nov 2025 08:50:22 GMT', 'server': 'uvicorn', 'content-length': '172', 'co"
+    },
+    {
+      "id": "ORG-06-EN",
+      "error": "headers: {'date': 'Sun, 30 Nov 2025 08:50:22 GMT', 'server': 'uvicorn', 'content-length': '172', 'co"
+    },
+    {
+      "id": "COMM-14-EN",
+      "error": "headers: {'date': 'Sun, 30 Nov 2025 08:50:22 GMT', 'server': 'uvicorn', 'content-length': '172', 'co"
+    },
+    {
+      "id": "CONF-03-EN",
+      "error": "headers: {'date': 'Sun, 30 Nov 2025 08:50:22 GMT', 'server': 'uvicorn', 'content-length': '172', 'co"
+    },
+    {
+      "id": "COMM-07-EN",
+      "error": "headers: {'date': 'Sun, 30 Nov 2025 08:50:23 GMT', 'server': 'uvicorn', 'content-length': '172', 'co"
+    },
+    {
+      "id": "FINA-04-EN",
+      "error": "headers: {'date': 'Sun, 30 Nov 2025 08:50:23 GMT', 'server': 'uvicorn', 'content-length': '172', 'co"
+    },
+    {
+      "id": "ORIE-05-EN",
+      "error": "headers: {'date': 'Sun, 30 Nov 2025 08:50:23 GMT', 'server': 'uvicorn', 'content-length': '172', 'co"
+    },
+    {
+      "id": "LEAD-07-EN",
+      "error": "headers: {'date': 'Sun, 30 Nov 2025 08:50:24 GMT', 'server': 'uvicorn', 'content-length': '172', 'co"
+    },
+    {
+      "id": "PROF-04-EN",
+      "error": "headers: {'date': 'Sun, 30 Nov 2025 08:50:23 GMT', 'server': 'uvicorn', 'content-length': '172', 'co"
+    },
+    {
+      "id": "ORIE-01-EN",
+      "error": "headers: {'date': 'Sun, 30 Nov 2025 08:50:23 GMT', 'server': 'uvicorn', 'content-length': '172', 'co"
+    },
+    {
+      "id": "LEAD-02-EN",
+      "error": "headers: {'date': 'Sun, 30 Nov 2025 08:50:23 GMT', 'server': 'uvicorn', 'content-length': '172', 'co"
+    },
+    {
+      "id": "FINA-03-EN",
+      "error": "headers: {'date': 'Sun, 30 Nov 2025 08:50:24 GMT', 'server': 'uvicorn', 'content-length': '172', 'co"
+    },
+    {
+      "id": "ORIE-04-EN",
+      "error": "headers: {'date': 'Sun, 30 Nov 2025 08:50:24 GMT', 'server': 'uvicorn', 'content-length': '172', 'co"
+    },
+    {
+      "id": "LEAD-04-EN",
+      "error": "headers: {'date': 'Sun, 30 Nov 2025 08:50:25 GMT', 'server': 'uvicorn', 'content-length': '172', 'co"
+    },
+    {
+      "id": "FINA-06-EN",
+      "error": "headers: {'date': 'Sun, 30 Nov 2025 08:50:24 GMT', 'server': 'uvicorn', 'content-length': '172', 'co"
+    },
+    {
+      "id": "PROF-02-EN",
+      "error": "headers: {'date': 'Sun, 30 Nov 2025 08:50:24 GMT', 'server': 'uvicorn', 'content-length': '172', 'co"
+    },
+    {
+      "id": "ORIE-09-EN",
+      "error": "headers: {'date': 'Sun, 30 Nov 2025 08:50:25 GMT', 'server': 'uvicorn', 'content-length': '172', 'co"
+    },
+    {
+      "id": "LEAD-03-EN",
+      "error": "headers: {'date': 'Sun, 30 Nov 2025 08:50:25 GMT', 'server': 'uvicorn', 'content-length': '172', 'co"
+    },
+    {
+      "id": "FINA-02-EN",
+      "error": "headers: {'date': 'Sun, 30 Nov 2025 08:50:25 GMT', 'server': 'uvicorn', 'content-length': '172', 'co"
+    },
+    {
+      "id": "PROF-01-EN",
+      "error": "headers: {'date': 'Sun, 30 Nov 2025 08:50:26 GMT', 'server': 'uvicorn', 'content-length': '172', 'co"
+    },
+    {
+      "id": "LEAD-06-EN",
+      "error": "headers: {'date': 'Sun, 30 Nov 2025 08:50:26 GMT', 'server': 'uvicorn', 'content-length': '172', 'co"
+    },
+    {
+      "id": "ORIE-06-EN",
+      "error": "headers: {'date': 'Sun, 30 Nov 2025 08:50:26 GMT', 'server': 'uvicorn', 'content-length': '172', 'co"
+    },
+    {
+      "id": "FINA-08-EN",
+      "error": "headers: {'date': 'Sun, 30 Nov 2025 08:50:26 GMT', 'server': 'uvicorn', 'content-length': '172', 'co"
+    },
+    {
+      "id": "LEAD-09-EN",
+      "error": "headers: {'date': 'Sun, 30 Nov 2025 08:50:27 GMT', 'server': 'uvicorn', 'content-length': '172', 'co"
+    },
+    {
+      "id": "PROF-10-EN",
+      "error": "headers: {'date': 'Sun, 30 Nov 2025 08:50:26 GMT', 'server': 'uvicorn', 'content-length': '172', 'co"
+    }
+  ],
+  "last_run": "2025-11-30T09:50:27.597922"
+}

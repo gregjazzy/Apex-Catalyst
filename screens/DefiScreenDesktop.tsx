@@ -10,6 +10,7 @@ import { useFocusEffect } from '@react-navigation/native';
 import { saveDefiProgress, fetchExplorerProgressForDefi, ExplorerProgressItem, getExplorerProfile, willUnlockNewBadge } from '../services/dataService';
 import { useAuth } from '../hooks/useAuth';
 import { LinearGradient } from 'expo-linear-gradient';
+import { Ionicons } from '@expo/vector-icons';
 import { AudioSection } from '../components/AudioSection';
 
 const { width, height } = Dimensions.get('window');
@@ -352,104 +353,176 @@ const DefiScreenDesktop: React.FC<DefiScreenProps> = ({ navigation, route }) => 
         <SafeAreaView style={styles.safeArea}>
             {/* SPLIT VIEW: 2 colonnes */}
             <View style={styles.splitContainer}>
-                {/* PANEL GAUCHE: Instructions + Briefing */}
+                {/* PANEL GAUCHE: Instructions (sans onglets) */}
                 <View style={styles.leftPanel}>
                     <ScrollView style={styles.leftScroll} contentContainerStyle={styles.leftScrollContent}>
-                        {/* Header - Titre */}
-                        <Text style={styles.moduleTag}>{moduleId.toUpperCase()}</Text>
-                        <Text style={styles.title}>{defiContent.titre}</Text>
-
-                        {/* Tabs */}
-                        <View style={styles.tabs}>
-                            <TouchableOpacity
-                                style={[styles.tab, activeTab === 'instruction' && styles.activeTab]}
-                                onPress={() => setActiveTab('instruction')}
-                            >
-                                <Text style={[styles.tabText, activeTab === 'instruction' && styles.activeTabText]}>
-                                    📋 Instructions
-                                </Text>
-                            </TouchableOpacity>
-                            <TouchableOpacity
-                                style={[styles.tab, activeTab === 'briefing' && styles.activeTab]}
-                                onPress={() => setActiveTab('briefing')}
-                            >
-                                <Text style={[styles.tabText, activeTab === 'briefing' && styles.activeTabText]}>
-                                    🎯 Briefing
-                                </Text>
-                            </TouchableOpacity>
+                        {/* Header - Module Tag */}
+                        <View style={{ 
+                            backgroundColor: '#4F46E5', 
+                            paddingHorizontal: 16, 
+                            paddingVertical: 8, 
+                            borderRadius: 12,
+                            alignSelf: 'flex-start',
+                            marginBottom: 16
+                        }}>
+                            <Text style={{ 
+                                fontSize: 14, 
+                                fontFamily: 'PlusJakartaSans_700Bold', 
+                                color: '#FFFFFF',
+                                letterSpacing: 0.5
+                            }}>
+                                {moduleId.toUpperCase()}
+                            </Text>
                         </View>
+                        
+                        {/* Titre */}
+                        <Text style={{ 
+                            fontSize: 32, 
+                            fontFamily: 'PlusJakartaSans_800ExtraBold', 
+                            color: '#1F2937', 
+                            marginBottom: 32,
+                            lineHeight: 40
+                        }}>
+                            {defiContent.titre}
+                        </Text>
 
-                        {/* Contenu selon l'onglet */}
-                        {activeTab === 'instruction' ? (
-                            <View style={styles.tabContent}>
-                                {defiContent.scenario && (
-                                    <>
-                                        <View style={styles.sectionHeader}>
-                                            <Text style={styles.sectionTitle}>📖 Scénario</Text>
-                                            <View style={styles.audioButtonContainer}>
-                                                <AudioSection
-                                                    metadata={{
-                                                        moduleId: moduleId,
-                                                        defiId: defiId,
-                                                        contentType: 'scenario'
-                                                    }}
-                                                    textContent={defiContent.scenario}
-                                                />
-                                            </View>
-                                        </View>
-                                        <CollapsibleText 
-                                            text={defiContent.scenario}
-                                            maxLines={2}
-                                            style={styles.text}
-                                        />
-                                    </>
-                                )}
-                                <View style={styles.sectionHeader}>
-                                    <Text style={styles.sectionTitle}>📝 Instruction</Text>
-                                    <View style={styles.audioButtonContainer}>
-                                        <AudioSection
-                                            metadata={{
-                                                moduleId: moduleId,
-                                                defiId: defiId,
-                                                contentType: !isTextDefi ? 'question_complete' : 'instruction'
-                                            }}
-                                            textContent={!isTextDefi ? defiContent.question : defiContent.instruction}
-                                        />
+                        {/* Scénario */}
+                        {defiContent.scenario && (
+                            <View style={{ 
+                                marginBottom: 24, 
+                                backgroundColor: '#F8FAFC', 
+                                padding: 24, 
+                                borderRadius: 20, 
+                                borderLeftWidth: 5, 
+                                borderLeftColor: '#6366F1' 
+                            }}>
+                                <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 14 }}>
+                                    <View style={{ 
+                                        width: 40, 
+                                        height: 40, 
+                                        borderRadius: 12, 
+                                        backgroundColor: '#E0E7FF', 
+                                        justifyContent: 'center', 
+                                        alignItems: 'center',
+                                        marginRight: 12
+                                    }}>
+                                        <Ionicons name="book" size={22} color="#4F46E5" />
                                     </View>
+                                    <Text style={{ 
+                                        fontSize: 20, 
+                                        fontFamily: 'PlusJakartaSans_700Bold', 
+                                        color: '#4F46E5',
+                                        flex: 1
+                                    }}>
+                                        {t('defi.scenario_title') || 'Scénario'}
+                                    </Text>
+                                    <AudioSection
+                                        metadata={{ moduleId, defiId, contentType: 'scenario' }}
+                                        textContent={defiContent.scenario}
+                                    />
                                 </View>
-                                {!isTextDefi && (
-                                    <Text style={styles.quizInstruction}>{t('defi.quiz_instruction')}</Text>
-                                )}
-                                <CollapsibleText 
-                                    text={!isTextDefi ? defiContent.question : defiContent.instruction}
-                                    maxLines={2}
-                                    style={styles.text}
-                                />
-                            </View>
-                        ) : (
-                            <View style={styles.tabContent}>
-                                <Text style={styles.sectionTitle}>🎯 Étapes du Briefing</Text>
-                                {defiContent.briefing && Object.keys(defiContent.briefing).map((key, index) => {
-                                    const step = defiContent.briefing[key];
-                                    return (
-                                        <View key={key} style={styles.stepCard}>
-                                            <View style={styles.stepHeader}>
-                                                <View style={styles.stepNumber}>
-                                                    <Text style={styles.stepNumberText}>{index + 1}</Text>
-                                                </View>
-                                                <Text style={styles.stepTitle}>{step.titre}</Text>
-                                            </View>
-                                            <Text style={styles.stepText}>{step.instruction}</Text>
-                                        </View>
-                                    );
-                                })}
+                                <Text style={{ 
+                                    fontSize: 17, 
+                                    fontFamily: 'PlusJakartaSans_400Regular', 
+                                    color: '#374151', 
+                                    lineHeight: 28 
+                                }}>
+                                    {defiContent.scenario}
+                                </Text>
                             </View>
                         )}
 
-                        {/* Leçon stratégique en bas */}
-                        <View style={styles.lessonBox}>
-                            <Text style={styles.lessonTitle}>💡 {t('defi.lecon_title')}</Text>
-                            <Text style={styles.lessonText}>{defiContent.leconStrategique}</Text>
+                        {/* Instruction */}
+                        <View style={{ 
+                            marginBottom: 24, 
+                            backgroundColor: '#FFFBEB', 
+                            padding: 24, 
+                            borderRadius: 20, 
+                            borderLeftWidth: 5, 
+                            borderLeftColor: '#F59E0B' 
+                        }}>
+                            <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 14 }}>
+                                <View style={{ 
+                                    width: 40, 
+                                    height: 40, 
+                                    borderRadius: 12, 
+                                    backgroundColor: '#FEF3C7', 
+                                    justifyContent: 'center', 
+                                    alignItems: 'center',
+                                    marginRight: 12
+                                }}>
+                                    <Ionicons name="document-text" size={22} color="#D97706" />
+                                </View>
+                                <Text style={{ 
+                                    fontSize: 20, 
+                                    fontFamily: 'PlusJakartaSans_700Bold', 
+                                    color: '#B45309',
+                                    flex: 1
+                                }}>
+                                    {t('defi.instruction_title') || 'Instruction'}
+                                </Text>
+                                <AudioSection
+                                    metadata={{ moduleId, defiId, contentType: !isTextDefi ? 'question_complete' : 'instruction' }}
+                                    textContent={!isTextDefi ? defiContent.question : defiContent.instruction}
+                                />
+                            </View>
+                            {!isTextDefi && (
+                                <Text style={{ 
+                                    fontSize: 14, 
+                                    fontFamily: 'PlusJakartaSans_500Medium', 
+                                    color: '#92400E', 
+                                    fontStyle: 'italic', 
+                                    marginBottom: 12 
+                                }}>
+                                    {t('defi.quiz_instruction')}
+                                </Text>
+                            )}
+                            <Text style={{ 
+                                fontSize: 17, 
+                                fontFamily: 'PlusJakartaSans_400Regular', 
+                                color: '#78350F', 
+                                lineHeight: 28 
+                            }}>
+                                {!isTextDefi ? defiContent.question : defiContent.instruction}
+                            </Text>
+                        </View>
+
+                        {/* Leçon Stratégique */}
+                        <View style={{ 
+                            backgroundColor: '#F0FDF4', 
+                            padding: 24, 
+                            borderRadius: 20, 
+                            borderLeftWidth: 5, 
+                            borderLeftColor: '#10B981' 
+                        }}>
+                            <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 14 }}>
+                                <View style={{ 
+                                    width: 40, 
+                                    height: 40, 
+                                    borderRadius: 12, 
+                                    backgroundColor: '#D1FAE5', 
+                                    justifyContent: 'center', 
+                                    alignItems: 'center',
+                                    marginRight: 12
+                                }}>
+                                    <Ionicons name="bulb" size={22} color="#059669" />
+                                </View>
+                                <Text style={{ 
+                                    fontSize: 20, 
+                                    fontFamily: 'PlusJakartaSans_700Bold', 
+                                    color: '#059669'
+                                }}>
+                                    {t('defi.lecon_title') || 'Leçon Stratégique'}
+                                </Text>
+                            </View>
+                            <Text style={{ 
+                                fontSize: 17, 
+                                fontFamily: 'PlusJakartaSans_400Regular', 
+                                color: '#166534', 
+                                lineHeight: 28 
+                            }}>
+                                {defiContent.leconStrategique}
+                            </Text>
                         </View>
                     </ScrollView>
                 </View>
@@ -457,53 +530,147 @@ const DefiScreenDesktop: React.FC<DefiScreenProps> = ({ navigation, route }) => 
                 {/* PANEL DROIT: Zone de travail */}
                 <View style={styles.rightPanel}>
                     <ScrollView style={styles.rightScroll} contentContainerStyle={styles.rightScrollContent}>
-                        <Text style={styles.workTitle}>✍️ {t('defi.work_area')}</Text>
+                        {/* Titre Zone de travail */}
+                        <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 24 }}>
+                            <View style={{ 
+                                width: 52, 
+                                height: 52, 
+                                borderRadius: 16, 
+                                backgroundColor: '#10B981', 
+                                justifyContent: 'center', 
+                                alignItems: 'center',
+                                marginRight: 16
+                            }}>
+                                <Ionicons name="pencil" size={28} color="#FFFFFF" />
+                            </View>
+                            <Text style={{ 
+                                fontSize: 26, 
+                                fontFamily: 'PlusJakartaSans_700Bold', 
+                                color: '#1F2937' 
+                            }}>
+                                {t('defi.work_area') || 'Zone de travail'}
+                            </Text>
+                        </View>
                         
                         {isSoloExplorer && (
-                            <View style={styles.soloBadge}>
-                                <Text style={styles.soloBadgeText}>🤖 {t('defi.solo_mode', 'Mode Solo')}</Text>
+                            <View style={{ 
+                                backgroundColor: '#D1FAE5', 
+                                padding: 16, 
+                                borderRadius: 16, 
+                                marginBottom: 20,
+                                flexDirection: 'row',
+                                alignItems: 'center',
+                                borderLeftWidth: 4,
+                                borderLeftColor: '#10B981'
+                            }}>
+                                <Ionicons name="flash" size={24} color="#059669" style={{ marginRight: 12 }} />
+                                <Text style={{ 
+                                    fontSize: 16, 
+                                    fontFamily: 'PlusJakartaSans_600SemiBold', 
+                                    color: '#065F46' 
+                                }}>
+                                    {t('defi.solo_mode', 'Mode Solo')}
+                                </Text>
                             </View>
                         )}
 
                         {existingProgress && existingProgress.evaluationStatus === 'REVISION' && (
-                            <View style={styles.revisionAlert}>
-                                <Text style={styles.revisionText}>
+                            <View style={{ 
+                                backgroundColor: '#FEF3C7', 
+                                padding: 16, 
+                                borderRadius: 16, 
+                                marginBottom: 20,
+                                borderLeftWidth: 4,
+                                borderLeftColor: '#F59E0B'
+                            }}>
+                                <Text style={{ 
+                                    fontSize: 16, 
+                                    fontFamily: 'PlusJakartaSans_500Medium', 
+                                    color: '#92400E',
+                                    lineHeight: 24
+                                }}>
                                     🔄 {t('defi.revision_needed')}
                                     {existingProgress.mentorComment && `\n\n💬 ${existingProgress.mentorComment}`}
                                 </Text>
                             </View>
                         )}
 
-                        <WorkAreaRenderer
-                            content={defiContent}
-                            responseText={responseText}
-                            setResponseText={setResponseText}
-                            onQuizValidation={handleQuizValidation}
-                            onQuizError={handleQuizError}
-                        />
+                        {/* Zone de travail stylée */}
+                        <View style={{ 
+                            backgroundColor: '#FFFFFF', 
+                            borderRadius: 20, 
+                            padding: 24,
+                            shadowColor: '#000',
+                            shadowOffset: { width: 0, height: 4 },
+                            shadowOpacity: 0.08,
+                            shadowRadius: 12,
+                            elevation: 4,
+                            marginBottom: 24
+                        }}>
+                            <WorkAreaRenderer
+                                content={defiContent}
+                                responseText={responseText}
+                                setResponseText={setResponseText}
+                                onQuizValidation={handleQuizValidation}
+                                onQuizError={handleQuizError}
+                            />
+                        </View>
 
                         {/* Boutons de soumission */}
                         {isTextDefi && canSubmit && !quizValidated && (
-                            <View style={styles.submitArea}>
-                                <TouchableOpacity
-                                    style={[styles.submitButton, submitting && styles.disabledButton]}
-                                    onPress={handleSubmit}
-                                    disabled={submitting}
-                                >
-                                    {submitting ? (
-                                        <ActivityIndicator color="#fff" />
-                                    ) : (
-                                        <Text style={styles.submitButtonText}>
+                            <TouchableOpacity
+                                style={{ 
+                                    backgroundColor: '#10B981', 
+                                    padding: 20, 
+                                    borderRadius: 16, 
+                                    alignItems: 'center',
+                                    flexDirection: 'row',
+                                    justifyContent: 'center',
+                                    shadowColor: '#10B981',
+                                    shadowOffset: { width: 0, height: 6 },
+                                    shadowOpacity: 0.3,
+                                    shadowRadius: 12,
+                                    elevation: 6,
+                                    opacity: submitting ? 0.6 : 1
+                                }}
+                                onPress={handleSubmit}
+                                disabled={submitting}
+                            >
+                                {submitting ? (
+                                    <ActivityIndicator color="#fff" />
+                                ) : (
+                                    <>
+                                        <Ionicons name="rocket" size={24} color="#FFFFFF" style={{ marginRight: 10 }} />
+                                        <Text style={{ 
+                                            fontSize: 18, 
+                                            fontFamily: 'PlusJakartaSans_700Bold', 
+                                            color: '#FFFFFF' 
+                                        }}>
                                             {isSoloExplorer ? t('defi.complete_button') : t('defi.submit_mentor_button')}
                                         </Text>
-                                    )}
-                                </TouchableOpacity>
-                            </View>
+                                    </>
+                                )}
+                            </TouchableOpacity>
                         )}
 
                         {existingProgress?.evaluationStatus === 'VALIDE' && (
-                            <View style={styles.validatedBadge}>
-                                <Text style={styles.validatedText}>✅ {t('defi.status_completed')}</Text>
+                            <View style={{ 
+                                backgroundColor: '#D1FAE5', 
+                                padding: 20, 
+                                borderRadius: 16, 
+                                alignItems: 'center',
+                                flexDirection: 'row',
+                                justifyContent: 'center',
+                                marginTop: 20
+                            }}>
+                                <Ionicons name="checkmark-circle" size={28} color="#059669" style={{ marginRight: 12 }} />
+                                <Text style={{ 
+                                    fontSize: 18, 
+                                    fontFamily: 'PlusJakartaSans_700Bold', 
+                                    color: '#065F46' 
+                                }}>
+                                    {t('defi.status_completed')}
+                                </Text>
                             </View>
                         )}
                     </ScrollView>

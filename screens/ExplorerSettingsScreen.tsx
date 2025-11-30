@@ -1,11 +1,12 @@
 // /screens/ExplorerSettingsScreen.tsx
 
 import React, { useState, useEffect } from 'react';
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Switch, Alert, ActivityIndicator, Platform } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Switch, Alert, ActivityIndicator, Platform, useWindowDimensions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useTranslation } from 'react-i18next';
 import { LinearGradient } from 'expo-linear-gradient';
+import { Ionicons } from '@expo/vector-icons';
 import { supabase } from '../config/supabase';
 import { useAuth } from '../hooks/useAuth';
 import { AgeLevel } from '../services/dataService';
@@ -21,6 +22,8 @@ const AGE_LEVELS: { value: AgeLevel; nameKey: string; ageKey: string; emoji: str
 const ExplorerSettingsScreen: React.FC<Props> = ({ navigation }) => {
   const { t } = useTranslation();
   const { user } = useAuth();
+  const { width, height } = useWindowDimensions();
+  const isIPadLandscape = Platform.OS === 'ios' && width > 900 && width > height;
   const [participateInLiveShow, setParticipateInLiveShow] = useState(true);
   const [ageLevel, setAgeLevel] = useState<AgeLevel>('explorer');
   const [loading, setLoading] = useState(true);
@@ -136,6 +139,488 @@ const ExplorerSettingsScreen: React.FC<Props> = ({ navigation }) => {
     );
   }
 
+  // Rendu du contenu âge (utilisé dans les deux layouts)
+  const renderAgeContent = () => (
+    <>
+      <Text style={[styles.ageLevelIntro, isIPadLandscape && { fontSize: 17, lineHeight: 26, fontFamily: 'PlusJakartaSans_400Regular' }]}>
+        {t('settings.age_level_intro') || 'Choisis ton niveau pour avoir des défis adaptés à toi :'}
+      </Text>
+      
+      <View style={[styles.ageLevelGrid, isIPadLandscape && { gap: 16, marginBottom: 20 }]}>
+        {AGE_LEVELS.map((level) => (
+          <TouchableOpacity
+            key={level.value}
+            style={[
+              styles.ageLevelCard,
+              isIPadLandscape && { 
+                padding: 24, 
+                borderRadius: 20,
+                minHeight: 160
+              },
+              ageLevel === level.value && styles.ageLevelCardSelected,
+            ]}
+            onPress={() => handleAgeLevelChange(level.value)}
+            disabled={saving}
+            activeOpacity={0.7}
+          >
+            {isIPadLandscape ? (
+              <View style={{ 
+                width: 56, 
+                height: 56, 
+                borderRadius: 28, 
+                backgroundColor: ageLevel === level.value ? '#7C3AED' : '#E5E7EB',
+                justifyContent: 'center',
+                alignItems: 'center',
+                marginBottom: 12
+              }}>
+                <Ionicons 
+                  name={level.value === 'explorer' ? 'leaf' : level.value === 'challenger' ? 'flash' : 'rocket'} 
+                  size={28} 
+                  color={ageLevel === level.value ? '#FFFFFF' : '#6B7280'} 
+                />
+              </View>
+            ) : (
+              <Text style={styles.ageLevelEmoji}>{level.emoji}</Text>
+            )}
+            <Text style={[
+              styles.ageLevelName,
+              isIPadLandscape && { fontSize: 18, fontFamily: 'PlusJakartaSans_700Bold' },
+              ageLevel === level.value && styles.ageLevelNameSelected,
+            ]}>
+              {t(level.nameKey)}
+            </Text>
+            <Text style={[
+              styles.ageLevelAge,
+              isIPadLandscape && { fontSize: 15, fontFamily: 'PlusJakartaSans_500Medium' },
+              ageLevel === level.value && styles.ageLevelAgeSelected,
+            ]}>
+              {t(level.ageKey)}
+            </Text>
+            {ageLevel === level.value && (
+              <View style={[
+                isIPadLandscape ? {
+                  position: 'absolute',
+                  top: 12,
+                  right: 12,
+                  width: 28,
+                  height: 28,
+                  borderRadius: 14,
+                  backgroundColor: '#7C3AED',
+                  justifyContent: 'center',
+                  alignItems: 'center'
+                } : { position: 'absolute', top: 8, right: 8 }
+              ]}>
+                {isIPadLandscape ? (
+                  <Ionicons name="checkmark" size={18} color="#FFFFFF" />
+                ) : (
+                  <Text style={styles.ageLevelCheck}>✓</Text>
+                )}
+              </View>
+            )}
+          </TouchableOpacity>
+        ))}
+      </View>
+
+      <View style={[styles.ageLevelInfo, isIPadLandscape && { padding: 18, borderRadius: 16 }]}>
+        <Text style={[styles.ageLevelInfoText, isIPadLandscape && { fontSize: 16, lineHeight: 24, fontFamily: 'PlusJakartaSans_500Medium' }]}>
+          {ageLevel === 'explorer' && (t('age_level.explorer_desc') || 'Défis ludiques et guidés pour bien démarrer')}
+          {ageLevel === 'challenger' && (t('age_level.challenger_desc') || 'Défis plus profonds pour développer ton autonomie')}
+          {ageLevel === 'leader' && (t('age_level.leader_desc') || 'Défis ambitieux pour te préparer au monde adulte')}
+        </Text>
+      </View>
+    </>
+  );
+
+  // Rendu du contenu Live Show
+  const renderLiveShowContent = () => (
+    <>
+      <View style={[styles.settingRow, isIPadLandscape && { marginBottom: 20 }]}>
+        <View style={styles.settingContent}>
+          <Text style={[styles.settingLabel, isIPadLandscape && { fontSize: 20, fontFamily: 'PlusJakartaSans_700Bold' }]}>
+            {t('settings.participate_in_live_show') || 'Participer au Live Show'}
+          </Text>
+          <Text style={[styles.settingDescription, isIPadLandscape && { fontSize: 16, lineHeight: 24, fontFamily: 'PlusJakartaSans_400Regular' }]}>
+            {t('settings.live_show_description') || 
+              'Chaque semaine, reçois un défi spécial Live Show avec des récompenses bonus !'}
+          </Text>
+        </View>
+        <Switch
+          value={participateInLiveShow}
+          onValueChange={handleToggleLiveShow}
+          disabled={saving}
+          trackColor={{ false: '#D1D5DB', true: '#A78BFA' }}
+          thumbColor={participateInLiveShow ? '#7C3AED' : '#F3F4F6'}
+          ios_backgroundColor="#D1D5DB"
+          style={isIPadLandscape ? { transform: [{ scaleX: 1.2 }, { scaleY: 1.2 }] } : undefined}
+        />
+      </View>
+
+      {participateInLiveShow ? (
+        <View style={[styles.infoBox, isIPadLandscape && { padding: 20, borderRadius: 16 }]}>
+          {isIPadLandscape ? (
+            <View style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: '#E9D5FF', justifyContent: 'center', alignItems: 'center', marginRight: 16 }}>
+              <Ionicons name="sparkles" size={24} color="#7C3AED" />
+            </View>
+          ) : (
+            <Text style={styles.infoIcon}>✨</Text>
+          )}
+          <View style={styles.infoContent}>
+            <Text style={[styles.infoTitle, isIPadLandscape && { fontSize: 18, fontFamily: 'PlusJakartaSans_700Bold' }]}>
+              {t('settings.live_show_active_title') || 'Live Show activé !'}
+            </Text>
+            <Text style={[styles.infoText, isIPadLandscape && { fontSize: 16, lineHeight: 24, fontFamily: 'PlusJakartaSans_400Regular' }]}>
+              {t('settings.live_show_active_text') || 
+                'Tu verras un défi spécial chaque semaine avec un badge 🎬 et plus d\'XP !'}
+            </Text>
+          </View>
+        </View>
+      ) : (
+        <View style={[styles.infoBox, styles.infoBoxWarning, isIPadLandscape && { padding: 20, borderRadius: 16 }]}>
+          {isIPadLandscape ? (
+            <View style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: '#FEF3C7', justifyContent: 'center', alignItems: 'center', marginRight: 16 }}>
+              <Ionicons name="moon" size={24} color="#D97706" />
+            </View>
+          ) : (
+            <Text style={styles.infoIcon}>💤</Text>
+          )}
+          <View style={styles.infoContent}>
+            <Text style={[styles.infoTitle, { color: '#92400E' }, isIPadLandscape && { fontSize: 18, fontFamily: 'PlusJakartaSans_700Bold' }]}>
+              {t('settings.live_show_inactive_title') || 'Live Show désactivé'}
+            </Text>
+            <Text style={[styles.infoText, { color: '#B45309' }, isIPadLandscape && { fontSize: 16, lineHeight: 24, fontFamily: 'PlusJakartaSans_400Regular' }]}>
+              {t('settings.live_show_inactive_text') || 
+                'Tu recevras uniquement les défis normaux. Tu peux réactiver à tout moment !'}
+            </Text>
+          </View>
+        </View>
+      )}
+    </>
+  );
+
+  // LAYOUT iPad PAYSAGE
+  if (isIPadLandscape) {
+    return (
+      <SafeAreaView style={[styles.safeArea, { backgroundColor: '#F8FAFC' }]}>
+        <ScrollView 
+          style={{ flex: 1 }} 
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={{ minHeight: height - 100 }}
+        >
+          {/* Header pleine largeur */}
+          <LinearGradient
+            colors={['#7C3AED', '#6D28D9', '#5B21B6']}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 1 }}
+            style={{ 
+              paddingVertical: 28, 
+              paddingHorizontal: 48,
+              flexDirection: 'row',
+              alignItems: 'center',
+              justifyContent: 'space-between'
+            }}
+          >
+            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+              <View style={{ 
+                width: 64, 
+                height: 64, 
+                borderRadius: 20, 
+                backgroundColor: 'rgba(255,255,255,0.15)', 
+                justifyContent: 'center', 
+                alignItems: 'center', 
+                marginRight: 20,
+                borderWidth: 2,
+                borderColor: 'rgba(255,255,255,0.2)'
+              }}>
+                <Ionicons name="settings" size={34} color="#FFFFFF" />
+              </View>
+              <View>
+                <Text style={{ fontSize: 34, fontFamily: 'PlusJakartaSans_800ExtraBold', color: '#FFFFFF', letterSpacing: -0.5 }}>
+                  {t('settings.title') || 'Mes Paramètres'}
+                </Text>
+                <Text style={{ fontSize: 18, fontFamily: 'PlusJakartaSans_500Medium', color: 'rgba(255,255,255,0.8)', marginTop: 4 }}>
+                  {t('settings.subtitle') || 'Personnalise ton expérience'}
+                </Text>
+              </View>
+            </View>
+            
+            {/* Badge décoratif */}
+            <View style={{ 
+              backgroundColor: 'rgba(255,255,255,0.15)', 
+              paddingHorizontal: 20, 
+              paddingVertical: 10, 
+              borderRadius: 30,
+              flexDirection: 'row',
+              alignItems: 'center'
+            }}>
+              <Ionicons name="person" size={20} color="#FFFFFF" />
+              <Text style={{ fontSize: 16, fontFamily: 'PlusJakartaSans_600SemiBold', color: '#FFFFFF', marginLeft: 8 }}>
+                Explorer
+              </Text>
+            </View>
+          </LinearGradient>
+
+          {/* Contenu - Carte unique avec 2 sections */}
+          <View style={{ 
+            flex: 1,
+            padding: 40,
+            paddingTop: 32
+          }}>
+            <View style={{ 
+              backgroundColor: '#FFFFFF',
+              borderRadius: 32,
+              padding: 0,
+              shadowColor: '#7C3AED',
+              shadowOffset: { width: 0, height: 12 },
+              shadowOpacity: 0.08,
+              shadowRadius: 32,
+              elevation: 8,
+              overflow: 'hidden'
+            }}>
+              {/* Contenu 2 colonnes */}
+              <View style={{ flexDirection: 'row' }}>
+                
+                {/* Colonne gauche - Âge */}
+                <View style={{ 
+                  flex: 1, 
+                  padding: 36,
+                  borderRightWidth: 1,
+                  borderRightColor: '#F1F5F9'
+                }}>
+                  <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 28 }}>
+                    <View style={{ 
+                      width: 52, 
+                      height: 52, 
+                      borderRadius: 16, 
+                      backgroundColor: '#FEF3C7', 
+                      justifyContent: 'center', 
+                      alignItems: 'center', 
+                      marginRight: 16 
+                    }}>
+                      <Ionicons name="flag" size={26} color="#D97706" />
+                    </View>
+                    <Text style={{ fontSize: 26, fontFamily: 'PlusJakartaSans_700Bold', color: '#1F2937' }}>
+                      {t('age_level.title') || 'Quel âge as-tu ?'}
+                    </Text>
+                  </View>
+                  
+                  {/* Grille des âges - version améliorée */}
+                  <Text style={{ fontSize: 17, lineHeight: 26, fontFamily: 'PlusJakartaSans_400Regular', color: '#64748B', marginBottom: 24 }}>
+                    {t('settings.age_level_intro') || 'Choisis ton niveau pour avoir des défis adaptés à toi :'}
+                  </Text>
+                  
+                  <View style={{ flexDirection: 'row', gap: 16, marginBottom: 24 }}>
+                    {AGE_LEVELS.map((level) => (
+                      <TouchableOpacity
+                        key={level.value}
+                        style={[
+                          {
+                            flex: 1,
+                            backgroundColor: ageLevel === level.value ? '#F3E8FF' : '#F8FAFC',
+                            borderRadius: 24,
+                            padding: 24,
+                            alignItems: 'center',
+                            borderWidth: 3,
+                            borderColor: ageLevel === level.value ? '#7C3AED' : '#E2E8F0',
+                            minHeight: 180,
+                            justifyContent: 'center'
+                          }
+                        ]}
+                        onPress={() => handleAgeLevelChange(level.value)}
+                        disabled={saving}
+                        activeOpacity={0.7}
+                      >
+                        <View style={{ 
+                          width: 72, 
+                          height: 72, 
+                          borderRadius: 36, 
+                          backgroundColor: ageLevel === level.value ? '#7C3AED' : '#E2E8F0',
+                          justifyContent: 'center',
+                          alignItems: 'center',
+                          marginBottom: 16
+                        }}>
+                          <Ionicons 
+                            name={level.value === 'explorer' ? 'leaf' : level.value === 'challenger' ? 'flash' : 'rocket'} 
+                            size={36} 
+                            color={ageLevel === level.value ? '#FFFFFF' : '#64748B'} 
+                          />
+                        </View>
+                        <Text style={{ 
+                          fontSize: 20, 
+                          fontFamily: 'PlusJakartaSans_700Bold',
+                          color: ageLevel === level.value ? '#5B21B6' : '#374151',
+                          marginBottom: 6
+                        }}>
+                          {t(level.nameKey)}
+                        </Text>
+                        <Text style={{ 
+                          fontSize: 15, 
+                          fontFamily: 'PlusJakartaSans_500Medium',
+                          color: ageLevel === level.value ? '#7C3AED' : '#94A3B8'
+                        }}>
+                          {t(level.ageKey)}
+                        </Text>
+                        {ageLevel === level.value && (
+                          <View style={{
+                            position: 'absolute',
+                            top: 14,
+                            right: 14,
+                            width: 32,
+                            height: 32,
+                            borderRadius: 16,
+                            backgroundColor: '#7C3AED',
+                            justifyContent: 'center',
+                            alignItems: 'center'
+                          }}>
+                            <Ionicons name="checkmark" size={20} color="#FFFFFF" />
+                          </View>
+                        )}
+                      </TouchableOpacity>
+                    ))}
+                  </View>
+
+                  {/* Description du niveau */}
+                  <View style={{ 
+                    backgroundColor: '#F0FDF4', 
+                    borderRadius: 16, 
+                    padding: 20,
+                    borderLeftWidth: 4,
+                    borderLeftColor: '#10B981'
+                  }}>
+                    <Text style={{ fontSize: 17, lineHeight: 26, fontFamily: 'PlusJakartaSans_500Medium', color: '#166534', textAlign: 'center' }}>
+                      {ageLevel === 'explorer' && (t('age_level.explorer_desc') || 'Défis ludiques et guidés pour bien démarrer')}
+                      {ageLevel === 'challenger' && (t('age_level.challenger_desc') || 'Défis plus profonds pour développer ton autonomie')}
+                      {ageLevel === 'leader' && (t('age_level.leader_desc') || 'Défis ambitieux pour te préparer au monde adulte')}
+                    </Text>
+                  </View>
+                </View>
+
+                {/* Colonne droite - Live Show */}
+                <View style={{ 
+                  flex: 1, 
+                  padding: 36,
+                  justifyContent: 'space-between'
+                }}>
+                  <View>
+                    <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 28 }}>
+                      <View style={{ 
+                        width: 52, 
+                        height: 52, 
+                        borderRadius: 16, 
+                        backgroundColor: '#F3E8FF', 
+                        justifyContent: 'center', 
+                        alignItems: 'center', 
+                        marginRight: 16 
+                      }}>
+                        <Ionicons name="videocam" size={26} color="#7C3AED" />
+                      </View>
+                      <Text style={{ fontSize: 26, fontFamily: 'PlusJakartaSans_700Bold', color: '#1F2937' }}>
+                        {t('settings.live_show_title') || 'Défis Live Show'}
+                      </Text>
+                    </View>
+                    
+                    {/* Toggle Live Show */}
+                    <View style={{ 
+                      backgroundColor: '#F8FAFC', 
+                      borderRadius: 20, 
+                      padding: 24,
+                      marginBottom: 20
+                    }}>
+                      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+                        <View style={{ flex: 1, marginRight: 20 }}>
+                          <Text style={{ fontSize: 20, fontFamily: 'PlusJakartaSans_700Bold', color: '#1F2937', marginBottom: 8 }}>
+                            {t('settings.participate_in_live_show') || 'Participer au Live Show'}
+                          </Text>
+                          <Text style={{ fontSize: 16, lineHeight: 24, fontFamily: 'PlusJakartaSans_400Regular', color: '#64748B' }}>
+                            {t('settings.live_show_description') || 
+                              'Chaque semaine, reçois un défi spécial Live Show avec des récompenses bonus !'}
+                          </Text>
+                        </View>
+                        <Switch
+                          value={participateInLiveShow}
+                          onValueChange={handleToggleLiveShow}
+                          disabled={saving}
+                          trackColor={{ false: '#CBD5E1', true: '#A78BFA' }}
+                          thumbColor={participateInLiveShow ? '#7C3AED' : '#F1F5F9'}
+                          ios_backgroundColor="#CBD5E1"
+                          style={{ transform: [{ scaleX: 1.3 }, { scaleY: 1.3 }] }}
+                        />
+                      </View>
+                    </View>
+
+                    {/* Status box */}
+                    {participateInLiveShow ? (
+                      <View style={{ 
+                        flexDirection: 'row', 
+                        backgroundColor: '#F3E8FF', 
+                        borderRadius: 20, 
+                        padding: 24,
+                        borderWidth: 2,
+                        borderColor: '#E9D5FF'
+                      }}>
+                        <View style={{ width: 52, height: 52, borderRadius: 26, backgroundColor: '#E9D5FF', justifyContent: 'center', alignItems: 'center', marginRight: 18 }}>
+                          <Ionicons name="sparkles" size={28} color="#7C3AED" />
+                        </View>
+                        <View style={{ flex: 1 }}>
+                          <Text style={{ fontSize: 19, fontFamily: 'PlusJakartaSans_700Bold', color: '#5B21B6', marginBottom: 6 }}>
+                            {t('settings.live_show_active_title') || 'Live Show activé !'}
+                          </Text>
+                          <Text style={{ fontSize: 16, lineHeight: 24, fontFamily: 'PlusJakartaSans_400Regular', color: '#7C3AED' }}>
+                            {t('settings.live_show_active_text') || 
+                              'Tu verras un défi spécial chaque semaine avec un badge 🎬 et plus d\'XP !'}
+                          </Text>
+                        </View>
+                      </View>
+                    ) : (
+                      <View style={{ 
+                        flexDirection: 'row', 
+                        backgroundColor: '#FEF3C7', 
+                        borderRadius: 20, 
+                        padding: 24,
+                        borderWidth: 2,
+                        borderColor: '#FDE68A'
+                      }}>
+                        <View style={{ width: 52, height: 52, borderRadius: 26, backgroundColor: '#FDE68A', justifyContent: 'center', alignItems: 'center', marginRight: 18 }}>
+                          <Ionicons name="moon" size={28} color="#D97706" />
+                        </View>
+                        <View style={{ flex: 1 }}>
+                          <Text style={{ fontSize: 19, fontFamily: 'PlusJakartaSans_700Bold', color: '#92400E', marginBottom: 6 }}>
+                            {t('settings.live_show_inactive_title') || 'Live Show désactivé'}
+                          </Text>
+                          <Text style={{ fontSize: 16, lineHeight: 24, fontFamily: 'PlusJakartaSans_400Regular', color: '#B45309' }}>
+                            {t('settings.live_show_inactive_text') || 
+                              'Tu recevras uniquement les défis normaux. Tu peux réactiver à tout moment !'}
+                          </Text>
+                        </View>
+                      </View>
+                    )}
+                  </View>
+
+                  {/* Note importante - en bas */}
+                  <View style={{ 
+                    flexDirection: 'row', 
+                    backgroundColor: '#EFF6FF', 
+                    borderRadius: 16, 
+                    padding: 20,
+                    marginTop: 20,
+                    borderLeftWidth: 4,
+                    borderLeftColor: '#3B82F6'
+                  }}>
+                    <Ionicons name="information-circle" size={24} color="#3B82F6" style={{ marginRight: 14, marginTop: 2 }} />
+                    <Text style={{ flex: 1, fontSize: 15, fontFamily: 'PlusJakartaSans_500Medium', color: '#1E40AF', lineHeight: 22 }}>
+                      {t('settings.parent_priority_note') || 
+                        'Si ton parent crée un défi prioritaire pour toi, il sera affiché même si tu as désactivé le Live Show.'}
+                    </Text>
+                  </View>
+                </View>
+              </View>
+            </View>
+          </View>
+        </ScrollView>
+      </SafeAreaView>
+    );
+  }
+
+  // LAYOUT MOBILE (original)
   return (
     <SafeAreaView style={styles.safeArea}>
       <View style={Platform.OS === 'web' ? styles.webContainer : { flex: 1 }}>
@@ -166,49 +651,7 @@ const ExplorerSettingsScreen: React.FC<Props> = ({ navigation }) => {
           </View>
 
           <View style={styles.card}>
-            <Text style={styles.ageLevelIntro}>
-              {t('settings.age_level_intro') || 'Choisis ton niveau pour avoir des défis adaptés à toi :'}
-            </Text>
-            
-            <View style={styles.ageLevelGrid}>
-              {AGE_LEVELS.map((level) => (
-                <TouchableOpacity
-                  key={level.value}
-                  style={[
-                    styles.ageLevelCard,
-                    ageLevel === level.value && styles.ageLevelCardSelected,
-                  ]}
-                  onPress={() => handleAgeLevelChange(level.value)}
-                  disabled={saving}
-                  activeOpacity={0.7}
-                >
-                  <Text style={styles.ageLevelEmoji}>{level.emoji}</Text>
-                  <Text style={[
-                    styles.ageLevelName,
-                    ageLevel === level.value && styles.ageLevelNameSelected,
-                  ]}>
-                    {t(level.nameKey)}
-                  </Text>
-                  <Text style={[
-                    styles.ageLevelAge,
-                    ageLevel === level.value && styles.ageLevelAgeSelected,
-                  ]}>
-                    {t(level.ageKey)}
-                  </Text>
-                  {ageLevel === level.value && (
-                    <Text style={styles.ageLevelCheck}>✓</Text>
-                  )}
-                </TouchableOpacity>
-              ))}
-            </View>
-
-            <View style={styles.ageLevelInfo}>
-              <Text style={styles.ageLevelInfoText}>
-                {ageLevel === 'explorer' && (t('age_level.explorer_desc') || 'Défis ludiques et guidés pour bien démarrer')}
-                {ageLevel === 'challenger' && (t('age_level.challenger_desc') || 'Défis plus profonds pour développer ton autonomie')}
-                {ageLevel === 'leader' && (t('age_level.leader_desc') || 'Défis ambitieux pour te préparer au monde adulte')}
-              </Text>
-            </View>
+            {renderAgeContent()}
           </View>
         </View>
 
@@ -222,54 +665,7 @@ const ExplorerSettingsScreen: React.FC<Props> = ({ navigation }) => {
           </View>
 
           <View style={styles.card}>
-            <View style={styles.settingRow}>
-              <View style={styles.settingContent}>
-                <Text style={styles.settingLabel}>
-                  {t('settings.participate_in_live_show') || 'Participer au Live Show'}
-                </Text>
-                <Text style={styles.settingDescription}>
-                  {t('settings.live_show_description') || 
-                    'Chaque semaine, reçois un défi spécial Live Show avec des récompenses bonus !'}
-                </Text>
-              </View>
-              <Switch
-                value={participateInLiveShow}
-                onValueChange={handleToggleLiveShow}
-                disabled={saving}
-                trackColor={{ false: '#D1D5DB', true: '#A78BFA' }}
-                thumbColor={participateInLiveShow ? '#7C3AED' : '#F3F4F6'}
-                ios_backgroundColor="#D1D5DB"
-              />
-            </View>
-
-            {/* Info box */}
-            {participateInLiveShow ? (
-              <View style={styles.infoBox}>
-                <Text style={styles.infoIcon}>✨</Text>
-                <View style={styles.infoContent}>
-                  <Text style={styles.infoTitle}>
-                    {t('settings.live_show_active_title') || 'Live Show activé !'}
-                  </Text>
-                  <Text style={styles.infoText}>
-                    {t('settings.live_show_active_text') || 
-                      'Tu verras un défi spécial chaque semaine avec un badge 🎬 et plus d\'XP !'}
-                  </Text>
-                </View>
-              </View>
-            ) : (
-              <View style={[styles.infoBox, styles.infoBoxWarning]}>
-                <Text style={styles.infoIcon}>💤</Text>
-                <View style={styles.infoContent}>
-                  <Text style={styles.infoTitle}>
-                    {t('settings.live_show_inactive_title') || 'Live Show désactivé'}
-                  </Text>
-                  <Text style={styles.infoText}>
-                    {t('settings.live_show_inactive_text') || 
-                      'Tu recevras uniquement les défis normaux. Tu peux réactiver à tout moment !'}
-                  </Text>
-                </View>
-              </View>
-            )}
+            {renderLiveShowContent()}
           </View>
         </View>
 
