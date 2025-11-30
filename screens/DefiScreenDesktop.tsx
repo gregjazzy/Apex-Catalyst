@@ -1,7 +1,8 @@
 // /screens/DefiScreenDesktop.tsx - VERSION DESKTOP OPTIMISÉE
 
 import React, { useState, useEffect, useCallback } from 'react';
-import { View, Text, StyleSheet, Platform, Dimensions, ScrollView, Alert, TextInput, TouchableOpacity, ActivityIndicator, Modal } from 'react-native';
+import { View, Text, StyleSheet, Platform, Dimensions, ScrollView, Alert, TouchableOpacity, ActivityIndicator, Modal } from 'react-native';
+import { TextInputWithVoice } from '../components/TextInputWithVoice';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useTranslation } from 'react-i18next';
@@ -138,13 +139,14 @@ const WorkAreaRenderer: React.FC<WorkAreaRendererProps> = ({ content, responseTe
 
     return (
         <View style={workStyles.textInputContainer}>
-            <TextInput
+            <TextInputWithVoice
                 style={workStyles.textInput}
                 placeholder={t('defi.write_here') || "Écris ta réponse ici..."}
                 multiline
                 numberOfLines={10}
                 value={responseText}
                 onChangeText={setResponseText}
+                onVoiceResult={(text) => setResponseText(prev => prev ? `${prev} ${text}` : text)}
             />
         </View>
     );

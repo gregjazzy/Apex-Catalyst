@@ -1,8 +1,10 @@
 // components/TextInputWithVoice.tsx
 // TextInput avec bouton micro intégré
+// - Web/Desktop: utilise Web Speech API
+// - Mobile (iOS/Android): affiche le bouton et focus l'input pour utiliser le micro natif du clavier
 
 import React, { useState, useRef } from 'react';
-import { View, Text, TextInput, TouchableOpacity, StyleSheet, TextInputProps, Platform } from 'react-native';
+import { View, Text, TextInput, TouchableOpacity, StyleSheet, TextInputProps, Platform, Animated } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 interface TextInputWithVoiceProps extends TextInputProps {
@@ -33,9 +35,46 @@ export const TextInputWithVoice: React.FC<TextInputWithVoiceProps> = ({
     value,
     ...props 
 }) => {
-    const { i18n } = useTranslation();
+    const { t, i18n } = useTranslation();
     const [isListening, setIsListening] = useState(false);
+    const [showTooltip, setShowTooltip] = useState(false);
     const recognitionRef = useRef<WebSpeechRecognition | null>(null);
+    const inputRef = useRef<TextInput>(null);
+    const tooltipOpacity = useRef(new Animated.Value(0)).current;
+
+    const isNativeMobile = Platform.OS === 'ios' || Platform.OS === 'android';
+
+    const showMobileTooltip = () => {
+        setShowTooltip(true);
+        Animated.sequence([
+            Animated.timing(tooltipOpacity, {
+                toValue: 1,
+                duration: 200,
+                useNativeDriver: true,
+            }),
+            Animated.delay(2500),
+            Animated.timing(tooltipOpacity, {
+                toValue: 0,
+                duration: 300,
+                useNativeDriver: true,
+            }),
+        ]).start(() => setShowTooltip(false));
+    };
+
+    const handleMicPress = () => {
+        if (isNativeMobile) {
+            // Sur mobile: focus l'input pour ouvrir le clavier avec son micro natif
+            inputRef.current?.focus();
+            showMobileTooltip();
+        } else {
+            // Sur web/desktop: utilise Web Speech API
+            if (isListening) {
+                stopListening();
+            } else {
+                startListening();
+            }
+        }
+    };
 
     const startListening = () => {
         try {
@@ -90,19 +129,29 @@ export const TextInputWithVoice: React.FC<TextInputWithVoiceProps> = ({
     return (
         <View style={styles.container}>
             <TextInput
+                ref={inputRef}
                 {...props}
                 value={value}
                 style={[styles.input, props.style]}
             />
             <TouchableOpacity
                 style={[styles.micButton, isListening && styles.micButtonActive]}
-                onPress={isListening ? stopListening : startListening}
+                onPress={handleMicPress}
                 activeOpacity={0.7}
             >
                 <Text style={styles.micEmoji}>
                     {isListening ? '⏹️' : '🎤'}
                 </Text>
             </TouchableOpacity>
+            
+            {/* Tooltip pour mobile */}
+            {showTooltip && isNativeMobile && (
+                <Animated.View style={[styles.tooltip, { opacity: tooltipOpacity }]}>
+                    <Text style={styles.tooltipText}>
+                        {t('voice.use_keyboard_mic', 'Utilise le 🎤 de ton clavier !')}
+                    </Text>
+                </Animated.View>
+            )}
         </View>
     );
 };
@@ -134,5 +183,19 @@ const styles = StyleSheet.create({
     micEmoji: {
         fontSize: 20,
     },
+    tooltip: {
+        position: 'absolute',
+        right: 50,
+        top: 4,
+        backgroundColor: '#1F2937',
+        paddingHorizontal: 12,
+        paddingVertical: 8,
+        borderRadius: 8,
+        maxWidth: 200,
+    },
+    tooltipText: {
+        color: '#FFFFFF',
+        fontSize: 13,
+        fontWeight: '500',
+    },
 });
-

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, ScrollView, TextInput, TouchableOpacity, Alert, ActivityIndicator } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Alert, ActivityIndicator } from 'react-native';
+import { TextInputWithVoice } from '../components/TextInputWithVoice';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useTranslation } from 'react-i18next';
@@ -76,39 +77,42 @@ const DailyReportScreen: React.FC<DailyReportScreenProps> = ({ navigation, route
                     {/* Question 1 */}
                     <View style={styles.questionCard}>
                         <Text style={styles.questionTitle}>{t('daily_report.q1_title')}</Text>
-                        <TextInput
+                        <TextInputWithVoice
                             style={styles.textInput}
                             placeholder={t('daily_report.q1_placeholder')}
                             multiline
                             numberOfLines={4}
                             value={whatDid}
                             onChangeText={setWhatDid}
+                            onVoiceResult={(text) => setWhatDid(prev => prev ? `${prev} ${text}` : text)}
                         />
                     </View>
 
                     {/* Question 2 */}
                     <View style={styles.questionCard}>
                         <Text style={styles.questionTitle}>{t('daily_report.q2_title')}</Text>
-                        <TextInput
+                        <TextInputWithVoice
                             style={styles.textInput}
                             placeholder={t('daily_report.q2_placeholder')}
                             multiline
                             numberOfLines={4}
                             value={howWent}
                             onChangeText={setHowWent}
+                            onVoiceResult={(text) => setHowWent(prev => prev ? `${prev} ${text}` : text)}
                         />
                     </View>
 
                     {/* Question 3 */}
                     <View style={styles.questionCard}>
                         <Text style={styles.questionTitle}>{t('daily_report.q3_title')}</Text>
-                        <TextInput
+                        <TextInputWithVoice
                             style={styles.textInput}
                             placeholder={t('daily_report.q3_placeholder')}
                             multiline
                             numberOfLines={4}
                             value={whatLearned}
                             onChangeText={setWhatLearned}
+                            onVoiceResult={(text) => setWhatLearned(prev => prev ? `${prev} ${text}` : text)}
                         />
                     </View>
 

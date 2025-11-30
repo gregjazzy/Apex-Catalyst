@@ -20,6 +20,9 @@
     "see_more": "▼ Voir plus",
     "see_less": "▲ Voir moins"
   },
+  "voice": {
+    "use_keyboard_mic": "Utilise le 🎤 de ton clavier !"
+  },
   "age_level": {
     "title": "Quel âge as-tu ?",
     "explorer": "Explorer (10-12 ans)",
@@ -1562,7 +1565,6 @@
     "explorer_pin_placeholder": "1234",
     "explorer_submit": "C'est parti ! 🚀",
     "mentor_space": "Espace Mentor",
-    "mentor_subtitle": "Pour créer et suivre des aventures",
     "mentor_login": "Connexion",
     "mentor_signup": "Inscription",
     "mentor_email": "Email",
@@ -2559,7 +2561,6 @@
     "best_time": "Meilleur Temps",
     "total_sessions": "Total Sessions",
     "start_first": "Lance ton premier défi !",
-    "best_score": "Meilleur score",
     "avg_accuracy": "Précision moyenne",
     "difficulty_zone": "Zones de difficulté",
     "view_details": "📊 Voir Détails",
@@ -2772,12 +2773,24 @@
     "defi3": {
       "titre": "Mission: Enquêteur du Vrai",
       "scenario": "Tu vas devenir un détective de l'information ! Prends une info que tu as vue récemment sur les réseaux (n'importe laquelle). Applique la méthode SIFT : Stop (ne partage pas tout de suite), Investigate (cherche qui est la source), Find (trouve d'autres sources), Trace (remonte à l'origine).",
-      "instruction": "Choisis une info vue récemment et applique SIFT. Note ce que tu découvres : l'info était-elle fiable ? Qu'est-ce qui t'a mis sur la piste ?"
+      "instruction": "Choisis une info vue récemment et applique SIFT. Note ce que tu découvres : l'info était-elle fiable ? Qu'est-ce qui t'a mis sur la piste ?",
+      "leconStrategique": "La méthode SIFT a été développée par des experts en littératie numérique. Stop = ne réagis pas à chaud. Investigate = vérifie la source. Find = cherche d'autres sources. Trace = remonte à l'origine. En 30 secondes, tu peux éviter de propager une fausse info. Cette compétence te distinguera dans un monde noyé de désinformation.",
+      "briefing": {
+        "etape1": {"titre": "1. Choisir Une Info", "type_etape": "champ_texte", "instruction": "Note une info surprenante vue récemment sur les réseaux.", "placeholder": "J'ai vu que..."},
+        "etape2": {"titre": "2. Appliquer SIFT", "type_etape": "champ_texte", "instruction": "Applique la méthode : Source ? Autres sources ? Origine ?", "placeholder": "La source est...\nJ'ai trouvé que..."},
+        "etape3": {"titre": "3. Verdict", "type_etape": "champ_texte", "instruction": "L'info était-elle fiable ? Qu'est-ce qui t'a mis sur la piste ?", "placeholder": "Cette info est... parce que..."}
+      }
     },
     "defi4": {
       "titre": "Mission: Créer ta Checklist Anti-Fake News",
       "scenario": "Tu vas créer ton propre outil de vérification que tu pourras utiliser chaque fois que tu vois une info surprenante.",
-      "instruction": "Crée une checklist de 5 questions à te poser AVANT de croire ou partager une info. Teste-la sur 2 informations différentes cette semaine."
+      "instruction": "Crée une checklist de 5 questions à te poser AVANT de croire ou partager une info. Teste-la sur 2 informations différentes cette semaine.",
+      "leconStrategique": "Les journalistes professionnels utilisent des checklists. Avoir un processus de vérification automatique te protège contre la manipulation. Les questions clés : Qui dit ça ? Quelles preuves ? Qui d'autre en parle ? L'info joue-t-elle sur mes émotions ? Quelle est la date ?",
+      "briefing": {
+        "etape1": {"titre": "1. Ma Checklist", "type_etape": "champ_texte", "instruction": "Crée tes 5 questions de vérification.", "placeholder": "1. ...\n2. ...\n3. ...\n4. ...\n5. ..."},
+        "etape2": {"titre": "2. Test 1", "type_etape": "champ_texte", "instruction": "Teste ta checklist sur une première info.", "placeholder": "Info testée : ...\nRésultat : ..."},
+        "etape3": {"titre": "3. Test 2", "type_etape": "champ_texte", "instruction": "Teste sur une deuxième info.", "placeholder": "Info testée : ...\nRésultat : ..."}
+      }
     }
   },
   "m21": {
@@ -2798,12 +2811,24 @@
     "defi3": {
       "titre": "Mission: Chasser Tes Biais",
       "scenario": "Cette semaine, tu vas traquer tes propres biais cognitifs en temps réel. C'est difficile car notre cerveau nous piège sans qu'on s'en rende compte !",
-      "instruction": "Pendant 3 jours, note chaque fois que tu te surprends à : 1) Chercher des infos qui confirment ton opinion, 2) Juger quelqu'un sur une première impression, 3) Croire quelque chose parce que tout le monde le croit. Combien de biais as-tu attrapés ?"
+      "instruction": "Pendant 3 jours, note chaque fois que tu te surprends à : 1) Chercher des infos qui confirment ton opinion, 2) Juger quelqu'un sur une première impression, 3) Croire quelque chose parce que tout le monde le croit. Combien de biais as-tu attrapés ?",
+      "leconStrategique": "Les biais cognitifs sont des raccourcis de notre cerveau. Utiles pour décider vite, mais dangereux quand on doit réfléchir. Les reconnaître ne les élimine pas, mais te permet de les questionner. Les meilleurs décideurs sont ceux qui connaissent leurs propres failles mentales.",
+      "briefing": {
+        "etape1": {"titre": "1. Comprendre Les Biais", "type_etape": "texte_guide", "instruction": "Biais de confirmation : chercher ce qui confirme ton opinion. Effet de halo : juger sur une première impression. Effet de groupe : croire car tout le monde croit."},
+        "etape2": {"titre": "2. Mes Observations", "type_etape": "champ_texte", "instruction": "Note les biais que tu as attrapés sur 3 jours.", "placeholder": "Jour 1 : ...\nJour 2 : ...\nJour 3 : ..."},
+        "etape3": {"titre": "3. Mon Analyse", "type_etape": "champ_texte", "instruction": "Quel biais t'affecte le plus ? Pourquoi ?", "placeholder": "Mon biais principal est... parce que..."}
+      }
     },
     "defi4": {
       "titre": "Mission: L'Avocat du Diable",
       "scenario": "Tu vas muscler ton esprit critique en défendant une position que tu ne partages pas !",
-      "instruction": "Choisis une opinion que tu as (sur un sujet, un artiste, une tendance). Maintenant, trouve 3 arguments SOLIDES pour le point de vue opposé. Écris-les. Est-ce que ça change un peu ta vision ?"
+      "instruction": "Choisis une opinion que tu as (sur un sujet, un artiste, une tendance). Maintenant, trouve 3 arguments SOLIDES pour le point de vue opposé. Écris-les. Est-ce que ça change un peu ta vision ?",
+      "leconStrategique": "Jouer l'avocat du diable est une technique utilisée dans les meilleures entreprises et tribunaux. Défendre une position opposée te force à comprendre vraiment l'autre point de vue. Les personnes les plus intelligentes sont celles qui peuvent argumenter pour les DEUX côtés.",
+      "briefing": {
+        "etape1": {"titre": "1. Mon Opinion", "type_etape": "champ_texte", "instruction": "Quelle est ton opinion sur un sujet ?", "placeholder": "Je pense que..."},
+        "etape2": {"titre": "2. L'Autre Côté", "type_etape": "champ_texte", "instruction": "Trouve 3 arguments SOLIDES pour le point de vue opposé.", "placeholder": "Argument 1 : ...\nArgument 2 : ...\nArgument 3 : ..."},
+        "etape3": {"titre": "3. Réflexion", "type_etape": "champ_texte", "instruction": "Cet exercice a-t-il changé ta vision ?", "placeholder": "Maintenant je pense que..."}
+      }
     }
   },
   "m22": {
@@ -2824,12 +2849,24 @@
     "defi3": {
       "titre": "Mission: Construire un Argument Béton",
       "scenario": "Tu vas apprendre à structurer un argument que personne ne pourra démonter facilement.",
-      "instruction": "Choisis un sujet qui te tient à cœur. Construis un argument en 3 parties : 1) Ta position claire, 2) 3 preuves/exemples concrets, 3) Anticipe une objection et réponds-y. Écris tout ça."
+      "instruction": "Choisis un sujet qui te tient à cœur. Construis un argument en 3 parties : 1) Ta position claire, 2) 3 preuves/exemples concrets, 3) Anticipe une objection et réponds-y. Écris tout ça.",
+      "leconStrategique": "La structure Position-Preuves-Objection est utilisée par les avocats et débatteurs professionnels. Un argument béton a 3 qualités : il est clair, il est prouvé, et il anticipe les critiques. Avec cette structure, tu peux défendre n'importe quelle idée de façon convaincante.",
+      "briefing": {
+        "etape1": {"titre": "1. Ma Position", "type_etape": "champ_texte", "instruction": "Formule clairement ta position sur un sujet.", "placeholder": "Je soutiens que..."},
+        "etape2": {"titre": "2. Mes Preuves", "type_etape": "champ_texte", "instruction": "Donne 3 preuves/exemples concrets.", "placeholder": "Preuve 1 : ...\nPreuve 2 : ...\nPreuve 3 : ..."},
+        "etape3": {"titre": "3. Objection", "type_etape": "champ_texte", "instruction": "Anticipe une objection et réponds-y.", "placeholder": "On pourrait dire que... Mais..."}
+      }
     },
     "defi4": {
       "titre": "Mission: Détecteur de Sophismes",
       "scenario": "Les sophismes sont partout : pubs, politiques, réseaux sociaux. Tu vas devenir un expert pour les repérer !",
-      "instruction": "Cette semaine, trouve 3 exemples de sophismes dans la vraie vie (pub, discussion, vidéo...). Pour chacun, note : quel sophisme ? Pourquoi c'est trompeur ? Quel serait un VRAI argument à la place ?"
+      "instruction": "Cette semaine, trouve 3 exemples de sophismes dans la vraie vie (pub, discussion, vidéo...). Pour chacun, note : quel sophisme ? Pourquoi c'est trompeur ? Quel serait un VRAI argument à la place ?",
+      "leconStrategique": "Les sophismes sont des arguments qui SEMBLENT logiques mais ne le sont pas. Les plus courants : ad hominem (attaquer la personne), appel à la majorité ('tout le monde le fait'), fausse dichotomie ('soit X soit Y'). Une fois que tu les vois, tu ne peux plus être manipulé.",
+      "briefing": {
+        "etape1": {"titre": "1. Exemple 1", "type_etape": "champ_texte", "instruction": "Décris un sophisme trouvé et son problème.", "placeholder": "Sophisme : ...\nProblème : ..."},
+        "etape2": {"titre": "2. Exemple 2", "type_etape": "champ_texte", "instruction": "Décris un deuxième sophisme trouvé.", "placeholder": "Sophisme : ...\nProblème : ..."},
+        "etape3": {"titre": "3. Exemple 3", "type_etape": "champ_texte", "instruction": "Décris un troisième sophisme et le vrai argument.", "placeholder": "Sophisme : ...\nVrai argument : ..."}
+      }
     }
   },
   "m23": {
@@ -2850,12 +2887,24 @@
     "defi3": {
       "titre": "Mission: Les 30 Idées",
       "scenario": "Tu vas débloquer ta créativité avec un exercice intense. Le secret : la quantité mène à la qualité. Plus tu génères d'idées, plus tu trouves des pépites !",
-      "instruction": "Choisis un problème simple (ex: comment rendre les cours plus intéressants ?). En 10 minutes chrono, note 30 idées. Oui, 30 ! Ne juge AUCUNE idée. Après, entoure les 3 plus originales."
+      "instruction": "Choisis un problème simple (ex: comment rendre les cours plus intéressants ?). En 10 minutes chrono, note 30 idées. Oui, 30 ! Ne juge AUCUNE idée. Après, entoure les 3 plus originales.",
+      "leconStrategique": "Linus Pauling (double Prix Nobel) : 'Le meilleur moyen d'avoir une bonne idée, c'est d'en avoir beaucoup.' Les premières idées sont souvent banales. C'est autour de l'idée 20-30 que le cerveau, ayant épuisé le banal, commence à innover vraiment. Ne te censure jamais en phase de création.",
+      "briefing": {
+        "etape1": {"titre": "1. Mon Problème", "type_etape": "champ_texte", "instruction": "Quel problème vas-tu résoudre ?", "placeholder": "Comment...?"},
+        "etape2": {"titre": "2. Mes 30 Idées", "type_etape": "champ_texte", "instruction": "Note tes 30 idées en 10 min. Ne juge pas !", "placeholder": "1. ...\n2. ...\n(continue jusqu'à 30)"},
+        "etape3": {"titre": "3. Mes Pépites", "type_etape": "champ_texte", "instruction": "Quelles sont tes 3 idées les plus originales ?", "placeholder": "Pépite 1 : ...\nPépite 2 : ...\nPépite 3 : ..."}
+      }
     },
     "defi4": {
       "titre": "Mission: Connexions Impossibles",
       "scenario": "Les meilleures idées créatives viennent souvent de connexions inattendues entre domaines différents.",
-      "instruction": "Prends 2 objets au hasard (ex: une fourchette et un parapluie). Trouve 5 façons de les combiner en quelque chose de nouveau et utile. Dessine ou décris tes inventions !"
+      "instruction": "Prends 2 objets au hasard (ex: une fourchette et un parapluie). Trouve 5 façons de les combiner en quelque chose de nouveau et utile. Dessine ou décris tes inventions !",
+      "leconStrategique": "Steve Jobs : 'La créativité, c'est juste connecter des choses.' Les Post-it sont nés d'une colle ratée + le besoin de marquer des pages. Le smartphone combine téléphone + appareil photo + ordinateur. Les innovations viennent rarement de nulle part - elles connectent l'existant différemment.",
+      "briefing": {
+        "etape1": {"titre": "1. Mes 2 Objets", "type_etape": "champ_texte", "instruction": "Choisis 2 objets au hasard.", "placeholder": "Objet 1 : ...\nObjet 2 : ..."},
+        "etape2": {"titre": "2. Mes Inventions", "type_etape": "champ_texte", "instruction": "Trouve 5 façons de les combiner.", "placeholder": "Invention 1 : ...\nInvention 2 : ...\n(...)"},
+        "etape3": {"titre": "3. Ma Meilleure", "type_etape": "champ_texte", "instruction": "Quelle invention est la plus utile ? Pourquoi ?", "placeholder": "La meilleure est... parce que..."}
+      }
     }
   },
   "m24": {
@@ -2876,12 +2925,24 @@
     "defi3": {
       "titre": "Mission: SCAMPER un Objet",
       "scenario": "SCAMPER est une technique puissante : Substituer, Combiner, Adapter, Modifier, Proposer d'autres usages, Éliminer, Réorganiser.",
-      "instruction": "Choisis un objet du quotidien (crayon, sac, chaise...). Applique les 7 lettres de SCAMPER pour trouver 7 façons de le réinventer. Laquelle est la plus prometteuse ?"
+      "instruction": "Choisis un objet du quotidien (crayon, sac, chaise...). Applique les 7 lettres de SCAMPER pour trouver 7 façons de le réinventer. Laquelle est la plus prometteuse ?",
+      "leconStrategique": "SCAMPER a été inventé par Bob Eberle pour débloquer la créativité systématiquement. Substituer, Combiner, Adapter, Modifier, Proposer d'autres usages, Éliminer, Réorganiser. Avec cette technique, tu peux améliorer n'importe quel produit ou idée. Les designers professionnels l'utilisent quotidiennement.",
+      "briefing": {
+        "etape1": {"titre": "1. Mon Objet", "type_etape": "champ_texte", "instruction": "Quel objet vas-tu réinventer ?", "placeholder": "Je choisis..."},
+        "etape2": {"titre": "2. SCAMPER", "type_etape": "champ_texte", "instruction": "Applique les 7 lettres.", "placeholder": "S : ...\nC : ...\nA : ...\nM : ...\nP : ...\nE : ...\nR : ..."},
+        "etape3": {"titre": "3. Meilleure Idée", "type_etape": "champ_texte", "instruction": "Quelle réinvention est la plus prometteuse ?", "placeholder": "La meilleure est... parce que..."}
+      }
     },
     "defi4": {
       "titre": "Mission: Résoudre à l'Envers",
       "scenario": "Parfois, la meilleure façon de résoudre un problème est de l'inverser !",
-      "instruction": "Prends un problème réel que tu as. Au lieu de chercher 'comment résoudre X', demande-toi 'comment EMPIRER X au maximum ?' Liste 5 façons d'empirer. Puis inverse chaque idée pour trouver des solutions !"
+      "instruction": "Prends un problème réel que tu as. Au lieu de chercher 'comment résoudre X', demande-toi 'comment EMPIRER X au maximum ?' Liste 5 façons d'empirer. Puis inverse chaque idée pour trouver des solutions !",
+      "leconStrategique": "L'inversion est une technique puissante utilisée par les ingénieurs et consultants. En cherchant comment EMPIRER, tu découvres des angles invisibles. Puis en inversant, tu trouves des solutions que tu n'aurais jamais vues en pensant directement. C'est contre-intuitif mais très efficace.",
+      "briefing": {
+        "etape1": {"titre": "1. Mon Problème", "type_etape": "champ_texte", "instruction": "Quel problème veux-tu résoudre ?", "placeholder": "Mon problème est..."},
+        "etape2": {"titre": "2. Empirer", "type_etape": "champ_texte", "instruction": "5 façons d'empirer ce problème.", "placeholder": "1. ...\n2. ...\n3. ...\n4. ...\n5. ..."},
+        "etape3": {"titre": "3. Inverser", "type_etape": "champ_texte", "instruction": "Inverse chaque idée pour trouver des solutions.", "placeholder": "Inversion 1 : ...\nInversion 2 : ..."}
+      }
     }
   },
   "m25": {
@@ -2902,12 +2963,24 @@
     "defi3": {
       "titre": "Mission: Améliorer Ton Quotidien",
       "scenario": "L'innovation commence chez toi ! Regarde ton quotidien avec des yeux neufs.",
-      "instruction": "Identifie 3 petites frustrations de ta journée (quelque chose qui t'ennuie, prend trop de temps, ou pourrait être mieux). Pour chacune, imagine une micro-amélioration. Teste-en au moins une !"
+      "instruction": "Identifie 3 petites frustrations de ta journée (quelque chose qui t'ennuie, prend trop de temps, ou pourrait être mieux). Pour chacune, imagine une micro-amélioration. Teste-en au moins une !",
+      "leconStrategique": "Les meilleures innovations viennent de l'observation du quotidien. L'aspirateur Dyson est né d'une frustration avec les sacs. Uber d'un problème de taxi. En regardant ta vie avec un œil critique et curieux, tu trouves des opportunités d'amélioration partout.",
+      "briefing": {
+        "etape1": {"titre": "1. Mes Frustrations", "type_etape": "champ_texte", "instruction": "3 petites frustrations de ton quotidien.", "placeholder": "1. ...\n2. ...\n3. ..."},
+        "etape2": {"titre": "2. Mes Améliorations", "type_etape": "champ_texte", "instruction": "Une micro-amélioration pour chacune.", "placeholder": "Amélioration 1 : ...\nAmélioration 2 : ...\nAmélioration 3 : ..."},
+        "etape3": {"titre": "3. Mon Test", "type_etape": "champ_texte", "instruction": "Laquelle as-tu testée ? Résultat ?", "placeholder": "J'ai testé... Résultat : ..."}
+      }
     },
     "defi4": {
       "titre": "Mission: Ton Projet Créatif",
       "scenario": "Il est temps de passer à l'action avec un vrai projet créatif !",
-      "instruction": "Lance un mini-projet créatif cette semaine : customiser quelque chose, créer du contenu, résoudre un problème pour quelqu'un, améliorer un objet... Peu importe la taille, ce qui compte c'est de FAIRE. Documente ton processus !"
+      "instruction": "Lance un mini-projet créatif cette semaine : customiser quelque chose, créer du contenu, résoudre un problème pour quelqu'un, améliorer un objet... Peu importe la taille, ce qui compte c'est de FAIRE. Documente ton processus !",
+      "leconStrategique": "La différence entre les gens créatifs et les autres ? Les créatifs FONT. Ils ne restent pas bloqués à l'idée - ils passent à l'action. Même un petit projet terminé vaut mieux qu'un grand projet jamais commencé. L'exécution est tout.",
+      "briefing": {
+        "etape1": {"titre": "1. Mon Projet", "type_etape": "champ_texte", "instruction": "Quel mini-projet créatif vas-tu lancer ?", "placeholder": "Je vais..."},
+        "etape2": {"titre": "2. Mon Processus", "type_etape": "champ_texte", "instruction": "Documente les étapes de ton projet.", "placeholder": "Étape 1 : ...\nÉtape 2 : ...\nÉtape 3 : ..."},
+        "etape3": {"titre": "3. Résultat", "type_etape": "champ_texte", "instruction": "Qu'as-tu créé ? Qu'as-tu appris ?", "placeholder": "J'ai créé... J'ai appris..."}
+      }
     }
   },
   "m26": {
@@ -2928,12 +3001,24 @@
     "defi3": {
       "titre": "Mission: Ton Premier Non",
       "scenario": "Tu vas pratiquer l'art de dire non dans une situation réelle mais à faible enjeu.",
-      "instruction": "Cette semaine, dis NON à une petite demande que tu aurais normalement acceptée par facilité (pas quelque chose d'important). Utilise la formule : 'Non, [raison courte optionnelle], mais [élément positif].' Comment t'es-tu senti après ?"
+      "instruction": "Cette semaine, dis NON à une petite demande que tu aurais normalement acceptée par facilité (pas quelque chose d'important). Utilise la formule : 'Non, [raison courte optionnelle], mais [élément positif].' Comment t'es-tu senti après ?",
+      "leconStrategique": "Dire non est une compétence qui se muscle. Comme un sport, plus tu pratiques, plus c'est facile. Le premier non est le plus dur. Après, tu réalises que le monde ne s'effondre pas, et ça devient naturel. Les gens respectent ceux qui savent poser des limites.",
+      "briefing": {
+        "etape1": {"titre": "1. Ma Situation", "type_etape": "champ_texte", "instruction": "À quelle demande vas-tu dire non ?", "placeholder": "On m'a demandé..."},
+        "etape2": {"titre": "2. Mon Non", "type_etape": "champ_texte", "instruction": "Comment as-tu formulé ton refus ?", "placeholder": "J'ai dit : Non, ... mais ..."},
+        "etape3": {"titre": "3. Mon Ressenti", "type_etape": "champ_texte", "instruction": "Comment t'es-tu senti avant/après ?", "placeholder": "Avant : ...\nAprès : ..."}
+      }
     },
     "defi4": {
       "titre": "Mission: Ta Phrase Magique",
       "scenario": "Avoir une phrase prête à l'avance rend le non beaucoup plus facile !",
-      "instruction": "Crée 3 phrases de refus personnalisées que tu pourrais utiliser dans ta vie. Exemples : 'Je ne suis pas dispo mais...', 'Ce n'est pas pour moi mais...', 'J'ai déjà un engagement mais...' Teste-en une cette semaine."
+      "instruction": "Crée 3 phrases de refus personnalisées que tu pourrais utiliser dans ta vie. Exemples : 'Je ne suis pas dispo mais...', 'Ce n'est pas pour moi mais...', 'J'ai déjà un engagement mais...' Teste-en une cette semaine.",
+      "leconStrategique": "Les négociateurs professionnels préparent leurs phrases à l'avance. Quand le moment vient, ils n'ont pas à réfléchir sous pression. Avoir tes phrases prêtes te permet de dire non avec assurance et naturel, sans blesser l'autre personne.",
+      "briefing": {
+        "etape1": {"titre": "1. Mes 3 Phrases", "type_etape": "champ_texte", "instruction": "Crée 3 phrases de refus personnalisées.", "placeholder": "1. Non, ... mais ...\n2. Je ne peux pas... cependant...\n3. Ce n'est pas pour moi, mais..."},
+        "etape2": {"titre": "2. Mon Test", "type_etape": "champ_texte", "instruction": "Laquelle as-tu testée ? Dans quelle situation ?", "placeholder": "J'ai utilisé la phrase... quand..."},
+        "etape3": {"titre": "3. Résultat", "type_etape": "champ_texte", "instruction": "Comment ça s'est passé ?", "placeholder": "La réaction a été... Je me suis senti..."}
+      }
     }
   },
   "m27": {
@@ -2954,12 +3039,24 @@
     "defi3": {
       "titre": "Mission: Identifier Tes Failles",
       "scenario": "On cède tous à la pression dans certaines situations plus que d'autres. Connaître tes failles te rend plus fort !",
-      "instruction": "Réfléchis : dans quelles situations cèdes-tu le plus facilement à ce que les autres veulent ? (Certains amis ? Certains sujets ? Certains lieux ?) Note 3 situations et pourquoi tu penses que c'est plus dur de résister."
+      "instruction": "Réfléchis : dans quelles situations cèdes-tu le plus facilement à ce que les autres veulent ? (Certains amis ? Certains sujets ? Certains lieux ?) Note 3 situations et pourquoi tu penses que c'est plus dur de résister.",
+      "leconStrategique": "Connaître tes vulnérabilités est une force, pas une faiblesse. Certains environnements ou personnes activent notre besoin d'appartenance plus que d'autres. En identifiant ces moments, tu peux te préparer mentalement à y résister.",
+      "briefing": {
+        "etape1": {"titre": "1. Mes Situations", "type_etape": "champ_texte", "instruction": "3 situations où tu cèdes facilement.", "placeholder": "1. Avec certains amis...\n2. Sur certains sujets...\n3. Dans certains lieux..."},
+        "etape2": {"titre": "2. Pourquoi", "type_etape": "champ_texte", "instruction": "Pourquoi c'est plus dur dans ces cas ?", "placeholder": "C'est dur parce que..."},
+        "etape3": {"titre": "3. Ma Stratégie", "type_etape": "champ_texte", "instruction": "Comment pourrais-tu mieux résister ?", "placeholder": "La prochaine fois, je pourrais..."}
+      }
     },
     "defi4": {
       "titre": "Mission: Le Désaccord Assumé",
       "scenario": "Tu vas pratiquer l'art d'assumer une opinion différente.",
-      "instruction": "Dans une discussion de groupe cette semaine, exprime une opinion différente de la majorité (même sur un sujet léger comme un film ou une musique). Observe : comment réagissent les autres ? Comment te sens-tu ?"
+      "instruction": "Dans une discussion de groupe cette semaine, exprime une opinion différente de la majorité (même sur un sujet léger comme un film ou une musique). Observe : comment réagissent les autres ? Comment te sens-tu ?",
+      "leconStrategique": "Exprimer un désaccord respectueusement est une compétence clé des leaders. Cela montre que tu penses par toi-même. Souvent, d'autres dans le groupe pensaient pareil mais n'osaient pas. En parlant, tu donnes la permission aux autres d'être authentiques aussi.",
+      "briefing": {
+        "etape1": {"titre": "1. La Discussion", "type_etape": "champ_texte", "instruction": "Quel sujet as-tu abordé ?", "placeholder": "On parlait de..."},
+        "etape2": {"titre": "2. Mon Opinion", "type_etape": "champ_texte", "instruction": "Comment as-tu exprimé ton désaccord ?", "placeholder": "J'ai dit que..."},
+        "etape3": {"titre": "3. Résultat", "type_etape": "champ_texte", "instruction": "Comment ont réagi les autres ? Comment te sens-tu ?", "placeholder": "Réaction : ...\nMon ressenti : ..."}
+      }
     }
   },
   "m28": {
@@ -2980,12 +3077,24 @@
     "defi3": {
       "titre": "Mission: Ton Journal de Victoires",
       "scenario": "On oublie vite nos réussites mais on rumine nos échecs. Tu vas corriger ce déséquilibre !",
-      "instruction": "Commence un 'journal de victoires' : chaque soir pendant 1 semaine, note 3 choses dont tu peux être fier(e) aujourd'hui (même petites). En fin de semaine, relis tout. Comment te sens-tu ?"
+      "instruction": "Commence un 'journal de victoires' : chaque soir pendant 1 semaine, note 3 choses dont tu peux être fier(e) aujourd'hui (même petites). En fin de semaine, relis tout. Comment te sens-tu ?",
+      "leconStrategique": "Notre cerveau a un biais de négativité - il retient mieux les échecs que les réussites. Le journal de victoires corrige ce déséquilibre. Des études montrent que noter 3 choses positives par jour pendant 21 jours augmente significativement le bien-être et la confiance.",
+      "briefing": {
+        "etape1": {"titre": "1. Jour 1-3", "type_etape": "champ_texte", "instruction": "Tes victoires des 3 premiers jours.", "placeholder": "Jour 1 : ...\nJour 2 : ...\nJour 3 : ..."},
+        "etape2": {"titre": "2. Jour 4-7", "type_etape": "champ_texte", "instruction": "Tes victoires des 4 derniers jours.", "placeholder": "Jour 4 : ...\nJour 5 : ...\nJour 6 : ...\nJour 7 : ..."},
+        "etape3": {"titre": "3. Bilan", "type_etape": "champ_texte", "instruction": "Après relecture, comment te sens-tu ?", "placeholder": "En relisant, je ressens..."}
+      }
     },
     "defi4": {
       "titre": "Mission: Sortir de Ta Zone de Confort",
       "scenario": "La confiance se construit en FAISANT des choses qui te font un peu peur.",
-      "instruction": "Cette semaine, fais UNE chose qui te sort de ta zone de confort (parler à quelqu'un de nouveau, essayer une nouvelle activité, lever la main en classe...). Note : avant (comment tu te sentais), pendant (ce qui s'est passé), après (ce que tu as appris)."
+      "instruction": "Cette semaine, fais UNE chose qui te sort de ta zone de confort (parler à quelqu'un de nouveau, essayer une nouvelle activité, lever la main en classe...). Note : avant (comment tu te sentais), pendant (ce qui s'est passé), après (ce que tu as appris).",
+      "leconStrategique": "La zone de confort est confortable mais stagnante. La vraie croissance se passe juste à l'extérieur, dans la 'zone d'apprentissage'. Chaque petit dépassement élargit ta zone. Ce qui te faisait peur hier devient normal demain.",
+      "briefing": {
+        "etape1": {"titre": "1. Mon Défi", "type_etape": "champ_texte", "instruction": "Quelle chose vas-tu faire hors de ta zone ?", "placeholder": "Je vais..."},
+        "etape2": {"titre": "2. Avant/Pendant", "type_etape": "champ_texte", "instruction": "Comment tu te sentais avant ? Que s'est-il passé ?", "placeholder": "Avant : ...\nPendant : ..."},
+        "etape3": {"titre": "3. Après", "type_etape": "champ_texte", "instruction": "Comment te sens-tu maintenant ? Qu'as-tu appris ?", "placeholder": "Après : ...\nJ'ai appris : ..."}
+      }
     }
   },
   "m29": {
@@ -3006,12 +3115,24 @@
     "defi3": {
       "titre": "Mission: Audit de Ta Présence",
       "scenario": "Il est temps de voir ce que les autres voient quand ils te cherchent en ligne !",
-      "instruction": "Tape ton nom dans Google (en navigation privée). Regarde aussi tes profils sociaux comme si tu étais un recruteur ou un parent. Note 3 choses que tu devrais changer ou supprimer, et 3 choses positives à mettre en avant."
+      "instruction": "Tape ton nom dans Google (en navigation privée). Regarde aussi tes profils sociaux comme si tu étais un recruteur ou un parent. Note 3 choses que tu devrais changer ou supprimer, et 3 choses positives à mettre en avant.",
+      "leconStrategique": "Ton 'empreinte numérique' te précède. Avant un entretien, les recruteurs googlelisent 70% des candidats. Ta présence en ligne EST ta première impression. Elle peut t'ouvrir des portes ou les fermer avant même que tu parles.",
+      "briefing": {
+        "etape1": {"titre": "1. Mon Audit", "type_etape": "champ_texte", "instruction": "Qu'as-tu trouvé en googlant ton nom ?", "placeholder": "J'ai trouvé..."},
+        "etape2": {"titre": "2. À Changer", "type_etape": "champ_texte", "instruction": "3 choses à changer ou supprimer.", "placeholder": "1. ...\n2. ...\n3. ..."},
+        "etape3": {"titre": "3. À Valoriser", "type_etape": "champ_texte", "instruction": "3 choses positives à mettre en avant.", "placeholder": "1. ...\n2. ...\n3. ..."}
+      }
     },
     "defi4": {
       "titre": "Mission: Paramètres de Confidentialité",
       "scenario": "Tes paramètres de confidentialité sont probablement plus permissifs que tu ne le penses.",
-      "instruction": "Prends 15 minutes pour vérifier les paramètres de confidentialité de tes 3 réseaux/apps principaux. Qui peut voir quoi ? Quelles données sont collectées ? Modifie ce qui te semble trop intrusif."
+      "instruction": "Prends 15 minutes pour vérifier les paramètres de confidentialité de tes 3 réseaux/apps principaux. Qui peut voir quoi ? Quelles données sont collectées ? Modifie ce qui te semble trop intrusif.",
+      "leconStrategique": "Les paramètres par défaut sont conçus pour le business, pas pour toi. Les entreprises gagnent plus quand tu partages plus. Prendre 15 minutes pour configurer tes paramètres protège des années de données personnelles.",
+      "briefing": {
+        "etape1": {"titre": "1. Mes 3 Apps", "type_etape": "champ_texte", "instruction": "Quelles apps vas-tu vérifier ?", "placeholder": "1. ...\n2. ...\n3. ..."},
+        "etape2": {"titre": "2. Ce Que J'ai Découvert", "type_etape": "champ_texte", "instruction": "Quelles données étaient partagées ?", "placeholder": "J'ai découvert que..."},
+        "etape3": {"titre": "3. Mes Changements", "type_etape": "champ_texte", "instruction": "Qu'as-tu modifié ?", "placeholder": "J'ai changé..."}
+      }
     }
   },
   "m30": {
@@ -3032,12 +3153,24 @@
     "defi3": {
       "titre": "Mission: Décortiquer Ton Feed",
       "scenario": "Tu vas analyser consciemment ce que l'algorithme te pousse.",
-      "instruction": "Pendant 3 jours, note : quels types de contenu te sont suggérés ? Comment te sens-tu après les avoir vus ? Vois-tu des patterns (ex: toujours des trucs qui te font sentir mal ou envieux) ? Que pourrais-tu changer ?"
+      "instruction": "Pendant 3 jours, note : quels types de contenu te sont suggérés ? Comment te sens-tu après les avoir vus ? Vois-tu des patterns (ex: toujours des trucs qui te font sentir mal ou envieux) ? Que pourrais-tu changer ?",
+      "leconStrategique": "L'algorithme ne veut pas ton bien-être, il veut ton attention. Le contenu qui te met en colère ou te rend envieux te fait scroller plus. En devenant conscient de ces patterns, tu reprends le pouvoir sur ce que tu consommes.",
+      "briefing": {
+        "etape1": {"titre": "1. Mon Observation", "type_etape": "champ_texte", "instruction": "Quels types de contenu te sont poussés ?", "placeholder": "Je vois surtout..."},
+        "etape2": {"titre": "2. Mes Ressentis", "type_etape": "champ_texte", "instruction": "Comment te sens-tu après chaque type ?", "placeholder": "Ce type me fait sentir..."},
+        "etape3": {"titre": "3. Mes Patterns", "type_etape": "champ_texte", "instruction": "Quels patterns vois-tu ? Que vas-tu changer ?", "placeholder": "Je remarque que... Je vais changer..."}
+      }
     },
     "defi4": {
       "titre": "Mission: Reprendre le Contrôle",
       "scenario": "Tu vas entraîner l'algorithme à te montrer ce que TU veux, pas ce qui sert le business.",
-      "instruction": "Pendant 1 semaine : 1) Ne regarde PAS les contenus qui te font sentir mal, 2) Like/sauvegarde uniquement les contenus VRAIMENT utiles ou positifs, 3) Unfollow 5 comptes qui ne t'apportent rien. Note la différence dans ton feed."
+      "instruction": "Pendant 1 semaine : 1) Ne regarde PAS les contenus qui te font sentir mal, 2) Like/sauvegarde uniquement les contenus VRAIMENT utiles ou positifs, 3) Unfollow 5 comptes qui ne t'apportent rien. Note la différence dans ton feed.",
+      "leconStrategique": "L'algorithme apprend de ton comportement. En changeant consciemment tes interactions, tu reprogrammes littéralement ce qu'on te montre. C'est toi qui entraînes l'IA, pas l'inverse.",
+      "briefing": {
+        "etape1": {"titre": "1. Mes Actions", "type_etape": "champ_texte", "instruction": "Qu'as-tu évité, liké, et unfollowé ?", "placeholder": "J'ai évité : ...\nJ'ai liké : ...\nJ'ai unfollow : ..."},
+        "etape2": {"titre": "2. Changements", "type_etape": "champ_texte", "instruction": "Comment ton feed a-t-il changé ?", "placeholder": "Mon feed montre maintenant..."},
+        "etape3": {"titre": "3. Mon Ressenti", "type_etape": "champ_texte", "instruction": "Comment te sens-tu après cette semaine ?", "placeholder": "Je me sens..."}
+      }
     }
   },
   "m31": {
@@ -3058,12 +3191,24 @@
     "defi3": {
       "titre": "Mission: Diagnostic Écran",
       "scenario": "Avant de changer quoi que ce soit, tu dois savoir où tu en es vraiment.",
-      "instruction": "Cette semaine : 1) Vérifie ton temps d'écran réel dans les paramètres, 2) Note les 3 apps où tu passes le plus de temps, 3) Demande-toi honnêtement : ce temps me rend-il plus heureux/meilleur ? Pour chaque app, note un 👍 ou 👎."
+      "instruction": "Cette semaine : 1) Vérifie ton temps d'écran réel dans les paramètres, 2) Note les 3 apps où tu passes le plus de temps, 3) Demande-toi honnêtement : ce temps me rend-il plus heureux/meilleur ? Pour chaque app, note un 👍 ou 👎.",
+      "leconStrategique": "Peter Drucker : 'On ne peut pas gérer ce qu'on ne mesure pas.' Connaître ton temps d'écran réel est le premier pas. La plupart des gens sont choqués en découvrant la réalité. Cette prise de conscience est le déclencheur du changement.",
+      "briefing": {
+        "etape1": {"titre": "1. Mon Temps Réel", "type_etape": "champ_texte", "instruction": "Quel est ton temps d'écran réel ?", "placeholder": "Mon temps d'écran total : ..."},
+        "etape2": {"titre": "2. Mes 3 Apps", "type_etape": "champ_texte", "instruction": "Les 3 apps où tu passes le plus de temps.", "placeholder": "1. ... (temps)\n2. ... (temps)\n3. ... (temps)"},
+        "etape3": {"titre": "3. Mon Évaluation", "type_etape": "champ_texte", "instruction": "Pour chaque app : 👍 ou 👎 ?", "placeholder": "App 1 : ... Pourquoi ?\nApp 2 : ... Pourquoi ?\nApp 3 : ... Pourquoi ?"}
+      }
     },
     "defi4": {
       "titre": "Mission: Digital Detox Mini",
       "scenario": "Tu vas tester une mini détox pour reprendre le contrôle.",
-      "instruction": "Choisis UNE journée cette semaine (ou une demi-journée) où tu n'utiliseras les réseaux que 30 minutes max. Mets ton téléphone en mode 'ne pas déranger'. Note : comment te sens-tu ? Que fais-tu de ce temps libre ?"
+      "instruction": "Choisis UNE journée cette semaine (ou une demi-journée) où tu n'utiliseras les réseaux que 30 minutes max. Mets ton téléphone en mode 'ne pas déranger'. Note : comment te sens-tu ? Que fais-tu de ce temps libre ?",
+      "leconStrategique": "Une détox digitale montre ce que tu fais vraiment quand tu n'es pas sur ton téléphone. Beaucoup découvrent qu'ils s'ennuient moins et sont plus présents. Ce n'est pas de la privation - c'est reprendre ta vie.",
+      "briefing": {
+        "etape1": {"titre": "1. Mon Jour", "type_etape": "champ_texte", "instruction": "Quel jour choisis-tu pour ta détox ?", "placeholder": "Je choisis..."},
+        "etape2": {"titre": "2. Mon Expérience", "type_etape": "champ_texte", "instruction": "Comment t'es-tu senti pendant la détox ?", "placeholder": "Au début : ...\nPendant : ...\nÀ la fin : ..."},
+        "etape3": {"titre": "3. Ce Que J'ai Fait", "type_etape": "champ_texte", "instruction": "Qu'as-tu fait de ce temps libre ?", "placeholder": "J'ai fait..."}
+      }
     }
   },
   "m32": {
@@ -3084,12 +3229,24 @@
     "defi3": {
       "titre": "Mission: Carte de Tes Valeurs",
       "scenario": "Tu vas identifier les valeurs qui comptent vraiment pour toi.",
-      "instruction": "Liste 20 valeurs (liberté, sécurité, créativité, famille, argent, aventure, reconnaissance, impact, autonomie...). Élimine-les une par une jusqu'à n'en garder que 5. Puis classe ces 5 par ordre d'importance. Ce sont TES valeurs prioritaires."
+      "instruction": "Liste 20 valeurs (liberté, sécurité, créativité, famille, argent, aventure, reconnaissance, impact, autonomie...). Élimine-les une par une jusqu'à n'en garder que 5. Puis classe ces 5 par ordre d'importance. Ce sont TES valeurs prioritaires.",
+      "leconStrategique": "Les valeurs sont ton ADN personnel. Les études montrent que les gens dont la carrière est alignée avec leurs valeurs sont plus épanouis et performants. Connaître tes 5 valeurs prioritaires te permet de prendre des décisions cohérentes avec qui tu es.",
+      "briefing": {
+        "etape1": {"titre": "1. Mes 20 Valeurs", "type_etape": "champ_texte", "instruction": "Liste 20 valeurs qui te parlent.", "placeholder": "1. Liberté\n2. Créativité\n3. ...\n(continue jusqu'à 20)"},
+        "etape2": {"titre": "2. Élimination", "type_etape": "champ_texte", "instruction": "Élimine jusqu'à n'en garder que 5.", "placeholder": "Mes 5 valeurs : ...\nJ'ai gardé celles-ci car..."},
+        "etape3": {"titre": "3. Classement", "type_etape": "champ_texte", "instruction": "Classe tes 5 valeurs par ordre d'importance.", "placeholder": "1. ...\n2. ...\n3. ...\n4. ...\n5. ..."}
+      }
     },
     "defi4": {
       "titre": "Mission: Découvrir Tes Forces",
       "scenario": "Tu vas identifier ce qui te rend unique.",
-      "instruction": "Réponds à ces 3 questions : 1) Quelles activités te font perdre la notion du temps ? 2) Sur quoi les gens te demandent-ils souvent de l'aide ? 3) Qu'est-ce que tu fais mieux que la moyenne sans effort particulier ? Les réponses révèlent tes forces naturelles."
+      "instruction": "Réponds à ces 3 questions : 1) Quelles activités te font perdre la notion du temps ? 2) Sur quoi les gens te demandent-ils souvent de l'aide ? 3) Qu'est-ce que tu fais mieux que la moyenne sans effort particulier ? Les réponses révèlent tes forces naturelles.",
+      "leconStrategique": "Gallup a découvert que les personnes qui utilisent leurs forces chaque jour sont 6x plus engagées. Tes forces ne sont pas ce que tu fais bien, mais ce qui te donne de l'énergie. Orienter ta vie autour de tes forces naturelles maximise ton impact et ton bonheur.",
+      "briefing": {
+        "etape1": {"titre": "1. Flow", "type_etape": "champ_texte", "instruction": "Quelles activités te font perdre la notion du temps ?", "placeholder": "Quand je fais..."},
+        "etape2": {"titre": "2. Demandes d'Aide", "type_etape": "champ_texte", "instruction": "Sur quoi les gens te demandent-ils de l'aide ?", "placeholder": "On me demande souvent..."},
+        "etape3": {"titre": "3. Facilité", "type_etape": "champ_texte", "instruction": "Que fais-tu mieux que la moyenne sans effort ?", "placeholder": "Sans effort, je suis bon(ne) en..."}
+      }
     }
   },
   "m33": {
@@ -3110,12 +3267,24 @@
     "defi3": {
       "titre": "Mission: Explorer un Métier Inconnu",
       "scenario": "Tu vas découvrir un univers professionnel que tu ne connais pas.",
-      "instruction": "Choisis un métier dont tu n'as jamais entendu parler (cherche 'métiers insolites' ou 'métiers d'avenir'). Fais des recherches : en quoi ça consiste ? Quel parcours ? Quel quotidien ? Qu'est-ce qui te surprend ou t'attire ?"
+      "instruction": "Choisis un métier dont tu n'as jamais entendu parler (cherche 'métiers insolites' ou 'métiers d'avenir'). Fais des recherches : en quoi ça consiste ? Quel parcours ? Quel quotidien ? Qu'est-ce qui te surprend ou t'attire ?",
+      "leconStrategique": "La plupart des gens choisissent parmi 20-30 métiers connus. Il en existe des milliers ! Explorer des métiers inconnus élargit ton horizon et peut révéler des voies parfaitement adaptées à toi que tu ne soupçonnais pas.",
+      "briefing": {
+        "etape1": {"titre": "1. Mon Métier", "type_etape": "champ_texte", "instruction": "Quel métier inconnu as-tu choisi ?", "placeholder": "J'ai découvert le métier de..."},
+        "etape2": {"titre": "2. Mes Recherches", "type_etape": "champ_texte", "instruction": "En quoi consiste-t-il ? Quel parcours ?", "placeholder": "Ce métier consiste à...\nPour y arriver..."},
+        "etape3": {"titre": "3. Mon Analyse", "type_etape": "champ_texte", "instruction": "Qu'est-ce qui te surprend ou t'attire ?", "placeholder": "Ce qui m'attire : ...\nCe qui me surprend : ..."}
+      }
     },
     "defi4": {
       "titre": "Mission: Interview d'un Pro",
       "scenario": "Rien ne vaut la parole de quelqu'un qui fait le métier !",
-      "instruction": "Trouve quelqu'un (famille, ami de parents, LinkedIn...) qui fait un métier qui t'intéresse. Pose-lui 5 questions : Comment en es-tu arrivé là ? Qu'aimes-tu le plus/moins ? Quel conseil pour quelqu'un qui veut faire ça ? Note ses réponses."
+      "instruction": "Trouve quelqu'un (famille, ami de parents, LinkedIn...) qui fait un métier qui t'intéresse. Pose-lui 5 questions : Comment en es-tu arrivé là ? Qu'aimes-tu le plus/moins ? Quel conseil pour quelqu'un qui veut faire ça ? Note ses réponses.",
+      "leconStrategique": "Les informational interviews sont une technique professionnelle utilisée dans les meilleures universités. 80% des emplois ne sont jamais publiés - ils viennent du réseau. Contacter des pros t'ouvre des portes et te donne une vision réaliste du métier.",
+      "briefing": {
+        "etape1": {"titre": "1. Ma Cible", "type_etape": "champ_texte", "instruction": "Qui as-tu contacté ? Quel métier ?", "placeholder": "J'ai contacté... qui fait..."},
+        "etape2": {"titre": "2. Mes Questions", "type_etape": "champ_texte", "instruction": "Quelles questions as-tu posées ?", "placeholder": "1. ...\n2. ...\n3. ...\n4. ...\n5. ..."},
+        "etape3": {"titre": "3. Ses Réponses", "type_etape": "champ_texte", "instruction": "Qu'as-tu appris de plus important ?", "placeholder": "J'ai appris que..."}
+      }
     }
   },
   "m34": {
@@ -3136,12 +3305,24 @@
     "defi3": {
       "titre": "Mission: Ton Plan A/B/C",
       "scenario": "Tu vas créer ta feuille de route avec des alternatives.",
-      "instruction": "Définis : PLAN A (ton idéal - métier/domaine rêvé + parcours), PLAN B (alternative proche si Plan A ne marche pas), PLAN C (quelque chose de complètement différent qui pourrait aussi te plaire). Pour chacun, note les 3 prochaines étapes concrètes."
+      "instruction": "Définis : PLAN A (ton idéal - métier/domaine rêvé + parcours), PLAN B (alternative proche si Plan A ne marche pas), PLAN C (quelque chose de complètement différent qui pourrait aussi te plaire). Pour chacun, note les 3 prochaines étapes concrètes.",
+      "leconStrategique": "Jeff Bezos avait un Plan B quand il a lancé Amazon. Les entrepreneurs les plus résilients ont toujours des alternatives. Avoir 3 plans ne signifie pas que tu doutes - ça signifie que tu es stratégique et préparé à l'imprévu.",
+      "briefing": {
+        "etape1": {"titre": "1. Plan A", "type_etape": "champ_texte", "instruction": "Ton plan idéal et 3 étapes.", "placeholder": "Plan A : ...\nÉtapes : 1. ... 2. ... 3. ..."},
+        "etape2": {"titre": "2. Plan B", "type_etape": "champ_texte", "instruction": "Ton alternative proche et 3 étapes.", "placeholder": "Plan B : ...\nÉtapes : 1. ... 2. ... 3. ..."},
+        "etape3": {"titre": "3. Plan C", "type_etape": "champ_texte", "instruction": "Une voie complètement différente et 3 étapes.", "placeholder": "Plan C : ...\nÉtapes : 1. ... 2. ... 3. ..."}
+      }
     },
     "defi4": {
       "titre": "Mission: Une Action Cette Semaine",
       "scenario": "Un plan sans action n'est qu'un rêve. Tu vas passer à l'action !",
-      "instruction": "Choisis UNE action concrète liée à ton orientation que tu peux faire CETTE SEMAINE : rechercher une formation, contacter un pro, visiter un salon, tester une compétence... Fais-la et note ce que tu as appris."
+      "instruction": "Choisis UNE action concrète liée à ton orientation que tu peux faire CETTE SEMAINE : rechercher une formation, contacter un pro, visiter un salon, tester une compétence... Fais-la et note ce que tu as appris.",
+      "leconStrategique": "L'action bat la planification. Beaucoup planifient éternellement sans jamais agir. Une petite action par semaine pendant 1 an = 52 pas vers ton objectif. La différence entre ceux qui réussissent et les autres ? L'action.",
+      "briefing": {
+        "etape1": {"titre": "1. Mon Action", "type_etape": "champ_texte", "instruction": "Quelle action vas-tu faire cette semaine ?", "placeholder": "Je vais..."},
+        "etape2": {"titre": "2. Comment", "type_etape": "champ_texte", "instruction": "Comment vas-tu t'y prendre ?", "placeholder": "Pour faire ça, je vais..."},
+        "etape3": {"titre": "3. Résultat", "type_etape": "champ_texte", "instruction": "C'est fait ! Qu'as-tu appris ?", "placeholder": "J'ai fait : ...\nJ'ai appris : ..."}
+      }
     }
   },
   "m35": {
@@ -3162,12 +3343,24 @@
     "defi3": {
       "titre": "Mission: Ton Moment Inspirant",
       "scenario": "Tu vas pratiquer l'art d'inspirer les autres.",
-      "instruction": "Cette semaine, lors d'une discussion de groupe, partage une idée ou une vision qui te tient à cœur avec conviction. Pas besoin que ce soit grandiose : ça peut être un projet, une cause, une amélioration. Observe : comment les autres réagissent-ils ?"
+      "instruction": "Cette semaine, lors d'une discussion de groupe, partage une idée ou une vision qui te tient à cœur avec conviction. Pas besoin que ce soit grandiose : ça peut être un projet, une cause, une amélioration. Observe : comment les autres réagissent-ils ?",
+      "leconStrategique": "Simon Sinek : 'Les gens n'achètent pas ce que vous faites, mais POURQUOI vous le faites.' Partager ta vision avec conviction inspire les autres. Ce n'est pas manipuler - c'est communiquer ta passion authentique. Les vrais leaders partagent leur 'pourquoi'.",
+      "briefing": {
+        "etape1": {"titre": "1. Ma Vision", "type_etape": "champ_texte", "instruction": "Quelle idée vas-tu partager avec conviction ?", "placeholder": "Je veux partager..."},
+        "etape2": {"titre": "2. Mon Moment", "type_etape": "champ_texte", "instruction": "Comment as-tu partagé ta vision ?", "placeholder": "J'ai dit... avec conviction parce que..."},
+        "etape3": {"titre": "3. Réactions", "type_etape": "champ_texte", "instruction": "Comment les autres ont-ils réagi ?", "placeholder": "Les réactions : ..."}
+      }
     },
     "defi4": {
       "titre": "Mission: Étude d'un Leader Inspirant",
       "scenario": "Les meilleurs leaders apprennent des autres leaders.",
-      "instruction": "Choisis un leader que tu admires (historique, actuel, fictif). Analyse : qu'est-ce qui le/la rend inspirant(e) ? Comment communique-t-il/elle ? Comment traite-t-il/elle les gens ? Note 3 choses que tu pourrais adopter."
+      "instruction": "Choisis un leader que tu admires (historique, actuel, fictif). Analyse : qu'est-ce qui le/la rend inspirant(e) ? Comment communique-t-il/elle ? Comment traite-t-il/elle les gens ? Note 3 choses que tu pourrais adopter.",
+      "leconStrategique": "Les leaders modèlent leur style sur ceux qu'ils admirent. Ce n'est pas copier - c'est s'inspirer. Prendre le meilleur de plusieurs leaders te permet de créer ton propre style unique. Les grands leaders sont d'abord de grands observateurs.",
+      "briefing": {
+        "etape1": {"titre": "1. Mon Leader", "type_etape": "champ_texte", "instruction": "Qui est le leader que tu admires ?", "placeholder": "J'admire... parce que..."},
+        "etape2": {"titre": "2. Mon Analyse", "type_etape": "champ_texte", "instruction": "Qu'est-ce qui le/la rend inspirant(e) ?", "placeholder": "Il/Elle inspire parce que..."},
+        "etape3": {"titre": "3. À Adopter", "type_etape": "champ_texte", "instruction": "3 choses que tu pourrais adopter.", "placeholder": "1. ...\n2. ...\n3. ..."}
+      }
     }
   },
   "m36": {
@@ -3188,12 +3381,24 @@
     "defi3": {
       "titre": "Mission: Déléguer Quelque Chose",
       "scenario": "Tu vas pratiquer l'art de la délégation.",
-      "instruction": "Identifie une tâche que tu fais habituellement seul(e) et confie-la à quelqu'un d'autre cette semaine (à la maison, dans un projet de groupe...). Donne des instructions claires, puis laisse faire. Comment te sens-tu de lâcher le contrôle ?"
+      "instruction": "Identifie une tâche que tu fais habituellement seul(e) et confie-la à quelqu'un d'autre cette semaine (à la maison, dans un projet de groupe...). Donne des instructions claires, puis laisse faire. Comment te sens-tu de lâcher le contrôle ?",
+      "leconStrategique": "La délégation est l'une des compétences les plus difficiles à maîtriser. Les perfectionnistes luttent car ils pensent que 'personne ne fera aussi bien que moi'. Mais un leader qui ne délègue pas reste bloqué aux tâches au lieu de se concentrer sur la vision.",
+      "briefing": {
+        "etape1": {"titre": "1. Ma Tâche", "type_etape": "champ_texte", "instruction": "Quelle tâche vas-tu déléguer ?", "placeholder": "Je vais déléguer..."},
+        "etape2": {"titre": "2. Mes Instructions", "type_etape": "champ_texte", "instruction": "Comment as-tu donné les instructions ?", "placeholder": "J'ai expliqué : ..."},
+        "etape3": {"titre": "3. Résultat", "type_etape": "champ_texte", "instruction": "Comment ça s'est passé ? Comment te sens-tu ?", "placeholder": "Résultat : ...\nMon ressenti de lâcher le contrôle : ..."}
+      }
     },
     "defi4": {
       "titre": "Mission: Feedback Constructif",
       "scenario": "Savoir donner du feedback est une compétence clé du leader.",
-      "instruction": "Cette semaine, donne un feedback constructif à quelqu'un en utilisant la méthode : 1) Ce qui va bien (positif), 2) Ce qui pourrait être amélioré (avec des suggestions concrètes), 3) Encouragement final. Note comment la personne réagit."
+      "instruction": "Cette semaine, donne un feedback constructif à quelqu'un en utilisant la méthode : 1) Ce qui va bien (positif), 2) Ce qui pourrait être amélioré (avec des suggestions concrètes), 3) Encouragement final. Note comment la personne réagit.",
+      "leconStrategique": "La méthode 'sandwich' (positif-amélioration-positif) est utilisée par les managers du monde entier. Elle permet de faire passer un message d'amélioration sans démotiver. Les gens progressent plus vite avec du feedback régulier et bien formulé.",
+      "briefing": {
+        "etape1": {"titre": "1. À Qui", "type_etape": "champ_texte", "instruction": "À qui vas-tu donner du feedback ? Sur quoi ?", "placeholder": "Je vais parler à... concernant..."},
+        "etape2": {"titre": "2. Mon Feedback", "type_etape": "champ_texte", "instruction": "Applique la méthode : positif, amélioration, encouragement.", "placeholder": "Positif : ...\nÀ améliorer : ...\nEncouragement : ..."},
+        "etape3": {"titre": "3. Réaction", "type_etape": "champ_texte", "instruction": "Comment la personne a-t-elle réagi ?", "placeholder": "La réaction : ..."}
+      }
     }
   },
   "m37": {
@@ -3214,12 +3419,24 @@
     "defi3": {
       "titre": "Mission: Mini-Projet en 7 Jours",
       "scenario": "Tu vas mener un projet concret de A à Z.",
-      "instruction": "Définis un mini-projet réalisable en 7 jours (organiser un événement, créer du contenu, résoudre un problème, apprendre une compétence...). Étapes : J1-2 planification, J3-5 exécution, J6 finition, J7 bilan. Documente chaque étape."
+      "instruction": "Définis un mini-projet réalisable en 7 jours (organiser un événement, créer du contenu, résoudre un problème, apprendre une compétence...). Étapes : J1-2 planification, J3-5 exécution, J6 finition, J7 bilan. Documente chaque étape.",
+      "leconStrategique": "Mener un projet de A à Z est la meilleure école de leadership. Tu apprends la planification, l'exécution, la gestion des imprévus et le bilan. Chaque projet terminé te donne plus de confiance pour en mener de plus grands.",
+      "briefing": {
+        "etape1": {"titre": "1. Mon Projet", "type_etape": "champ_texte", "instruction": "Quel projet vas-tu mener ?", "placeholder": "Mon projet : ...\nObjectif final : ..."},
+        "etape2": {"titre": "2. Mon Planning", "type_etape": "champ_texte", "instruction": "Note tes étapes jour par jour.", "placeholder": "J1-2 : planifier...\nJ3-5 : exécuter...\nJ6 : finir...\nJ7 : bilan..."},
+        "etape3": {"titre": "3. Mon Bilan", "type_etape": "champ_texte", "instruction": "Comment ça s'est passé ?", "placeholder": "Résultat : ...\nJ'ai appris : ..."}
+      }
     },
     "defi4": {
       "titre": "Mission: Bilan de Projet",
       "scenario": "Tu vas analyser un projet passé pour en tirer des leçons.",
-      "instruction": "Pense à un projet que tu as mené (scolaire, perso...). Fais un bilan : 1) Objectif initial vs résultat, 2) Ce qui a bien fonctionné, 3) Ce qui a moins marché, 4) Ce que tu ferais différemment, 5) Une leçon clé pour tes futurs projets."
+      "instruction": "Pense à un projet que tu as mené (scolaire, perso...). Fais un bilan : 1) Objectif initial vs résultat, 2) Ce qui a bien fonctionné, 3) Ce qui a moins marché, 4) Ce que tu ferais différemment, 5) Une leçon clé pour tes futurs projets.",
+      "leconStrategique": "Les post-mortems sont pratiqués par toutes les grandes entreprises tech après chaque projet. Apprendre de ses expériences - succès ET échecs - est ce qui distingue les leaders qui progressent de ceux qui stagnent.",
+      "briefing": {
+        "etape1": {"titre": "1. Mon Projet", "type_etape": "champ_texte", "instruction": "Quel projet vas-tu analyser ?", "placeholder": "Je vais analyser..."},
+        "etape2": {"titre": "2. Mon Analyse", "type_etape": "champ_texte", "instruction": "Objectif vs résultat ? Ce qui a marché/moins marché ?", "placeholder": "Objectif : ...\nRésultat : ...\nBien : ...\nMoins bien : ..."},
+        "etape3": {"titre": "3. Mes Leçons", "type_etape": "champ_texte", "instruction": "Ce que tu ferais différemment ? Leçon clé ?", "placeholder": "Différemment : ...\nLeçon clé : ..."}
+      }
     }
   },
   "m38": {
@@ -3240,12 +3457,24 @@
     "defi3": {
       "titre": "Mission: Ton Premier Budget",
       "scenario": "Tu vas créer ton premier vrai budget.",
-      "instruction": "Note pendant 1 semaine TOUTES tes dépenses (même un café à 1€). Puis catégorise : besoins, envies, épargne. Analyse : où va vraiment ton argent ? Où pourrais-tu économiser ? Fixe-toi un objectif d'épargne (même petit)."
+      "instruction": "Note pendant 1 semaine TOUTES tes dépenses (même un café à 1€). Puis catégorise : besoins, envies, épargne. Analyse : où va vraiment ton argent ? Où pourrais-tu économiser ? Fixe-toi un objectif d'épargne (même petit).",
+      "leconStrategique": "La plupart des gens ne savent pas où va leur argent. Le simple fait de noter ses dépenses pendant 1 semaine change le comportement. C'est le premier pas vers la maîtrise financière. Les millionnaires font tous leurs comptes.",
+      "briefing": {
+        "etape1": {"titre": "1. Mes Dépenses", "type_etape": "champ_texte", "instruction": "Note toutes tes dépenses de la semaine.", "placeholder": "Lundi : ...\nMardi : ...\n(...)"},
+        "etape2": {"titre": "2. Catégorisation", "type_etape": "champ_texte", "instruction": "Classe en : besoins, envies, épargne.", "placeholder": "Besoins : ...€\nEnvies : ...€\nÉpargne : ...€"},
+        "etape3": {"titre": "3. Mon Objectif", "type_etape": "champ_texte", "instruction": "Où économiser ? Quel objectif d'épargne ?", "placeholder": "Je peux économiser sur...\nMon objectif : ...€/mois"}
+      }
     },
     "defi4": {
       "titre": "Mission: Le Défi des 48h",
       "scenario": "Tu vas tester une technique anti-achats impulsifs.",
-      "instruction": "Cette semaine, chaque fois que tu veux acheter quelque chose qui n'est pas un besoin, note-le mais attends 48h. Après 48h, demande-toi : je le veux toujours autant ? Combien d'achats as-tu évités ?"
+      "instruction": "Cette semaine, chaque fois que tu veux acheter quelque chose qui n'est pas un besoin, note-le mais attends 48h. Après 48h, demande-toi : je le veux toujours autant ? Combien d'achats as-tu évités ?",
+      "leconStrategique": "La règle des 48h est utilisée par les experts en finances personnelles. L'achat impulsif joue sur l'émotion du moment. Après 48h, le désir s'estompe souvent. Cette simple technique peut économiser des centaines d'euros par an.",
+      "briefing": {
+        "etape1": {"titre": "1. Mes Envies", "type_etape": "champ_texte", "instruction": "Qu'as-tu voulu acheter cette semaine ?", "placeholder": "1. ...\n2. ...\n3. ..."},
+        "etape2": {"titre": "2. Après 48h", "type_etape": "champ_texte", "instruction": "Que veux-tu toujours après 48h ?", "placeholder": "Je veux toujours : ...\nJe ne veux plus : ..."},
+        "etape3": {"titre": "3. Bilan", "type_etape": "champ_texte", "instruction": "Combien as-tu économisé ?", "placeholder": "J'ai évité : ...€\nMon ressenti : ..."}
+      }
     }
   },
   "m39": {
@@ -3266,12 +3495,24 @@
     "defi3": {
       "titre": "Mission: Simuler un Investissement",
       "scenario": "Tu vas visualiser la puissance des intérêts composés.",
-      "instruction": "Utilise un simulateur en ligne (cherche 'simulateur intérêts composés'). Simule : 50€/mois pendant 40 ans à 7%. Compare avec 100€/mois pendant 20 ans. Quelle surprise ! Note ce que tu découvres."
+      "instruction": "Utilise un simulateur en ligne (cherche 'simulateur intérêts composés'). Simule : 50€/mois pendant 40 ans à 7%. Compare avec 100€/mois pendant 20 ans. Quelle surprise ! Note ce que tu découvres.",
+      "leconStrategique": "La simulation révèle une vérité contre-intuitive : commencer tôt avec peu bat commencer tard avec beaucoup. Warren Buffett a dit : 'Quelqu'un est assis à l'ombre aujourd'hui parce que quelqu'un a planté un arbre il y a longtemps.' Plante ton arbre maintenant.",
+      "briefing": {
+        "etape1": {"titre": "1. Simulation 1", "type_etape": "champ_texte", "instruction": "50€/mois pendant 40 ans à 7% = ?", "placeholder": "Résultat : ...€"},
+        "etape2": {"titre": "2. Simulation 2", "type_etape": "champ_texte", "instruction": "100€/mois pendant 20 ans à 7% = ?", "placeholder": "Résultat : ...€"},
+        "etape3": {"titre": "3. Ma Découverte", "type_etape": "champ_texte", "instruction": "Qu'as-tu découvert ? Que vas-tu faire ?", "placeholder": "Je découvre que...\nJe vais..."}
+      }
     },
     "defi4": {
       "titre": "Mission: Comprendre les Placements",
       "scenario": "Tu vas démystifier les différents types d'investissement.",
-      "instruction": "Fais des recherches sur 3 types de placements : Livret A, Assurance-vie, ETF (actions). Pour chacun note : niveau de risque, rendement moyen, accessibilité. Lequel te semble le plus adapté pour commencer ?"
+      "instruction": "Fais des recherches sur 3 types de placements : Livret A, Assurance-vie, ETF (actions). Pour chacun note : niveau de risque, rendement moyen, accessibilité. Lequel te semble le plus adapté pour commencer ?",
+      "leconStrategique": "L'éducation financière n'est pas enseignée à l'école mais elle est cruciale. Comprendre les différences entre les placements te permet de faire des choix éclairés. Commencer tôt, même avec peu, est le meilleur investissement.",
+      "briefing": {
+        "etape1": {"titre": "1. Livret A", "type_etape": "champ_texte", "instruction": "Risque, rendement, accessibilité ?", "placeholder": "Risque : ...\nRendement : ...\nAccessibilité : ..."},
+        "etape2": {"titre": "2. Assurance-vie", "type_etape": "champ_texte", "instruction": "Risque, rendement, accessibilité ?", "placeholder": "Risque : ...\nRendement : ...\nAccessibilité : ..."},
+        "etape3": {"titre": "3. ETF", "type_etape": "champ_texte", "instruction": "Risque, rendement, accessibilité ? Lequel pour commencer ?", "placeholder": "Risque : ...\nRendement : ...\nPour commencer : ..."}
+      }
     }
   },
   "m40": {
@@ -3292,12 +3533,24 @@
     "defi3": {
       "titre": "Mission: Trouve un Problème à Résoudre",
       "scenario": "Tout business commence par un problème.",
-      "instruction": "Cette semaine, note 5 problèmes/frustrations que toi ou ton entourage rencontrez (quelque chose qui ennuie, prend trop de temps, coûte trop cher, n'existe pas...). Pour chacun, imagine une solution. Laquelle serait la plus viable ?"
+      "instruction": "Cette semaine, note 5 problèmes/frustrations que toi ou ton entourage rencontrez (quelque chose qui ennuie, prend trop de temps, coûte trop cher, n'existe pas...). Pour chacun, imagine une solution. Laquelle serait la plus viable ?",
+      "leconStrategique": "Richard Branson : 'Les opportunités d'affaires sont comme des bus, il y en a toujours un autre qui arrive.' Les meilleurs entrepreneurs ne cherchent pas des 'idées géniales' - ils observent les problèmes autour d'eux et proposent des solutions.",
+      "briefing": {
+        "etape1": {"titre": "1. Mes 5 Problèmes", "type_etape": "champ_texte", "instruction": "Note 5 problèmes/frustrations.", "placeholder": "1. ...\n2. ...\n3. ...\n4. ...\n5. ..."},
+        "etape2": {"titre": "2. Mes Solutions", "type_etape": "champ_texte", "instruction": "Une solution pour chaque problème.", "placeholder": "Solution 1 : ...\nSolution 2 : ...\n(...)"},
+        "etape3": {"titre": "3. La Plus Viable", "type_etape": "champ_texte", "instruction": "Laquelle est la plus viable ? Pourquoi ?", "placeholder": "La plus viable : ...\nParce que..."}
+      }
     },
     "defi4": {
       "titre": "Mission: Mini Business Model",
       "scenario": "Tu vas structurer une idée comme un vrai entrepreneur.",
-      "instruction": "Prends l'idée la plus prometteuse de ta mission précédente. Réponds à : 1) Quel problème ça résout ? 2) Pour qui (cible) ? 3) Comment tu ferais de l'argent ? 4) De quoi tu as besoin pour commencer ? C'est un mini business model !"
+      "instruction": "Prends l'idée la plus prometteuse de ta mission précédente. Réponds à : 1) Quel problème ça résout ? 2) Pour qui (cible) ? 3) Comment tu ferais de l'argent ? 4) De quoi tu as besoin pour commencer ? C'est un mini business model !",
+      "leconStrategique": "Le Business Model Canvas est utilisé par toutes les startups. Répondre à ces 4 questions simples clarifie 80% de ton idée. Beaucoup d'entrepreneurs échouent car ils créent avant de réfléchir à qui va payer et pourquoi.",
+      "briefing": {
+        "etape1": {"titre": "1. Mon Idée", "type_etape": "champ_texte", "instruction": "Quel problème résout-elle ? Pour qui ?", "placeholder": "Problème : ...\nCible : ..."},
+        "etape2": {"titre": "2. Mon Business", "type_etape": "champ_texte", "instruction": "Comment ferais-tu de l'argent ?", "placeholder": "Je gagnerais de l'argent en..."},
+        "etape3": {"titre": "3. Pour Commencer", "type_etape": "champ_texte", "instruction": "De quoi as-tu besoin pour commencer ?", "placeholder": "J'aurais besoin de..."}
+      }
     }
   },
   "m41": {
@@ -3318,12 +3571,24 @@
     "defi3": {
       "titre": "Mission: Ton CV Première Version",
       "scenario": "Tu vas créer (ou améliorer) ton CV.",
-      "instruction": "Crée un CV d'1 page max : coordonnées, formation, expériences (jobs, stages, bénévolat, projets), compétences, langues, centres d'intérêt pertinents. Utilise des verbes d'action (j'ai 'créé', 'organisé', 'géré'...). Demande un avis à un adulte."
+      "instruction": "Crée un CV d'1 page max : coordonnées, formation, expériences (jobs, stages, bénévolat, projets), compétences, langues, centres d'intérêt pertinents. Utilise des verbes d'action (j'ai 'créé', 'organisé', 'géré'...). Demande un avis à un adulte.",
+      "leconStrategique": "Ton CV est ta carte de visite professionnelle. Les verbes d'action montrent l'impact : 'J'ai créé', 'J'ai dirigé', 'J'ai augmenté'. Un bon CV ne liste pas des tâches - il raconte des accomplissements. Demander un avis externe te permet de voir ce que tu ne vois pas toi-même.",
+      "briefing": {
+        "etape1": {"titre": "1. Structure", "type_etape": "champ_texte", "instruction": "Liste les sections de ton CV.", "placeholder": "Coordonnées : ...\nFormation : ...\nExpériences : ...\nCompétences : ..."},
+        "etape2": {"titre": "2. Verbes d'Action", "type_etape": "champ_texte", "instruction": "Reformule tes expériences avec des verbes d'action.", "placeholder": "J'ai créé...\nJ'ai organisé...\nJ'ai géré..."},
+        "etape3": {"titre": "3. Avis Externe", "type_etape": "champ_texte", "instruction": "Qu'a dit l'adulte consulté ?", "placeholder": "Feedback reçu : ...\nAméliorations : ..."}
+      }
     },
     "defi4": {
       "titre": "Mission: Prépare Ton Pitch",
       "scenario": "Tu vas créer ton 'parlez-moi de vous'.",
-      "instruction": "Écris et répète un pitch de 2 minutes sur toi. Structure : 1) Ton nom et situation actuelle, 2) 2-3 expériences/compétences clés, 3) Tes objectifs/ce que tu cherches. Enregistre-toi et réécoute. Améliore jusqu'à ce que ce soit fluide et naturel."
+      "instruction": "Écris et répète un pitch de 2 minutes sur toi. Structure : 1) Ton nom et situation actuelle, 2) 2-3 expériences/compétences clés, 3) Tes objectifs/ce que tu cherches. Enregistre-toi et réécoute. Améliore jusqu'à ce que ce soit fluide et naturel.",
+      "leconStrategique": "L'elevator pitch doit sembler naturel mais il est préparé. Les meilleurs communicants répètent leur pitch jusqu'à ce qu'il devienne automatique. Ainsi, sous pression, les mots viennent naturellement. Ce n'est pas tricher - c'est être préparé.",
+      "briefing": {
+        "etape1": {"titre": "1. Mon Pitch", "type_etape": "champ_texte", "instruction": "Écris ton pitch de 2 minutes.", "placeholder": "Je m'appelle... Actuellement je...\nMes expériences clés : ...\nMon objectif : ..."},
+        "etape2": {"titre": "2. Enregistrement", "type_etape": "champ_texte", "instruction": "Enregistre-toi. Qu'as-tu remarqué ?", "placeholder": "En me réécoutant, j'ai remarqué..."},
+        "etape3": {"titre": "3. Version Finale", "type_etape": "champ_texte", "instruction": "Ton pitch amélioré après plusieurs essais.", "placeholder": "Version finale : ..."}
+      }
     }
   },
   "m42": {
@@ -3344,12 +3609,24 @@
     "defi3": {
       "titre": "Mission: Cartographie Ton Réseau",
       "scenario": "Tu vas prendre conscience du réseau que tu as déjà.",
-      "instruction": "Liste tous les adultes que tu connais (famille, amis des parents, profs, voisins, anciens collègues de jobs...). Pour chacun, note son métier/secteur. Tu seras surpris(e) : ton réseau est déjà plus grand que tu ne penses ! Qui pourrait être utile pour ton projet ?"
+      "instruction": "Liste tous les adultes que tu connais (famille, amis des parents, profs, voisins, anciens collègues de jobs...). Pour chacun, note son métier/secteur. Tu seras surpris(e) : ton réseau est déjà plus grand que tu ne penses ! Qui pourrait être utile pour ton projet ?",
+      "leconStrategique": "La théorie des 6 degrés de séparation dit que tu es à 6 connexions de n'importe qui dans le monde. Ton réseau de premier cercle ouvre des portes vers des milliers de personnes. Souvent, on ne réalise pas combien de contacts utiles on a déjà.",
+      "briefing": {
+        "etape1": {"titre": "1. Ma Liste", "type_etape": "champ_texte", "instruction": "Liste tous les adultes que tu connais.", "placeholder": "Famille : ...\nAmis des parents : ...\nProfs : ...\nVoisins : ..."},
+        "etape2": {"titre": "2. Leurs Métiers", "type_etape": "champ_texte", "instruction": "Note le métier/secteur de chacun.", "placeholder": "Personne 1 : métier...\nPersonne 2 : métier...\n(...)"},
+        "etape3": {"titre": "3. Opportunités", "type_etape": "champ_texte", "instruction": "Qui pourrait être utile pour ton projet ?", "placeholder": "Pour mon projet, je pourrais contacter..."}
+      }
     },
     "defi4": {
       "titre": "Mission: Premier Pas LinkedIn",
       "scenario": "LinkedIn est l'outil n°1 du networking professionnel.",
-      "instruction": "Crée ou optimise ton profil LinkedIn : photo pro (pas de selfie), titre accrocheur (pas juste 'Étudiant'), résumé qui montre ta valeur. Puis connecte-toi avec 5 personnes de ton réseau existant. C'est le début de ta présence pro en ligne !"
+      "instruction": "Crée ou optimise ton profil LinkedIn : photo pro (pas de selfie), titre accrocheur (pas juste 'Étudiant'), résumé qui montre ta valeur. Puis connecte-toi avec 5 personnes de ton réseau existant. C'est le début de ta présence pro en ligne !",
+      "leconStrategique": "LinkedIn est devenu incontournable. Les recruteurs y passent des heures. Un profil optimisé peut attirer des opportunités vers toi sans que tu postules. Ta photo professionnelle augmente de 14x tes chances d'être vu. Commence tôt, construis ta présence.",
+      "briefing": {
+        "etape1": {"titre": "1. Mon Profil", "type_etape": "champ_texte", "instruction": "Décris ton profil : photo, titre, résumé.", "placeholder": "Photo : ...\nTitre : ...\nRésumé : ..."},
+        "etape2": {"titre": "2. Mes Connexions", "type_etape": "champ_texte", "instruction": "Avec qui t'es-tu connecté ?", "placeholder": "1. ...\n2. ...\n3. ...\n4. ...\n5. ..."},
+        "etape3": {"titre": "3. Résultat", "type_etape": "champ_texte", "instruction": "Comment s'est passée cette première étape ?", "placeholder": "J'ai appris que... Je vais continuer à..."}
+      }
     }
   },
   "m43": {
@@ -3370,12 +3647,24 @@
     "defi3": {
       "titre": "Mission: Interview d'un Junior",
       "scenario": "Tu vas apprendre de quelqu'un qui a récemment vécu l'entrée dans le monde pro.",
-      "instruction": "Trouve quelqu'un qui a commencé à travailler dans les 2 dernières années. Pose-lui : Qu'est-ce qui t'a le plus surpris ? Qu'aurais-tu aimé savoir avant ? Quels conseils pour quelqu'un qui va commencer ? Note ses réponses précieuses."
+      "instruction": "Trouve quelqu'un qui a commencé à travailler dans les 2 dernières années. Pose-lui : Qu'est-ce qui t'a le plus surpris ? Qu'aurais-tu aimé savoir avant ? Quels conseils pour quelqu'un qui va commencer ? Note ses réponses précieuses.",
+      "leconStrategique": "L'expérience des autres est un raccourci précieux. Quelqu'un qui vient de vivre l'entrée dans le monde pro a des insights que les vétérans ont oubliés. Ces conseils 'frais' sont souvent les plus pertinents pour quelqu'un qui va bientôt commencer.",
+      "briefing": {
+        "etape1": {"titre": "1. Ma Cible", "type_etape": "champ_texte", "instruction": "Qui as-tu interviewé ? Quel job ?", "placeholder": "J'ai parlé à... qui fait..."},
+        "etape2": {"titre": "2. Ses Réponses", "type_etape": "champ_texte", "instruction": "Ses réponses aux 3 questions.", "placeholder": "Surprise : ...\nAurait aimé savoir : ...\nConseils : ..."},
+        "etape3": {"titre": "3. Mes Takeaways", "type_etape": "champ_texte", "instruction": "Qu'as-tu appris de plus important ?", "placeholder": "Je retiens que..."}
+      }
     },
     "defi4": {
       "titre": "Mission: Tes 90 Premiers Jours",
       "scenario": "Tu vas planifier ton entrée dans le monde pro.",
-      "instruction": "Imagine que tu commences un nouveau job/stage lundi. Planifie tes 90 premiers jours : Semaines 1-2 (observer et apprendre), Semaines 3-6 (premiers projets, créer des liens), Semaines 7-12 (apporter de la valeur visible). Note 3 actions concrètes pour chaque phase."
+      "instruction": "Imagine que tu commences un nouveau job/stage lundi. Planifie tes 90 premiers jours : Semaines 1-2 (observer et apprendre), Semaines 3-6 (premiers projets, créer des liens), Semaines 7-12 (apporter de la valeur visible). Note 3 actions concrètes pour chaque phase.",
+      "leconStrategique": "Les 90 premiers jours façonnent ta réputation pour des années. Michael Watkins (Harvard) a écrit un livre entier sur ce sujet. Les meilleurs professionnels ne laissent pas cette période au hasard - ils la planifient. Tu as maintenant un avantage sur 90% des gens qui démarrent.",
+      "briefing": {
+        "etape1": {"titre": "1. Semaines 1-2", "type_etape": "champ_texte", "instruction": "3 actions pour observer et apprendre.", "placeholder": "1. ...\n2. ...\n3. ..."},
+        "etape2": {"titre": "2. Semaines 3-6", "type_etape": "champ_texte", "instruction": "3 actions pour tes premiers projets et liens.", "placeholder": "1. ...\n2. ...\n3. ..."},
+        "etape3": {"titre": "3. Semaines 7-12", "type_etape": "champ_texte", "instruction": "3 actions pour apporter de la valeur visible.", "placeholder": "1. ...\n2. ...\n3. ..."}
+      }
     }
   },
   "m44": {
@@ -3398,12 +3687,51 @@
     "defi3": {
       "titre": "Mission: Respiration Anti-Stress",
       "scenario": "La respiration est ton outil anti-stress n°1, toujours avec toi.",
-      "instruction": "Pratique la technique 4-7-8 : Inspire par le nez pendant 4 secondes, retiens ta respiration pendant 7 secondes, expire lentement par la bouche pendant 8 secondes. Fais 4 cycles. Note comment tu te sens avant et après. Utilise cette technique avant un contrôle ou une situation stressante !"
+      "instruction": "Pratique la technique 4-7-8 : Inspire par le nez pendant 4 secondes, retiens ta respiration pendant 7 secondes, expire lentement par la bouche pendant 8 secondes. Fais 4 cycles. Note comment tu te sens avant et après. Utilise cette technique avant un contrôle ou une situation stressante !",
+      "leconStrategique": "La respiration 4-7-8 active ton système nerveux parasympathique, celui qui te calme. En 60 secondes, tu peux réduire ton stress de moitié. Les Navy SEALs utilisent des techniques similaires en situation de combat. Tu as maintenant un outil que tu peux utiliser n'importe où, n'importe quand : avant un exam, une présentation, ou un moment difficile.",
+      "briefing": {
+        "etape1": {
+          "titre": "1. Comprendre La Technique",
+          "type_etape": "texte_guide",
+          "instruction": "La technique 4-7-8 : Inspire 4 secondes, Retiens 7 secondes, Expire 8 secondes. L'expiration longue est la clé : elle force ton corps à se calmer."
+        },
+        "etape2": {
+          "titre": "2. Pratiquer",
+          "type_etape": "validation_case",
+          "instruction": "J'ai fait 4 cycles complets de respiration 4-7-8 et j'ai noté comment je me sentais avant et après."
+        },
+        "etape3": {
+          "titre": "3. Situation Réelle",
+          "type_etape": "champ_texte",
+          "instruction": "Décris une situation stressante où tu pourrais utiliser cette technique.",
+          "placeholder": "Je pourrais l'utiliser quand..."
+        }
+      }
     },
     "defi4": {
       "titre": "Mission: Ma Boîte à Outils Anti-Stress",
       "scenario": "Chacun a ses propres techniques pour se calmer.",
-      "instruction": "Crée ta liste personnelle de 5 techniques anti-stress qui marchent pour TOI : sport, musique, dessin, marche, parler à quelqu'un, jeux vidéo relaxants, etc. Pour chaque technique, note dans quelle situation elle est la plus utile. Garde cette liste accessible pour les moments difficiles !"
+      "instruction": "Crée ta liste personnelle de 5 techniques anti-stress qui marchent pour TOI : sport, musique, dessin, marche, parler à quelqu'un, jeux vidéo relaxants, etc. Pour chaque technique, note dans quelle situation elle est la plus utile. Garde cette liste accessible pour les moments difficiles !",
+      "leconStrategique": "Le stress n'est pas mauvais en soi - c'est ta façon de le gérer qui compte. Les personnes résilientes ont une 'boîte à outils' : plusieurs techniques qu'elles utilisent selon la situation. Ce qui marche pour ton ami ne marche pas forcément pour toi. L'important est de CONNAÎTRE ce qui te calme et d'y avoir accès rapidement.",
+      "briefing": {
+        "etape1": {
+          "titre": "1. Identifier Mes Techniques",
+          "type_etape": "texte_guide",
+          "instruction": "Pense à ce qui te calme : activité physique, musique, créativité, nature, parler à quelqu'un, respiration, jeux, lecture... Liste 5 choses qui marchent pour TOI."
+        },
+        "etape2": {
+          "titre": "2. Ma Liste",
+          "type_etape": "champ_texte",
+          "instruction": "Écris tes 5 techniques anti-stress personnelles.",
+          "placeholder": "1. ...\n2. ...\n3. ...\n4. ...\n5. ..."
+        },
+        "etape3": {
+          "titre": "3. Quand Les Utiliser",
+          "type_etape": "champ_texte",
+          "instruction": "Pour chaque technique, note dans quelle situation elle est la plus efficace.",
+          "placeholder": "Technique 1 → Quand je suis..."
+        }
+      }
     }
   },
   "m45": {
@@ -3426,12 +3754,50 @@
     "defi3": {
       "titre": "Mission: Lever la Main",
       "scenario": "Le premier pas vers l'aisance à l'oral : participer en classe.",
-      "instruction": "Cette semaine, fixe-toi un objectif : lever la main au moins 1 fois par jour en classe. Pas besoin d'avoir LA réponse parfaite, une question ou une contribution suffit. Note chaque jour : l'as-tu fait ? Comment t'es-tu senti avant/après ?"
+      "instruction": "Cette semaine, fixe-toi un objectif : lever la main au moins 1 fois par jour en classe. Pas besoin d'avoir LA réponse parfaite, une question ou une contribution suffit. Note chaque jour : l'as-tu fait ? Comment t'es-tu senti avant/après ?",
+      "leconStrategique": "Le courage se développe par l'action, pas par l'attente. Chaque fois que tu lèves la main, tu reprogrammes ton cerveau : 'ce n'est pas si dangereux'. Après 10 fois, ça devient naturel. Les meilleurs orateurs ont tous commencé par des petits pas comme celui-ci. La perfection n'existe pas - l'important est de commencer.",
+      "briefing": {
+        "etape1": {
+          "titre": "1. L'Objectif",
+          "type_etape": "texte_guide",
+          "instruction": "Cette semaine : lever la main au moins 1 fois par jour en classe. Pas besoin d'avoir la réponse parfaite - une question ou un commentaire suffit !"
+        },
+        "etape2": {
+          "titre": "2. Mon Suivi",
+          "type_etape": "validation_case",
+          "instruction": "J'ai levé la main au moins 1 fois aujourd'hui en classe."
+        },
+        "etape3": {
+          "titre": "3. Mon Ressenti",
+          "type_etape": "champ_texte",
+          "instruction": "Comment t'es-tu senti avant et après avoir levé la main ?",
+          "placeholder": "Avant je ressentais... Après j'ai ressenti..."
+        }
+      }
     },
     "defi4": {
       "titre": "Mission: Mon Pitch de 60 Secondes",
       "scenario": "Savoir te présenter clairement est une compétence clé.",
-      "instruction": "Prépare et entraîne-toi à faire un pitch de 60 secondes sur toi : Qui tu es, ce qui te passionne, ce que tu veux faire. Chronomètre-toi ! Entraîne-toi devant un miroir ou filme-toi. L'objectif : être clair, naturel, et donner envie d'en savoir plus sur toi."
+      "instruction": "Prépare et entraîne-toi à faire un pitch de 60 secondes sur toi : Qui tu es, ce qui te passionne, ce que tu veux faire. Chronomètre-toi ! Entraîne-toi devant un miroir ou filme-toi. L'objectif : être clair, naturel, et donner envie d'en savoir plus sur toi.",
+      "leconStrategique": "Le 'pitch elevator' est une compétence utilisée par tous les professionnels. En 60 secondes, tu dois captiver l'attention. La structure gagnante : Accroche, Qui tu es, Ta passion/valeur, Ce que tu cherches. Avec de la pratique, tu pourras te présenter avec assurance dans n'importe quelle situation : entretien, rencontre, networking.",
+      "briefing": {
+        "etape1": {
+          "titre": "1. La Structure",
+          "type_etape": "texte_guide",
+          "instruction": "Un bon pitch de 60 secondes : (1) Ton prénom et une accroche, (2) Ce qui te passionne, (3) Ce que tu fais ou veux faire, (4) Ce que tu recherches ou offres."
+        },
+        "etape2": {
+          "titre": "2. Mon Pitch",
+          "type_etape": "champ_texte",
+          "instruction": "Écris ton pitch de 60 secondes.",
+          "placeholder": "Salut, je suis... Ce qui me passionne c'est..."
+        },
+        "etape3": {
+          "titre": "3. Entraînement",
+          "type_etape": "validation_case",
+          "instruction": "Je me suis entraîné(e) à dire mon pitch à voix haute (devant un miroir ou en me filmant) et j'ai vérifié qu'il fait moins de 60 secondes."
+        }
+      }
     }
   },
   "m46": {
@@ -3454,12 +3820,53 @@
     "defi3": {
       "titre": "Mission: Problème = Opportunité",
       "scenario": "Les meilleures idées business viennent de vrais problèmes du quotidien.",
-      "instruction": "Pendant 3 jours, note tous les petits problèmes ou frustrations que tu rencontres (ou que tu observes chez les autres). À la fin, choisis-en un et imagine 3 solutions possibles. Félicitations, tu viens de faire ta première recherche d'opportunité !"
+      "instruction": "Pendant 3 jours, note tous les petits problèmes ou frustrations que tu rencontres (ou que tu observes chez les autres). À la fin, choisis-en un et imagine 3 solutions possibles. Félicitations, tu viens de faire ta première recherche d'opportunité !",
+      "leconStrategique": "Uber est né d'une frustration : trouver un taxi à Paris. Airbnb d'un problème : payer son loyer. Les plus grandes entreprises résolvent des problèmes réels. Un entrepreneur ne crée pas des besoins - il trouve des solutions à des problèmes existants. En observant les frustrations autour de toi, tu développes un 'œil d'entrepreneur'.",
+      "briefing": {
+        "etape1": {
+          "titre": "1. Observer Les Problèmes",
+          "type_etape": "texte_guide",
+          "instruction": "Pendant 3 jours, note chaque petit problème ou frustration que tu rencontres ou observes : file d'attente, objet mal conçu, service manquant, temps perdu..."
+        },
+        "etape2": {
+          "titre": "2. Ma Liste De Problèmes",
+          "type_etape": "champ_texte",
+          "instruction": "Liste au moins 5 problèmes/frustrations que tu as observés.",
+          "placeholder": "1. ...\n2. ...\n3. ...\n4. ...\n5. ..."
+        },
+        "etape3": {
+          "titre": "3. Mes Solutions",
+          "type_etape": "champ_texte",
+          "instruction": "Choisis un problème et imagine 3 solutions possibles.",
+          "placeholder": "Problème choisi : ...\nSolution 1 : ...\nSolution 2 : ...\nSolution 3 : ..."
+        }
+      }
     },
     "defi4": {
       "titre": "Mission: Mini Business Plan",
       "scenario": "Transforme une idée en projet concret.",
-      "instruction": "Prends une de tes idées et réponds à ces questions : Quel problème ça résout ? Pour qui ? Comment ça marche concrètement ? Combien ça coûterait de démarrer ? Comment tu gagnerais de l'argent ? Même si ce n'est qu'un exercice, tu apprends à structurer une idée !"
+      "instruction": "Prends une de tes idées et réponds à ces questions : Quel problème ça résout ? Pour qui ? Comment ça marche concrètement ? Combien ça coûterait de démarrer ? Comment tu gagnerais de l'argent ? Même si ce n'est qu'un exercice, tu apprends à structurer une idée !",
+      "leconStrategique": "Un business plan n'est pas un document ennuyeux - c'est une feuille de route. Les 5 questions clés : (1) Quel problème ? (2) Pour qui ? (3) Comment ? (4) Combien ? (5) Comment gagner ? Ces questions forcent à passer de l'idée vague au projet concret. Même les plus grandes startups ont commencé par répondre à ces questions simples.",
+      "briefing": {
+        "etape1": {
+          "titre": "1. Le Problème Et La Cible",
+          "type_etape": "champ_texte",
+          "instruction": "Quel problème ton idée résout ? Pour qui (ta cible) ?",
+          "placeholder": "Problème : ...\nPour qui : ..."
+        },
+        "etape2": {
+          "titre": "2. La Solution",
+          "type_etape": "champ_texte",
+          "instruction": "Comment ça marche concrètement ? Décris ta solution.",
+          "placeholder": "Ma solution fonctionne comme ça..."
+        },
+        "etape3": {
+          "titre": "3. L'Argent",
+          "type_etape": "champ_texte",
+          "instruction": "Combien ça coûterait de démarrer ? Comment tu gagnerais de l'argent ?",
+          "placeholder": "Pour démarrer il faudrait...\nJe gagnerais de l'argent en..."
+        }
+      }
     }
   },
   "m47": {
@@ -3482,12 +3889,52 @@
     "defi3": {
       "titre": "Mission: Mon Budget Réel",
       "scenario": "Comprendre où va ton argent est la première étape.",
-      "instruction": "Pendant 1 semaine, note TOUTES tes dépenses (même le petit snack). À la fin, catégorise : nourriture, loisirs, transports, etc. Analyse : où va le plus d'argent ? Y a-t-il des dépenses inutiles ? C'est le début de la maîtrise de ton budget !"
+      "instruction": "Pendant 1 semaine, note TOUTES tes dépenses (même le petit snack). À la fin, catégorise : nourriture, loisirs, transports, etc. Analyse : où va le plus d'argent ? Y a-t-il des dépenses inutiles ? C'est le début de la maîtrise de ton budget !",
+      "leconStrategique": "La règle 50/30/20 est utilisée par les experts financiers : 50% besoins, 30% envies, 20% épargne. Mais la première étape est de SAVOIR où va ton argent. La plupart des gens sont surpris de voir combien ils dépensent en 'petites choses'. Cette conscience est le premier pas vers le contrôle financier.",
+      "briefing": {
+        "etape1": {
+          "titre": "1. Tracker Mes Dépenses",
+          "type_etape": "texte_guide",
+          "instruction": "Pendant 1 semaine, note CHAQUE dépense : montant, date, catégorie. Même les petites choses (bonbons, apps, transports...)."
+        },
+        "etape2": {
+          "titre": "2. Mes Dépenses",
+          "type_etape": "champ_texte",
+          "instruction": "Liste tes principales dépenses de la semaine et leur catégorie.",
+          "placeholder": "- ... € : ... (catégorie)\n- ... € : ... (catégorie)"
+        },
+        "etape3": {
+          "titre": "3. Mon Analyse",
+          "type_etape": "champ_texte",
+          "instruction": "Où va le plus d'argent ? Y a-t-il des dépenses inutiles ?",
+          "placeholder": "Le plus gros poste est...\nJe pourrais économiser sur..."
+        }
+      }
     },
     "defi4": {
       "titre": "Mission: Repas Solo",
       "scenario": "Savoir cuisiner des repas simples et équilibrés = indépendance + économies.",
-      "instruction": "Cette semaine, prépare 2 repas complets toi-même (entrée ou dessert + plat). Pas de plats tout prêts ! Planifie, fais les courses, cuisine. Calcule le coût par repas. Bonus : prends une photo de tes créations. Tu viens de gagner en autonomie !"
+      "instruction": "Cette semaine, prépare 2 repas complets toi-même (entrée ou dessert + plat). Pas de plats tout prêts ! Planifie, fais les courses, cuisine. Calcule le coût par repas. Bonus : prends une photo de tes créations. Tu viens de gagner en autonomie !",
+      "leconStrategique": "Cuisiner soi-même coûte 3 à 5 fois moins cher que manger dehors ou acheter des plats préparés. C'est aussi meilleur pour la santé. Les adultes les plus épanouis savent préparer au moins 5-10 repas de base. Commence maintenant : c'est une compétence pour la vie.",
+      "briefing": {
+        "etape1": {
+          "titre": "1. Planifier",
+          "type_etape": "champ_texte",
+          "instruction": "Quel(s) repas vas-tu préparer ? Liste les ingrédients nécessaires.",
+          "placeholder": "Repas 1 : ...\nIngrédients : ..."
+        },
+        "etape2": {
+          "titre": "2. Cuisiner",
+          "type_etape": "validation_case",
+          "instruction": "J'ai préparé au moins 2 repas complets cette semaine (pas de plats tout prêts !)."
+        },
+        "etape3": {
+          "titre": "3. Calculer",
+          "type_etape": "champ_texte",
+          "instruction": "Calcule le coût par repas. Compare avec un repas au restaurant.",
+          "placeholder": "Mon repas m'a coûté ... €\nAu restaurant ça coûterait environ ... €"
+        }
+      }
     }
   }
 }

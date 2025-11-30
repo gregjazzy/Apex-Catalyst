@@ -39,6 +39,79 @@ def clean_text_for_tts(text):
     text = text.replace('–', '-')  # Tiret moyen
     text = text.replace('…', '...')  # Points de suspension
     
+    # === NOUVEAUX NETTOYAGES TTS ===
+    
+    # Flèches → texte naturel
+    text = text.replace('→', ', ')
+    text = text.replace('←', ', ')
+    text = text.replace('↓', ', ')
+    text = text.replace('↑', ', ')
+    
+    # Emojis de statut (problématiques car lus comme "red cross", "green check")
+    text = text.replace('❌', '')
+    text = text.replace('✅', '')
+    text = text.replace('⚠️', '')
+    
+    # Emojis décoratifs (supprimer pour audio propre)
+    text = text.replace('💡', '')
+    text = text.replace('🎯', '')
+    text = text.replace('📝', '')
+    text = text.replace('⭐', '')
+    text = text.replace('🔥', '')
+    text = text.replace('✨', '')
+    text = text.replace('😰', '')
+    text = text.replace('🎉', '')
+    text = text.replace('🏃', '')
+    text = text.replace('✂️', '')
+    text = text.replace('📊', '')
+    text = text.replace('🤔', '')
+    text = text.replace('🔍', '')
+    
+    # Combinaisons problématiques
+    text = text.replace('!...', '!')
+    text = text.replace('...!', '!')
+    text = text.replace('?...', '?')
+    text = text.replace('...?', '?')
+    
+    # === NUMBERS AND UNITS ===
+    
+    # Multipliers (3X → 3 times)
+    text = re.sub(r'(\d+)X', r'\1 times', text)
+    text = re.sub(r'(\d+)x', r'\1 times', text)
+    
+    # Fractions (80/20 → 80 20)
+    text = text.replace('80/20', 'eighty twenty')
+    
+    # Hours (14h → 14 hours, but also handle PM format)
+    text = re.sub(r'(\d+)h(\d+)', r'\1 hours \2', text)
+    text = re.sub(r'(\d+)h\b', r'\1 hours', text)
+    
+    # Minutes (30 min → 30 minutes)
+    text = re.sub(r'(\d+) ?min\b', r'\1 minutes', text)
+    
+    # Seconds (30 sec → 30 seconds)
+    text = re.sub(r'(\d+) ?sec\b', r'\1 seconds', text)
+    
+    # === "1" → "one" or "a/an" ===
+    
+    # Words that sound better with "a/an" instead of "one"
+    # "1 person" → "one person" (for counting)
+    # But in English, TTS usually handles "1" well, so we just convert to "one"
+    
+    # Words starting with vowel sounds → "an"
+    vowel_words = [
+        'hour', 'hours', 'idea', 'ideas', 'option', 'options',
+        'activity', 'activities', 'action', 'actions', 'emotion', 'emotions',
+        'error', 'errors', 'example', 'examples', 'expert', 'experts'
+    ]
+    
+    # Replace "1 [vowel_word]" with "one [word]"
+    for mot in vowel_words:
+        text = re.sub(rf'\b1 {mot}\b', f'one {mot}', text, flags=re.IGNORECASE)
+    
+    # Replace other "1 [word]" with "one [word]"
+    text = re.sub(r'\b1 ([a-zA-Z]+)\b', r'one \1', text)
+    
     # Enlever double espaces
     text = re.sub(r'\s+', ' ', text)
     

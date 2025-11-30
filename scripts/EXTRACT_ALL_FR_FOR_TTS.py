@@ -39,6 +39,85 @@ def clean_text_for_tts(text):
     text = text.replace('–', '-')  # Tiret moyen
     text = text.replace('…', '...')  # Points de suspension
     
+    # === NOUVEAUX NETTOYAGES TTS ===
+    
+    # Flèches → texte naturel
+    text = text.replace('→', ', ')
+    text = text.replace('←', ', ')
+    text = text.replace('↓', ', ')
+    text = text.replace('↑', ', ')
+    
+    # Emojis de statut (problématiques car lus comme "croix rouge", "coche verte")
+    text = text.replace('❌', '')
+    text = text.replace('✅', '')
+    text = text.replace('⚠️', '')
+    
+    # Emojis décoratifs (supprimer pour audio propre)
+    text = text.replace('💡', '')
+    text = text.replace('🎯', '')
+    text = text.replace('📝', '')
+    text = text.replace('⭐', '')
+    text = text.replace('🔥', '')
+    text = text.replace('✨', '')
+    text = text.replace('😰', '')
+    text = text.replace('🎉', '')
+    text = text.replace('🏃', '')
+    text = text.replace('✂️', '')
+    text = text.replace('📊', '')
+    text = text.replace('🤔', '')
+    text = text.replace('🔍', '')
+    
+    # Combinaisons problématiques
+    text = text.replace('!...', '!')
+    text = text.replace('...!', '!')
+    text = text.replace('?...', '?')
+    text = text.replace('...?', '?')
+    
+    # === NOMBRES ET UNITÉS ===
+    
+    # Multiplicateurs (3X → 3 fois)
+    text = re.sub(r'(\d+)X', r'\1 fois', text)
+    text = re.sub(r'(\d+)x', r'\1 fois', text)
+    
+    # Fractions (80/20 → 80 20)
+    text = text.replace('80/20', 'quatre-vingt vingt')
+    
+    # Heures (14h → 14 heures, 15h30 → 15 heures 30)
+    text = re.sub(r'(\d+)h(\d+)', r'\1 heures \2', text)
+    text = re.sub(r'(\d+)h\b', r'\1 heures', text)
+    
+    # Minutes (30 min → 30 minutes)
+    text = re.sub(r'(\d+) ?min\b', r'\1 minutes', text)
+    
+    # Secondes (30 sec → 30 secondes)
+    text = re.sub(r'(\d+) ?sec\b', r'\1 secondes', text)
+    
+    # === ACCORD MASCULIN/FÉMININ POUR "1" ===
+    
+    # Liste des mots féminins courants (1 → une)
+    mots_feminins = [
+        'personne', 'personnes', 'heure', 'heures', 'minute', 'minutes',
+        'seconde', 'secondes', 'semaine', 'semaines', 'année', 'années',
+        'chose', 'choses', 'fois', 'idée', 'idées', 'question', 'questions',
+        'réponse', 'réponses', 'phrase', 'phrases', 'stratégie', 'stratégies',
+        'tâche', 'tâches', 'activité', 'activités', 'partie', 'parties',
+        'option', 'options', 'solution', 'solutions', 'situation', 'situations',
+        'action', 'actions', 'mission', 'missions', 'décision', 'décisions',
+        'information', 'informations', 'conversation', 'conversations',
+        'émotion', 'émotions', 'relation', 'relations', 'équipe', 'équipes',
+        'erreur', 'erreurs', 'étape', 'étapes', 'règle', 'règles',
+        'technique', 'techniques', 'méthode', 'méthodes', 'liste', 'listes',
+        'seule', 'dame', 'femme', 'fille', 'amie'
+    ]
+    
+    # Remplacer "1 [mot_féminin]" par "une [mot_féminin]"
+    for mot in mots_feminins:
+        text = re.sub(rf'\b1 {mot}\b', f'une {mot}', text, flags=re.IGNORECASE)
+    
+    # Remplacer "1 [autre_mot]" par "un [mot]" (masculin par défaut)
+    # On fait ça APRÈS les féminins pour ne pas écraser
+    text = re.sub(r'\b1 ([a-zéèêëàâäùûüôöîïç]+)\b', r'un \1', text)
+    
     # Enlever double espaces
     text = re.sub(r'\s+', ' ', text)
     

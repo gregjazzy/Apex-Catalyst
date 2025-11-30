@@ -1,0 +1,212 @@
+{
+  "m44": {
+    "title": "Gestion du Stress",
+    "defi3": {
+      "titre": "Mission: Respiration Anti-Stress",
+      "scenario": "La respiration est ton outil anti-stress n°1, toujours avec toi.",
+      "instruction": "Pratique la technique 4-7-8 : Inspire par le nez pendant 4 secondes, retiens ta respiration pendant 7 secondes, expire lentement par la bouche pendant 8 secondes. Fais 4 cycles. Note comment tu te sens avant et après. Utilise cette technique avant un contrôle ou une situation stressante !",
+      "leconStrategique": "La respiration 4-7-8 active ton système nerveux parasympathique, celui qui te calme. En 60 secondes, tu peux réduire ton stress de moitié. Les Navy SEALs utilisent des techniques similaires en situation de combat. Tu as maintenant un outil que tu peux utiliser n'importe où, n'importe quand : avant un exam, une présentation, ou un moment difficile.",
+      "briefing": {
+        "etape1": {
+          "titre": "1. Comprendre La Technique",
+          "type_etape": "texte_guide",
+          "instruction": "La technique 4-7-8 : Inspire 4 secondes → Retiens 7 secondes → Expire 8 secondes. L'expiration longue est la clé : elle force ton corps à se calmer."
+        },
+        "etape2": {
+          "titre": "2. Pratiquer",
+          "type_etape": "validation_case",
+          "instruction": "J'ai fait 4 cycles complets de respiration 4-7-8 et j'ai noté comment je me sentais avant et après."
+        },
+        "etape3": {
+          "titre": "3. Situation Réelle",
+          "type_etape": "champ_texte",
+          "instruction": "Décris une situation stressante où tu pourrais utiliser cette technique.",
+          "placeholder": "Je pourrais l'utiliser quand..."
+        }
+      }
+    },
+    "defi4": {
+      "titre": "Mission: Ma Boîte à Outils Anti-Stress",
+      "scenario": "Chacun a ses propres techniques pour se calmer.",
+      "instruction": "Crée ta liste personnelle de 5 techniques anti-stress qui marchent pour TOI : sport, musique, dessin, marche, parler à quelqu'un, jeux vidéo relaxants, etc. Pour chaque technique, note dans quelle situation elle est la plus utile. Garde cette liste accessible pour les moments difficiles !",
+      "leconStrategique": "Le stress n'est pas mauvais en soi - c'est ta façon de le gérer qui compte. Les personnes résilientes ont une 'boîte à outils' : plusieurs techniques qu'elles utilisent selon la situation. Ce qui marche pour ton ami ne marche pas forcément pour toi. L'important est de CONNAÎTRE ce qui te calme et d'y avoir accès rapidement.",
+      "briefing": {
+        "etape1": {
+          "titre": "1. Identifier Mes Techniques",
+          "type_etape": "texte_guide",
+          "instruction": "Pense à ce qui te calme : activité physique, musique, créativité, nature, parler à quelqu'un, respiration, jeux, lecture... Liste 5 choses qui marchent pour TOI."
+        },
+        "etape2": {
+          "titre": "2. Ma Liste",
+          "type_etape": "champ_texte",
+          "instruction": "Écris tes 5 techniques anti-stress personnelles.",
+          "placeholder": "1. ...\n2. ...\n3. ...\n4. ...\n5. ..."
+        },
+        "etape3": {
+          "titre": "3. Quand Les Utiliser",
+          "type_etape": "champ_texte",
+          "instruction": "Pour chaque technique, note dans quelle situation elle est la plus efficace.",
+          "placeholder": "Technique 1 → Quand je suis..."
+        }
+      }
+    }
+  },
+  "m45": {
+    "title": "Prise de Parole",
+    "defi3": {
+      "titre": "Mission: Lever la Main",
+      "scenario": "Le premier pas vers l'aisance à l'oral : participer en classe.",
+      "instruction": "Cette semaine, fixe-toi un objectif : lever la main au moins 1 fois par jour en classe. Pas besoin d'avoir LA réponse parfaite, une question ou une contribution suffit. Note chaque jour : l'as-tu fait ? Comment t'es-tu senti avant/après ?",
+      "leconStrategique": "Le courage se développe par l'action, pas par l'attente. Chaque fois que tu lèves la main, tu reprogrammes ton cerveau : 'ce n'est pas si dangereux'. Après 10 fois, ça devient naturel. Les meilleurs orateurs ont tous commencé par des petits pas comme celui-ci. La perfection n'existe pas - l'important est de commencer.",
+      "briefing": {
+        "etape1": {
+          "titre": "1. L'Objectif",
+          "type_etape": "texte_guide",
+          "instruction": "Cette semaine : lever la main au moins 1 fois par jour en classe. Pas besoin d'avoir la réponse parfaite - une question ou un commentaire suffit !"
+        },
+        "etape2": {
+          "titre": "2. Mon Suivi",
+          "type_etape": "validation_case",
+          "instruction": "J'ai levé la main au moins 1 fois aujourd'hui en classe."
+        },
+        "etape3": {
+          "titre": "3. Mon Ressenti",
+          "type_etape": "champ_texte",
+          "instruction": "Comment t'es-tu senti avant et après avoir levé la main ?",
+          "placeholder": "Avant je ressentais... Après j'ai ressenti..."
+        }
+      }
+    },
+    "defi4": {
+      "titre": "Mission: Mon Pitch de 60 Secondes",
+      "scenario": "Savoir te présenter clairement est une compétence clé.",
+      "instruction": "Prépare et entraîne-toi à faire un pitch de 60 secondes sur toi : Qui tu es, ce qui te passionne, ce que tu veux faire. Chronomètre-toi ! Entraîne-toi devant un miroir ou filme-toi. L'objectif : être clair, naturel, et donner envie d'en savoir plus sur toi.",
+      "leconStrategique": "Le 'pitch elevator' est une compétence utilisée par tous les professionnels. En 60 secondes, tu dois captiver l'attention. La structure gagnante : Accroche → Qui tu es → Ta passion/valeur → Ce que tu cherches. Avec de la pratique, tu pourras te présenter avec assurance dans n'importe quelle situation : entretien, rencontre, networking.",
+      "briefing": {
+        "etape1": {
+          "titre": "1. La Structure",
+          "type_etape": "texte_guide",
+          "instruction": "Un bon pitch de 60 secondes : (1) Ton prénom et une accroche, (2) Ce qui te passionne, (3) Ce que tu fais ou veux faire, (4) Ce que tu recherches ou offres."
+        },
+        "etape2": {
+          "titre": "2. Mon Pitch",
+          "type_etape": "champ_texte",
+          "instruction": "Écris ton pitch de 60 secondes.",
+          "placeholder": "Salut, je suis... Ce qui me passionne c'est..."
+        },
+        "etape3": {
+          "titre": "3. Entraînement",
+          "type_etape": "validation_case",
+          "instruction": "Je me suis entraîné(e) à dire mon pitch à voix haute (devant un miroir ou en me filmant) et j'ai vérifié qu'il fait moins de 60 secondes."
+        }
+      }
+    }
+  },
+  "m46": {
+    "title": "Entrepreneuriat",
+    "defi3": {
+      "titre": "Mission: Problème = Opportunité",
+      "scenario": "Les meilleures idées business viennent de vrais problèmes du quotidien.",
+      "instruction": "Pendant 3 jours, note tous les petits problèmes ou frustrations que tu rencontres (ou que tu observes chez les autres). À la fin, choisis-en un et imagine 3 solutions possibles. Félicitations, tu viens de faire ta première recherche d'opportunité !",
+      "leconStrategique": "Uber est né d'une frustration : trouver un taxi à Paris. Airbnb d'un problème : payer son loyer. Les plus grandes entreprises résolvent des problèmes réels. Un entrepreneur ne crée pas des besoins - il trouve des solutions à des problèmes existants. En observant les frustrations autour de toi, tu développes un 'œil d'entrepreneur'.",
+      "briefing": {
+        "etape1": {
+          "titre": "1. Observer Les Problèmes",
+          "type_etape": "texte_guide",
+          "instruction": "Pendant 3 jours, note chaque petit problème ou frustration que tu rencontres ou observes : file d'attente, objet mal conçu, service manquant, temps perdu..."
+        },
+        "etape2": {
+          "titre": "2. Ma Liste De Problèmes",
+          "type_etape": "champ_texte",
+          "instruction": "Liste au moins 5 problèmes/frustrations que tu as observés.",
+          "placeholder": "1. ...\n2. ...\n3. ...\n4. ...\n5. ..."
+        },
+        "etape3": {
+          "titre": "3. Mes Solutions",
+          "type_etape": "champ_texte",
+          "instruction": "Choisis un problème et imagine 3 solutions possibles.",
+          "placeholder": "Problème choisi : ...\nSolution 1 : ...\nSolution 2 : ...\nSolution 3 : ..."
+        }
+      }
+    },
+    "defi4": {
+      "titre": "Mission: Mini Business Plan",
+      "scenario": "Transforme une idée en projet concret.",
+      "instruction": "Prends une de tes idées et réponds à ces questions : Quel problème ça résout ? Pour qui ? Comment ça marche concrètement ? Combien ça coûterait de démarrer ? Comment tu gagnerais de l'argent ? Même si ce n'est qu'un exercice, tu apprends à structurer une idée !",
+      "leconStrategique": "Un business plan n'est pas un document ennuyeux - c'est une feuille de route. Les 5 questions clés : (1) Quel problème ? (2) Pour qui ? (3) Comment ? (4) Combien ? (5) Comment gagner ? Ces questions forcent à passer de l'idée vague au projet concret. Même les plus grandes startups ont commencé par répondre à ces questions simples.",
+      "briefing": {
+        "etape1": {
+          "titre": "1. Le Problème Et La Cible",
+          "type_etape": "champ_texte",
+          "instruction": "Quel problème ton idée résout ? Pour qui (ta cible) ?",
+          "placeholder": "Problème : ...\nPour qui : ..."
+        },
+        "etape2": {
+          "titre": "2. La Solution",
+          "type_etape": "champ_texte",
+          "instruction": "Comment ça marche concrètement ? Décris ta solution.",
+          "placeholder": "Ma solution fonctionne comme ça..."
+        },
+        "etape3": {
+          "titre": "3. L'Argent",
+          "type_etape": "champ_texte",
+          "instruction": "Combien ça coûterait de démarrer ? Comment tu gagnerais de l'argent ?",
+          "placeholder": "Pour démarrer il faudrait...\nJe gagnerais de l'argent en..."
+        }
+      }
+    }
+  },
+  "m47": {
+    "title": "Autonomie Quotidienne",
+    "defi3": {
+      "titre": "Mission: Mon Premier Budget",
+      "scenario": "Gérer son argent commence par savoir où il va.",
+      "instruction": "Pendant 1 semaine, note TOUTES tes dépenses (même les petites : bonbons, apps...). À la fin, classe-les en 3 catégories : Besoins (nécessaire), Envies (plaisir), Épargne (économies). Calcule le pourcentage de chaque catégorie. Surpris ?",
+      "leconStrategique": "La règle 50/30/20 est utilisée par les experts financiers : 50% besoins, 30% envies, 20% épargne. Mais la première étape est de SAVOIR où va ton argent. La plupart des gens sont surpris de voir combien ils dépensent en 'petites choses'. Cette conscience est le premier pas vers le contrôle financier.",
+      "briefing": {
+        "etape1": {
+          "titre": "1. Tracker Mes Dépenses",
+          "type_etape": "texte_guide",
+          "instruction": "Pendant 1 semaine, note CHAQUE dépense : montant, date, catégorie. Même les petites choses (bonbons, apps, transports...)."
+        },
+        "etape2": {
+          "titre": "2. Mes Dépenses",
+          "type_etape": "champ_texte",
+          "instruction": "Liste tes principales dépenses de la semaine et leur catégorie (Besoin/Envie/Épargne).",
+          "placeholder": "- ... € : ... (Besoin/Envie)\n- ... € : ... (Besoin/Envie)"
+        },
+        "etape3": {
+          "titre": "3. Mon Analyse",
+          "type_etape": "champ_texte",
+          "instruction": "Calcule le pourcentage de chaque catégorie. Qu'est-ce qui t'a surpris ?",
+          "placeholder": "Besoins : ...%\nEnvies : ...%\nÉpargne : ...%\nCe qui m'a surpris : ..."
+        }
+      }
+    },
+    "defi4": {
+      "titre": "Mission: Vie Pratique",
+      "scenario": "L'autonomie passe par des compétences de base souvent négligées.",
+      "instruction": "Apprends à faire UNE chose que tu ne sais pas encore faire parmi : faire une lessive, cuisiner un repas complet, repasser une chemise, faire ses comptes, prendre un rendez-vous médical seul. Demande à un adulte de t'apprendre, puis fais-le seul !",
+      "leconStrategique": "L'autonomie ne s'apprend pas d'un coup - elle se construit compétence par compétence. Chaque chose que tu sais faire seul te rend plus libre et plus confiant. Les adultes les plus épanouis sont ceux qui peuvent se débrouiller seuls dans tous les domaines de la vie quotidienne.",
+      "briefing": {
+        "etape1": {
+          "titre": "1. Choisir Ma Compétence",
+          "type_etape": "champ_texte",
+          "instruction": "Quelle compétence vas-tu apprendre ? (lessive, cuisine, repassage, comptes, rendez-vous...)",
+          "placeholder": "Je vais apprendre à..."
+        },
+        "etape2": {
+          "titre": "2. Apprendre",
+          "type_etape": "validation_case",
+          "instruction": "J'ai demandé à un adulte de m'apprendre et j'ai observé comment faire."
+        },
+        "etape3": {
+          "titre": "3. Faire Seul",
+          "type_etape": "validation_case",
+          "instruction": "J'ai fait cette tâche SEUL(E) au moins une fois !"
+        }
+      }
+    }
+  }
+}
+

@@ -24,12 +24,14 @@ export function getAudioUrl(metadata: AudioMetadata, language: 'fr' | 'en' = 'fr
   
   if (contentType === 'daily_challenge_complete') {
     folder = `daily_challenges/${language}`;
-    // Pour les daily challenges, utiliser le template_id directement
-    // Exemple: EMO-03-FR → emo_03_fr
-    const safeTemplateId = templateId
+    // Pour les daily challenges, utiliser le template_id
+    // Exemple: AFFI-01 → affi_01, EMO-03-FR → emo_03
+    let safeTemplateId = templateId
+      ?.replace(/-FR$/i, '')   // Enlever le suffixe -FR
+      ?.replace(/-EN$/i, '')   // Enlever le suffixe -EN
       ?.replace(/-/g, '_')     // Remplacer les tirets par underscores
       ?.toLowerCase() || '';
-    filename = `daily_challenge_${safeTemplateId}.mp3`;
+    filename = `daily_challenge_${safeTemplateId}_complete_${language}.mp3`;
   } else if (contentType === 'briefing_step_instruction') {
     folder = `ftg/${language}`;
     filename = `${moduleId}_${defiId}_ftg_${stepKey}_${language}.mp3`;

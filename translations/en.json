@@ -21,6 +21,9 @@
     "see_more": "▼ See more",
     "see_less": "▲ See less"
   },
+  "voice": {
+    "use_keyboard_mic": "Use the 🎤 on your keyboard!"
+  },
   "age_level": {
     "title": "How old are you?",
     "explorer": "Explorer (10-12 years)",
@@ -1315,7 +1318,6 @@
     "all_tab": "All",
     "pending_tab": "Pending Review",
     "stats_tab": "📊 Stats",
-    "hello_mentor": "Hello",
     "no_explorers": "No explorers",
     "pin_code": "PIN Code",
     "pin_short": "PIN",
@@ -1369,9 +1371,6 @@
     "status_revision": "REVISION",
     "status_unknown": "UNKNOWN",
     "view_content": "View content →",
-    "challenge_completed": "Completed",
-    "challenge_in_progress": "In Progress",
-    "completed_on": "Completed on",
     "add_feedback": "Your Feedback",
     "comment_placeholder": "Your pedagogical feedback...",
     "validate_button": "✓ VALIDATE",
@@ -1542,7 +1541,6 @@
     "explorer_pin_placeholder": "1234",
     "explorer_submit": "Let's go! 🚀",
     "mentor_space": "Mentor Space",
-    "mentor_subtitle": "Accompany and guide explorers",
     "mentor_login": "Login",
     "mentor_signup": "Sign up",
     "mentor_email": "Email",
@@ -2329,12 +2327,24 @@
     "defi3": {
       "titre": "Mission: Truth Investigator",
       "scenario": "You'll become an information detective! Take an info you recently saw on social media (any). Apply the SIFT method: Stop (don't share right away), Investigate (look for the source), Find (find other sources), Trace (go back to the origin).",
-      "instruction": "Choose a recently seen info and apply SIFT. Note what you discover: was the info reliable? What tipped you off?"
+      "instruction": "Choose a recently seen info and apply SIFT. Note what you discover: was the info reliable? What tipped you off?",
+      "leconStrategique": "The SIFT method was developed by digital literacy experts. Stop = don't react immediately. Investigate = verify the source. Find = look for other sources. Trace = go back to the origin. In 30 seconds, you can avoid spreading false info. This skill will set you apart in a world drowning in misinformation.",
+      "briefing": {
+        "etape1": {"titre": "1. Choose Info", "type_etape": "champ_texte", "instruction": "Note a surprising info seen recently on social media.", "placeholder": "I saw that..."},
+        "etape2": {"titre": "2. Apply SIFT", "type_etape": "champ_texte", "instruction": "Apply the method: Source? Other sources? Origin?", "placeholder": "The source is...\nI found that..."},
+        "etape3": {"titre": "3. Verdict", "type_etape": "champ_texte", "instruction": "Was the info reliable? What tipped you off?", "placeholder": "This info is... because..."}
+      }
     },
     "defi4": {
       "titre": "Mission: Create Your Anti-Fake News Checklist",
       "scenario": "You'll create your own verification tool that you can use every time you see surprising info.",
-      "instruction": "Create a checklist of 5 questions to ask yourself BEFORE believing or sharing info. Test it on 2 different pieces of information this week."
+      "instruction": "Create a checklist of 5 questions to ask yourself BEFORE believing or sharing info. Test it on 2 different pieces of information this week.",
+      "leconStrategique": "Professional journalists use checklists. Having an automatic verification process protects you from manipulation. Key questions: Who says this? What evidence? Who else is reporting it? Does the info play on my emotions? What's the date?",
+      "briefing": {
+        "etape1": {"titre": "1. My Checklist", "type_etape": "champ_texte", "instruction": "Create your 5 verification questions.", "placeholder": "1. ...\n2. ...\n3. ...\n4. ...\n5. ..."},
+        "etape2": {"titre": "2. Test 1", "type_etape": "champ_texte", "instruction": "Test your checklist on first info.", "placeholder": "Info tested: ...\nResult: ..."},
+        "etape3": {"titre": "3. Test 2", "type_etape": "champ_texte", "instruction": "Test on second info.", "placeholder": "Info tested: ...\nResult: ..."}
+      }
     }
   },
   "m21": {
@@ -2355,12 +2365,24 @@
     "defi3": {
       "titre": "Mission: Hunting Your Biases",
       "scenario": "This week, you'll track your own cognitive biases in real time. It's difficult because our brain tricks us without us realizing!",
-      "instruction": "For 3 days, note every time you catch yourself: 1) Looking for info that confirms your opinion, 2) Judging someone on first impression, 3) Believing something because everyone believes it. How many biases did you catch?"
+      "instruction": "For 3 days, note every time you catch yourself: 1) Looking for info that confirms your opinion, 2) Judging someone on first impression, 3) Believing something because everyone believes it. How many biases did you catch?",
+      "leconStrategique": "Cognitive biases are mental shortcuts. Useful for quick decisions, but dangerous when you need to think. Recognizing them doesn't eliminate them, but allows you to question them. The best decision-makers know their own mental flaws.",
+      "briefing": {
+        "etape1": {"titre": "1. Understand Biases", "type_etape": "texte_guide", "instruction": "Confirmation bias: seeking what confirms your opinion. Halo effect: judging on first impression. Group effect: believing because everyone believes."},
+        "etape2": {"titre": "2. My Observations", "type_etape": "champ_texte", "instruction": "Note the biases you caught over 3 days.", "placeholder": "Day 1: ...\nDay 2: ...\nDay 3: ..."},
+        "etape3": {"titre": "3. My Analysis", "type_etape": "champ_texte", "instruction": "Which bias affects you most? Why?", "placeholder": "My main bias is... because..."}
+      }
     },
     "defi4": {
       "titre": "Mission: Devil's Advocate",
       "scenario": "You'll strengthen your critical thinking by defending a position you don't share!",
-      "instruction": "Choose an opinion you have (on a topic, an artist, a trend). Now, find 3 SOLID arguments for the opposite viewpoint. Write them down. Does it slightly change your perspective?"
+      "instruction": "Choose an opinion you have (on a topic, an artist, a trend). Now, find 3 SOLID arguments for the opposite viewpoint. Write them down. Does it slightly change your perspective?",
+      "leconStrategique": "Playing devil's advocate is a technique used in the best companies and courts. Defending an opposite position forces you to truly understand the other point of view. The smartest people are those who can argue for BOTH sides.",
+      "briefing": {
+        "etape1": {"titre": "1. My Opinion", "type_etape": "champ_texte", "instruction": "What's your opinion on a topic?", "placeholder": "I think that..."},
+        "etape2": {"titre": "2. The Other Side", "type_etape": "champ_texte", "instruction": "Find 3 SOLID arguments for the opposite view.", "placeholder": "Argument 1: ...\nArgument 2: ...\nArgument 3: ..."},
+        "etape3": {"titre": "3. Reflection", "type_etape": "champ_texte", "instruction": "Did this exercise change your view?", "placeholder": "Now I think that..."}
+      }
     }
   },
   "m22": {
@@ -2381,12 +2403,24 @@
     "defi3": {
       "titre": "Mission: Building a Bulletproof Argument",
       "scenario": "You'll learn to structure an argument that no one can easily tear apart.",
-      "instruction": "Choose a topic you care about. Build an argument in 3 parts: 1) Your clear position, 2) 3 concrete proofs/examples, 3) Anticipate an objection and respond to it. Write it all down."
+      "instruction": "Choose a topic you care about. Build an argument in 3 parts: 1) Your clear position, 2) 3 concrete proofs/examples, 3) Anticipate an objection and respond to it. Write it all down.",
+      "leconStrategique": "The Position-Evidence-Objection structure is used by lawyers and professional debaters. A bulletproof argument has 3 qualities: it's clear, it's proven, and it anticipates criticism. With this structure, you can convincingly defend any idea.",
+      "briefing": {
+        "etape1": {"titre": "1. My Position", "type_etape": "champ_texte", "instruction": "Clearly state your position on a topic.", "placeholder": "I argue that..."},
+        "etape2": {"titre": "2. My Evidence", "type_etape": "champ_texte", "instruction": "Give 3 concrete proofs/examples.", "placeholder": "Evidence 1: ...\nEvidence 2: ...\nEvidence 3: ..."},
+        "etape3": {"titre": "3. Objection", "type_etape": "champ_texte", "instruction": "Anticipate an objection and respond to it.", "placeholder": "One might say... But..."}
+      }
     },
     "defi4": {
       "titre": "Mission: Fallacy Detector",
       "scenario": "Fallacies are everywhere: ads, politics, social media. You'll become an expert at spotting them!",
-      "instruction": "This week, find 3 examples of fallacies in real life (ad, discussion, video...). For each, note: what fallacy? Why is it misleading? What would be a REAL argument instead?"
+      "instruction": "This week, find 3 examples of fallacies in real life (ad, discussion, video...). For each, note: what fallacy? Why is it misleading? What would be a REAL argument instead?",
+      "leconStrategique": "Fallacies are arguments that SEEM logical but aren't. Most common: ad hominem (attack the person), appeal to majority ('everyone does it'), false dichotomy ('either X or Y'). Once you see them, you can never be manipulated again.",
+      "briefing": {
+        "etape1": {"titre": "1. Example 1", "type_etape": "champ_texte", "instruction": "Describe a fallacy found and its problem.", "placeholder": "Fallacy: ...\nProblem: ..."},
+        "etape2": {"titre": "2. Example 2", "type_etape": "champ_texte", "instruction": "Describe a second fallacy found.", "placeholder": "Fallacy: ...\nProblem: ..."},
+        "etape3": {"titre": "3. Example 3", "type_etape": "champ_texte", "instruction": "Describe a third fallacy and the real argument.", "placeholder": "Fallacy: ...\nReal argument: ..."}
+      }
     }
   },
   "m23": {
@@ -2407,12 +2441,24 @@
     "defi3": {
       "titre": "Mission: The 30 Ideas",
       "scenario": "You'll unlock your creativity with an intense exercise. The secret: quantity leads to quality. The more ideas you generate, the more gems you find!",
-      "instruction": "Choose a simple problem (e.g., how to make classes more interesting?). In 10 minutes timed, note 30 ideas. Yes, 30! Don't judge ANY idea. Afterwards, circle the 3 most original ones."
+      "instruction": "Choose a simple problem (e.g., how to make classes more interesting?). In 10 minutes timed, note 30 ideas. Yes, 30! Don't judge ANY idea. Afterwards, circle the 3 most original ones.",
+      "leconStrategique": "Linus Pauling (double Nobel Prize winner): 'The best way to have a good idea is to have lots of ideas.' The first ideas are often ordinary. It's around idea 20-30 that the brain, having exhausted the obvious, starts to truly innovate. Never censor yourself during creation.",
+      "briefing": {
+        "etape1": {"titre": "1. My Problem", "type_etape": "champ_texte", "instruction": "What problem will you solve?", "placeholder": "How to...?"},
+        "etape2": {"titre": "2. My 30 Ideas", "type_etape": "champ_texte", "instruction": "Note your 30 ideas in 10 min. Don't judge!", "placeholder": "1. ...\n2. ...\n(continue to 30)"},
+        "etape3": {"titre": "3. My Gems", "type_etape": "champ_texte", "instruction": "What are your 3 most original ideas?", "placeholder": "Gem 1: ...\nGem 2: ...\nGem 3: ..."}
+      }
     },
     "defi4": {
       "titre": "Mission: Impossible Connections",
       "scenario": "The best creative ideas often come from unexpected connections between different fields.",
-      "instruction": "Take 2 random objects (e.g., a fork and an umbrella). Find 5 ways to combine them into something new and useful. Draw or describe your inventions!"
+      "instruction": "Take 2 random objects (e.g., a fork and an umbrella). Find 5 ways to combine them into something new and useful. Draw or describe your inventions!",
+      "leconStrategique": "Steve Jobs: 'Creativity is just connecting things.' Post-it notes were born from a failed glue + need to mark pages. The smartphone combines phone + camera + computer. Innovations rarely come from nowhere - they connect existing things differently.",
+      "briefing": {
+        "etape1": {"titre": "1. My 2 Objects", "type_etape": "champ_texte", "instruction": "Choose 2 random objects.", "placeholder": "Object 1: ...\nObject 2: ..."},
+        "etape2": {"titre": "2. My Inventions", "type_etape": "champ_texte", "instruction": "Find 5 ways to combine them.", "placeholder": "Invention 1: ...\nInvention 2: ...\n(...)"},
+        "etape3": {"titre": "3. My Best", "type_etape": "champ_texte", "instruction": "Which invention is most useful? Why?", "placeholder": "The best is... because..."}
+      }
     }
   },
   "m24": {
@@ -2433,12 +2479,24 @@
     "defi3": {
       "titre": "Mission: SCAMPER an Object",
       "scenario": "SCAMPER is a powerful technique: Substitute, Combine, Adapt, Modify, Put to other uses, Eliminate, Rearrange.",
-      "instruction": "Choose an everyday object (pencil, bag, chair...). Apply the 7 SCAMPER letters to find 7 ways to reinvent it. Which is the most promising?"
+      "instruction": "Choose an everyday object (pencil, bag, chair...). Apply the 7 SCAMPER letters to find 7 ways to reinvent it. Which is the most promising?",
+      "leconStrategique": "SCAMPER was invented by Bob Eberle to systematically unlock creativity. Substitute, Combine, Adapt, Modify, Put to other uses, Eliminate, Rearrange. With this technique, you can improve any product or idea. Professional designers use it daily.",
+      "briefing": {
+        "etape1": {"titre": "1. My Object", "type_etape": "champ_texte", "instruction": "What object will you reinvent?", "placeholder": "I choose..."},
+        "etape2": {"titre": "2. SCAMPER", "type_etape": "champ_texte", "instruction": "Apply the 7 letters.", "placeholder": "S: ...\nC: ...\nA: ...\nM: ...\nP: ...\nE: ...\nR: ..."},
+        "etape3": {"titre": "3. Best Idea", "type_etape": "champ_texte", "instruction": "Which reinvention is most promising?", "placeholder": "The best is... because..."}
+      }
     },
     "defi4": {
       "titre": "Mission: Solve in Reverse",
       "scenario": "Sometimes the best way to solve a problem is to reverse it!",
-      "instruction": "Take a real problem you have. Instead of 'how to solve X', ask 'how to make X as WORSE as possible?' List 5 ways to make it worse. Then reverse each idea to find solutions!"
+      "instruction": "Take a real problem you have. Instead of 'how to solve X', ask 'how to make X as WORSE as possible?' List 5 ways to make it worse. Then reverse each idea to find solutions!",
+      "leconStrategique": "Reversal is a powerful technique used by engineers and consultants. By seeking how to make things WORSE, you discover invisible angles. Then by reversing, you find solutions you'd never have seen by thinking directly. It's counterintuitive but very effective.",
+      "briefing": {
+        "etape1": {"titre": "1. My Problem", "type_etape": "champ_texte", "instruction": "What problem do you want to solve?", "placeholder": "My problem is..."},
+        "etape2": {"titre": "2. Make Worse", "type_etape": "champ_texte", "instruction": "5 ways to make this problem worse.", "placeholder": "1. ...\n2. ...\n3. ...\n4. ...\n5. ..."},
+        "etape3": {"titre": "3. Reverse", "type_etape": "champ_texte", "instruction": "Reverse each idea to find solutions.", "placeholder": "Reversal 1: ...\nReversal 2: ..."}
+      }
     }
   },
   "m25": {
@@ -2459,12 +2517,24 @@
     "defi3": {
       "titre": "Mission: Improve Your Daily Life",
       "scenario": "Innovation starts at home! Look at your daily life with fresh eyes.",
-      "instruction": "Identify 3 small frustrations in your day (something annoying, takes too long, or could be better). For each, imagine a micro-improvement. Test at least one!"
+      "instruction": "Identify 3 small frustrations in your day (something annoying, takes too long, or could be better). For each, imagine a micro-improvement. Test at least one!",
+      "leconStrategique": "The best innovations come from observing daily life. The Dyson vacuum was born from frustration with bags. Uber from a taxi problem. By looking at your life with a critical and curious eye, you'll find opportunities for improvement everywhere.",
+      "briefing": {
+        "etape1": {"titre": "1. My Frustrations", "type_etape": "champ_texte", "instruction": "3 small frustrations in your daily life.", "placeholder": "1. ...\n2. ...\n3. ..."},
+        "etape2": {"titre": "2. My Improvements", "type_etape": "champ_texte", "instruction": "A micro-improvement for each.", "placeholder": "Improvement 1: ...\nImprovement 2: ...\nImprovement 3: ..."},
+        "etape3": {"titre": "3. My Test", "type_etape": "champ_texte", "instruction": "Which one did you test? Result?", "placeholder": "I tested... Result: ..."}
+      }
     },
     "defi4": {
       "titre": "Mission: Your Creative Project",
       "scenario": "It's time to take action with a real creative project!",
-      "instruction": "Launch a mini creative project this week: customize something, create content, solve a problem for someone, improve an object... Size doesn't matter, what counts is DOING. Document your process!"
+      "instruction": "Launch a mini creative project this week: customize something, create content, solve a problem for someone, improve an object... Size doesn't matter, what counts is DOING. Document your process!",
+      "leconStrategique": "The difference between creative people and others? Creative people DO. They don't stay stuck on the idea - they take action. Even a small finished project is worth more than a big project never started. Execution is everything.",
+      "briefing": {
+        "etape1": {"titre": "1. My Project", "type_etape": "champ_texte", "instruction": "What mini creative project will you launch?", "placeholder": "I will..."},
+        "etape2": {"titre": "2. My Process", "type_etape": "champ_texte", "instruction": "Document the steps of your project.", "placeholder": "Step 1: ...\nStep 2: ...\nStep 3: ..."},
+        "etape3": {"titre": "3. Result", "type_etape": "champ_texte", "instruction": "What did you create? What did you learn?", "placeholder": "I created... I learned..."}
+      }
     }
   },
   "m26": {
@@ -2485,12 +2555,24 @@
     "defi3": {
       "titre": "Mission: Your First No",
       "scenario": "You'll practice the art of saying no in a real but low-stakes situation.",
-      "instruction": "This week, say NO to a small request you would normally have accepted for convenience (not something important). Use the formula: 'No, [short optional reason], but [positive element].' How did you feel after?"
+      "instruction": "This week, say NO to a small request you would normally have accepted for convenience (not something important). Use the formula: 'No, [short optional reason], but [positive element].' How did you feel after?",
+      "leconStrategique": "Saying no is a skill that gets stronger with practice. Like a sport, the more you practice, the easier it gets. The first no is the hardest. After, you realize the world doesn't collapse, and it becomes natural. People respect those who can set boundaries.",
+      "briefing": {
+        "etape1": {"titre": "1. My Situation", "type_etape": "champ_texte", "instruction": "What request will you say no to?", "placeholder": "I was asked..."},
+        "etape2": {"titre": "2. My No", "type_etape": "champ_texte", "instruction": "How did you phrase your refusal?", "placeholder": "I said: No, ... but ..."},
+        "etape3": {"titre": "3. My Feeling", "type_etape": "champ_texte", "instruction": "How did you feel before/after?", "placeholder": "Before: ...\nAfter: ..."}
+      }
     },
     "defi4": {
       "titre": "Mission: Your Magic Phrase",
       "scenario": "Having a pre-made phrase makes saying no much easier!",
-      "instruction": "Create 3 personalized refusal phrases you could use in your life. Examples: 'I'm not available but...', 'That's not for me but...', 'I already have a commitment but...' Test one this week."
+      "instruction": "Create 3 personalized refusal phrases you could use in your life. Examples: 'I'm not available but...', 'That's not for me but...', 'I already have a commitment but...' Test one this week.",
+      "leconStrategique": "Professional negotiators prepare their phrases in advance. When the moment comes, they don't have to think under pressure. Having your phrases ready lets you say no with confidence and naturalness, without hurting the other person.",
+      "briefing": {
+        "etape1": {"titre": "1. My 3 Phrases", "type_etape": "champ_texte", "instruction": "Create 3 personalized refusal phrases.", "placeholder": "1. No, ... but ...\n2. I can't... however...\n3. That's not for me, but..."},
+        "etape2": {"titre": "2. My Test", "type_etape": "champ_texte", "instruction": "Which did you test? In what situation?", "placeholder": "I used the phrase... when..."},
+        "etape3": {"titre": "3. Result", "type_etape": "champ_texte", "instruction": "How did it go?", "placeholder": "The reaction was... I felt..."}
+      }
     }
   },
   "m27": {
@@ -2511,12 +2593,24 @@
     "defi3": {
       "titre": "Mission: Identify Your Weaknesses",
       "scenario": "We all give in to pressure in some situations more than others. Knowing your weaknesses makes you stronger!",
-      "instruction": "Reflect: in which situations do you most easily give in to what others want? (Certain friends? Certain topics? Certain places?) Note 3 situations and why you think it's harder to resist."
+      "instruction": "Reflect: in which situations do you most easily give in to what others want? (Certain friends? Certain topics? Certain places?) Note 3 situations and why you think it's harder to resist.",
+      "leconStrategique": "Knowing your vulnerabilities is a strength, not a weakness. Certain environments or people activate our need to belong more than others. By identifying these moments, you can mentally prepare to resist.",
+      "briefing": {
+        "etape1": {"titre": "1. My Situations", "type_etape": "champ_texte", "instruction": "3 situations where you give in easily.", "placeholder": "1. With certain friends...\n2. On certain topics...\n3. In certain places..."},
+        "etape2": {"titre": "2. Why", "type_etape": "champ_texte", "instruction": "Why is it harder in these cases?", "placeholder": "It's hard because..."},
+        "etape3": {"titre": "3. My Strategy", "type_etape": "champ_texte", "instruction": "How could you better resist?", "placeholder": "Next time, I could..."}
+      }
     },
     "defi4": {
       "titre": "Mission: Owned Disagreement",
       "scenario": "You'll practice the art of owning a different opinion.",
-      "instruction": "In a group discussion this week, express a different opinion from the majority (even on a light topic like a movie or music). Observe: how do others react? How do you feel?"
+      "instruction": "In a group discussion this week, express a different opinion from the majority (even on a light topic like a movie or music). Observe: how do others react? How do you feel?",
+      "leconStrategique": "Expressing disagreement respectfully is a key leadership skill. It shows you think for yourself. Often, others in the group thought the same but didn't dare. By speaking up, you give others permission to be authentic too.",
+      "briefing": {
+        "etape1": {"titre": "1. The Discussion", "type_etape": "champ_texte", "instruction": "What topic did you discuss?", "placeholder": "We were talking about..."},
+        "etape2": {"titre": "2. My Opinion", "type_etape": "champ_texte", "instruction": "How did you express your disagreement?", "placeholder": "I said that..."},
+        "etape3": {"titre": "3. Result", "type_etape": "champ_texte", "instruction": "How did others react? How do you feel?", "placeholder": "Reaction: ...\nMy feeling: ..."}
+      }
     }
   },
   "m28": {
@@ -2537,12 +2631,24 @@
     "defi3": {
       "titre": "Mission: Your Victory Journal",
       "scenario": "We quickly forget our successes but ruminate on our failures. You'll correct this imbalance!",
-      "instruction": "Start a 'victory journal': every evening for 1 week, note 3 things you can be proud of today (even small). At week's end, reread everything. How do you feel?"
+      "instruction": "Start a 'victory journal': every evening for 1 week, note 3 things you can be proud of today (even small). At week's end, reread everything. How do you feel?",
+      "leconStrategique": "Our brain has a negativity bias - it remembers failures better than successes. The victory journal corrects this imbalance. Studies show noting 3 positive things daily for 21 days significantly increases well-being and confidence.",
+      "briefing": {
+        "etape1": {"titre": "1. Days 1-3", "type_etape": "champ_texte", "instruction": "Your victories from the first 3 days.", "placeholder": "Day 1: ...\nDay 2: ...\nDay 3: ..."},
+        "etape2": {"titre": "2. Days 4-7", "type_etape": "champ_texte", "instruction": "Your victories from the last 4 days.", "placeholder": "Day 4: ...\nDay 5: ...\nDay 6: ...\nDay 7: ..."},
+        "etape3": {"titre": "3. Summary", "type_etape": "champ_texte", "instruction": "After rereading, how do you feel?", "placeholder": "Rereading, I feel..."}
+      }
     },
     "defi4": {
       "titre": "Mission: Leave Your Comfort Zone",
       "scenario": "Confidence is built by DOING things that scare you a little.",
-      "instruction": "This week, do ONE thing that takes you out of your comfort zone (talk to someone new, try a new activity, raise your hand in class...). Note: before (how you felt), during (what happened), after (what you learned)."
+      "instruction": "This week, do ONE thing that takes you out of your comfort zone (talk to someone new, try a new activity, raise your hand in class...). Note: before (how you felt), during (what happened), after (what you learned).",
+      "leconStrategique": "The comfort zone is comfortable but stagnant. Real growth happens just outside, in the 'learning zone'. Every small step beyond expands your zone. What scared you yesterday becomes normal tomorrow.",
+      "briefing": {
+        "etape1": {"titre": "1. My Challenge", "type_etape": "champ_texte", "instruction": "What will you do outside your zone?", "placeholder": "I will..."},
+        "etape2": {"titre": "2. Before/During", "type_etape": "champ_texte", "instruction": "How did you feel before? What happened?", "placeholder": "Before: ...\nDuring: ..."},
+        "etape3": {"titre": "3. After", "type_etape": "champ_texte", "instruction": "How do you feel now? What did you learn?", "placeholder": "After: ...\nI learned: ..."}
+      }
     }
   },
   "m29": {
@@ -2563,12 +2669,24 @@
     "defi3": {
       "titre": "Mission: Audit Your Presence",
       "scenario": "It's time to see what others see when they search for you online!",
-      "instruction": "Type your name in Google (in private browsing). Also look at your social profiles as if you were a recruiter or parent. Note 3 things you should change or delete, and 3 positive things to highlight."
+      "instruction": "Type your name in Google (in private browsing). Also look at your social profiles as if you were a recruiter or parent. Note 3 things you should change or delete, and 3 positive things to highlight.",
+      "leconStrategique": "Your 'digital footprint' precedes you. Before an interview, 70% of recruiters google candidates. Your online presence IS your first impression. It can open doors or close them before you even speak.",
+      "briefing": {
+        "etape1": {"titre": "1. My Audit", "type_etape": "champ_texte", "instruction": "What did you find googling your name?", "placeholder": "I found..."},
+        "etape2": {"titre": "2. To Change", "type_etape": "champ_texte", "instruction": "3 things to change or delete.", "placeholder": "1. ...\n2. ...\n3. ..."},
+        "etape3": {"titre": "3. To Highlight", "type_etape": "champ_texte", "instruction": "3 positive things to highlight.", "placeholder": "1. ...\n2. ...\n3. ..."}
+      }
     },
     "defi4": {
       "titre": "Mission: Privacy Settings",
       "scenario": "Your privacy settings are probably more permissive than you think.",
-      "instruction": "Take 15 minutes to check the privacy settings of your 3 main networks/apps. Who can see what? What data is collected? Modify what seems too intrusive."
+      "instruction": "Take 15 minutes to check the privacy settings of your 3 main networks/apps. Who can see what? What data is collected? Modify what seems too intrusive.",
+      "leconStrategique": "Default settings are designed for business, not for you. Companies earn more when you share more. Taking 15 minutes to configure your settings protects years of personal data.",
+      "briefing": {
+        "etape1": {"titre": "1. My 3 Apps", "type_etape": "champ_texte", "instruction": "Which apps will you check?", "placeholder": "1. ...\n2. ...\n3. ..."},
+        "etape2": {"titre": "2. What I Discovered", "type_etape": "champ_texte", "instruction": "What data was being shared?", "placeholder": "I discovered that..."},
+        "etape3": {"titre": "3. My Changes", "type_etape": "champ_texte", "instruction": "What did you modify?", "placeholder": "I changed..."}
+      }
     }
   },
   "m30": {
@@ -2589,12 +2707,24 @@
     "defi3": {
       "titre": "Mission: Deconstruct Your Feed",
       "scenario": "You'll consciously analyze what the algorithm is pushing you.",
-      "instruction": "For 3 days, note: what types of content are suggested to you? How do you feel after seeing them? Do you see patterns (e.g., always stuff that makes you feel bad or envious)? What could you change?"
+      "instruction": "For 3 days, note: what types of content are suggested to you? How do you feel after seeing them? Do you see patterns (e.g., always stuff that makes you feel bad or envious)? What could you change?",
+      "leconStrategique": "The algorithm doesn't want your well-being, it wants your attention. Content that makes you angry or envious makes you scroll more. By becoming aware of these patterns, you take back power over what you consume.",
+      "briefing": {
+        "etape1": {"titre": "1. My Observation", "type_etape": "champ_texte", "instruction": "What types of content are pushed to you?", "placeholder": "I mainly see..."},
+        "etape2": {"titre": "2. My Feelings", "type_etape": "champ_texte", "instruction": "How do you feel after each type?", "placeholder": "This type makes me feel..."},
+        "etape3": {"titre": "3. My Patterns", "type_etape": "champ_texte", "instruction": "What patterns do you see? What will you change?", "placeholder": "I notice that... I'll change..."}
+      }
     },
     "defi4": {
       "titre": "Mission: Take Back Control",
       "scenario": "You'll train the algorithm to show you what YOU want, not what serves business.",
-      "instruction": "For 1 week: 1) DON'T watch content that makes you feel bad, 2) Like/save only TRULY useful or positive content, 3) Unfollow 5 accounts that bring you nothing. Note the difference in your feed."
+      "instruction": "For 1 week: 1) DON'T watch content that makes you feel bad, 2) Like/save only TRULY useful or positive content, 3) Unfollow 5 accounts that bring you nothing. Note the difference in your feed.",
+      "leconStrategique": "The algorithm learns from your behavior. By consciously changing your interactions, you literally reprogram what you're shown. It's you training the AI, not the other way around.",
+      "briefing": {
+        "etape1": {"titre": "1. My Actions", "type_etape": "champ_texte", "instruction": "What did you avoid, like, and unfollow?", "placeholder": "I avoided: ...\nI liked: ...\nI unfollowed: ..."},
+        "etape2": {"titre": "2. Changes", "type_etape": "champ_texte", "instruction": "How has your feed changed?", "placeholder": "My feed now shows..."},
+        "etape3": {"titre": "3. My Feeling", "type_etape": "champ_texte", "instruction": "How do you feel after this week?", "placeholder": "I feel..."}
+      }
     }
   },
   "m31": {
@@ -2615,12 +2745,24 @@
     "defi3": {
       "titre": "Mission: Screen Diagnosis",
       "scenario": "Before changing anything, you need to know where you really stand.",
-      "instruction": "This week: 1) Check your real screen time in settings, 2) Note the 3 apps where you spend the most time, 3) Honestly ask yourself: does this time make me happier/better? For each app, note a 👍 or 👎."
+      "instruction": "This week: 1) Check your real screen time in settings, 2) Note the 3 apps where you spend the most time, 3) Honestly ask yourself: does this time make me happier/better? For each app, note a 👍 or 👎.",
+      "leconStrategique": "Peter Drucker: 'You can't manage what you don't measure.' Knowing your real screen time is the first step. Most people are shocked discovering reality. This awareness triggers change.",
+      "briefing": {
+        "etape1": {"titre": "1. My Real Time", "type_etape": "champ_texte", "instruction": "What's your real screen time?", "placeholder": "My total screen time: ..."},
+        "etape2": {"titre": "2. My 3 Apps", "type_etape": "champ_texte", "instruction": "The 3 apps where you spend most time.", "placeholder": "1. ... (time)\n2. ... (time)\n3. ... (time)"},
+        "etape3": {"titre": "3. My Evaluation", "type_etape": "champ_texte", "instruction": "For each app: 👍 or 👎?", "placeholder": "App 1: ... Why?\nApp 2: ... Why?\nApp 3: ... Why?"}
+      }
     },
     "defi4": {
       "titre": "Mission: Mini Digital Detox",
       "scenario": "You'll test a mini detox to take back control.",
-      "instruction": "Choose ONE day this week (or half a day) where you'll only use social media for 30 minutes max. Put your phone on 'do not disturb'. Note: how do you feel? What do you do with this free time?"
+      "instruction": "Choose ONE day this week (or half a day) where you'll only use social media for 30 minutes max. Put your phone on 'do not disturb'. Note: how do you feel? What do you do with this free time?",
+      "leconStrategique": "A digital detox shows what you actually do when you're not on your phone. Many discover they're less bored and more present. It's not deprivation - it's taking your life back.",
+      "briefing": {
+        "etape1": {"titre": "1. My Day", "type_etape": "champ_texte", "instruction": "Which day do you choose for your detox?", "placeholder": "I choose..."},
+        "etape2": {"titre": "2. My Experience", "type_etape": "champ_texte", "instruction": "How did you feel during the detox?", "placeholder": "At first: ...\nDuring: ...\nAt the end: ..."},
+        "etape3": {"titre": "3. What I Did", "type_etape": "champ_texte", "instruction": "What did you do with this free time?", "placeholder": "I did..."}
+      }
     }
   },
   "m32": {
@@ -2641,12 +2783,24 @@
     "defi3": {
       "titre": "Mission: Map of Your Values",
       "scenario": "You'll identify the values that really matter to you.",
-      "instruction": "List 20 values (freedom, security, creativity, family, money, adventure, recognition, impact, autonomy...). Eliminate them one by one until you keep only 5. Then rank these 5 by importance. These are YOUR priority values."
+      "instruction": "List 20 values (freedom, security, creativity, family, money, adventure, recognition, impact, autonomy...). Eliminate them one by one until you keep only 5. Then rank these 5 by importance. These are YOUR priority values.",
+      "leconStrategique": "Values are your personal DNA. Studies show people whose career aligns with their values are more fulfilled and performing. Knowing your 5 priority values helps you make decisions consistent with who you are.",
+      "briefing": {
+        "etape1": {"titre": "1. My 20 Values", "type_etape": "champ_texte", "instruction": "List 20 values that resonate with you.", "placeholder": "1. Freedom\n2. Creativity\n3. ...\n(continue to 20)"},
+        "etape2": {"titre": "2. Elimination", "type_etape": "champ_texte", "instruction": "Eliminate until you keep only 5.", "placeholder": "My 5 values: ...\nI kept these because..."},
+        "etape3": {"titre": "3. Ranking", "type_etape": "champ_texte", "instruction": "Rank your 5 values by importance.", "placeholder": "1. ...\n2. ...\n3. ...\n4. ...\n5. ..."}
+      }
     },
     "defi4": {
       "titre": "Mission: Discover Your Strengths",
       "scenario": "You'll identify what makes you unique.",
-      "instruction": "Answer these 3 questions: 1) What activities make you lose track of time? 2) What do people often ask you for help with? 3) What do you do better than average without particular effort? The answers reveal your natural strengths."
+      "instruction": "Answer these 3 questions: 1) What activities make you lose track of time? 2) What do people often ask you for help with? 3) What do you do better than average without particular effort? The answers reveal your natural strengths.",
+      "leconStrategique": "Gallup discovered that people who use their strengths every day are 6x more engaged. Your strengths aren't what you do well, but what gives you energy. Orienting your life around your natural strengths maximizes your impact and happiness.",
+      "briefing": {
+        "etape1": {"titre": "1. Flow", "type_etape": "champ_texte", "instruction": "What activities make you lose track of time?", "placeholder": "When I do..."},
+        "etape2": {"titre": "2. Help Requests", "type_etape": "champ_texte", "instruction": "What do people ask you for help with?", "placeholder": "People often ask me..."},
+        "etape3": {"titre": "3. Ease", "type_etape": "champ_texte", "instruction": "What do you do better than average without effort?", "placeholder": "Without effort, I'm good at..."}
+      }
     }
   },
   "m33": {
@@ -2667,12 +2821,24 @@
     "defi3": {
       "titre": "Mission: Explore an Unknown Job",
       "scenario": "You'll discover a professional universe you don't know.",
-      "instruction": "Choose a job you've never heard of (search 'unusual jobs' or 'jobs of the future'). Research: what does it involve? What path? What daily life? What surprises or interests you?"
+      "instruction": "Choose a job you've never heard of (search 'unusual jobs' or 'jobs of the future'). Research: what does it involve? What path? What daily life? What surprises or interests you?",
+      "leconStrategique": "Most people choose from 20-30 known jobs. There are thousands! Exploring unknown jobs expands your horizon and may reveal perfectly suited paths you never suspected.",
+      "briefing": {
+        "etape1": {"titre": "1. My Job", "type_etape": "champ_texte", "instruction": "What unknown job did you choose?", "placeholder": "I discovered the job of..."},
+        "etape2": {"titre": "2. My Research", "type_etape": "champ_texte", "instruction": "What does it involve? What path?", "placeholder": "This job involves...\nTo get there..."},
+        "etape3": {"titre": "3. My Analysis", "type_etape": "champ_texte", "instruction": "What surprises or interests you?", "placeholder": "What interests me: ...\nWhat surprises me: ..."}
+      }
     },
     "defi4": {
       "titre": "Mission: Interview a Pro",
       "scenario": "Nothing beats the word of someone who does the job!",
-      "instruction": "Find someone (family, parents' friends, LinkedIn...) who does a job that interests you. Ask 5 questions: How did you get there? What do you love most/least? What advice for someone who wants to do this? Note their answers."
+      "instruction": "Find someone (family, parents' friends, LinkedIn...) who does a job that interests you. Ask 5 questions: How did you get there? What do you love most/least? What advice for someone who wants to do this? Note their answers.",
+      "leconStrategique": "Informational interviews are a professional technique used in the best universities. 80% of jobs are never posted - they come from networking. Contacting pros opens doors and gives you a realistic vision of the job.",
+      "briefing": {
+        "etape1": {"titre": "1. My Target", "type_etape": "champ_texte", "instruction": "Who did you contact? What job?", "placeholder": "I contacted... who does..."},
+        "etape2": {"titre": "2. My Questions", "type_etape": "champ_texte", "instruction": "What questions did you ask?", "placeholder": "1. ...\n2. ...\n3. ...\n4. ...\n5. ..."},
+        "etape3": {"titre": "3. Their Answers", "type_etape": "champ_texte", "instruction": "What was the most important thing you learned?", "placeholder": "I learned that..."}
+      }
     }
   },
   "m34": {
@@ -2693,12 +2859,24 @@
     "defi3": {
       "titre": "Mission: Your Plan A/B/C",
       "scenario": "You'll create your roadmap with alternatives.",
-      "instruction": "Define: PLAN A (your ideal - dream job/field + path), PLAN B (close alternative if Plan A doesn't work), PLAN C (something completely different that could also please you). For each, note the next 3 concrete steps."
+      "instruction": "Define: PLAN A (your ideal - dream job/field + path), PLAN B (close alternative if Plan A doesn't work), PLAN C (something completely different that could also please you). For each, note the next 3 concrete steps.",
+      "leconStrategique": "Jeff Bezos had a Plan B when he launched Amazon. The most resilient entrepreneurs always have alternatives. Having 3 plans doesn't mean you doubt - it means you're strategic and prepared for the unexpected.",
+      "briefing": {
+        "etape1": {"titre": "1. Plan A", "type_etape": "champ_texte", "instruction": "Your ideal plan and 3 steps.", "placeholder": "Plan A: ...\nSteps: 1. ... 2. ... 3. ..."},
+        "etape2": {"titre": "2. Plan B", "type_etape": "champ_texte", "instruction": "Your close alternative and 3 steps.", "placeholder": "Plan B: ...\nSteps: 1. ... 2. ... 3. ..."},
+        "etape3": {"titre": "3. Plan C", "type_etape": "champ_texte", "instruction": "A completely different path and 3 steps.", "placeholder": "Plan C: ...\nSteps: 1. ... 2. ... 3. ..."}
+      }
     },
     "defi4": {
       "titre": "Mission: One Action This Week",
       "scenario": "A plan without action is just a dream. You'll take action!",
-      "instruction": "Choose ONE concrete action related to your orientation you can do THIS WEEK: research a program, contact a pro, visit a fair, test a skill... Do it and note what you learned."
+      "instruction": "Choose ONE concrete action related to your orientation you can do THIS WEEK: research a program, contact a pro, visit a fair, test a skill... Do it and note what you learned.",
+      "leconStrategique": "Action beats planning. Many plan forever without ever acting. One small action per week for 1 year = 52 steps toward your goal. The difference between those who succeed and others? Action.",
+      "briefing": {
+        "etape1": {"titre": "1. My Action", "type_etape": "champ_texte", "instruction": "What action will you do this week?", "placeholder": "I will..."},
+        "etape2": {"titre": "2. How", "type_etape": "champ_texte", "instruction": "How will you go about it?", "placeholder": "To do this, I will..."},
+        "etape3": {"titre": "3. Result", "type_etape": "champ_texte", "instruction": "Done! What did you learn?", "placeholder": "I did: ...\nI learned: ..."}
+      }
     }
   },
   "m35": {
@@ -2719,12 +2897,24 @@
     "defi3": {
       "titre": "Mission: Your Inspiring Moment",
       "scenario": "You'll practice the art of inspiring others.",
-      "instruction": "This week, during a group discussion, share an idea or vision you care about with conviction. Doesn't need to be grandiose: can be a project, a cause, an improvement. Observe: how do others react?"
+      "instruction": "This week, during a group discussion, share an idea or vision you care about with conviction. Doesn't need to be grandiose: can be a project, a cause, an improvement. Observe: how do others react?",
+      "leconStrategique": "Simon Sinek: 'People don't buy what you do, they buy WHY you do it.' Sharing your vision with conviction inspires others. It's not manipulation - it's communicating your authentic passion. True leaders share their 'why'.",
+      "briefing": {
+        "etape1": {"titre": "1. My Vision", "type_etape": "champ_texte", "instruction": "What idea will you share with conviction?", "placeholder": "I want to share..."},
+        "etape2": {"titre": "2. My Moment", "type_etape": "champ_texte", "instruction": "How did you share your vision?", "placeholder": "I said... with conviction because..."},
+        "etape3": {"titre": "3. Reactions", "type_etape": "champ_texte", "instruction": "How did others react?", "placeholder": "The reactions: ..."}
+      }
     },
     "defi4": {
       "titre": "Mission: Study an Inspiring Leader",
       "scenario": "The best leaders learn from other leaders.",
-      "instruction": "Choose a leader you admire (historical, current, fictional). Analyze: what makes them inspiring? How do they communicate? How do they treat people? Note 3 things you could adopt."
+      "instruction": "Choose a leader you admire (historical, current, fictional). Analyze: what makes them inspiring? How do they communicate? How do they treat people? Note 3 things you could adopt.",
+      "leconStrategique": "Leaders model their style on those they admire. It's not copying - it's being inspired. Taking the best from multiple leaders lets you create your own unique style. Great leaders are first great observers.",
+      "briefing": {
+        "etape1": {"titre": "1. My Leader", "type_etape": "champ_texte", "instruction": "Who is the leader you admire?", "placeholder": "I admire... because..."},
+        "etape2": {"titre": "2. My Analysis", "type_etape": "champ_texte", "instruction": "What makes them inspiring?", "placeholder": "They inspire because..."},
+        "etape3": {"titre": "3. To Adopt", "type_etape": "champ_texte", "instruction": "3 things you could adopt.", "placeholder": "1. ...\n2. ...\n3. ..."}
+      }
     }
   },
   "m36": {
@@ -2745,12 +2935,24 @@
     "defi3": {
       "titre": "Mission: Delegate Something",
       "scenario": "You'll practice the art of delegation.",
-      "instruction": "Identify a task you usually do alone and entrust it to someone else this week (at home, in a group project...). Give clear instructions, then let them do it. How does it feel to let go of control?"
+      "instruction": "Identify a task you usually do alone and entrust it to someone else this week (at home, in a group project...). Give clear instructions, then let them do it. How does it feel to let go of control?",
+      "leconStrategique": "Delegation is one of the hardest skills to master. Perfectionists struggle because they think 'no one will do it as well as me.' But a leader who doesn't delegate stays stuck on tasks instead of focusing on vision.",
+      "briefing": {
+        "etape1": {"titre": "1. My Task", "type_etape": "champ_texte", "instruction": "What task will you delegate?", "placeholder": "I will delegate..."},
+        "etape2": {"titre": "2. My Instructions", "type_etape": "champ_texte", "instruction": "How did you give instructions?", "placeholder": "I explained: ..."},
+        "etape3": {"titre": "3. Result", "type_etape": "champ_texte", "instruction": "How did it go? How do you feel?", "placeholder": "Result: ...\nMy feeling about letting go: ..."}
+      }
     },
     "defi4": {
       "titre": "Mission: Constructive Feedback",
       "scenario": "Knowing how to give feedback is a key leader skill.",
-      "instruction": "This week, give constructive feedback to someone using the method: 1) What's going well (positive), 2) What could be improved (with concrete suggestions), 3) Final encouragement. Note how the person reacts."
+      "instruction": "This week, give constructive feedback to someone using the method: 1) What's going well (positive), 2) What could be improved (with concrete suggestions), 3) Final encouragement. Note how the person reacts.",
+      "leconStrategique": "The 'sandwich' method (positive-improvement-positive) is used by managers worldwide. It lets you deliver an improvement message without demotivating. People progress faster with regular and well-formulated feedback.",
+      "briefing": {
+        "etape1": {"titre": "1. To Whom", "type_etape": "champ_texte", "instruction": "Who will you give feedback to? About what?", "placeholder": "I will talk to... about..."},
+        "etape2": {"titre": "2. My Feedback", "type_etape": "champ_texte", "instruction": "Apply the method: positive, improvement, encouragement.", "placeholder": "Positive: ...\nTo improve: ...\nEncouragement: ..."},
+        "etape3": {"titre": "3. Reaction", "type_etape": "champ_texte", "instruction": "How did the person react?", "placeholder": "The reaction: ..."}
+      }
     }
   },
   "m37": {
@@ -2771,12 +2973,24 @@
     "defi3": {
       "titre": "Mission: 7-Day Mini Project",
       "scenario": "You'll lead a concrete project from A to Z.",
-      "instruction": "Define a mini-project achievable in 7 days (organize an event, create content, solve a problem, learn a skill...). Steps: Day 1-2 planning, Day 3-5 execution, Day 6 finishing, Day 7 review. Document each step."
+      "instruction": "Define a mini-project achievable in 7 days (organize an event, create content, solve a problem, learn a skill...). Steps: Day 1-2 planning, Day 3-5 execution, Day 6 finishing, Day 7 review. Document each step.",
+      "leconStrategique": "Leading a project from A to Z is the best leadership school. You learn planning, execution, handling the unexpected, and reviewing. Every completed project gives you more confidence to lead bigger ones.",
+      "briefing": {
+        "etape1": {"titre": "1. My Project", "type_etape": "champ_texte", "instruction": "What project will you lead?", "placeholder": "My project: ...\nFinal goal: ..."},
+        "etape2": {"titre": "2. My Planning", "type_etape": "champ_texte", "instruction": "Note your steps day by day.", "placeholder": "D1-2: plan...\nD3-5: execute...\nD6: finish...\nD7: review..."},
+        "etape3": {"titre": "3. My Review", "type_etape": "champ_texte", "instruction": "How did it go?", "placeholder": "Result: ...\nI learned: ..."}
+      }
     },
     "defi4": {
       "titre": "Mission: Project Review",
       "scenario": "You'll analyze a past project to draw lessons.",
-      "instruction": "Think of a project you led (school, personal...). Do a review: 1) Initial goal vs result, 2) What worked well, 3) What worked less, 4) What you'd do differently, 5) A key lesson for your future projects."
+      "instruction": "Think of a project you led (school, personal...). Do a review: 1) Initial goal vs result, 2) What worked well, 3) What worked less, 4) What you'd do differently, 5) A key lesson for your future projects.",
+      "leconStrategique": "Post-mortems are practiced by all major tech companies after each project. Learning from your experiences - successes AND failures - is what distinguishes leaders who progress from those who stagnate.",
+      "briefing": {
+        "etape1": {"titre": "1. My Project", "type_etape": "champ_texte", "instruction": "What project will you analyze?", "placeholder": "I will analyze..."},
+        "etape2": {"titre": "2. My Analysis", "type_etape": "champ_texte", "instruction": "Goal vs result? What worked/didn't work?", "placeholder": "Goal: ...\nResult: ...\nGood: ...\nLess good: ..."},
+        "etape3": {"titre": "3. My Lessons", "type_etape": "champ_texte", "instruction": "What would you do differently? Key lesson?", "placeholder": "Differently: ...\nKey lesson: ..."}
+      }
     }
   },
   "m38": {
@@ -2797,12 +3011,24 @@
     "defi3": {
       "titre": "Mission: Your First Budget",
       "scenario": "You'll create your first real budget.",
-      "instruction": "Track for 1 week ALL your expenses (even a $1 coffee). Then categorize: needs, wants, savings. Analyze: where does your money really go? Where could you save? Set yourself a savings goal (even small)."
+      "instruction": "Track for 1 week ALL your expenses (even a $1 coffee). Then categorize: needs, wants, savings. Analyze: where does your money really go? Where could you save? Set yourself a savings goal (even small).",
+      "leconStrategique": "Most people don't know where their money goes. Simply tracking expenses for 1 week changes behavior. It's the first step toward financial mastery. Millionaires all do their accounts.",
+      "briefing": {
+        "etape1": {"titre": "1. My Expenses", "type_etape": "champ_texte", "instruction": "Note all your expenses for the week.", "placeholder": "Monday: ...\nTuesday: ...\n(...)"},
+        "etape2": {"titre": "2. Categorization", "type_etape": "champ_texte", "instruction": "Sort into: needs, wants, savings.", "placeholder": "Needs: $...\nWants: $...\nSavings: $..."},
+        "etape3": {"titre": "3. My Goal", "type_etape": "champ_texte", "instruction": "Where to save? What savings goal?", "placeholder": "I can save on...\nMy goal: $/month"}
+      }
     },
     "defi4": {
       "titre": "Mission: The 48h Challenge",
       "scenario": "You'll test an anti-impulse buying technique.",
-      "instruction": "This week, every time you want to buy something that's not a need, note it but wait 48h. After 48h, ask yourself: do I still want it as much? How many purchases did you avoid?"
+      "instruction": "This week, every time you want to buy something that's not a need, note it but wait 48h. After 48h, ask yourself: do I still want it as much? How many purchases did you avoid?",
+      "leconStrategique": "The 48h rule is used by personal finance experts. Impulse buying plays on emotion of the moment. After 48h, the desire often fades. This simple technique can save hundreds per year.",
+      "briefing": {
+        "etape1": {"titre": "1. My Wants", "type_etape": "champ_texte", "instruction": "What did you want to buy this week?", "placeholder": "1. ...\n2. ...\n3. ..."},
+        "etape2": {"titre": "2. After 48h", "type_etape": "champ_texte", "instruction": "What do you still want after 48h?", "placeholder": "I still want: ...\nI no longer want: ..."},
+        "etape3": {"titre": "3. Summary", "type_etape": "champ_texte", "instruction": "How much did you save?", "placeholder": "I avoided: $...\nMy feeling: ..."}
+      }
     }
   },
   "m39": {
@@ -2823,12 +3049,24 @@
     "defi3": {
       "titre": "Mission: Simulate an Investment",
       "scenario": "You'll visualize the power of compound interest.",
-      "instruction": "Use an online simulator (search 'compound interest calculator'). Simulate: $50/month for 40 years at 7%. Compare with $100/month for 20 years. What a surprise! Note what you discover."
+      "instruction": "Use an online simulator (search 'compound interest calculator'). Simulate: $50/month for 40 years at 7%. Compare with $100/month for 20 years. What a surprise! Note what you discover.",
+      "leconStrategique": "The simulation reveals a counterintuitive truth: starting early with little beats starting late with a lot. Warren Buffett said: 'Someone is sitting in the shade today because someone planted a tree long ago.' Plant your tree now.",
+      "briefing": {
+        "etape1": {"titre": "1. Simulation 1", "type_etape": "champ_texte", "instruction": "$50/month for 40 years at 7% = ?", "placeholder": "Result: $..."},
+        "etape2": {"titre": "2. Simulation 2", "type_etape": "champ_texte", "instruction": "$100/month for 20 years at 7% = ?", "placeholder": "Result: $..."},
+        "etape3": {"titre": "3. My Discovery", "type_etape": "champ_texte", "instruction": "What did you discover? What will you do?", "placeholder": "I discover that...\nI will..."}
+      }
     },
     "defi4": {
       "titre": "Mission: Understanding Investments",
       "scenario": "You'll demystify different types of investments.",
-      "instruction": "Research 3 types of investments: Savings Account, Bonds, Index Funds (ETFs). For each note: risk level, average return, accessibility. Which seems most suitable for starting?"
+      "instruction": "Research 3 types of investments: Savings Account, Bonds, Index Funds (ETFs). For each note: risk level, average return, accessibility. Which seems most suitable for starting?",
+      "leconStrategique": "Financial education isn't taught in school but it's crucial. Understanding differences between investments lets you make informed choices. Starting early, even with little, is the best investment.",
+      "briefing": {
+        "etape1": {"titre": "1. Savings Account", "type_etape": "champ_texte", "instruction": "Risk, return, accessibility?", "placeholder": "Risk: ...\nReturn: ...\nAccessibility: ..."},
+        "etape2": {"titre": "2. Bonds", "type_etape": "champ_texte", "instruction": "Risk, return, accessibility?", "placeholder": "Risk: ...\nReturn: ...\nAccessibility: ..."},
+        "etape3": {"titre": "3. Index Funds", "type_etape": "champ_texte", "instruction": "Risk, return, accessibility? Which to start?", "placeholder": "Risk: ...\nReturn: ...\nTo start: ..."}
+      }
     }
   },
   "m40": {
@@ -2849,12 +3087,24 @@
     "defi3": {
       "titre": "Mission: Find a Problem to Solve",
       "scenario": "Every business starts with a problem.",
-      "instruction": "This week, note 5 problems/frustrations that you or your surroundings encounter (something annoying, takes too long, costs too much, doesn't exist...). For each, imagine a solution. Which would be the most viable?"
+      "instruction": "This week, note 5 problems/frustrations that you or your surroundings encounter (something annoying, takes too long, costs too much, doesn't exist...). For each, imagine a solution. Which would be the most viable?",
+      "leconStrategique": "Richard Branson: 'Business opportunities are like buses, there's always another one coming.' The best entrepreneurs don't look for 'genius ideas' - they observe problems around them and propose solutions.",
+      "briefing": {
+        "etape1": {"titre": "1. My 5 Problems", "type_etape": "champ_texte", "instruction": "Note 5 problems/frustrations.", "placeholder": "1. ...\n2. ...\n3. ...\n4. ...\n5. ..."},
+        "etape2": {"titre": "2. My Solutions", "type_etape": "champ_texte", "instruction": "A solution for each problem.", "placeholder": "Solution 1: ...\nSolution 2: ...\n(...)"},
+        "etape3": {"titre": "3. Most Viable", "type_etape": "champ_texte", "instruction": "Which is most viable? Why?", "placeholder": "The most viable: ...\nBecause..."}
+      }
     },
     "defi4": {
       "titre": "Mission: Mini Business Model",
       "scenario": "You'll structure an idea like a real entrepreneur.",
-      "instruction": "Take your most promising idea from the previous mission. Answer: 1) What problem does it solve? 2) For whom (target)? 3) How would you make money? 4) What do you need to start? This is a mini business model!"
+      "instruction": "Take your most promising idea from the previous mission. Answer: 1) What problem does it solve? 2) For whom (target)? 3) How would you make money? 4) What do you need to start? This is a mini business model!",
+      "leconStrategique": "The Business Model Canvas is used by all startups. Answering these 4 simple questions clarifies 80% of your idea. Many entrepreneurs fail because they create before thinking about who will pay and why.",
+      "briefing": {
+        "etape1": {"titre": "1. My Idea", "type_etape": "champ_texte", "instruction": "What problem does it solve? For whom?", "placeholder": "Problem: ...\nTarget: ..."},
+        "etape2": {"titre": "2. My Business", "type_etape": "champ_texte", "instruction": "How would you make money?", "placeholder": "I would make money by..."},
+        "etape3": {"titre": "3. To Start", "type_etape": "champ_texte", "instruction": "What do you need to start?", "placeholder": "I would need..."}
+      }
     }
   },
   "m41": {
@@ -2875,12 +3125,24 @@
     "defi3": {
       "titre": "Mission: Your CV First Version",
       "scenario": "You'll create (or improve) your CV.",
-      "instruction": "Create a 1-page max CV: contact info, education, experiences (jobs, internships, volunteering, projects), skills, languages, relevant hobbies. Use action verbs (I 'created', 'organized', 'managed'...). Ask an adult for feedback."
+      "instruction": "Create a 1-page max CV: contact info, education, experiences (jobs, internships, volunteering, projects), skills, languages, relevant hobbies. Use action verbs (I 'created', 'organized', 'managed'...). Ask an adult for feedback.",
+      "leconStrategique": "Your CV is your professional business card. Action verbs show impact: 'I created', 'I led', 'I increased'. A good CV doesn't list tasks - it tells accomplishments. Getting external feedback lets you see what you can't see yourself.",
+      "briefing": {
+        "etape1": {"titre": "1. Structure", "type_etape": "champ_texte", "instruction": "List the sections of your CV.", "placeholder": "Contact: ...\nEducation: ...\nExperiences: ...\nSkills: ..."},
+        "etape2": {"titre": "2. Action Verbs", "type_etape": "champ_texte", "instruction": "Rephrase your experiences with action verbs.", "placeholder": "I created...\nI organized...\nI managed..."},
+        "etape3": {"titre": "3. External Feedback", "type_etape": "champ_texte", "instruction": "What did the adult you consulted say?", "placeholder": "Feedback received: ...\nImprovements: ..."}
+      }
     },
     "defi4": {
       "titre": "Mission: Prepare Your Pitch",
       "scenario": "You'll create your 'tell me about yourself'.",
-      "instruction": "Write and practice a 2-minute pitch about yourself. Structure: 1) Your name and current situation, 2) 2-3 key experiences/skills, 3) Your goals/what you're looking for. Time yourself! Practice in front of a mirror or record yourself. Improve until it's fluid and natural."
+      "instruction": "Write and practice a 2-minute pitch about yourself. Structure: 1) Your name and current situation, 2) 2-3 key experiences/skills, 3) Your goals/what you're looking for. Time yourself! Practice in front of a mirror or record yourself. Improve until it's fluid and natural.",
+      "leconStrategique": "The elevator pitch should seem natural but it's prepared. The best communicators rehearse their pitch until it becomes automatic. Under pressure, the words come naturally. It's not cheating - it's being prepared.",
+      "briefing": {
+        "etape1": {"titre": "1. My Pitch", "type_etape": "champ_texte", "instruction": "Write your 2-minute pitch.", "placeholder": "My name is... Currently I...\nMy key experiences: ...\nMy goal: ..."},
+        "etape2": {"titre": "2. Recording", "type_etape": "champ_texte", "instruction": "Record yourself. What did you notice?", "placeholder": "Listening back, I noticed..."},
+        "etape3": {"titre": "3. Final Version", "type_etape": "champ_texte", "instruction": "Your improved pitch after several tries.", "placeholder": "Final version: ..."}
+      }
     }
   },
   "m42": {
@@ -2901,12 +3163,24 @@
     "defi3": {
       "titre": "Mission: Map Your Network",
       "scenario": "You'll become aware of the network you already have.",
-      "instruction": "List all adults you know (family, parents' friends, teachers, neighbors, former job colleagues...). For each, note their job/sector. You'll be surprised: your network is already bigger than you think! Who could be useful for your project?"
+      "instruction": "List all adults you know (family, parents' friends, teachers, neighbors, former job colleagues...). For each, note their job/sector. You'll be surprised: your network is already bigger than you think! Who could be useful for your project?",
+      "leconStrategique": "The six degrees of separation theory says you're 6 connections from anyone in the world. Your first-circle network opens doors to thousands of people. Often, we don't realize how many useful contacts we already have.",
+      "briefing": {
+        "etape1": {"titre": "1. My List", "type_etape": "champ_texte", "instruction": "List all adults you know.", "placeholder": "Family: ...\nParents' friends: ...\nTeachers: ...\nNeighbors: ..."},
+        "etape2": {"titre": "2. Their Jobs", "type_etape": "champ_texte", "instruction": "Note each one's job/sector.", "placeholder": "Person 1: job...\nPerson 2: job...\n(...)"},
+        "etape3": {"titre": "3. Opportunities", "type_etape": "champ_texte", "instruction": "Who could be useful for your project?", "placeholder": "For my project, I could contact..."}
+      }
     },
     "defi4": {
       "titre": "Mission: First LinkedIn Step",
       "scenario": "LinkedIn is the #1 professional networking tool.",
-      "instruction": "Create or optimize your LinkedIn profile: professional photo (no selfie), catchy headline (not just 'Student'), summary showing your value. Then connect with 5 people from your existing network. It's the start of your online professional presence!"
+      "instruction": "Create or optimize your LinkedIn profile: professional photo (no selfie), catchy headline (not just 'Student'), summary showing your value. Then connect with 5 people from your existing network. It's the start of your online professional presence!",
+      "leconStrategique": "LinkedIn has become essential. Recruiters spend hours on it. An optimized profile can attract opportunities to you without applying. A professional photo increases your chances of being seen by 14x. Start early, build your presence.",
+      "briefing": {
+        "etape1": {"titre": "1. My Profile", "type_etape": "champ_texte", "instruction": "Describe your profile: photo, headline, summary.", "placeholder": "Photo: ...\nHeadline: ...\nSummary: ..."},
+        "etape2": {"titre": "2. My Connections", "type_etape": "champ_texte", "instruction": "Who did you connect with?", "placeholder": "1. ...\n2. ...\n3. ...\n4. ...\n5. ..."},
+        "etape3": {"titre": "3. Result", "type_etape": "champ_texte", "instruction": "How did this first step go?", "placeholder": "I learned that... I will continue to..."}
+      }
     }
   },
   "m43": {
@@ -2927,12 +3201,24 @@
     "defi3": {
       "titre": "Mission: Interview a Junior",
       "scenario": "You'll learn from someone who recently experienced entering the professional world.",
-      "instruction": "Find someone who started working in the last 2 years. Ask them: What surprised you most? What would you have liked to know before? What advice for someone starting? Note their precious answers."
+      "instruction": "Find someone who started working in the last 2 years. Ask them: What surprised you most? What would you have liked to know before? What advice for someone starting? Note their precious answers.",
+      "leconStrategique": "Others' experience is a valuable shortcut. Someone who just experienced entering the professional world has insights veterans have forgotten. These 'fresh' tips are often the most relevant for someone about to start.",
+      "briefing": {
+        "etape1": {"titre": "1. My Target", "type_etape": "champ_texte", "instruction": "Who did you interview? What job?", "placeholder": "I spoke with... who does..."},
+        "etape2": {"titre": "2. Their Answers", "type_etape": "champ_texte", "instruction": "Their answers to the 3 questions.", "placeholder": "Surprise: ...\nWished they knew: ...\nAdvice: ..."},
+        "etape3": {"titre": "3. My Takeaways", "type_etape": "champ_texte", "instruction": "What was the most important thing you learned?", "placeholder": "I take away that..."}
+      }
     },
     "defi4": {
       "titre": "Mission: Your First 90 Days",
       "scenario": "You'll plan your entry into the professional world.",
-      "instruction": "Imagine you start a new job/internship Monday. Plan your first 90 days: Weeks 1-2 (observe and learn), Weeks 3-6 (first projects, build relationships), Weeks 7-12 (bring visible value). Note 3 concrete actions for each phase."
+      "instruction": "Imagine you start a new job/internship Monday. Plan your first 90 days: Weeks 1-2 (observe and learn), Weeks 3-6 (first projects, build relationships), Weeks 7-12 (bring visible value). Note 3 concrete actions for each phase.",
+      "leconStrategique": "The first 90 days shape your reputation for years. Michael Watkins (Harvard) wrote an entire book on this. The best professionals don't leave this period to chance - they plan it. You now have an advantage over 90% of people who start.",
+      "briefing": {
+        "etape1": {"titre": "1. Weeks 1-2", "type_etape": "champ_texte", "instruction": "3 actions to observe and learn.", "placeholder": "1. ...\n2. ...\n3. ..."},
+        "etape2": {"titre": "2. Weeks 3-6", "type_etape": "champ_texte", "instruction": "3 actions for first projects and relationships.", "placeholder": "1. ...\n2. ...\n3. ..."},
+        "etape3": {"titre": "3. Weeks 7-12", "type_etape": "champ_texte", "instruction": "3 actions to bring visible value.", "placeholder": "1. ...\n2. ...\n3. ..."}
+      }
     }
   },
   "m44": {
