@@ -494,9 +494,6 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
     // 📱 iPad Portrait : tablette en mode portrait (optimisations spécifiques)
     const { width: screenWidth, height: screenHeight } = Dimensions.get('window');
     const isIPadPortrait = (isTablet || screenWidth >= 768) && screenHeight > screenWidth;
-    
-    // 📱 iPhone : téléphone uniquement (styles premium sans toucher iPad)
-    const isIPhone = isPhone && !isTablet && !isDesktop && screenWidth < 768;
     const [modules, setModules] = useState<Module[]>([]);
     const [badges, setBadges] = useState<EarnedBadge[]>([]);
     const [speedDrillStats, setSpeedDrillStats] = useState<SpeedDrillStats | null>(null);
