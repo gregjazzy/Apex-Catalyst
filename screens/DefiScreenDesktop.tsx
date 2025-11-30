@@ -685,7 +685,7 @@ const DefiScreenDesktop: React.FC<DefiScreenProps> = ({ navigation, route }) => 
                 isCorrect={lessonIsCorrect}
             />
             
-            {/* 🆕 Modal AI Feedback (Révision Demandée) - Comme sur iOS */}
+            {/* 🆕 Modal AI Feedback (Révision Demandée) - Design Premium */}
             <Modal
                 visible={showAIFeedbackModal}
                 transparent={true}
@@ -694,58 +694,66 @@ const DefiScreenDesktop: React.FC<DefiScreenProps> = ({ navigation, route }) => 
             >
                 <View style={aiFeedbackModalStyles.overlay}>
                     <View style={aiFeedbackModalStyles.modalContainer}>
-                        {/* Header orange pour révision */}
-                        <LinearGradient
-                            colors={['#F59E0B', '#D97706']}
-                            start={{ x: 0, y: 0 }}
-                            end={{ x: 1, y: 1 }}
-                            style={aiFeedbackModalStyles.header}
-                        >
-                            <Text style={aiFeedbackModalStyles.headerEmoji}>🤖</Text>
+                        {/* Header Premium */}
+                        <View style={aiFeedbackModalStyles.header}>
+                            <View style={aiFeedbackModalStyles.headerIconContainer}>
+                                <Ionicons name="bulb" size={40} color="#D97706" />
+                            </View>
                             <Text style={aiFeedbackModalStyles.headerTitle}>
                                 {t('defi.ai_revision_title') || 'Révision demandée'}
                             </Text>
-                        </LinearGradient>
+                            <Text style={aiFeedbackModalStyles.headerSubtitle}>
+                                L'IA a analysé ta réponse
+                            </Text>
+                        </View>
                         
                         {/* Score visuel */}
                         <View style={aiFeedbackModalStyles.scoreContainer}>
-                            <Text style={aiFeedbackModalStyles.scoreLabel}>
-                                {t('defi.ai_score') || 'Score IA'}
-                            </Text>
+                            <Text style={aiFeedbackModalStyles.scoreLabel}>SCORE</Text>
                             <View style={aiFeedbackModalStyles.scoreCircle}>
                                 <Text style={aiFeedbackModalStyles.scoreValue}>{aiFeedbackData?.score}</Text>
-                                <Text style={aiFeedbackModalStyles.scoreDivider}>/</Text>
-                                <Text style={aiFeedbackModalStyles.scoreMax}>5</Text>
+                                <Text style={aiFeedbackModalStyles.scoreMax}>/5</Text>
                             </View>
                         </View>
                         
                         {/* Contenu du Feedback */}
-                        <ScrollView 
-                            style={aiFeedbackModalStyles.content}
-                            contentContainerStyle={{ paddingBottom: 20 }}
-                        >
-                            <Text style={aiFeedbackModalStyles.feedbackText}>
-                                {aiFeedbackData?.feedback}
-                            </Text>
-                        </ScrollView>
+                        <View style={aiFeedbackModalStyles.feedbackContainer}>
+                            <View style={aiFeedbackModalStyles.feedbackHeader}>
+                                <Ionicons name="chatbubble-ellipses" size={20} color="#64748B" />
+                                <Text style={aiFeedbackModalStyles.feedbackTitle}>Feedback</Text>
+                            </View>
+                            <ScrollView 
+                                style={aiFeedbackModalStyles.content}
+                                contentContainerStyle={{ paddingBottom: 8 }}
+                                showsVerticalScrollIndicator={false}
+                            >
+                                <Text style={aiFeedbackModalStyles.feedbackText}>
+                                    {aiFeedbackData?.feedback}
+                                </Text>
+                            </ScrollView>
+                        </View>
                         
                         {/* Message d'encouragement */}
                         <View style={aiFeedbackModalStyles.footer}>
+                            <Ionicons name="flash" size={22} color="#4F46E5" />
                             <Text style={aiFeedbackModalStyles.improveText}>
-                                💪 {t('defi.ai_improve_message') || 'Tu peux y arriver ! Améliore ta réponse et réessaie.'}
+                                {t('defi.ai_improve_message') || 'Tu peux y arriver ! Améliore ta réponse.'}
                             </Text>
                         </View>
                         
-                        {/* Bouton */}
-                        <TouchableOpacity
-                            style={aiFeedbackModalStyles.button}
-                            onPress={() => setShowAIFeedbackModal(false)}
-                            activeOpacity={0.8}
-                        >
-                            <Text style={aiFeedbackModalStyles.buttonText}>
-                                {t('defi.retry_button') || 'Réessayer'} ✏️
-                            </Text>
-                        </TouchableOpacity>
+                        {/* Boutons */}
+                        <View style={aiFeedbackModalStyles.buttonContainer}>
+                            <TouchableOpacity
+                                style={aiFeedbackModalStyles.button}
+                                onPress={() => setShowAIFeedbackModal(false)}
+                                activeOpacity={0.7}
+                            >
+                                <Ionicons name="pencil" size={22} color="#FFFFFF" />
+                                <Text style={aiFeedbackModalStyles.buttonText}>
+                                    {t('defi.retry_button') || 'Modifier ma réponse'}
+                                </Text>
+                            </TouchableOpacity>
+                        </View>
                     </View>
                 </View>
             </Modal>
@@ -980,61 +988,74 @@ const styles = StyleSheet.create({
     validatedText: { fontSize: 16, color: '#065F46', fontWeight: '600' },
 });
 
-// 🆕 Styles pour le Modal AI Feedback (Révision Demandée)
+// 🆕 Styles pour le Modal AI Feedback (Révision Demandée) - Design Premium
 const aiFeedbackModalStyles = StyleSheet.create({
     overlay: {
         flex: 1,
-        backgroundColor: 'rgba(0, 0, 0, 0.5)',
+        backgroundColor: 'rgba(15, 23, 42, 0.6)',
         justifyContent: 'center',
         alignItems: 'center',
-        padding: 20,
+        padding: 24,
     },
     modalContainer: {
         backgroundColor: '#FFFFFF',
-        borderRadius: 20,
+        borderRadius: 32,
         width: '100%',
-        maxWidth: 500,
-        maxHeight: '80%',
+        maxWidth: 540,
+        maxHeight: '88%',
         overflow: 'hidden',
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 10 },
-        shadowOpacity: 0.3,
-        shadowRadius: 20,
-        elevation: 10,
+        shadowColor: '#0F172A',
+        shadowOffset: { width: 0, height: 20 },
+        shadowOpacity: 0.25,
+        shadowRadius: 40,
+        elevation: 20,
     },
     header: {
-        padding: 24,
+        paddingTop: 36,
+        paddingBottom: 24,
+        paddingHorizontal: 32,
         alignItems: 'center',
+        borderBottomWidth: 1,
+        borderBottomColor: '#F1F5F9',
     },
-    headerEmoji: {
-        fontSize: 48,
-        marginBottom: 8,
+    headerIconContainer: {
+        width: 84,
+        height: 84,
+        borderRadius: 26,
+        backgroundColor: '#FEF3C7',
+        justifyContent: 'center',
+        alignItems: 'center',
+        marginBottom: 18,
     },
     headerTitle: {
-        fontSize: 24,
-        fontWeight: '700',
-        color: '#FFFFFF',
+        fontSize: 26,
+        fontFamily: 'PlusJakartaSans_700Bold',
+        color: '#1F2937',
+        marginBottom: 6,
+    },
+    headerSubtitle: {
+        fontSize: 16,
+        fontFamily: 'PlusJakartaSans_500Medium',
+        color: '#64748B',
     },
     scoreContainer: {
         alignItems: 'center',
         justifyContent: 'center',
-        paddingVertical: 12,
-        paddingHorizontal: 16,
-        backgroundColor: '#FEF3C7',
-        borderRadius: 12,
-        marginHorizontal: 20,
-        marginTop: 16,
-        marginBottom: 12,
-        borderWidth: 2,
-        borderColor: '#FBBF24',
+        paddingVertical: 24,
+        marginHorizontal: 32,
+        marginTop: 24,
+        backgroundColor: '#F8FAFC',
+        borderRadius: 20,
+        borderWidth: 1,
+        borderColor: '#E2E8F0',
     },
     scoreLabel: {
-        fontSize: 10,
-        fontWeight: '700',
-        color: '#92400E',
+        fontSize: 13,
+        fontFamily: 'PlusJakartaSans_700Bold',
+        color: '#94A3B8',
         textTransform: 'uppercase',
-        letterSpacing: 1.2,
-        marginBottom: 6,
+        letterSpacing: 1.5,
+        marginBottom: 10,
     },
     scoreCircle: {
         flexDirection: 'row',
@@ -1042,58 +1063,88 @@ const aiFeedbackModalStyles = StyleSheet.create({
         justifyContent: 'center',
     },
     scoreValue: {
-        fontSize: 40,
-        fontWeight: '800',
-        color: '#F59E0B',
-    },
-    scoreDivider: {
-        fontSize: 28,
-        fontWeight: '400',
-        color: '#F59E0B',
-        marginHorizontal: 4,
+        fontSize: 56,
+        fontFamily: 'PlusJakartaSans_800ExtraBold',
+        color: '#D97706',
     },
     scoreMax: {
         fontSize: 28,
-        fontWeight: '600',
-        color: '#F59E0B',
+        fontFamily: 'PlusJakartaSans_600SemiBold',
+        color: '#94A3B8',
+        marginLeft: 2,
+    },
+    feedbackContainer: {
+        marginHorizontal: 32,
+        marginTop: 24,
+    },
+    feedbackHeader: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 10,
+        marginBottom: 14,
+    },
+    feedbackTitle: {
+        fontSize: 14,
+        fontFamily: 'PlusJakartaSans_600SemiBold',
+        color: '#64748B',
+        textTransform: 'uppercase',
+        letterSpacing: 0.5,
     },
     content: {
-        paddingHorizontal: 24,
         maxHeight: 200,
+        backgroundColor: '#F8FAFC',
+        borderRadius: 18,
+        padding: 20,
+        borderWidth: 1,
+        borderColor: '#E2E8F0',
     },
     feedbackText: {
-        fontSize: 16,
-        lineHeight: 24,
-        color: '#4B5563',
+        fontSize: 17,
+        fontFamily: 'PlusJakartaSans_500Medium',
+        lineHeight: 28,
+        color: '#475569',
     },
     footer: {
-        backgroundColor: '#DBEAFE',
-        paddingVertical: 12,
-        paddingHorizontal: 20,
-        borderRadius: 12,
-        marginHorizontal: 20,
-        marginBottom: 16,
-        borderWidth: 2,
-        borderColor: '#60A5FA',
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: 10,
+        backgroundColor: '#EEF2FF',
+        paddingVertical: 16,
+        paddingHorizontal: 24,
+        borderRadius: 16,
+        marginHorizontal: 32,
+        marginTop: 20,
+        borderWidth: 1,
+        borderColor: '#E0E7FF',
     },
     improveText: {
-        fontSize: 14,
-        fontWeight: '700',
-        color: '#1E40AF',
+        fontSize: 16,
+        fontFamily: 'PlusJakartaSans_600SemiBold',
+        color: '#4F46E5',
         textAlign: 'center',
-        lineHeight: 20,
+    },
+    buttonContainer: {
+        padding: 32,
+        paddingTop: 24,
     },
     button: {
-        backgroundColor: '#F59E0B',
-        margin: 20,
-        marginTop: 0,
-        paddingVertical: 16,
-        borderRadius: 12,
+        backgroundColor: '#4F46E5',
+        paddingVertical: 18,
+        borderRadius: 16,
+        flexDirection: 'row',
         alignItems: 'center',
+        justifyContent: 'center',
+        gap: 12,
+        shadowColor: '#4F46E5',
+        shadowOffset: { width: 0, height: 4 },
+        shadowOpacity: 0.3,
+        shadowRadius: 8,
+        elevation: 4,
     },
     buttonText: {
-        fontSize: 16,
-        fontWeight: '600',
+        fontSize: 18,
+        fontFamily: 'PlusJakartaSans_700Bold',
         color: '#FFFFFF',
     },
 });

@@ -1,10 +1,11 @@
 // /screens/MentorDashboardScreen.tsx
 
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
-import { View, Text, Button, StyleSheet, Platform, Dimensions, FlatList, ActivityIndicator, Alert, TouchableOpacity, ScrollView } from 'react-native';
+import { View, Text, Button, StyleSheet, Platform, Dimensions, FlatList, ActivityIndicator, Alert, TouchableOpacity, ScrollView, useWindowDimensions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { LinearGradient } from 'expo-linear-gradient';
+import { Ionicons } from '@expo/vector-icons';
 import * as Animatable from 'react-native-animatable';
 import { useTranslation } from 'react-i18next';
 import { useFocusEffect } from '@react-navigation/native';
@@ -793,16 +794,16 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
         key={explorer.explorer_uuid}
         style={{
           width: '100%',
-          backgroundColor: 'rgba(255, 255, 255, 0.95)',
+          backgroundColor: '#FFFFFF',
           borderRadius: 20,
           marginBottom: 14,
           overflow: 'hidden',
-          borderWidth: 0.5,
-          borderColor: 'rgba(0, 0, 0, 0.06)',
-          shadowColor: '#000',
+          borderWidth: 1,
+          borderColor: '#E2E8F0',
+          shadowColor: '#64748B',
           shadowOffset: { width: 0, height: 4 },
           shadowOpacity: 0.08,
-          shadowRadius: 12,
+          shadowRadius: 16,
           elevation: 4,
           // Cursor pointer pour web
           ...(Platform.OS === 'web' ? { cursor: 'pointer' } : {}),
@@ -819,20 +820,20 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
         activeOpacity={0.85}
       >
         {/* Bande colorée en haut */}
-            <LinearGradient
-          colors={pendingCount > 0 ? ['#F59E0B', '#F97316'] : ['#10B981', '#059669']}
-              start={{ x: 0, y: 0 }}
-          end={{ x: 1, y: 0 }}
-          style={{ height: 6 }}
+        <View
+          style={{ 
+            height: 4, 
+            backgroundColor: pendingCount > 0 ? '#F59E0B' : '#4F46E5',
+          }}
         />
         
         {/* SECTION 1: EN-TÊTE - Avatar + Nom + Status + Badge */}
         <View style={{
-          padding: 12,
-          paddingBottom: 10,
-          backgroundColor: 'rgba(250, 251, 252, 0.6)',
-          borderBottomWidth: 0.5,
-          borderBottomColor: 'rgba(0, 0, 0, 0.05)',
+          padding: 16,
+          paddingBottom: 14,
+          backgroundColor: '#FAFBFC',
+          borderBottomWidth: 1,
+          borderBottomColor: '#F1F5F9',
         }}>
           <View style={{
             flexDirection: 'row',
@@ -842,24 +843,18 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
             {/* Avatar + Nom + Status */}
             <View style={{ flexDirection: 'row', alignItems: 'center', flex: 1 }}>
               <View style={{
-                width: 38,
-                height: 38,
-                borderRadius: 19,
-                backgroundColor: pendingCount > 0 ? '#FED7AA' : '#A7F3D0',
+                width: 44,
+                height: 44,
+                borderRadius: 14,
+                backgroundColor: '#E0E7FF',
                 justifyContent: 'center',
                 alignItems: 'center',
-                marginRight: 10,
-                borderWidth: 2,
-                borderColor: '#FFFFFF',
-                shadowColor: '#000',
-                shadowOffset: { width: 0, height: 1 },
-                shadowOpacity: 0.08,
-                shadowRadius: 3,
+                marginRight: 12,
               }}>
                 <Text style={{
-                  fontSize: 15,
-                  fontWeight: '900',
-                  color: pendingCount > 0 ? '#EA580C' : '#047857',
+                  fontSize: 16,
+                  fontFamily: 'PlusJakartaSans_800ExtraBold',
+                  color: '#4F46E5',
                 }}>
                   {explorer.name.substring(0, 2).toUpperCase()}
                 </Text>
@@ -867,10 +862,10 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
           
               <View style={{ flex: 1 }}>
                 <Text style={{
-                  fontSize: 19,
-                  fontWeight: '900',
+                  fontSize: 18,
+                  fontFamily: 'PlusJakartaSans_700Bold',
                   color: '#1F2937',
-                  marginBottom: 3,
+                  marginBottom: 4,
                 }} numberOfLines={1}>
                   {explorer.name}
                 </Text>
@@ -887,8 +882,8 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
                   }} />
                   <Text style={{
                     fontSize: 13,
-                    color: '#6B7280',
-                    fontWeight: '600',
+                    fontFamily: 'PlusJakartaSans_500Medium',
+                    color: '#64748B',
                   }}>
                     {activity.timeAgo}
                   </Text>
@@ -900,15 +895,15 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
             {pendingCount > 0 && (
               <TouchableOpacity
                 style={{
-                  backgroundColor: '#F59E0B',
-                  borderRadius: 8,
-                  paddingHorizontal: 10,
-                  paddingVertical: 6,
-                  shadowColor: '#F59E0B',
-                  shadowOffset: { width: 0, height: 2 },
-                  shadowOpacity: 0.25,
-                  shadowRadius: 4,
+                  backgroundColor: '#FEF3C7',
+                  borderRadius: 12,
+                  paddingHorizontal: 14,
+                  paddingVertical: 8,
+                  borderWidth: 1,
+                  borderColor: '#FDE68A',
+                  flexDirection: 'row',
                   alignItems: 'center',
+                  gap: 6,
                 }}
                 onPress={() => {
                   // Même logique que le gros bouton : ouvrir le modal avec le premier défi en attente
@@ -926,22 +921,13 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
                 }}
                 activeOpacity={0.7}
               >
+                <Ionicons name="alert-circle" size={16} color="#D97706" />
                 <Text style={{
-                  fontSize: 17,
-                  fontWeight: '900',
-                  color: '#FFFFFF',
-                  lineHeight: 19,
+                  fontSize: 14,
+                  fontFamily: 'PlusJakartaSans_700Bold',
+                  color: '#D97706',
                 }}>
                   {pendingCount}
-                </Text>
-                <Text style={{
-                  fontSize: 10,
-                  fontWeight: '800',
-                  color: '#FFFFFF',
-                  textTransform: 'uppercase',
-                  letterSpacing: 0.3,
-                }}>
-                  À évaluer
                 </Text>
               </TouchableOpacity>
             )}
@@ -951,110 +937,87 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
         {/* SECTION 2: STATISTIQUES CLÉS (KPI en ligne) */}
         <View style={{
           flexDirection: 'row',
-          paddingVertical: 10,
-          paddingHorizontal: 12,
-          backgroundColor: 'rgba(255, 255, 255, 0.8)',
-          borderBottomWidth: 0.5,
-          borderBottomColor: 'rgba(0, 0, 0, 0.05)',
+          paddingVertical: 14,
+          paddingHorizontal: 16,
+          backgroundColor: '#FFFFFF',
+          gap: 12,
         }}>
           {/* XP Total */}
-          <View style={{ flex: 1, alignItems: 'center' }}>
-            <View style={{
-              flexDirection: 'row',
-              alignItems: 'center',
-              gap: 6,
-              marginBottom: 4,
-            }}>
-              <View style={{
-                width: 8,
-                height: 8,
-                borderRadius: 4,
-                backgroundColor: '#F59E0B',
-              }} />
+          <View style={{ 
+            flex: 1, 
+            alignItems: 'center',
+            backgroundColor: '#F8FAFC',
+            borderRadius: 12,
+            paddingVertical: 12,
+            borderWidth: 1,
+            borderColor: '#E2E8F0',
+          }}>
               <Text style={{
-                fontSize: 11,
-                color: '#9CA3AF',
-                fontWeight: '700',
-                textTransform: 'uppercase',
-                letterSpacing: 0.5,
+                fontSize: 12,
+              fontFamily: 'PlusJakartaSans_600SemiBold',
+                color: '#64748B',
+                marginBottom: 4,
               }}>
                 {t('mentor.xp_label')}
               </Text>
-          </View>
             <Text style={{
-              fontSize: 20,
-              fontWeight: '900',
-              color: '#F59E0B',
+              fontSize: 22,
+              fontFamily: 'PlusJakartaSans_800ExtraBold',
+              color: '#1F2937',
             }}>
               {explorer.xp_total}
             </Text>
         </View>
-        
-          <View style={{ width: 1, backgroundColor: '#E5E7EB' }} />
 
           {/* Défis Validés / Total */}
-          <View style={{ flex: 1, alignItems: 'center' }}>
-            <View style={{
-              flexDirection: 'row',
-              alignItems: 'center',
-              gap: 6,
-              marginBottom: 4,
-            }}>
-              <View style={{
-                width: 8,
-                height: 8,
-                borderRadius: 4,
-                backgroundColor: '#10B981',
-              }} />
+          <View style={{ 
+            flex: 1, 
+            alignItems: 'center',
+            backgroundColor: '#F8FAFC',
+            borderRadius: 12,
+            paddingVertical: 12,
+            borderWidth: 1,
+            borderColor: '#E2E8F0',
+          }}>
               <Text style={{
-                fontSize: 11,
-                color: '#9CA3AF',
-                fontWeight: '700',
-                textTransform: 'uppercase',
-                letterSpacing: 0.5,
+                fontSize: 12,
+              fontFamily: 'PlusJakartaSans_600SemiBold',
+                color: '#64748B',
+                marginBottom: 4,
               }}>
                 {t('mentor.challenges_label')}
               </Text>
-            </View>
             <Text style={{
-              fontSize: 20,
-              fontWeight: '900',
-              color: '#10B981',
+              fontSize: 22,
+              fontFamily: 'PlusJakartaSans_800ExtraBold',
+              color: '#1F2937',
             }}>
-              {validatedCount}<Text style={{ fontSize: 14, color: '#9CA3AF' }}>/{totalProgress}</Text>
+              {validatedCount}<Text style={{ fontSize: 14, fontFamily: 'PlusJakartaSans_500Medium', color: '#94A3B8' }}>/{totalProgress}</Text>
             </Text>
           </View>
 
-          <View style={{ width: 1, backgroundColor: '#E5E7EB' }} />
-
           {/* Progression Globale */}
-          <View style={{ flex: 1, alignItems: 'center' }}>
-            <View style={{
-              flexDirection: 'row',
-              alignItems: 'center',
-              gap: 6,
-              marginBottom: 4,
-            }}>
-              <View style={{
-                width: 8,
-                height: 8,
-                borderRadius: 4,
-                backgroundColor: '#3B82F6',
-              }} />
+          <View style={{ 
+            flex: 1, 
+            alignItems: 'center',
+            backgroundColor: progressPercent >= 80 ? '#F0FDF4' : progressPercent >= 50 ? '#FEFCE8' : '#F8FAFC',
+            borderRadius: 12,
+            paddingVertical: 12,
+            borderWidth: 1,
+            borderColor: progressPercent >= 80 ? '#BBF7D0' : progressPercent >= 50 ? '#FEF08A' : '#E2E8F0',
+          }}>
               <Text style={{
-                fontSize: 11,
-                color: '#9CA3AF',
-                fontWeight: '700',
-                textTransform: 'uppercase',
-                letterSpacing: 0.5,
+                fontSize: 12,
+              fontFamily: 'PlusJakartaSans_600SemiBold',
+                color: '#64748B',
+                marginBottom: 4,
               }}>
                 {t('mentor.progress_label')}
               </Text>
-            </View>
             <Text style={{
-              fontSize: 20,
-              fontWeight: '900',
-              color: '#3B82F6',
+              fontSize: 22,
+              fontFamily: 'PlusJakartaSans_800ExtraBold',
+              color: progressPercent >= 80 ? '#16A34A' : progressPercent >= 50 ? '#CA8A04' : '#1F2937',
             }}>
               {progressPercent}%
             </Text>
@@ -1064,19 +1027,20 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
         {/* SECTION 3: Dernière Activité */}
         {lastChallenge && (
           <View style={{
-            padding: 12,
-            backgroundColor: 'rgba(249, 250, 251, 0.7)',
-            borderTopWidth: 0.5,
-            borderBottomWidth: 0.5,
-            borderColor: 'rgba(0, 0, 0, 0.05)',
+            paddingHorizontal: 16,
+            paddingVertical: 14,
+            backgroundColor: '#FAFBFC',
+            borderTopWidth: 1,
+            borderBottomWidth: 1,
+            borderColor: '#F1F5F9',
           }}>
             <Text style={{
               fontSize: 11,
-              color: '#9CA3AF',
-              fontWeight: '700',
+              fontFamily: 'PlusJakartaSans_600SemiBold',
+              color: '#94A3B8',
               textTransform: 'uppercase',
               letterSpacing: 0.8,
-              marginBottom: 6,
+              marginBottom: 8,
             }}>
               {t('mentor.last_activity')}
             </Text>
@@ -1088,7 +1052,7 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
               <View style={{ flex: 1 }}>
                 <Text style={{
                   fontSize: 14,
-                  fontWeight: '800',
+                  fontFamily: 'PlusJakartaSans_700Bold',
                   color: '#1F2937',
                   marginBottom: 2,
                 }}>
@@ -1096,8 +1060,8 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
                 </Text>
                 <Text style={{
                   fontSize: 12,
-                  color: '#6B7280',
-                  fontWeight: '500',
+                  fontFamily: 'PlusJakartaSans_500Medium',
+                  color: '#64748B',
                 }}>
                   {new Date(lastChallenge.completedAt).toLocaleDateString('fr-FR', {
                     day: 'numeric',
@@ -1399,25 +1363,26 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
               <View style={{
                 width: 50,
                 height: 50,
-                borderRadius: 25,
-                backgroundColor: '#10B981',
+                borderRadius: 16,
+                backgroundColor: '#4F46E5',
                 justifyContent: 'center',
                 alignItems: 'center',
                 marginRight: 12,
               }}>
-                <Text style={{ fontSize: 24 }}>🎓</Text>
+                <Ionicons name="person" size={26} color="#FFFFFF" />
               </View>
               <View style={{ flex: 1 }}>
                 <Text style={{
                   fontSize: 12,
+                  fontFamily: 'PlusJakartaSans_500Medium',
                   color: '#6B7280',
                   marginBottom: 2,
                 }}>
                   Mentor
           </Text>
                 <Text style={{
-                  fontSize: 16,
-                  fontWeight: '700',
+                  fontSize: 17,
+                  fontFamily: 'PlusJakartaSans_700Bold',
                   color: '#1F2937',
                 }} numberOfLines={1}>
                   {mentorName}
@@ -1426,42 +1391,39 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
             </View>
 
             {/* Stats compactes */}
-            <View style={{ marginBottom: 32, gap: 12 }}>
+            <View style={{ marginBottom: 32, gap: 10 }}>
               {/* Explorateurs */}
               <View style={{
-                backgroundColor: '#EEF2FF',
-                borderRadius: 12,
-                padding: 14,
+                backgroundColor: '#F8FAFC',
+                borderRadius: 14,
+                padding: 16,
                 flexDirection: 'row',
                 alignItems: 'center',
                 justifyContent: 'space-between',
+                borderWidth: 1,
+                borderColor: '#E2E8F0',
               }}>
-                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
                   <View style={{
-                    width: 32,
-                    height: 32,
-                    borderRadius: 16,
-                    backgroundColor: '#4F46E5',
+                    width: 36,
+                    height: 36,
+                    borderRadius: 10,
+                    backgroundColor: '#E0E7FF',
                     justifyContent: 'center',
                     alignItems: 'center',
                   }}>
-                    <View style={{
-                      width: 12,
-                      height: 12,
-                      borderRadius: 6,
-                      backgroundColor: '#FFFFFF',
-                    }} />
+                    <Ionicons name="people" size={20} color="#4F46E5" />
                   </View>
                   <Text style={{
-                    fontSize: 13,
-                    fontWeight: '600',
-                    color: '#6B7280',
+                    fontSize: 14,
+                    fontFamily: 'PlusJakartaSans_600SemiBold',
+                    color: '#64748B',
                   }}>{t('mentor.explorers')}</Text>
                 </View>
                 <Text style={{
-                  fontSize: 22,
-                  fontWeight: '900',
-                  color: '#4F46E5',
+                  fontSize: 24,
+                  fontFamily: 'PlusJakartaSans_800ExtraBold',
+                  color: '#1F2937',
                 }}>
                   {totalExplorers}
                 </Text>
@@ -1469,39 +1431,36 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
 
               {/* XP Total */}
               <View style={{
-                backgroundColor: '#FEF3C7',
-                borderRadius: 12,
-                padding: 14,
+                backgroundColor: '#F8FAFC',
+                borderRadius: 14,
+                padding: 16,
                 flexDirection: 'row',
                 alignItems: 'center',
                 justifyContent: 'space-between',
+                borderWidth: 1,
+                borderColor: '#E2E8F0',
               }}>
-                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
                   <View style={{
-                    width: 32,
-                    height: 32,
-                    borderRadius: 16,
-                    backgroundColor: '#F59E0B',
+                    width: 36,
+                    height: 36,
+                    borderRadius: 10,
+                    backgroundColor: '#FEF3C7',
                     justifyContent: 'center',
                     alignItems: 'center',
                   }}>
-                    <View style={{
-                      width: 12,
-                      height: 12,
-                      borderRadius: 6,
-                      backgroundColor: '#FFFFFF',
-                    }} />
+                    <Ionicons name="star" size={20} color="#D97706" />
                   </View>
                   <Text style={{
-                    fontSize: 13,
-                    fontWeight: '600',
-                    color: '#6B7280',
+                    fontSize: 14,
+                    fontFamily: 'PlusJakartaSans_600SemiBold',
+                    color: '#64748B',
                   }}>XP Total</Text>
                 </View>
                 <Text style={{
-                  fontSize: 22,
-                  fontWeight: '900',
-                  color: '#F59E0B',
+                  fontSize: 24,
+                  fontFamily: 'PlusJakartaSans_800ExtraBold',
+                  color: '#1F2937',
                 }}>
                   {totalXP}
                 </Text>
@@ -1512,29 +1471,24 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
             <View style={{ gap: 8 }}>
           <TouchableOpacity 
                 style={{
-                  backgroundColor: '#10B981',
-                  borderRadius: 12,
+                  backgroundColor: '#4F46E5',
+                  borderRadius: 14,
                   paddingVertical: 14,
                   paddingHorizontal: 16,
                   flexDirection: 'row',
                   alignItems: 'center',
                   gap: 12,
-                  shadowColor: '#10B981',
+                  shadowColor: '#4F46E5',
                   shadowOffset: { width: 0, height: 4 },
-                  shadowOpacity: 0.3,
+                  shadowOpacity: 0.2,
                   shadowRadius: 8,
                 }}
                 activeOpacity={0.8}
               >
-                <View style={{
-                  width: 8,
-                  height: 8,
-                  borderRadius: 4,
-                  backgroundColor: '#FFFFFF',
-                }} />
+                <Ionicons name="grid" size={18} color="#FFFFFF" />
                 <Text style={{
                   fontSize: 15,
-                  fontWeight: '700',
+                  fontFamily: 'PlusJakartaSans_600SemiBold',
                   color: '#FFFFFF',
                   flex: 1,
                 }}>
@@ -1544,25 +1498,25 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
 
               <TouchableOpacity
                 style={{
-                  backgroundColor: '#F9FAFB',
-                  borderRadius: 12,
+                  backgroundColor: '#F8FAFC',
+                  borderRadius: 14,
                   paddingVertical: 14,
                   paddingHorizontal: 16,
                   flexDirection: 'row',
                   alignItems: 'center',
                   gap: 12,
                   borderWidth: 1,
-                  borderColor: '#E5E7EB',
+                  borderColor: '#E2E8F0',
                   opacity: 0.5,
                 }}
                 activeOpacity={0.8}
                 disabled={true}
               >
-                <Text style={{ fontSize: 18 }}>🏆</Text>
+                <Ionicons name="trophy" size={18} color="#94A3B8" />
                 <Text style={{
                   fontSize: 15,
-                  fontWeight: '600',
-                  color: '#6B7280',
+                  fontFamily: 'PlusJakartaSans_600SemiBold',
+                  color: '#94A3B8',
                   flex: 1,
                 }}>
                   Classement
@@ -1571,27 +1525,24 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
 
               <TouchableOpacity
                 style={{
-                  backgroundColor: '#F97316',
-                  borderRadius: 12,
+                  backgroundColor: '#F8FAFC',
+                  borderRadius: 14,
                   paddingVertical: 14,
                   paddingHorizontal: 16,
                   flexDirection: 'row',
                   alignItems: 'center',
                   gap: 12,
-                  shadowColor: '#F97316',
-                  shadowOffset: { width: 0, height: 4 },
-                  shadowOpacity: 0.3,
-                  shadowRadius: 8,
-                  elevation: 4,
+                  borderWidth: 2,
+                  borderColor: '#4F46E5',
                 }}
                 activeOpacity={0.8}
             onPress={() => setIsCreationModalVisible(true)}
               >
-                <Text style={{ fontSize: 18 }}>➕</Text>
+                <Ionicons name="add-circle" size={20} color="#4F46E5" />
                 <Text style={{
                   fontSize: 15,
-                  fontWeight: '700',
-                  color: '#FFFFFF',
+                  fontFamily: 'PlusJakartaSans_700Bold',
+                  color: '#4F46E5',
                   flex: 1,
                 }}>
                   {t('mentor.add_explorer')}
@@ -1602,76 +1553,25 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
             {/* Bouton Déconnexion en bas */}
             <View style={{ flex: 1 }} />
             
-            {/* Bouton Langue */}
             <TouchableOpacity
+              onPress={logout}
+              activeOpacity={0.6}
               style={{
-                backgroundColor: '#FFFFFF',
-                borderRadius: 14,
-                paddingVertical: 14,
-                paddingHorizontal: 18,
                 flexDirection: 'row',
                 alignItems: 'center',
                 justifyContent: 'center',
-                gap: 10,
-                borderWidth: 2,
-                borderColor: '#E5E7EB',
-                marginBottom: 14,
-                shadowColor: '#000',
-                shadowOffset: { width: 0, height: 2 },
-                shadowOpacity: 0.05,
-                shadowRadius: 4,
-                elevation: 2,
+                gap: 6,
+                paddingVertical: 8,
               }}
-              onPress={handleLanguageToggle}
-              activeOpacity={0.7}
-            >
-              <Text style={{ fontSize: 18 }}>🌐</Text>
-              <Text style={{
-                fontSize: 15,
-                fontWeight: '700',
-                color: '#374151',
-              }}>
-                {i18n.language === 'fr' ? 'EN' : 'FR'}
-              </Text>
-            </TouchableOpacity>
-            
-            <TouchableOpacity
-              onPress={logout}
-              activeOpacity={0.7}
           >
-            <LinearGradient
-                colors={['#EF4444', '#DC2626']}
-                start={{ x: 0, y: 0 }}
-                end={{ x: 1, y: 0 }}
-                style={{
-                  borderRadius: 14,
-                  paddingVertical: 14,
-                  paddingHorizontal: 18,
-                  flexDirection: 'row',
-                  alignItems: 'center',
-                  gap: 10,
-                  shadowColor: '#EF4444',
-                  shadowOffset: { width: 0, height: 4 },
-                  shadowOpacity: 0.3,
-                  shadowRadius: 8,
-                  elevation: 6,
-                }}
-              >
-                <View style={{
-                  width: 6,
-                  height: 6,
-                  borderRadius: 3,
-                  backgroundColor: '#FFFFFF',
-                }} />
+                <Ionicons name="arrow-back-circle-outline" size={18} color="#94A3B8" />
                 <Text style={{
-                  fontSize: 15,
-                  fontWeight: '800',
-                  color: '#FFFFFF',
-                  letterSpacing: 0.5,
+                  fontSize: 14,
+                  fontFamily: 'PlusJakartaSans_500Medium',
+                  color: '#94A3B8',
                 }}>
                   {t('global.logout')}
                 </Text>
-            </LinearGradient>
           </TouchableOpacity>
         </View>
 
@@ -1688,23 +1588,23 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
           >
           {/* Titre de page iPad */}
           <View style={{
-            marginBottom: 20,
-            paddingBottom: 16,
+            marginBottom: 24,
+            paddingBottom: 20,
             borderBottomWidth: 1,
-            borderBottomColor: '#E5E7EB',
+            borderBottomColor: '#E2E8F0',
           }}>
             <Text style={{
-              fontSize: 28,
-              fontWeight: '800',
+              fontSize: 32,
+              fontFamily: 'PlusJakartaSans_800ExtraBold',
               color: '#1F2937',
-              marginBottom: 4,
+              marginBottom: 6,
             }}>
               {t('mentor.dashboard')}
             </Text>
             <Text style={{
-              fontSize: 14,
-              color: '#6B7280',
-              fontWeight: '500',
+              fontSize: 15,
+              fontFamily: 'PlusJakartaSans_500Medium',
+              color: '#64748B',
             }}>
               Gérez vos explorateurs et suivez leur progression
             </Text>
