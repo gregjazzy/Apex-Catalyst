@@ -48,6 +48,7 @@ const SpeedDrillScreen: React.FC<SpeedDrillScreenProps> = ({ navigation }) => {
     const { width: windowWidth, height: windowHeight } = useWindowDimensions();
     const isIPadLandscape = Platform.OS === 'ios' && windowWidth > 900 && windowWidth > windowHeight;
     const isIPadPortrait = Platform.OS === 'ios' && windowWidth >= 768 && windowHeight > windowWidth && !isIPadLandscape;
+    const isIPhone = Platform.OS === 'ios' && windowWidth < 768 && !isIPadLandscape && !isIPadPortrait;
     const inputRef = useRef<TextInputType>(null);
     
     // Configuration
@@ -350,7 +351,7 @@ const SpeedDrillScreen: React.FC<SpeedDrillScreenProps> = ({ navigation }) => {
         // iPad (paysage ET portrait)
         const isIPad = isIPadLandscape || isIPadPortrait;
         if (isIPad) {
-            return (
+        return (
                 <SafeAreaView style={[styles.safeArea, { backgroundColor: '#F8FAFC' }]}>
                     <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
                     <View style={{ flex: 1, flexDirection: isIPadLandscape ? 'row' : 'column', padding: 32, gap: 24 }}>
@@ -584,33 +585,33 @@ const SpeedDrillScreen: React.FC<SpeedDrillScreenProps> = ({ navigation }) => {
             );
         }
         
-        // LAYOUT MOBILE (original)
+        // LAYOUT MOBILE (Premium iPhone)
         return (
-            <SafeAreaView style={styles.safeArea}>
-                <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
+            <SafeAreaView style={[styles.safeArea, isIPhone && { backgroundColor: '#F9FAFB' }]}>
+                <ScrollView contentContainerStyle={[styles.scrollContent, isIPhone && { paddingHorizontal: 18 }]} showsVerticalScrollIndicator={false}>
                     <View style={styles.container}>
                         {/* Hero Section avec Mascotte */}
                         <Animatable.View animation="fadeInDown" duration={600} style={{ 
                             alignItems: 'center', 
-                            marginBottom: 24,
-                            paddingTop: 8,
+                            marginBottom: isIPhone ? 20 : 24,
+                            paddingTop: isIPhone ? 4 : 8,
                         }}>
                             <Animatable.View animation="bounceIn" delay={200} duration={800}>
                                 <View style={{
-                                    width: 100,
-                                    height: 100,
-                                    borderRadius: 50,
-                                    backgroundColor: 'rgba(99, 102, 241, 0.08)',
+                                    width: isIPhone ? 80 : 100,
+                                    height: isIPhone ? 80 : 100,
+                                    borderRadius: isIPhone ? 40 : 50,
+                                    backgroundColor: isIPhone ? '#EEF2FF' : 'rgba(99, 102, 241, 0.08)',
                                     justifyContent: 'center',
                                     alignItems: 'center',
-                                    marginBottom: 16,
+                                    marginBottom: isIPhone ? 12 : 16,
                                     ...PremiumTheme.shadows.sm,
                                 }}>
                                     <Image
                                         source={require('../assets/explorer-mascot.png')}
                                         style={{
-                                            width: 80,
-                                            height: 80,
+                                            width: isIPhone ? 64 : 80,
+                                            height: isIPhone ? 64 : 80,
                                             resizeMode: 'contain',
                                         }}
                                     />
@@ -618,21 +619,33 @@ const SpeedDrillScreen: React.FC<SpeedDrillScreenProps> = ({ navigation }) => {
                             </Animatable.View>
                             
                             <Text style={{ 
-                                fontSize: 15, 
-                                color: PremiumTheme.colors.gray,
+                                fontSize: isIPhone ? 13 : 15, 
+                                fontFamily: isIPhone ? 'PlusJakartaSans_500Medium' : undefined,
+                                color: '#64748B',
                                 textAlign: 'center',
-                                lineHeight: 22,
-                                paddingHorizontal: 20,
+                                lineHeight: isIPhone ? 20 : 22,
+                                paddingHorizontal: isIPhone ? 16 : 20,
                             }}>
                                 {t('speed_drills.description')}
                             </Text>
                         </Animatable.View>
 
                         {/* Section Difficulty */}
-                        <View style={{ marginBottom: 24 }}>
-                            <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 12 }}>
+                        <View style={{ marginBottom: isIPhone ? 20 : 24 }}>
+                            <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: isIPhone ? 10 : 12 }}>
+                                {isIPhone ? (
+                                    <View style={{ width: 28, height: 28, borderRadius: 8, backgroundColor: '#D1FAE5', justifyContent: 'center', alignItems: 'center', marginRight: 8 }}>
+                                        <Ionicons name="trophy" size={14} color="#10B981" />
+                                    </View>
+                                ) : (
                                 <Text style={{ fontSize: 18, marginRight: 8 }}>🎯</Text>
-                                <Text style={{ fontSize: 16, fontWeight: '700', color: PremiumTheme.colors.darkGray }}>
+                                )}
+                                <Text style={{ 
+                                    fontSize: isIPhone ? 14 : 16, 
+                                    fontWeight: isIPhone ? undefined : '700', 
+                                    fontFamily: isIPhone ? 'PlusJakartaSans_700Bold' : undefined,
+                                    color: '#1F2937' 
+                                }}>
                                     {t('speed_drills.level')}
                                 </Text>
                             </View>
@@ -663,10 +676,21 @@ const SpeedDrillScreen: React.FC<SpeedDrillScreenProps> = ({ navigation }) => {
                         </View>
 
                         {/* Section Operation Type */}
-                        <View style={{ marginBottom: 24 }}>
-                            <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 12 }}>
+                        <View style={{ marginBottom: isIPhone ? 20 : 24 }}>
+                            <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: isIPhone ? 10 : 12 }}>
+                                {isIPhone ? (
+                                    <View style={{ width: 28, height: 28, borderRadius: 8, backgroundColor: '#FEF3C7', justifyContent: 'center', alignItems: 'center', marginRight: 8 }}>
+                                        <Ionicons name="calculator" size={14} color="#D97706" />
+                                    </View>
+                                ) : (
                                 <Text style={{ fontSize: 18, marginRight: 8 }}>🔢</Text>
-                                <Text style={{ fontSize: 16, fontWeight: '700', color: PremiumTheme.colors.darkGray }}>
+                                )}
+                                <Text style={{ 
+                                    fontSize: isIPhone ? 14 : 16, 
+                                    fontWeight: isIPhone ? undefined : '700', 
+                                    fontFamily: isIPhone ? 'PlusJakartaSans_700Bold' : undefined,
+                                    color: '#1F2937' 
+                                }}>
                                     {t('speed_drills.type_math')}
                                 </Text>
                             </View>
@@ -696,28 +720,37 @@ const SpeedDrillScreen: React.FC<SpeedDrillScreenProps> = ({ navigation }) => {
                             </View>
                         </View>
 
-                        {/* Bouton Start avec gradient BLEU */}
+                        {/* Bouton Start avec gradient BLEU - Premium iPhone */}
                         <TouchableOpacity 
                             onPress={startGame}
                             activeOpacity={0.8}
                         >
                             <LinearGradient
-                                colors={['#6366F1', '#8B5CF6']}
+                                colors={['#4F46E5', '#6366F1']}
                                 start={{ x: 0, y: 0 }}
-                                end={{ x: 1, y: 1 }}
+                                end={{ x: 1, y: 0 }}
                                 style={{
-                                    paddingVertical: 18,
-                                    borderRadius: 16,
+                                    paddingVertical: isIPhone ? 16 : 18,
+                                    borderRadius: isIPhone ? 14 : 16,
                                     alignItems: 'center',
-                                    ...PremiumTheme.shadows.md,
+                                    flexDirection: 'row',
+                                    justifyContent: 'center',
+                                    gap: 8,
+                                    shadowColor: '#4F46E5',
+                                    shadowOffset: { width: 0, height: isIPhone ? 4 : 6 },
+                                    shadowOpacity: 0.3,
+                                    shadowRadius: isIPhone ? 10 : 12,
+                                    elevation: 6,
                                 }}
                             >
+                                <Ionicons name="flash" size={isIPhone ? 18 : 20} color="#FFFFFF" />
                                 <Text style={{ 
-                                    fontSize: 18,
-                                    fontWeight: '700',
+                                    fontSize: isIPhone ? 16 : 18,
+                                    fontWeight: isIPhone ? undefined : '700',
+                                    fontFamily: isIPhone ? 'PlusJakartaSans_700Bold' : undefined,
                                     color: '#FFFFFF',
                                 }}>
-                                    ⚡ {t('speed_drills.start_button')}
+                                    {t('speed_drills.start_button')}
                                 </Text>
                             </LinearGradient>
                         </TouchableOpacity>
@@ -736,9 +769,9 @@ const SpeedDrillScreen: React.FC<SpeedDrillScreenProps> = ({ navigation }) => {
         // iPad (paysage ET portrait)
         const isIPad = isIPadLandscape || isIPadPortrait;
         if (isIPad) {
-            return (
+        return (
                 <SafeAreaView style={[styles.safeArea, { backgroundColor: '#F8FAFC' }]}>
-                    <ConfettiAnimation active={showConfetti} count={60} duration={2500} />
+                <ConfettiAnimation active={showConfetti} count={60} duration={2500} />
                     <View style={{ flex: 1, flexDirection: 'row', padding: 32, gap: 32 }}>
                         {/* Colonne gauche - Timer et Score */}
                         <View style={{ 
@@ -937,15 +970,32 @@ const SpeedDrillScreen: React.FC<SpeedDrillScreenProps> = ({ navigation }) => {
             );
         }
         
-        // LAYOUT MOBILE (original)
+        // LAYOUT MOBILE (Premium iPhone)
         return (
-            <SafeAreaView style={styles.safeArea}>
+            <SafeAreaView style={[styles.safeArea, isIPhone && { backgroundColor: '#F9FAFB' }]}>
                 <ConfettiAnimation active={showConfetti} count={60} duration={2500} />
-                <View style={styles.container}>
+                <View style={[styles.container, isIPhone && { paddingHorizontal: 18 }]}>
                     {/* Header avec compteur de questions */}
-                    <Animatable.View animation="fadeInDown" style={styles.gameHeader}>
-                        <View style={styles.questionBadge}>
-                            <Text style={styles.questionBadgeText}>
+                    <Animatable.View animation="fadeInDown" style={[styles.gameHeader, isIPhone && { marginBottom: 16 }]}>
+                        <View style={[
+                            styles.questionBadge, 
+                            isIPhone && { 
+                                backgroundColor: '#EEF2FF', 
+                                borderRadius: 10, 
+                                paddingHorizontal: 12, 
+                                paddingVertical: 6,
+                                borderWidth: 1,
+                                borderColor: '#C7D2FE',
+                            }
+                        ]}>
+                            <Text style={[
+                                styles.questionBadgeText, 
+                                isIPhone && { 
+                                    fontFamily: 'PlusJakartaSans_700Bold', 
+                                    fontSize: 13, 
+                                    color: '#4F46E5' 
+                                }
+                            ]}>
                                 {currentQuestionIndex + 1} / {questions.length}
                             </Text>
                         </View>
@@ -955,10 +1005,10 @@ const SpeedDrillScreen: React.FC<SpeedDrillScreenProps> = ({ navigation }) => {
                     <Animatable.View animation="zoomIn" delay={200}>
                         <CircularTimer
                             duration={60}
-                            size={140}
+                            size={isIPhone ? 120 : 140}
                             progress={progress}
                             timeLeft={timeLeft}
-                            strokeWidth={10}
+                            strokeWidth={isIPhone ? 8 : 10}
                             showTime
                         />
                     </Animatable.View>
@@ -968,20 +1018,53 @@ const SpeedDrillScreen: React.FC<SpeedDrillScreenProps> = ({ navigation }) => {
                         key={currentQuestionIndex} 
                         animation="fadeInUp" 
                         duration={400}
-                        style={styles.questionContainer}
+                        style={[
+                            styles.questionContainer, 
+                            isIPhone && { 
+                                backgroundColor: '#FFFFFF', 
+                                borderRadius: 16, 
+                                padding: 20, 
+                                marginVertical: 16,
+                                shadowColor: '#64748B',
+                                shadowOffset: { width: 0, height: 2 },
+                                shadowOpacity: 0.06,
+                                shadowRadius: 8,
+                                elevation: 2,
+                            }
+                        ]}
                     >
-                        <Text style={styles.questionText}>
+                        <Text style={[
+                            styles.questionText, 
+                            isIPhone && { 
+                                fontFamily: 'PlusJakartaSans_800ExtraBold', 
+                                fontSize: 42, 
+                                color: '#1F2937' 
+                            }
+                        ]}>
                             {currentQuestion.num1} {getOperationSymbol(currentQuestion.operation)} {currentQuestion.num2} = ?
                         </Text>
                     </Animatable.View>
 
                     {/* Input avec feedback visuel */}
-                    <View style={styles.answerContainer}>
-                        <Text style={styles.answerLabel}>{t('speed_drills.your_answer')}</Text>
+                    <View style={[styles.answerContainer, isIPhone && { marginBottom: 16 }]}>
+                        <Text style={[
+                            styles.answerLabel, 
+                            isIPhone && { fontFamily: 'PlusJakartaSans_600SemiBold', fontSize: 13, color: '#64748B' }
+                        ]}>
+                            {t('speed_drills.your_answer')}
+                        </Text>
                         <TextInput
                             ref={inputRef}
                             style={[
                                 styles.answerInput, 
+                                isIPhone && { 
+                                    borderRadius: 14, 
+                                    fontSize: 28, 
+                                    fontFamily: 'PlusJakartaSans_700Bold',
+                                    borderWidth: 2,
+                                    borderColor: '#E2E8F0',
+                                    height: 60,
+                                },
                                 feedback === 'correct' && styles.answerInputCorrect, 
                                 feedback === 'incorrect' && styles.answerInputIncorrect
                             ]}
@@ -996,7 +1079,11 @@ const SpeedDrillScreen: React.FC<SpeedDrillScreenProps> = ({ navigation }) => {
                         {feedback && (
                             <Animatable.Text 
                                 animation={feedback === 'correct' ? 'bounceIn' : 'shake'}
-                                style={[styles.feedbackText, feedback === 'correct' ? styles.feedbackCorrect : styles.feedbackIncorrect]}
+                                style={[
+                                    styles.feedbackText, 
+                                    isIPhone && { fontFamily: 'PlusJakartaSans_700Bold', fontSize: 14 },
+                                    feedback === 'correct' ? styles.feedbackCorrect : styles.feedbackIncorrect
+                                ]}
                             >
                                 {feedback === 'correct' ? '✅ ' : '❌ '}{t(`speed_drills.${feedback}`)}
                             </Animatable.Text>
@@ -1011,12 +1098,26 @@ const SpeedDrillScreen: React.FC<SpeedDrillScreenProps> = ({ navigation }) => {
                         activeOpacity={0.8}
                     >
                         <LinearGradient
-                            colors={feedback ? ['#9CA3AF', '#6B7280'] : PremiumTheme.gradients.primary.colors}
-                            start={PremiumTheme.gradients.primary.start}
-                            end={PremiumTheme.gradients.primary.end}
-                            style={styles.submitButtonGradient}
+                            colors={feedback ? ['#9CA3AF', '#6B7280'] : ['#4F46E5', '#6366F1']}
+                            start={{ x: 0, y: 0 }}
+                            end={{ x: 1, y: 0 }}
+                            style={[
+                                styles.submitButtonGradient, 
+                                isIPhone && { 
+                                    borderRadius: 14, 
+                                    paddingVertical: 14,
+                                    flexDirection: 'row',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    gap: 8,
+                                }
+                            ]}
                         >
-                            <Text style={styles.submitButtonText}>
+                            {isIPhone && <Ionicons name={feedback ? 'time' : 'checkmark'} size={18} color="#FFFFFF" />}
+                            <Text style={[
+                                styles.submitButtonText, 
+                                isIPhone && { fontFamily: 'PlusJakartaSans_700Bold', fontSize: 15 }
+                            ]}>
                                 {feedback ? t('speed_drills.wait') || 'Patientez...' : t('speed_drills.submit_answer')}
                             </Text>
                         </LinearGradient>

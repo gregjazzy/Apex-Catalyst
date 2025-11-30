@@ -330,8 +330,9 @@ const StrategicLessonModal: React.FC<StrategicLessonModalProps> = ({ visible, on
 const DefiScreen: React.FC<DefiScreenProps> = ({ navigation, route }) => {
     const { t } = useTranslation();
     const { user } = useAuth();
-    const { isTablet, isDesktop, isLandscape, width, height } = useResponsive();
+    const { isTablet, isDesktop, isLandscape, isPhone, width, height } = useResponsive();
     const isLargeScreen = (isTablet || isDesktop) && isLandscape && width > 900;
+    const isIPhone = isPhone && !isTablet && !isDesktop && width < 768;
     const { moduleId, defiId, defiTitle } = route.params;
     const [isBriefingVisible, setIsBriefingVisible] = useState(false);
     
@@ -857,34 +858,79 @@ const DefiScreen: React.FC<DefiScreenProps> = ({ navigation, route }) => {
                 </View>
                 </LinearGradient>
             ) : (
-                // Mobile : Layout Vertical (inchangé)
+                // Mobile : Layout Vertical Premium iPhone
             <ScrollView 
-                style={{ flex: 1 }} 
-                contentContainerStyle={styles.scrollContent}
+                style={{ flex: 1, backgroundColor: isIPhone ? '#F9FAFB' : undefined }} 
+                contentContainerStyle={[styles.scrollContent, isIPhone && { paddingHorizontal: 18, paddingTop: 16 }]}
                 showsVerticalScrollIndicator={true}
                 bounces={true}
             >
                 <View style={styles.container}>
-                    {/* En-tête */}
-                    <Text style={styles.header}>{defiContent.titre || defiTitle}</Text>
+                    {/* En-tête Premium iPhone */}
+                    <Text style={[
+                        styles.header, 
+                        isIPhone && { 
+                            fontSize: 22, 
+                            fontFamily: 'PlusJakartaSans_700Bold', 
+                            color: '#1F2937',
+                            marginBottom: 16,
+                        }
+                    ]}>
+                        {defiContent.titre || defiTitle}
+                    </Text>
                     
                     {/* Alerte de statut si elle existe */}
                     {statusInfo.message && (
-                        <View style={[styles.statusAlert, { borderLeftColor: statusInfo.color }]}>
-                            <Text style={styles.statusAlertText}>{statusInfo.message}</Text>
+                        <View style={[
+                            styles.statusAlert, 
+                            { borderLeftColor: statusInfo.color },
+                            isIPhone && { borderRadius: 14, padding: 14, marginBottom: 16 }
+                        ]}>
+                            <Text style={[
+                                styles.statusAlertText, 
+                                isIPhone && { fontFamily: 'PlusJakartaSans_600SemiBold', fontSize: 14 }
+                            ]}>
+                                {statusInfo.message}
+                            </Text>
                             {existingProgress?.attemptCount && existingProgress.attemptCount > 1 && (
-                                <Text style={styles.attemptText}>
+                                <Text style={[
+                                    styles.attemptText, 
+                                    isIPhone && { fontFamily: 'PlusJakartaSans_500Medium', fontSize: 12 }
+                                ]}>
                                     Tentative #{existingProgress.attemptCount}
                                 </Text>
                             )}
                         </View>
                     )}
                     
-                    {/* Affiche le Scénario si présent */}
+                    {/* Scénario - Carte Premium iPhone */}
                     {defiContent.scenario && (
-                        <>
+                        <View style={isIPhone ? {
+                            backgroundColor: '#FFFFFF',
+                            borderRadius: 16,
+                            padding: 16,
+                            marginBottom: 14,
+                            borderLeftWidth: 4,
+                            borderLeftColor: '#6366F1',
+                            shadowColor: '#64748B',
+                            shadowOffset: { width: 0, height: 2 },
+                            shadowOpacity: 0.06,
+                            shadowRadius: 8,
+                            elevation: 2,
+                        } : {}}>
                             <View style={styles.sectionHeader}>
-                                <Text style={styles.sectionTitle}>{t('defi.scenario_title') || "Scénario"} :</Text>
+                                {isIPhone ? (
+                                    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                                        <View style={{ width: 28, height: 28, borderRadius: 8, backgroundColor: '#EEF2FF', justifyContent: 'center', alignItems: 'center' }}>
+                                            <Ionicons name="book-outline" size={14} color="#4F46E5" />
+                                        </View>
+                                        <Text style={{ fontSize: 14, fontFamily: 'PlusJakartaSans_700Bold', color: '#4F46E5' }}>
+                                            {t('defi.scenario_title') || "Scénario"}
+                                        </Text>
+                                    </View>
+                                ) : (
+                                    <Text style={styles.sectionTitle}>{t('defi.scenario_title') || "Scénario"} :</Text>
+                                )}
                                 <View style={styles.audioButtonContainer}>
                                     <AudioSection
                                         metadata={{
@@ -899,33 +945,70 @@ const DefiScreen: React.FC<DefiScreenProps> = ({ navigation, route }) => {
                             <CollapsibleText 
                                 text={defiContent.scenario}
                                 maxLines={2}
-                                style={styles.scenarioText}
-                            />
-                        </>
-                    )}
-                    
-                    {/* Instruction (ou Question pour les quiz) */}
-                    <View style={styles.sectionHeader}>
-                        <Text style={styles.sectionTitle}>{t('defi.instruction_title') || "Instruction"} :</Text>
-                        <View style={styles.audioButtonContainer}>
-                            <AudioSection
-                                metadata={{
-                                    moduleId: moduleId,
-                                    defiId: defiId,
-                                    contentType: !isTextDefi ? 'question_complete' : 'instruction'
-                                }}
-                                textContent={!isTextDefi ? defiContent.question : defiContent.instruction}
+                                style={isIPhone ? { fontSize: 14, lineHeight: 22, color: '#374151', fontFamily: 'PlusJakartaSans_400Regular' } : styles.scenarioText}
                             />
                         </View>
-                    </View>
-                    <CollapsibleText 
-                        text={!isTextDefi ? defiContent.question : defiContent.instruction}
-                        maxLines={2}
-                        style={styles.instructionText}
-                    />
+                    )}
                     
-                    {/* Zone de travail (Rendu Dynamique) */}
-                    <View style={styles.workArea}>
+                    {/* Instruction - Carte Premium iPhone */}
+                    <View style={isIPhone ? {
+                        backgroundColor: '#FFFFFF',
+                        borderRadius: 16,
+                        padding: 16,
+                        marginBottom: 14,
+                        borderLeftWidth: 4,
+                        borderLeftColor: '#F59E0B',
+                        shadowColor: '#64748B',
+                        shadowOffset: { width: 0, height: 2 },
+                        shadowOpacity: 0.06,
+                        shadowRadius: 8,
+                        elevation: 2,
+                    } : {}}>
+                        <View style={styles.sectionHeader}>
+                            {isIPhone ? (
+                                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                                    <View style={{ width: 28, height: 28, borderRadius: 8, backgroundColor: '#FEF3C7', justifyContent: 'center', alignItems: 'center' }}>
+                                        <Ionicons name="pencil" size={14} color="#D97706" />
+                                    </View>
+                                    <Text style={{ fontSize: 14, fontFamily: 'PlusJakartaSans_700Bold', color: '#B45309' }}>
+                                        {t('defi.instruction_title') || "Instruction"}
+                                    </Text>
+                                </View>
+                            ) : (
+                                <Text style={styles.sectionTitle}>{t('defi.instruction_title') || "Instruction"} :</Text>
+                            )}
+                            <View style={styles.audioButtonContainer}>
+                                <AudioSection
+                                    metadata={{
+                                        moduleId: moduleId,
+                                        defiId: defiId,
+                                        contentType: !isTextDefi ? 'question_complete' : 'instruction'
+                                    }}
+                                    textContent={!isTextDefi ? defiContent.question : defiContent.instruction}
+                                />
+                            </View>
+                        </View>
+                        <CollapsibleText 
+                            text={!isTextDefi ? defiContent.question : defiContent.instruction}
+                            maxLines={2}
+                            style={isIPhone ? { fontSize: 14, lineHeight: 22, color: '#78350F', fontFamily: 'PlusJakartaSans_400Regular' } : styles.instructionText}
+                        />
+                    </View>
+                    
+                    {/* Zone de travail - Premium iPhone */}
+                    <View style={[
+                        styles.workArea, 
+                        isIPhone && { 
+                            backgroundColor: '#FFFFFF', 
+                            borderRadius: 16, 
+                            padding: 16,
+                            shadowColor: '#64748B',
+                            shadowOffset: { width: 0, height: 2 },
+                            shadowOpacity: 0.06,
+                            shadowRadius: 8,
+                            elevation: 2,
+                        }
+                    ]}>
                         <DefiContentRenderer 
                             content={defiContent} 
                             responseText={responseText}
@@ -955,14 +1038,36 @@ const DefiScreen: React.FC<DefiScreenProps> = ({ navigation, route }) => {
                         </View>
                     )}
 
-                    {/* Boutons d'Action */}
-                    <View style={styles.buttonRow}>
+                    {/* Boutons d'Action - Premium iPhone */}
+                    <View style={[styles.buttonRow, isIPhone && { marginTop: 16, gap: 12 }]}>
                         {defiContent.briefing && (
                             <TouchableOpacity
-                                style={[styles.actionButton, { backgroundColor: '#3B82F6' }]}
+                                style={[
+                                    styles.actionButton, 
+                                    { backgroundColor: '#3B82F6' },
+                                    isIPhone && { 
+                                        borderRadius: 14, 
+                                        paddingVertical: 14,
+                                        flexDirection: 'row',
+                                        alignItems: 'center',
+                                        justifyContent: 'center',
+                                        gap: 8,
+                                        shadowColor: '#3B82F6',
+                                        shadowOffset: { width: 0, height: 4 },
+                                        shadowOpacity: 0.25,
+                                        shadowRadius: 8,
+                                        elevation: 4,
+                                    }
+                                ]}
                                 onPress={() => setIsBriefingVisible(true)}
                             >
-                                <Text style={styles.actionButtonText}>{t('defi.briefing_button')}</Text>
+                                {isIPhone && <Ionicons name="document-text" size={18} color="#FFFFFF" />}
+                                <Text style={[
+                                    styles.actionButtonText, 
+                                    isIPhone && { fontFamily: 'PlusJakartaSans_700Bold', fontSize: 15 }
+                                ]}>
+                                    {t('defi.briefing_button')}
+                                </Text>
                             </TouchableOpacity>
                         )}
                         
@@ -972,14 +1077,29 @@ const DefiScreen: React.FC<DefiScreenProps> = ({ navigation, route }) => {
                                 style={[
                                     styles.actionButton, 
                                     styles.submitButton,
-                                    { backgroundColor: '#3B82F6' },
+                                    { backgroundColor: '#4F46E5' },
+                                    isIPhone && { 
+                                        borderRadius: 14, 
+                                        paddingVertical: 14,
+                                        flexDirection: 'row',
+                                        alignItems: 'center',
+                                        justifyContent: 'center',
+                                        gap: 8,
+                                        shadowColor: '#4F46E5',
+                                        shadowOffset: { width: 0, height: 4 },
+                                        shadowOpacity: 0.25,
+                                        shadowRadius: 8,
+                                        elevation: 4,
+                                    },
                                     (!canSubmit || submitting) && styles.disabledButton
                                 ]}
                                 onPress={handleSubmit}
                                 disabled={!canSubmit || submitting}
                             >
+                                {isIPhone && <Ionicons name="paper-plane" size={18} color="#FFFFFF" />}
                                 <Text style={[
                                     styles.actionButtonText,
+                                    isIPhone && { fontFamily: 'PlusJakartaSans_700Bold', fontSize: 15 },
                                     (!canSubmit || submitting) && styles.disabledButtonText
                                 ]}>
                                     {existingProgress?.evaluationStatus === 'REVISION_DEMANDEE'

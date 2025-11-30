@@ -41,6 +41,7 @@ const DefiListScreen: React.FC<DefiListScreenProps> = ({ navigation, route }) =>
     const { width: screenWidth, height: screenHeight } = useWindowDimensions();
     const isIPadLandscape = screenWidth >= 1024 && screenWidth > screenHeight && Platform.OS !== 'web';
     const isIPadPortrait = screenWidth >= 768 && screenHeight > screenWidth && !isIPadLandscape && Platform.OS !== 'web';
+    const isIPhone = Platform.OS === 'ios' && screenWidth < 768 && !isIPadLandscape && !isIPadPortrait;
 
     // Met à jour le titre de la navigation (laissé pour la compatibilité mobile)
     React.useLayoutEffect(() => {
@@ -92,15 +93,10 @@ const DefiListScreen: React.FC<DefiListScreenProps> = ({ navigation, route }) =>
         
         const statusText = t(`defi.${item.status}`); 
         
-        // Gradients selon le statut - TRANSPARENT comme les cartes de module
-        const badgeGradient = isCompleted 
-            ? ['rgba(16, 185, 129, 0.25)', 'rgba(16, 185, 129, 0.2)'] as const // Vert transparent
-            : isLocked
-            ? ['#9CA3AF', '#6B7280'] as const
-            : ['rgba(59, 130, 246, 0.25)', 'rgba(99, 102, 241, 0.2)'] as const; // Bleu transparent
-        
-        const statusColor = isCompleted ? '#10B981' : isLocked ? '#6B7280' : '#3B82F6';
-        const badgeTextColor = isCompleted ? '#10B981' : isLocked ? '#FFFFFF' : '#3B82F6'; // Texte coloré sauf pour locked
+        // Couleurs selon le statut pour iPhone
+        const statusColor = isCompleted ? '#10B981' : isLocked ? '#94A3B8' : '#4F46E5';
+        const badgeTextColor = isCompleted ? '#10B981' : isLocked ? '#94A3B8' : '#4F46E5';
+        const badgeBgColor = isCompleted ? '#D1FAE5' : isLocked ? '#F1F5F9' : '#EEF2FF';
         
         return (
             <Animatable.View
@@ -110,31 +106,89 @@ const DefiListScreen: React.FC<DefiListScreenProps> = ({ navigation, route }) =>
                 style={isLargeScreen ? { width: '49%' } : undefined}
             >
                 <TouchableOpacity 
-                    style={[styles.defiItem, isLocked && styles.lockedItem]}
+                    style={[
+                        styles.defiItem, 
+                        isLocked && styles.lockedItem,
+                        isIPhone && {
+                            backgroundColor: '#FFFFFF',
+                            borderRadius: 16,
+                            padding: 14,
+                            marginBottom: 10,
+                            shadowColor: '#64748B',
+                            shadowOffset: { width: 0, height: 2 },
+                            shadowOpacity: 0.06,
+                            shadowRadius: 8,
+                            elevation: 2,
+                        }
+                    ]}
                     onPress={() => handleDefiPress(item.id, item.title)}
                     disabled={isLocked}
                     activeOpacity={0.7}
                 >
-                    {/* Badge avec gradient */}
-                    <LinearGradient
-                        colors={badgeGradient}
-                        start={{ x: 0, y: 0 }}
-                        end={{ x: 1, y: 1 }}
-                        style={styles.defiBadge}
-                    >
-                        <Text style={[styles.defiID, { color: badgeTextColor }]}>{item.id.toUpperCase().replace('DEFI', 'D')}</Text>
-                    </LinearGradient>
+                    {/* Badge avec couleur unie pour iPhone */}
+                    {isIPhone ? (
+                        <View style={{
+                            width: 44,
+                            height: 44,
+                            borderRadius: 12,
+                            backgroundColor: badgeBgColor,
+                            justifyContent: 'center',
+                            alignItems: 'center',
+                        }}>
+                            <Text style={{ 
+                                fontSize: 14, 
+                                fontFamily: 'PlusJakartaSans_700Bold', 
+                                color: badgeTextColor 
+                            }}>
+                                {item.id.toUpperCase().replace('DEFI', 'D')}
+                            </Text>
+                        </View>
+                    ) : (
+                        <LinearGradient
+                            colors={isCompleted 
+                                ? ['rgba(16, 185, 129, 0.25)', 'rgba(16, 185, 129, 0.2)'] as const
+                                : isLocked
+                                ? ['#9CA3AF', '#6B7280'] as const
+                                : ['rgba(59, 130, 246, 0.25)', 'rgba(99, 102, 241, 0.2)'] as const}
+                            start={{ x: 0, y: 0 }}
+                            end={{ x: 1, y: 1 }}
+                            style={styles.defiBadge}
+                        >
+                            <Text style={[styles.defiID, { color: badgeTextColor }]}>{item.id.toUpperCase().replace('DEFI', 'D')}</Text>
+                        </LinearGradient>
+                    )}
                     
                     <View style={styles.defiContent}>
-                        <Text style={styles.defiTitle}>{item.title}</Text>
+                        <Text style={[
+                            styles.defiTitle, 
+                            isIPhone && { 
+                                fontFamily: 'PlusJakartaSans_600SemiBold', 
+                                fontSize: 14, 
+                                color: '#1F2937',
+                                marginBottom: 4,
+                            }
+                        ]}>
+                            {item.title}
+                        </Text>
                         <View style={styles.metaRow}>
-                            <View style={[styles.statusBadge, { backgroundColor: `${statusColor}15` }]}>
-                                <Text style={[styles.statusText, { color: statusColor }]}>
+                            <View style={[
+                                styles.statusBadge, 
+                                { backgroundColor: `${statusColor}15` },
+                                isIPhone && { borderRadius: 8, paddingHorizontal: 8, paddingVertical: 3 }
+                            ]}>
+                                <Text style={[
+                                    styles.statusText, 
+                                    { color: statusColor },
+                                    isIPhone && { fontFamily: 'PlusJakartaSans_500Medium', fontSize: 11 }
+                                ]}>
                                     {statusText}
                                 </Text>
                             </View>
                             {!isLocked && (
-                                <Text style={styles.xpText}>
+                                <Text style={[
+                                    styles.xpText,
+                                    isIPhone && { fontFamily: 'PlusJakartaSans_500Medium', fontSize: 11, color: '#64748B' }
+                                ]}>
                                     {isCompleted ? item.xpValue : 0}/{item.xpValue} XP
                                 </Text>
                             )}
@@ -142,7 +196,11 @@ const DefiListScreen: React.FC<DefiListScreenProps> = ({ navigation, route }) =>
                     </View>
                     
                     {!isLocked && (
-                        <Text style={styles.arrowIcon}>→</Text>
+                        isIPhone ? (
+                            <Ionicons name="chevron-forward" size={18} color="#94A3B8" />
+                        ) : (
+                            <Text style={styles.arrowIcon}>→</Text>
+                        )
                     )}
                 </TouchableOpacity>
             </Animatable.View>
@@ -449,8 +507,8 @@ const DefiListScreen: React.FC<DefiListScreenProps> = ({ navigation, route }) =>
             </View>
                 </LinearGradient>
             ) : (
-                // Mobile : Sans gradient
-                <View style={styles.container}>
+                // Mobile : Premium iPhone
+                <View style={[styles.container, isIPhone && { backgroundColor: '#F9FAFB', paddingHorizontal: 18 }]}>
                     
                     {/* Bouton Retour de sécurité pour le Web en mode 'mobile' */}
                     {isWeb && (
@@ -462,7 +520,7 @@ const DefiListScreen: React.FC<DefiListScreenProps> = ({ navigation, route }) =>
                                 alignItems: 'center',
                                 alignSelf: 'flex-start',
                                 padding: 10,
-                                backgroundColor: '#F3F4F6', // Gris clair pour contraster sur fond blanc
+                                backgroundColor: '#F3F4F6',
                                 borderRadius: 12,
                                 cursor: 'pointer'
                             }}
@@ -472,33 +530,32 @@ const DefiListScreen: React.FC<DefiListScreenProps> = ({ navigation, route }) =>
                         </TouchableOpacity>
                     )}
 
-                    {/* NOUVEAU : Bannière de progression premium */}
-                    <Animatable.View animation="fadeInDown" duration={600} style={{ marginTop: isWeb ? 0 : -16 }}>
-                        <LinearGradient
-                            colors={
-                                progressPercent === 100 
-                                    ? ['rgba(16, 185, 129, 0.25)', 'rgba(16, 185, 129, 0.2)']
-                                    : ['rgba(59, 130, 246, 0.25)', 'rgba(99, 102, 241, 0.2)']
-                            }
-                            start={{ x: 0, y: 0 }}
-                            end={{ x: 1, y: 1 }}
+                    {/* Bannière de progression premium iPhone */}
+                    <Animatable.View animation="fadeInDown" duration={600} style={{ marginTop: isWeb ? 0 : (isIPhone ? 0 : -16) }}>
+                        <View
                             style={{
-                                borderRadius: 24,
-                                padding: 20,
-                                paddingLeft: 16,
-                                marginBottom: 24,
+                                borderRadius: isIPhone ? 18 : 24,
+                                padding: isIPhone ? 16 : 20,
+                                paddingLeft: isIPhone ? 14 : 16,
+                                marginBottom: isIPhone ? 18 : 24,
                                 overflow: 'hidden',
                                 backgroundColor: '#FFFFFF',
-                                borderWidth: 2,
+                                borderWidth: isIPhone ? 0 : 2,
                                 borderColor: progressPercent === 100 ? 'rgba(16, 185, 129, 0.3)' : 'rgba(59, 130, 246, 0.3)',
+                                shadowColor: isIPhone ? '#64748B' : 'transparent',
+                                shadowOffset: { width: 0, height: isIPhone ? 3 : 0 },
+                                shadowOpacity: isIPhone ? 0.08 : 0,
+                                shadowRadius: isIPhone ? 10 : 0,
+                                elevation: isIPhone ? 3 : 0,
                             }}
                         >
                             {/* Row principale */}
-                            <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
+                            <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: isIPhone ? 12 : 16 }}>
                                 <Text style={{ 
-                                    fontSize: 28, 
-                                    fontWeight: '800', 
-                                    color: progressPercent === 100 ? '#10B981' : '#3B82F6',
+                                    fontSize: isIPhone ? 20 : 28, 
+                                    fontWeight: isIPhone ? undefined : '800', 
+                                    fontFamily: isIPhone ? 'PlusJakartaSans_700Bold' : undefined,
+                                    color: progressPercent === 100 ? '#10B981' : '#4F46E5',
                                 }}>
                                     {moduleTitle}
                                 </Text>
@@ -506,33 +563,40 @@ const DefiListScreen: React.FC<DefiListScreenProps> = ({ navigation, route }) =>
                             
                             {/* Barre de progression */}
                             <View style={{ 
-                                height: 8, 
-                                backgroundColor: 'rgba(0, 0, 0, 0.05)', 
-                                borderRadius: 4, 
+                                height: isIPhone ? 6 : 8, 
+                                backgroundColor: isIPhone ? '#F1F5F9' : 'rgba(0, 0, 0, 0.05)', 
+                                borderRadius: isIPhone ? 3 : 4, 
                                 overflow: 'hidden',
-                                marginBottom: 12,
+                                marginBottom: isIPhone ? 10 : 12,
                             }}>
                                 <View style={{ 
                                     width: `${progressPercent}%`, 
                                     height: '100%', 
-                                    backgroundColor: progressPercent === 100 ? '#10B981' : '#3B82F6',
+                                    backgroundColor: progressPercent === 100 ? '#10B981' : '#4F46E5',
+                                    borderRadius: isIPhone ? 3 : 0,
                                 }} />
                             </View>
                             
                             {/* Stats */}
                             <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-                                <Text style={{ fontSize: 14, color: '#6B7280', fontWeight: '600' }}>
+                                <Text style={{ 
+                                    fontSize: isIPhone ? 12 : 14, 
+                                    color: '#64748B', 
+                                    fontWeight: isIPhone ? undefined : '600',
+                                    fontFamily: isIPhone ? 'PlusJakartaSans_500Medium' : undefined,
+                                }}>
                                     {completedCount} / {totalCount} complétés • {totalXP} XP
                                 </Text>
                                 <Text style={{ 
-                                    fontSize: 18, 
-                                    fontWeight: '700', 
-                                    color: progressPercent === 100 ? '#10B981' : '#3B82F6',
+                                    fontSize: isIPhone ? 15 : 18, 
+                                    fontWeight: isIPhone ? undefined : '700', 
+                                    fontFamily: isIPhone ? 'PlusJakartaSans_700Bold' : undefined,
+                                    color: progressPercent === 100 ? '#10B981' : '#4F46E5',
                                 }}>
                                     {Math.round(progressPercent)}%
                                 </Text>
                             </View>
-                        </LinearGradient>
+                        </View>
                     </Animatable.View>
                     
                     <View style={styles.statsRow}>

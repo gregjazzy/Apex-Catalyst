@@ -84,6 +84,9 @@ const DailyChallengeScreen: React.FC<DailyChallengeScreenProps> = ({ navigation 
     // 📱 Détection iPad portrait (tablette en mode portrait)
     const isIPadPortrait = width >= 768 && height > width && !isIPadLandscape;
     
+    // 📱 Détection iPhone (téléphone uniquement)
+    const isIPhone = width < 768 && !isIPadLandscape && !isIPadPortrait;
+    
     const [challenge, setChallenge] = useState<DailyChallenge | null>(null);
     const [loading, setLoading] = useState(true);
     
@@ -800,19 +803,41 @@ const DailyChallengeScreen: React.FC<DailyChallengeScreenProps> = ({ navigation 
     }
 
     // ═══════════════════════════════════════════════════════════════
-    // 📱 VERSION MOBILE - Design original (iPhone, Android)
+    // 📱 VERSION MOBILE - Design Premium iPhone
     // ═══════════════════════════════════════════════════════════════
     return (
         <SafeAreaView style={styles.safeArea}>
-            <ScrollView contentContainerStyle={styles.scrollContent}>
+            <ScrollView contentContainerStyle={[styles.scrollContent, isIPhone && { paddingHorizontal: 18 }]}>
                 <View style={styles.container}>
                     {/* Header avec date */}
-                    <View style={styles.header}>
-                        <Text style={styles.dateText}>📅 {new Date().toLocaleDateString(i18n.language === 'en' ? 'en-US' : 'fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}</Text>
-                        <Text style={styles.headerTitle}>{t('daily_challenge.title')}</Text>
+                    <View style={[styles.header, isIPhone && { marginBottom: 18 }]}>
+                        <View style={isIPhone ? { flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 6 } : {}}>
+                            {isIPhone && <Ionicons name="calendar-outline" size={16} color="#64748B" />}
+                            <Text style={[
+                                styles.dateText, 
+                                isIPhone && { 
+                                    fontFamily: 'PlusJakartaSans_500Medium', 
+                                    fontSize: 13, 
+                                    color: '#64748B',
+                                    marginBottom: 0,
+                                }
+                            ]}>
+                                {isIPhone ? '' : '📅 '}{new Date().toLocaleDateString(i18n.language === 'en' ? 'en-US' : 'fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}
+                            </Text>
+                        </View>
+                        <Text style={[
+                            styles.headerTitle, 
+                            isIPhone && { 
+                                fontFamily: 'PlusJakartaSans_800ExtraBold', 
+                                fontSize: 26,
+                                color: '#1F2937',
+                            }
+                        ]}>
+                            {t('daily_challenge.title')}
+                        </Text>
                         {isPriority && showEpisode && (
-                            <View style={styles.priorityBadge}>
-                                <Text style={styles.priorityBadgeText}>🎬 {showEpisode}</Text>
+                            <View style={[styles.priorityBadge, isIPhone && { borderRadius: 10, paddingHorizontal: 10, paddingVertical: 5 }]}>
+                                <Text style={[styles.priorityBadgeText, isIPhone && { fontFamily: 'PlusJakartaSans_700Bold', fontSize: 12 }]}>🎬 {showEpisode}</Text>
                             </View>
                         )}
                     </View>
@@ -822,20 +847,68 @@ const DailyChallengeScreen: React.FC<DailyChallengeScreenProps> = ({ navigation 
                         <LinearGradient
                             colors={
                                 isPriority 
-                                    ? ['#F59E0B', '#EF4444'] // Couleurs spéciales pour défi prioritaire
+                                    ? ['#F59E0B', '#EF4444']
                                     : isCompleted 
                                         ? ['#10B981', '#059669'] 
-                                        : ['#4F46E5', '#7C3AED']
+                                        : ['#4F46E5', '#6366F1']
                             }
-                            style={styles.challengeCard}
+                            style={[
+                                styles.challengeCard, 
+                                isIPhone && { 
+                                    borderRadius: 24, 
+                                    padding: 26,
+                                    shadowColor: '#4F46E5',
+                                    shadowOffset: { width: 0, height: 8 },
+                                    shadowOpacity: 0.25,
+                                    shadowRadius: 16,
+                                    elevation: 8,
+                                }
+                            ]}
                         >
                             {isPriority && (
-                                <Text style={styles.priorityLabel}>⭐ DÉFI LIVE SHOW ⭐</Text>
+                                <Text style={[styles.priorityLabel, isIPhone && { fontFamily: 'PlusJakartaSans_700Bold', fontSize: 11, letterSpacing: 1 }]}>⭐ DÉFI LIVE SHOW ⭐</Text>
                             )}
-                            <Text style={styles.challengeEmoji}>🎯</Text>
-                            <Text style={styles.challengeTitle}>{challenge.title}</Text>
-                            <View style={styles.xpBadge}>
-                                <Text style={styles.xpText}>{challenge.xp_earned || 30} XP</Text>
+                            {isIPhone ? (
+                                <View style={{ 
+                                    width: 52, 
+                                    height: 52, 
+                                    borderRadius: 16, 
+                                    backgroundColor: 'rgba(255,255,255,0.2)', 
+                                    justifyContent: 'center', 
+                                    alignItems: 'center',
+                                    marginBottom: 14,
+                                }}>
+                                    <Ionicons name="rocket" size={28} color="#FFFFFF" />
+                                </View>
+                            ) : (
+                                <Text style={styles.challengeEmoji}>🎯</Text>
+                            )}
+                            <Text style={[
+                                styles.challengeTitle, 
+                                isIPhone && { 
+                                    fontFamily: 'PlusJakartaSans_700Bold', 
+                                    fontSize: 20,
+                                    lineHeight: 28,
+                                }
+                            ]}>
+                                {challenge.title}
+                            </Text>
+                            <View style={[
+                                styles.xpBadge, 
+                                isIPhone && { 
+                                    backgroundColor: 'rgba(255,255,255,0.25)', 
+                                    borderRadius: 12,
+                                    paddingHorizontal: 14,
+                                    paddingVertical: 8,
+                                    flexDirection: 'row',
+                                    alignItems: 'center',
+                                    gap: 6,
+                                }
+                            ]}>
+                                {isIPhone && <Spark size={14} color="#FFFFFF" />}
+                                <Text style={[styles.xpText, isIPhone && { fontFamily: 'PlusJakartaSans_700Bold', fontSize: 15 }]}>
+                                    {challenge.xp_earned || 30} XP
+                                </Text>
                             </View>
                         </LinearGradient>
                     </Animated.View>
@@ -851,9 +924,32 @@ const DailyChallengeScreen: React.FC<DailyChallengeScreenProps> = ({ navigation 
                     )}
 
                     {/* Instructions */}
-                    <View style={styles.instructionCard}>
+                    <View style={[
+                        styles.instructionCard, 
+                        isIPhone && { 
+                            borderRadius: 18, 
+                            padding: 18,
+                            shadowColor: '#64748B',
+                            shadowOffset: { width: 0, height: 3 },
+                            shadowOpacity: 0.08,
+                            shadowRadius: 10,
+                            elevation: 3,
+                        }
+                    ]}>
                         <View style={styles.instructionHeader}>
-                            <Text style={styles.instructionTitle}>📝 {t('daily_challenge.instructions')}</Text>
+                            <View style={isIPhone ? { flexDirection: 'row', alignItems: 'center', gap: 8 } : {}}>
+                                {isIPhone && (
+                                    <View style={{ width: 32, height: 32, borderRadius: 10, backgroundColor: '#EEF2FF', justifyContent: 'center', alignItems: 'center' }}>
+                                        <Ionicons name="document-text" size={16} color="#4F46E5" />
+                                    </View>
+                                )}
+                                <Text style={[
+                                    styles.instructionTitle, 
+                                    isIPhone && { fontFamily: 'PlusJakartaSans_700Bold', fontSize: 16, color: '#1F2937' }
+                                ]}>
+                                    {isIPhone ? t('daily_challenge.instructions') : `📝 ${t('daily_challenge.instructions')}`}
+                                </Text>
+                            </View>
                             <View style={styles.audioButtonContainer}>
                                 <AudioSection
                                     metadata={{
@@ -861,7 +957,7 @@ const DailyChallengeScreen: React.FC<DailyChallengeScreenProps> = ({ navigation 
                                         contentType: 'daily_challenge_complete'
                                     }}
                                     textContent={`${challenge.title}. Instructions. ${challenge.description}. Goal. ${challenge.lecon_strategique || ''}. Tips. ${challenge.conseil_continuite || ''}`}
-                                    playbackRate={i18n.language.startsWith('fr') ? 1.15 : 1.0} // Accélérer de 15% pour le français
+                                    playbackRate={i18n.language.startsWith('fr') ? 1.15 : 1.0}
                                 />
                             </View>
                         </View>
@@ -870,16 +966,62 @@ const DailyChallengeScreen: React.FC<DailyChallengeScreenProps> = ({ navigation 
 
                     {/* Objectif (Leçon Stratégique) */}
                     {challenge.lecon_strategique && (
-                        <View style={styles.goalCard}>
-                            <Text style={styles.goalTitle}>🎯 {t('daily_challenge.goal')}</Text>
+                        <View style={[
+                            styles.goalCard, 
+                            isIPhone && { 
+                                borderRadius: 18, 
+                                padding: 18,
+                                shadowColor: '#64748B',
+                                shadowOffset: { width: 0, height: 3 },
+                                shadowOpacity: 0.08,
+                                shadowRadius: 10,
+                                elevation: 3,
+                            }
+                        ]}>
+                            <View style={isIPhone ? { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 10 } : {}}>
+                                {isIPhone && (
+                                    <View style={{ width: 32, height: 32, borderRadius: 10, backgroundColor: '#D1FAE5', justifyContent: 'center', alignItems: 'center' }}>
+                                        <Ionicons name="flag" size={16} color="#10B981" />
+                                    </View>
+                                )}
+                                <Text style={[
+                                    styles.goalTitle, 
+                                    isIPhone && { fontFamily: 'PlusJakartaSans_700Bold', fontSize: 16, color: '#1F2937', marginBottom: 0 }
+                                ]}>
+                                    {isIPhone ? t('daily_challenge.goal') : `🎯 ${t('daily_challenge.goal')}`}
+                                </Text>
+                            </View>
                             <CollapsibleText text={challenge.lecon_strategique} maxLines={2} />
                         </View>
                     )}
 
                     {/* Conseils (Conseil Continuité) */}
                     {challenge.conseil_continuite && (
-                        <View style={styles.tipsCard}>
-                            <Text style={styles.tipsTitle}>💡 {t('daily_challenge.tips')}</Text>
+                        <View style={[
+                            styles.tipsCard, 
+                            isIPhone && { 
+                                borderRadius: 18, 
+                                padding: 18,
+                                shadowColor: '#64748B',
+                                shadowOffset: { width: 0, height: 3 },
+                                shadowOpacity: 0.08,
+                                shadowRadius: 10,
+                                elevation: 3,
+                            }
+                        ]}>
+                            <View style={isIPhone ? { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 10 } : {}}>
+                                {isIPhone && (
+                                    <View style={{ width: 32, height: 32, borderRadius: 10, backgroundColor: '#FEF3C7', justifyContent: 'center', alignItems: 'center' }}>
+                                        <Ionicons name="bulb" size={16} color="#F59E0B" />
+                                    </View>
+                                )}
+                                <Text style={[
+                                    styles.tipsTitle, 
+                                    isIPhone && { fontFamily: 'PlusJakartaSans_700Bold', fontSize: 16, color: '#1F2937', marginBottom: 0 }
+                                ]}>
+                                    {isIPhone ? t('daily_challenge.tips') : `💡 ${t('daily_challenge.tips')}`}
+                                </Text>
+                            </View>
                             <CollapsibleText text={`• ${challenge.conseil_continuite}`} maxLines={2} />
                         </View>
                     )}
@@ -894,20 +1036,55 @@ const DailyChallengeScreen: React.FC<DailyChallengeScreenProps> = ({ navigation 
 
                     {/* Bouton d'action */}
                     {isCompleted ? (
-                        <View style={styles.completedBadge}>
-                            <Text style={styles.completedText}>✅ {t('daily_challenge.completed_badge')}</Text>
+                        <View style={[
+                            styles.completedBadge, 
+                            isIPhone && { 
+                                borderRadius: 16, 
+                                paddingVertical: 18,
+                                flexDirection: 'row',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                gap: 10,
+                            }
+                        ]}>
+                            {isIPhone && <Ionicons name="checkmark-circle" size={24} color="#10B981" />}
+                            <Text style={[
+                                styles.completedText, 
+                                isIPhone && { fontFamily: 'PlusJakartaSans_700Bold', fontSize: 16 }
+                            ]}>
+                                {isIPhone ? t('daily_challenge.completed_badge') : `✅ ${t('daily_challenge.completed_badge')}`}
+                            </Text>
                         </View>
                     ) : (
                         <TouchableOpacity
-                            style={styles.startButton}
+                            style={[styles.startButton, isIPhone && { marginTop: 20 }]}
                             onPress={handleStartChallenge}
                             activeOpacity={0.8}
                         >
                             <LinearGradient
-                                colors={['#4F46E5', '#7C3AED']}
-                                style={styles.buttonGradient}
+                                colors={['#4F46E5', '#6366F1']}
+                                start={{ x: 0, y: 0 }}
+                                end={{ x: 1, y: 0 }}
+                                style={[
+                                    styles.buttonGradient, 
+                                    isIPhone && { 
+                                        borderRadius: 16, 
+                                        paddingVertical: 18,
+                                        shadowColor: '#4F46E5',
+                                        shadowOffset: { width: 0, height: 6 },
+                                        shadowOpacity: 0.3,
+                                        shadowRadius: 12,
+                                        elevation: 6,
+                                    }
+                                ]}
                             >
-                                <Text style={styles.buttonText}>✨ {t('daily_challenge.start_challenge')}</Text>
+                                {isIPhone && <Ionicons name="rocket" size={20} color="#FFFFFF" style={{ marginRight: 8 }} />}
+                                <Text style={[
+                                    styles.buttonText, 
+                                    isIPhone && { fontFamily: 'PlusJakartaSans_700Bold', fontSize: 17 }
+                                ]}>
+                                    {isIPhone ? t('daily_challenge.submit_report') : `✨ ${t('daily_challenge.start_challenge')}`}
+                                </Text>
                             </LinearGradient>
                         </TouchableOpacity>
                     )}
