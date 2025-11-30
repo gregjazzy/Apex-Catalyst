@@ -406,11 +406,12 @@ const DefiScreen: React.FC<DefiScreenProps> = ({ navigation, route }) => {
                 parent.setParams({ defiCompleted: true } as any);
             }
             
-            navigation.goBack();
-            
-            // Recharger UNIQUEMENT si nouveau badge
+            // Si nouveau badge, naviguer vers Explorer avec reload
+            // Sinon, simplement revenir en arrière
             if (hasNewBadgeToUnlock) {
                 navigation.navigate('Explorer', { shouldReload: true });
+            } else {
+                navigation.goBack();
             }
         } else {
             // Si incorrecte, reset le feedback pour permettre un nouvel essai
