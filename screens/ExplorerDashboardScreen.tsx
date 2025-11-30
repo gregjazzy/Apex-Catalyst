@@ -9,7 +9,7 @@ import { useAuth } from '../hooks/useAuth';
 import { useResponsive } from '../hooks/useResponsive';
 import { ApexTheme2025 } from '../config/premiumTheme2025';
 import { getSpacing, getFontSize, getBorderRadius } from '../config/responsive';
-import { fetchModulesWithProgress, Module, calculateBadges, Badge, ExplorerProgressItem, fetchSpeedDrillStats, SpeedDrillStats, calculateAdvancedBadges, EarnedBadge, getUserStreak, UserStreak, updateUserStreak, getExplorerProfile, markBadgeAsDisplayed, MODULE_BLOCKS, ModuleBlock, getUnseenBadgesCount, getUnseenSpeedDrillCount, updateLastSeenTimestamp, isDailyChallengeNew, markDailyChallengeAsSeen } from '../services/dataService';
+import { fetchModulesWithProgress, Module, calculateBadges, Badge, ExplorerProgressItem, calculateAdvancedBadges, EarnedBadge, getUserStreak, UserStreak, updateUserStreak, getExplorerProfile, markBadgeAsDisplayed, MODULE_BLOCKS, ModuleBlock, getUnseenBadgesCount, updateLastSeenTimestamp, isDailyChallengeNew, markDailyChallengeAsSeen } from '../services/dataService';
 import { hasCheckedToday } from '../services/dailyChallengeService'; 
 import ProgressBar from '../components/ProgressBar';
 import BadgeList from '../components/BadgeList';
@@ -20,7 +20,7 @@ import { useBadgeUnlock } from '../hooks/useBadgeUnlock';
 import { getMascotMessageForContext, getMascotMessageForXP } from '../utils/mascotMessages';
 import PremiumTheme from '../config/premiumTheme';
 import { CollapsibleSidebar } from '../components/CollapsibleSidebar';
-import { Check, Rocket, Trophy, Crown, Zap, Target, Flame, Award, Brain } from 'lucide-react-native';
+import { Check, Rocket, Trophy, Crown, Target, Flame, Award, Brain } from 'lucide-react-native';
 import { supabase } from '../config/supabase';
 
 const { width } = Dimensions.get('window');
@@ -45,7 +45,6 @@ const BlockSeparator: React.FC<{
             'Brain': Brain,
             'Crown': Crown,
             'Target': Target,
-            'Zap': Zap,
             'Trophy': Trophy,
         };
         return iconMap[iconName] || Rocket;
@@ -496,11 +495,9 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
     const isIPadPortrait = (isTablet || screenWidth >= 768) && screenHeight > screenWidth;
     const [modules, setModules] = useState<Module[]>([]);
     const [badges, setBadges] = useState<EarnedBadge[]>([]);
-    const [speedDrillStats, setSpeedDrillStats] = useState<SpeedDrillStats | null>(null);
     const [streak, setStreak] = useState<UserStreak | null>(null);
     const [isSoloExplorer, setIsSoloExplorer] = useState(false);
     const [explorerAgeLevel, setExplorerAgeLevel] = useState<'explorer' | 'challenger' | 'leader'>('explorer');
-    const [showSpeedDrillDetails, setShowSpeedDrillDetails] = useState(false);
     const [loading, setLoading] = useState(true);
     const [showMascot, setShowMascot] = useState(false);
     const [mascotAnimation, setMascotAnimation] = useState<'fadeInDown' | 'fadeOutUp'>('fadeInDown');
@@ -522,7 +519,6 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
     
     // NOUVEAU : Compteurs d'éléments non vus
     const [unseenBadgesCount, setUnseenBadgesCount] = useState(0);
-    const [unseenSpeedDrillCount, setUnseenSpeedDrillCount] = useState(0);
     const [userPin, setUserPin] = useState<string>(''); // PIN pour inviter un mentor
     const [participateInLiveShow, setParticipateInLiveShow] = useState(true); // ✨ NOUVEAU : Toggle Live Show
     const [loadingLiveShow, setLoadingLiveShow] = useState(true); // ✨ NOUVEAU
@@ -535,9 +531,6 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
     const isPortrait = dimensions.height > dimensions.width;
     const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(isPortrait); // Replié en portrait par défaut
     const sidebarWidth = useRef(new Animated.Value(isPortrait ? 70 : 240)).current;
-    
-    // Calculer le meilleur temps Speed Drill
-    const bestSpeedTime = speedDrillStats?.bestTime || null;
     
     // Hook pour la détection automatique des badges
     const { unlockedBadge, triggerBadgeUnlock, closeBadgeModal } = useBadgeUnlock();
@@ -610,20 +603,12 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
             console.log('🔍 Progression M12:', m12Progress);
             console.log('🔍 DefiIds trouvés:', m12Progress.map(p => p.defiId));
             
-            // NOUVEAU : Charger les stats Speed Drill
-            let speedSessions = undefined;
-            if (user?.id) {
-                const stats = await fetchSpeedDrillStats(user.id);
-                setSpeedDrillStats(stats);
-                // Passer undefined car calculateAdvancedBadges gèrera sans sessions
-            }
-            
             // NOUVEAU : Calculer les badges sophistiqués avec détection auto
             console.log('🎯 Calcul des badges avec', allProgress.length, 'défis complétés');
             const { badges: allBadges, newlyUnlocked } = await calculateAdvancedBadges(
                 userId,
                 allProgress,
-                speedSessions
+                undefined
             );
             setBadges(allBadges);
             
@@ -648,9 +633,7 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
             // NOUVEAU : Charger les compteurs d'éléments non vus
             if (user?.id) {
                 const unseenBadges = await getUnseenBadgesCount(user.id);
-                const unseenSpeedDrill = await getUnseenSpeedDrillCount(user.id);
                 setUnseenBadgesCount(unseenBadges);
-                setUnseenSpeedDrillCount(unseenSpeedDrill);
                 
                 // ✨ NOUVEAU : Vérifier si le défi est nouveau (sans le charger)
                 const isNew = await isDailyChallengeNew(user.id);
@@ -876,11 +859,6 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
     // Message de la mascotte basé sur le contexte
     const mascotMessage = getMascotMessageForXP(totalXP);
 
-    // Navigation vers Speed Drills
-    const handleGoToSpeedDrills = () => {
-        navigation.navigate('SpeedDrill');
-    };
-
     return (
         <View style={{ flex: 1, backgroundColor: ApexTheme2025.colors.background }}>
             <LinearGradient
@@ -902,8 +880,6 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                 totalXP={totalXP}
                                 streak={streak}
                                 unseenBadgesCount={unseenBadgesCount}
-                                unseenSpeedDrillCount={unseenSpeedDrillCount}
-                                onNavigateToSpeedDrills={handleGoToSpeedDrills}
                                 onNavigateToDailyChallenge={async () => {
                                     // Marquer le défi comme vu
                                     if (user?.id) {
@@ -1324,70 +1300,6 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                             flexDirection: isLargeScreen ? 'row' : 'column',
                             gap: isIPadPortrait ? 16 : 12,
                         }}>
-                            {/* Speed Challenges */}
-                        <TouchableOpacity
-                            style={{
-                                    flex: isLargeScreen ? 1 : undefined,
-                                backgroundColor: '#FFFFFF',
-                                borderRadius: isIPadPortrait ? 20 : 16,
-                                    paddingVertical: isIPadPortrait ? 24 : 24,
-                                    paddingHorizontal: isIPadPortrait ? 20 : 20,
-                                flexDirection: 'row',
-                                alignItems: 'center',
-                                    gap: isIPadPortrait ? 16 : 16,
-                                    minHeight: isIPadPortrait ? 100 : 100,
-                                    shadowColor: '#000',
-                                shadowOffset: { width: 0, height: 2 },
-                                    shadowOpacity: 0.08,
-                                shadowRadius: 8,
-                                elevation: 3,
-                            }}
-                                onPress={handleGoToSpeedDrills}
-                                activeOpacity={0.7}
-                        >
-                                {/* Icône */}
-                            <View style={{
-                                    width: isIPadPortrait ? 52 : 56,
-                                    height: isIPadPortrait ? 52 : 56,
-                                    borderRadius: isIPadPortrait ? 26 : 28,
-                                    backgroundColor: 'rgba(245, 158, 11, 0.25)',
-                                    borderWidth: 2,
-                                    borderColor: 'rgba(245, 158, 11, 0.4)',
-                                justifyContent: 'center',
-                                alignItems: 'center',
-                                    shadowColor: '#F59E0B',
-                                    shadowOffset: { width: 0, height: 3 },
-                                    shadowOpacity: 0.2,
-                                    shadowRadius: 5,
-                                    elevation: 3,
-                            }}>
-                                    <Zap size={28} color="#F59E0B" strokeWidth={2.5} />
-                            </View>
-                                
-                                {/* Contenu */}
-                                <View style={{ flex: 1 }}>
-                                <Text style={{
-                                        fontSize: 17,
-                                    fontWeight: '700',
-                                    color: ApexTheme2025.colors.gray900,
-                                        marginBottom: 5,
-                                }}>
-                                        {t('speed_drills.title')}
-                                </Text>
-                                <Text style={{
-                                        fontSize: 14,
-                                    color: ApexTheme2025.colors.gray600,
-                                }}>
-                                        {t('speed_drills.train')}
-                                </Text>
-                            </View>
-                                
-                                {/* Badge notification + Flèche */}
-                                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-                                    <Text style={{ fontSize: 18, color: ApexTheme2025.colors.gray400 }}>›</Text>
-                                </View>
-                            </TouchableOpacity>
-
                             {/* Défi Quotidien */}
                             <TouchableOpacity 
                                 style={{
@@ -2256,13 +2168,6 @@ const styles = StyleSheet.create({
         fontSize: 14,
         fontWeight: '600',
         color: '#F59E0B',
-    },
-    speedDrillDetailsContainer: {
-        backgroundColor: '#FFFBEB',
-        padding: 15,
-        borderRadius: 8,
-        borderLeftWidth: 4,
-        borderLeftColor: '#F59E0B',
     },
     detailsHeader: {
         fontSize: 14,

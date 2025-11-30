@@ -37,8 +37,6 @@ import DefiListScreen from './screens/DefiListScreen';
 import DefiListDesktopScreen from './screens/DefiListDesktopScreen';
 import DefiScreen from './screens/DefiScreen';
 import DefiScreenDesktop from './screens/DefiScreenDesktop';
-import SpeedDrillScreen from './screens/SpeedDrillScreen'; 
-import SpeedDrillStatsScreen from './screens/SpeedDrillStatsScreen';
 import BadgesScreen from './screens/BadgesScreen';
 import HallOfFameScreen from './screens/HallOfFameScreen';
 import DailyChallengeScreen from './screens/DailyChallengeScreen';
@@ -270,27 +268,6 @@ const AppContent: React.FC = () => {
               headerBackVisible: true,
               headerLeft: undefined, // Désactive le bouton custom, garde le natif
               // Pas de boutons langue/déconnexion pendant un exercice pour éviter les distractions
-            }}
-          />
-          <Stack.Screen 
-            name="SpeedDrill" 
-            component={SpeedDrillScreen as any}
-            options={{ 
-              headerTitle: t('speed_drills.title'),
-              headerBackVisible: true,
-              headerLeft: undefined, // Garde le bouton natif
-              // Pas de boutons langue/déconnexion pendant un exercice pour éviter les distractions
-              animation: 'slide_from_bottom',
-              presentation: 'card',
-            }}
-          />
-          <Stack.Screen 
-            name="SpeedDrillStats" 
-            component={SpeedDrillStatsScreen as any}
-            options={{ 
-              headerShown: false,
-              presentation: 'fullScreenModal',
-              animation: 'slide_from_right',
             }}
           />
           <Stack.Screen 

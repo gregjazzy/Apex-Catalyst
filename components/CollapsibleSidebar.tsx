@@ -5,7 +5,7 @@ import React from 'react';
 import { View, Text, TouchableOpacity, Animated, Image } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { ApexTheme2025 } from '../config/premiumTheme2025';
-import { Home, Zap, Target, Trophy, Award, LogOut, Flame, Settings } from 'lucide-react-native';
+import { Home, Target, Trophy, Award, LogOut, Flame, Settings } from 'lucide-react-native';
 
 interface CollapsibleSidebarProps {
   isCollapsed: boolean;
@@ -15,8 +15,6 @@ interface CollapsibleSidebarProps {
   totalXP: number;
   streak: { currentStreak: number } | null;
   unseenBadgesCount: number;
-  unseenSpeedDrillCount: number;
-  onNavigateToSpeedDrills: () => void;
   onNavigateToDailyChallenge: () => void;
   onNavigateToLeaderboard: () => void;
   onNavigateToBadges: () => void;
@@ -32,8 +30,6 @@ export const CollapsibleSidebar: React.FC<CollapsibleSidebarProps> = ({
   totalXP,
   streak,
   unseenBadgesCount,
-  unseenSpeedDrillCount,
-  onNavigateToSpeedDrills,
   onNavigateToDailyChallenge,
   onNavigateToLeaderboard,
   onNavigateToBadges,
@@ -106,30 +102,6 @@ export const CollapsibleSidebar: React.FC<CollapsibleSidebarProps> = ({
           }}>
             <Home size={24} color={ApexTheme2025.colors.primary} strokeWidth={2.5} />
           </View>
-          
-          {/* Speed Challenges */}
-          <TouchableOpacity 
-            onPress={onNavigateToSpeedDrills}
-            style={{ padding: 10, position: 'relative' }}
-          >
-            <View style={{
-              width: 40,
-              height: 40,
-              borderRadius: 20,
-              backgroundColor: 'rgba(255, 155, 66, 0.2)',
-              borderWidth: 2,
-              borderColor: 'rgba(255, 155, 66, 0.4)',
-              justifyContent: 'center',
-              alignItems: 'center',
-              shadowColor: '#FF9B42',
-              shadowOffset: { width: 0, height: 2 },
-              shadowOpacity: 0.15,
-              shadowRadius: 4,
-              elevation: 2,
-            }}>
-              <Zap size={22} color="#FF9B42" strokeWidth={2.5} />
-            </View>
-          </TouchableOpacity>
           
           {/* Défi Quotidien */}
           <TouchableOpacity 
@@ -359,46 +331,6 @@ export const CollapsibleSidebar: React.FC<CollapsibleSidebarProps> = ({
               {t('mentor.dashboard')}
             </Text>
           </View>
-
-            {/* Speed Challenges */}
-            <TouchableOpacity
-              onPress={onNavigateToSpeedDrills}
-              style={{
-                backgroundColor: 'rgba(255, 255, 255, 0.5)',
-                borderRadius: 12,
-                padding: 14,
-                flexDirection: 'row',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-              }}
-            >
-              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-                <View style={{
-                  width: 36,
-                  height: 36,
-                  borderRadius: 18,
-                  backgroundColor: 'rgba(245, 158, 11, 0.2)',
-                  borderWidth: 2,
-                  borderColor: 'rgba(245, 158, 11, 0.4)',
-                  justifyContent: 'center',
-                  alignItems: 'center',
-                  shadowColor: '#F59E0B',
-                  shadowOffset: { width: 0, height: 2 },
-                  shadowOpacity: 0.12,
-                shadowRadius: 3,
-                elevation: 2,
-              }}>
-                <Zap size={20} color="#F59E0B" strokeWidth={2.5} />
-              </View>
-              <Text style={{
-                fontSize: 16,
-                fontWeight: '600',
-                color: ApexTheme2025.colors.gray800,
-              }}>
-                {t('speed_drills.title')}
-              </Text>
-            </View>
-          </TouchableOpacity>
 
           {/* Défi Quotidien */}
           <TouchableOpacity
