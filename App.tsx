@@ -48,6 +48,7 @@ import DailyFeedbackScreenDesktop from './screens/DailyFeedbackScreenDesktop';
 import DailyRewardScreen from './screens/DailyRewardScreen'; 
 import DailyRewardScreenDesktop from './screens/DailyRewardScreenDesktop';
 import ExplorerSettingsScreen from './screens/ExplorerSettingsScreen'; 
+import PrivacyPolicyScreen from './screens/PrivacyPolicyScreen';
 
 const Stack = createNativeStackNavigator();
 
@@ -365,6 +366,15 @@ const AppContent: React.FC = () => {
               animation: 'slide_from_right',
             }}
           />
+          <Stack.Screen 
+            name="PrivacyPolicy" 
+            component={PrivacyPolicyScreen}
+            options={{ 
+              headerShown: false,
+              animation: 'slide_from_bottom',
+              presentation: 'modal',
+            }}
+          />
         </>
       ) : (
         <>
@@ -422,6 +432,15 @@ const AppContent: React.FC = () => {
           <Stack.Screen 
             name="ParentQuestionnaire" 
             component={ParentQuestionnaireScreen} 
+            options={{ 
+              headerShown: false,
+              animation: 'slide_from_bottom',
+              presentation: 'modal',
+            }}
+          />
+          <Stack.Screen 
+            name="PrivacyPolicy" 
+            component={PrivacyPolicyScreen}
             options={{ 
               headerShown: false,
               animation: 'slide_from_bottom',

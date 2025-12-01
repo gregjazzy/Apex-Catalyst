@@ -3938,5 +3938,34 @@
         }
       }
     }
+  },
+  "privacy": {
+    "title": "Politique de Confidentialité",
+    "subtitle": "Protection de vos données",
+    "consent_checkbox": "J'accepte la Politique de Confidentialité et consens au traitement des données de mon enfant conformément au RGPD.",
+    "consent_required": "Veuillez accepter la politique de confidentialité pour continuer.",
+    "read_policy": "Lire la politique complète",
+    "last_updated": "Dernière mise à jour",
+    "intro": "Apex Junior Explorer s'engage à protéger la vie privée des enfants et des familles. Cette politique explique comment nous collectons, utilisons et protégeons vos données.",
+    "section1_title": "1. Données collectées",
+    "section1_content": "Nous collectons uniquement les données nécessaires au fonctionnement de l'application :\n\n• **Mentor (parent)** : Email, nom, mot de passe (chiffré)\n• **Explorateur (enfant)** : Prénom, code PIN (chiffré), niveau d'âge\n• **Questionnaire optionnel** : Activités préférées, centres d'intérêt (pour personnaliser les défis)\n• **Progression** : XP, badges, réponses aux défis",
+    "section2_title": "2. Utilisation des données",
+    "section2_content": "Vos données sont utilisées exclusivement pour :\n\n• Permettre la connexion à l'application\n• Personnaliser les défis quotidiens\n• Suivre la progression de l'enfant\n• Générer des feedbacks pédagogiques via IA\n\nNous ne vendons JAMAIS vos données à des tiers.",
+    "section3_title": "3. Protection des enfants (COPPA/RGPD)",
+    "section3_content": "Conformément au RGPD et au COPPA :\n\n• Un consentement parental est requis pour les enfants de moins de 16 ans\n• Aucune publicité ciblée n'est affichée\n• Les données des enfants ne sont pas partagées avec des tiers\n• Nous appliquons le principe de minimisation des données",
+    "section4_title": "4. Stockage et sécurité",
+    "section4_content": "Vos données sont :\n\n• Stockées de manière sécurisée sur Supabase (serveurs européens)\n• Chiffrées en transit (TLS) et au repos\n• Accessibles uniquement aux personnes autorisées\n• Conservées tant que le compte est actif",
+    "section5_title": "5. Vos droits",
+    "section5_content": "Conformément au RGPD, vous avez le droit de :\n\n• **Accéder** à vos données personnelles\n• **Rectifier** les données incorrectes\n• **Supprimer** votre compte et toutes vos données\n• **Exporter** vos données dans un format portable\n• **Retirer** votre consentement à tout moment",
+    "section6_title": "6. Contact",
+    "section6_content": "Pour toute question concernant vos données personnelles, contactez-nous à :\n\napex.junior.explorer@gmail.com",
+    "delete_account_title": "Supprimer mon compte",
+    "delete_account_description": "Cette action est irréversible. Toutes vos données seront définitivement supprimées.",
+    "delete_account_confirm": "Êtes-vous sûr de vouloir supprimer votre compte ?",
+    "delete_account_warning": "⚠️ Cette action supprimera définitivement :\n\n• Votre profil mentor\n• Tous les explorateurs liés\n• Toute la progression et les données\n\nCette action est irréversible.",
+    "delete_account_button": "Supprimer définitivement",
+    "delete_account_success": "Votre compte a été supprimé avec succès.",
+    "export_data_title": "Exporter mes données",
+    "export_data_description": "Téléchargez une copie de toutes vos données personnelles."
   }
 }

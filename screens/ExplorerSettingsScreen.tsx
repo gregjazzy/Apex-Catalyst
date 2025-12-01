@@ -615,6 +615,28 @@ const ExplorerSettingsScreen: React.FC<Props> = ({ navigation }) => {
                         'Si ton parent crée un défi prioritaire pour toi, il sera affiché même si tu as désactivé le Live Show.'}
                     </Text>
                   </View>
+
+                  {/* Lien Politique de Confidentialité - iPad */}
+                  <TouchableOpacity
+                    style={{
+                      flexDirection: 'row',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      paddingVertical: 16,
+                      marginTop: 24,
+                      backgroundColor: '#F9FAFB',
+                      borderRadius: 12,
+                      borderWidth: 1,
+                      borderColor: '#E5E7EB',
+                    }}
+                    onPress={() => navigation.navigate('PrivacyPolicy' as never)}
+                    activeOpacity={0.7}
+                  >
+                    <Ionicons name="shield-checkmark" size={20} color="#6B7280" style={{ marginRight: 8 }} />
+                    <Text style={{ fontSize: 15, fontFamily: 'PlusJakartaSans_600SemiBold', color: '#6B7280' }}>
+                      {t('privacy.title') || 'Politique de Confidentialité'}
+                    </Text>
+                  </TouchableOpacity>
                 </View>
               </View>
             </View>
@@ -681,6 +703,29 @@ const ExplorerSettingsScreen: React.FC<Props> = ({ navigation }) => {
               'Si ton parent crée un défi prioritaire pour toi, il sera affiché même si tu as désactivé le Live Show.'}
           </Text>
         </View>
+
+        {/* Section RGPD / Confidentialité */}
+        <TouchableOpacity
+          style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'center',
+            paddingVertical: 16,
+            marginHorizontal: 20,
+            marginBottom: 16,
+            backgroundColor: '#F9FAFB',
+            borderRadius: 12,
+            borderWidth: 1,
+            borderColor: '#E5E7EB',
+          }}
+          onPress={() => navigation.navigate('PrivacyPolicy' as never)}
+          activeOpacity={0.7}
+        >
+          <Ionicons name="shield-checkmark" size={20} color="#6B7280" style={{ marginRight: 8 }} />
+          <Text style={{ fontSize: 15, fontWeight: '600', color: '#6B7280' }}>
+            {t('privacy.title') || 'Politique de Confidentialité'}
+          </Text>
+        </TouchableOpacity>
 
         {/* Bouton retour */}
         <TouchableOpacity

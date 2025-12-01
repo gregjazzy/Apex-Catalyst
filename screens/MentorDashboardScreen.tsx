@@ -1583,22 +1583,46 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
               </TouchableOpacity>
             </View>
 
-            {/* Bouton Déconnexion en bas */}
+            {/* Espace flexible */}
             <View style={{ flex: 1 }} />
             
+            {/* Lien Politique de Confidentialité */}
             <TouchableOpacity
-              onPress={logout}
+              onPress={() => navigation.navigate('PrivacyPolicy' as never)}
               activeOpacity={0.6}
               style={{
                 flexDirection: 'row',
                 alignItems: 'center',
                 justifyContent: 'center',
                 gap: 6,
+                paddingVertical: 10,
+                marginBottom: 8,
+              }}
+            >
+              <Ionicons name="shield-checkmark-outline" size={16} color="#94A3B8" />
+              <Text style={{
+                fontSize: 13,
+                fontFamily: 'PlusJakartaSans_500Medium',
+                color: '#94A3B8',
+              }}>
+                {t('privacy.title')}
+              </Text>
+            </TouchableOpacity>
+            
+            {/* Bouton Déconnexion en bas */}
+            <TouchableOpacity
+              onPress={logout}
+              activeOpacity={0.6}
+                style={{
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                justifyContent: 'center',
+                gap: 6,
                 paddingVertical: 8,
               }}
           >
                 <Ionicons name="arrow-back-circle-outline" size={18} color="#94A3B8" />
-              <Text style={{
+                <Text style={{
                   fontSize: 14,
                   fontFamily: 'PlusJakartaSans_500Medium',
                   color: '#94A3B8',

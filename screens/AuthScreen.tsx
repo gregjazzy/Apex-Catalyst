@@ -49,6 +49,7 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
   const [mentorEmail, setMentorEmail] = useState('');
   const [mentorPassword, setMentorPassword] = useState('');
   const [mentorName, setMentorName] = useState('');
+  const [privacyConsent, setPrivacyConsent] = useState(false);
   
   // Animation pulsation pour les badges sur iPad
   const pulseAnim = useState(new Animated.Value(1))[0];
@@ -155,6 +156,10 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
   const handleMentorSignup = () => {
     if (!mentorName || !mentorEmail || !mentorPassword) {
       Alert.alert(t('global.error'), "Veuillez remplir tous les champs.");
+      return;
+    }
+    if (!privacyConsent) {
+      Alert.alert(t('global.error'), t('privacy.consent_required'));
       return;
     }
     signUpMentor(mentorName, mentorEmail, mentorPassword);
@@ -1545,7 +1550,7 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
                             />
                           </View>
 
-                          <View style={{ marginBottom: 32 }}>
+                          <View style={{ marginBottom: 24 }}>
                             <Text style={{
                               fontSize: 15,
                               fontWeight: '600',
@@ -1574,10 +1579,43 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
                             />
                           </View>
 
+                          {/* RGPD Consent Checkbox */}
+                          <TouchableOpacity 
+                            onPress={() => setPrivacyConsent(!privacyConsent)}
+                            style={{
+                              flexDirection: 'row',
+                              alignItems: 'flex-start',
+                              marginBottom: 24,
+                              gap: 12,
+                            }}
+                          >
+                            <View style={{
+                              width: 24,
+                              height: 24,
+                              borderRadius: 6,
+                              borderWidth: 2,
+                              borderColor: privacyConsent ? ApexTheme2025.colors.success : ApexTheme2025.colors.gray300,
+                              backgroundColor: privacyConsent ? ApexTheme2025.colors.success : '#FFFFFF',
+                              alignItems: 'center',
+                              justifyContent: 'center',
+                              marginTop: 2,
+                            }}>
+                              {privacyConsent && <Text style={{ color: '#FFFFFF', fontSize: 14, fontWeight: '700' }}>✓</Text>}
+                            </View>
+                            <Text style={{
+                              flex: 1,
+                              fontSize: 13,
+                              color: ApexTheme2025.colors.gray700,
+                              lineHeight: 18,
+                            }}>
+                              {t('privacy.consent_checkbox')}
+                            </Text>
+                          </TouchableOpacity>
+
                           <TouchableOpacity
                             onPress={handleMentorSignup}
-                            disabled={loading}
-                            style={{ opacity: loading ? 0.6 : 1 }}
+                            disabled={loading || !privacyConsent}
+                            style={{ opacity: (loading || !privacyConsent) ? 0.6 : 1 }}
                           >
                             <LinearGradient
                               colors={[ApexTheme2025.colors.success, ApexTheme2025.colors.successDark || ApexTheme2025.colors.success]}
@@ -1844,7 +1882,7 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
                 />
                       </View>
 
-                      <View style={{ marginBottom: getSpacing(18, deviceType) }}>
+                      <View style={{ marginBottom: getSpacing(16, deviceType) }}>
                         <Text style={{
                           fontSize: getFontSize(14, deviceType),
                           fontWeight: '600',
@@ -1872,10 +1910,43 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
                 />
                       </View>
 
+                      {/* RGPD Consent Checkbox - Mobile */}
+                      <TouchableOpacity 
+                        onPress={() => setPrivacyConsent(!privacyConsent)}
+                        style={{
+                          flexDirection: 'row',
+                          alignItems: 'flex-start',
+                          marginBottom: getSpacing(16, deviceType),
+                          gap: 10,
+                        }}
+                      >
+                        <View style={{
+                          width: 22,
+                          height: 22,
+                          borderRadius: 5,
+                          borderWidth: 2,
+                          borderColor: privacyConsent ? ApexTheme2025.colors.success : ApexTheme2025.colors.gray300,
+                          backgroundColor: privacyConsent ? ApexTheme2025.colors.success : '#FFFFFF',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          marginTop: 2,
+                        }}>
+                          {privacyConsent && <Text style={{ color: '#FFFFFF', fontSize: 12, fontWeight: '700' }}>✓</Text>}
+                        </View>
+                        <Text style={{
+                          flex: 1,
+                          fontSize: getFontSize(12, deviceType),
+                          color: ApexTheme2025.colors.gray700,
+                          lineHeight: 17,
+                        }}>
+                          {t('privacy.consent_checkbox')}
+                        </Text>
+                      </TouchableOpacity>
+
                       <TouchableOpacity
                     onPress={handleMentorSignup}
-                    disabled={loading}
-                        style={{ opacity: loading ? 0.6 : 1 }}
+                    disabled={loading || !privacyConsent}
+                        style={{ opacity: (loading || !privacyConsent) ? 0.6 : 1 }}
                       >
                         <LinearGradient
                           colors={[ApexTheme2025.colors.success, ApexTheme2025.colors.successDark || ApexTheme2025.colors.success]}
