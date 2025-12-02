@@ -1580,6 +1580,7 @@
   "auth": {
     "welcome_title": "Welcome to the adventure!",
     "who_are_you": "Who are you?",
+    "choose_avatar": "Choose your avatar",
     "role_helper": "Pick the mode that matches how you want to live or guide the adventure.",
     "choose_role": "Ready for adventure? 🚀",
     "explorer_title": "An Explorer",

@@ -240,15 +240,16 @@ const ModuleItem: React.FC<{
     const isLandscape = width > height;
     
     // Détermination simple du statut (pour l'affichage)
-    const isCompleted = module.defis.every(d => d.status === 'completed') && module.isUnlocked;
-    const defisCompletedCount = module.defis.filter(d => d.status === 'completed').length;
-    const totalDefisCount = module.defis.length;
+    const defis = module.defis || [];
+    const isCompleted = defis.every(d => d.status === 'completed') && module.isUnlocked;
+    const defisCompletedCount = defis.filter(d => d.status === 'completed').length;
+    const totalDefisCount = defis.length;
     
     // Calcul des XP (chaque défi vaut généralement xpValue, par défaut 100)
-    const earnedXP = module.defis
+    const earnedXP = defis
         .filter(d => d.status === 'completed')
         .reduce((sum, d) => sum + (d.xpValue || 100), 0);
-    const totalXP = module.defis.reduce((sum, d) => sum + (d.xpValue || 100), 0);
+    const totalXP = defis.reduce((sum, d) => sum + (d.xpValue || 100), 0);
 
     const handlePress = () => {
         if (module.isUnlocked) {
@@ -586,7 +587,7 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
             
             // Calculer la progression
             const allProgress: ExplorerProgressItem[] = fetchedModules.flatMap(module => 
-                module.defis
+                (module.defis || [])
                     .filter(defi => defi.status === 'completed')
                     .map(defi => ({
                         id: Math.random(),
@@ -1492,7 +1493,7 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                         
                         // Compter les modules complétés
                         const completedInBlock = blockModules.filter(m => 
-                            m.defis.every(d => d.status === 'completed')
+                            (m.defis || []).every(d => d.status === 'completed')
                         ).length;
                         
                         // Index global pour l'animation

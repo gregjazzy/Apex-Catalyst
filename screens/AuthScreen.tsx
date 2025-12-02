@@ -16,7 +16,7 @@ import { getSpacing, getFontSize, getBorderRadius } from '../config/responsive';
 const isWeb = Platform.OS === 'web';
 const MAX_WIDTH = 550; 
 const portraitBackgroundImage = require('../assets/auth-background-portrait.png');
-const landscapeBackgroundImage = require('../assets/auth-background-landscape.png');
+const landscapeBackgroundImage = require('../assets/this3.png');
 const defaultBackgroundImage = require('../assets/auth-background.jpg');
 
 const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation }) => {
@@ -71,9 +71,11 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
   const [explorerName, setExplorerName] = useState('');
   const [explorerPin, setExplorerPin] = useState('');
   const [explorerAgeLevel, setExplorerAgeLevel] = useState<'explorer' | 'challenger' | 'leader'>('explorer');
+  const [explorerGender, setExplorerGender] = useState<'male' | 'female'>('male');
   const [mentorEmail, setMentorEmail] = useState('');
   const [mentorPassword, setMentorPassword] = useState('');
   const [mentorName, setMentorName] = useState('');
+  const [mentorGender, setMentorGender] = useState<'male' | 'female'>('male');
   const [privacyConsent, setPrivacyConsent] = useState(false);
   
   // Animation pulsation pour les badges sur iPad
@@ -499,7 +501,7 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
                     <Text style={{
                       position: 'absolute',
                       left: '54%',
-                      bottom: '35%',
+                      bottom: '58%',
                       width: 360,
                       fontSize: 28,
                       fontWeight: '800',
@@ -535,11 +537,17 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
                         right: '-50%',
                         width: '65%',
                       } : {}),
-                      ...(showBackgroundImage && isLargeScreen && !isPortrait ? {
+                      ...(isIpadLandscape ? {
                         position: 'absolute',
-                        left: isDesktopWeb ? '50%' : '54%',
-                        bottom: isIpadLandscape ? '-10%' : '70%',
-                        width: isDesktopWeb ? 400 : 360,
+                        left: '54%',
+                        bottom: '22%',
+                        width: 360,
+                      } : {}),
+                      ...(isDesktopWeb && !isIpadLandscape ? {
+                        position: 'absolute',
+                        left: '50%',
+                        bottom: '70%',
+                        width: 400,
                       } : {}),
                     }}
                   >
@@ -653,15 +661,25 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
                           justifyContent: 'flex-start',
                           flex: 1,
                         }}>
-                        <Image 
-                          source={require('../assets/explorer-mascot.png')}
-                          style={{
-                              width: 80,
-                              height: 80,
-                            resizeMode: 'contain',
-                              marginBottom: 8,
-                          }}
-                        />
+                        <View style={{ flexDirection: 'row', marginBottom: 8 }}>
+                          <Image 
+                            source={require('../assets/explorateur-removebg-preview.png')}
+                            style={{
+                                width: 50,
+                                height: 50,
+                              resizeMode: 'contain',
+                              marginRight: -8,
+                            }}
+                          />
+                          <Image 
+                            source={require('../assets/Exploratrice-removebg-preview.png')}
+                            style={{
+                                width: 50,
+                                height: 50,
+                              resizeMode: 'contain',
+                            }}
+                          />
+                        </View>
                         <Text style={[styles.roleButtonText, { 
                             fontSize: getFontSize(22, deviceType),
                             color: ApexTheme2025.colors.primary,
@@ -702,11 +720,17 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
                         right: '-50%',
                         width: '65%',
                       } : {}),
-                      ...(showBackgroundImage && isLargeScreen && !isPortrait ? {
+                      ...(isIpadLandscape ? {
                         position: 'absolute',
-                        left: isDesktopWeb ? '50%' : '54%',
-                        bottom: isIpadLandscape ? '-48%' : '33%',
-                        width: isDesktopWeb ? 400 : 360,
+                        left: '54%',
+                        bottom: '-15%',
+                        width: 360,
+                      } : {}),
+                      ...(isDesktopWeb && !isIpadLandscape ? {
+                        position: 'absolute',
+                        left: '50%',
+                        bottom: '33%',
+                        width: 400,
                       } : {}),
                     }}
                   >
@@ -820,15 +844,25 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
                           justifyContent: 'flex-start',
                           flex: 1,
                         }}>
-                        <Image 
-                          source={require('../assets/mascot-pointing.png')}
-                          style={{
-                              width: 80,
-                              height: 80,
-                            resizeMode: 'contain',
-                              marginBottom: 8,
-                          }}
-                        />
+                        <View style={{ flexDirection: 'row', marginBottom: 8 }}>
+                          <Image 
+                            source={require('../assets/mentorhomme-removebg-preview.png')}
+                            style={{
+                                width: 50,
+                                height: 50,
+                              resizeMode: 'contain',
+                              marginRight: -8,
+                            }}
+                          />
+                          <Image 
+                            source={require('../assets/mentorfemme-removebg-preview.png')}
+                            style={{
+                                width: 50,
+                                height: 50,
+                              resizeMode: 'contain',
+                            }}
+                          />
+                        </View>
                         <Text style={[styles.roleButtonText, { 
                             fontSize: getFontSize(22, deviceType),
                             color: ApexTheme2025.colors.success,
@@ -1035,42 +1069,123 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
             
             <KeyboardAwareScrollView 
               contentContainerStyle={[styles.scrollContent, { 
-                paddingTop: isLargeScreen ? (isIpadLandscape ? 100 : 40) : (isIpadPortrait ? 80 : 5),
+                paddingTop: isLargeScreen ? (isIpadLandscape ? 40 : 40) : (isIpadPortrait ? 40 : 5),
+                paddingBottom: 40,
                 paddingHorizontal: isLargeScreen ? 80 : 20,
-                justifyContent: isLargeScreen ? 'center' : (isIpadPortrait ? 'center' : 'flex-start'),
-                flexGrow: isIpadPortrait ? 1 : (isLargeScreen ? 1 : undefined),
+                justifyContent: 'flex-start',
+                flexGrow: 1,
               }]}
-              showsVerticalScrollIndicator={false}
+              showsVerticalScrollIndicator={true}
               keyboardShouldPersistTaps="handled"
               enableOnAndroid={true}
               extraScrollHeight={20}
             >
               {isLargeScreen ? (
-                // iPad Paysage : Formulaire centré (sans mascotte)
+                // iPad Paysage / Desktop : Carte horizontale (avatar gauche, formulaire droite)
                 <View style={{ 
-                  maxWidth: 500,
+                  maxWidth: 750,
                   width: '100%',
                   alignSelf: 'center',
+                  marginTop: isDesktopWeb ? 180 : 60,
                 }}>
-                    <View style={{
-                      backgroundColor: 'rgba(255, 255, 255, 0.98)',
-                      borderRadius: 28,
-                      padding: 40,
-                      ...ApexTheme2025.shadows.xl,
-                      borderWidth: 1,
-                      borderColor: 'rgba(99, 102, 241, 0.15)',
-                      shadowColor: '#000',
-                      shadowOffset: { width: 0, height: 10 },
-                      shadowOpacity: 0.25,
-                      shadowRadius: 20,
-                    }}>
+                  <View style={{
+                    flexDirection: 'row',
+                    backgroundColor: 'rgba(255, 255, 255, 0.98)',
+                    borderRadius: 28,
+                    overflow: 'hidden',
+                    ...ApexTheme2025.shadows.xl,
+                    borderWidth: 1,
+                    borderColor: 'rgba(99, 102, 241, 0.15)',
+                  }}>
+                      {/* Partie gauche : Choix d'avatar */}
+                      <View style={{ 
+                        width: 200,
+                        backgroundColor: '#F5F3FF',
+                        padding: 24,
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        borderRightWidth: 1,
+                        borderRightColor: '#E5E7EB',
+                      }}>
+                        <Text style={{
+                          fontSize: 20,
+                          fontWeight: '800',
+                          color: ApexTheme2025.colors.primary,
+                          marginBottom: 4,
+                          textAlign: 'center',
+                        }}>
+                          {t('auth.explorer_title')}
+                        </Text>
+                        <Text style={{
+                          fontSize: 13,
+                          color: ApexTheme2025.colors.gray500,
+                          marginBottom: 20,
+                        }}>
+                          {t('auth.choose_avatar')}
+                        </Text>
+                        <View style={{ gap: 12 }}>
+                          <TouchableOpacity 
+                            onPress={() => setExplorerGender('male')}
+                            style={{
+                              backgroundColor: explorerGender === 'male' ? '#6366F1' : '#FFFFFF',
+                              borderRadius: 16,
+                              padding: 12,
+                              alignItems: 'center',
+                              borderWidth: 2,
+                              borderColor: explorerGender === 'male' ? '#6366F1' : '#E5E7EB',
+                              width: 100,
+                            }}
+                          >
+                            <Image 
+                              source={require('../assets/explorateur-removebg-preview.png')}
+                              style={{ width: 50, height: 50, resizeMode: 'contain' }}
+                            />
+                            <Text style={{
+                              fontSize: 12,
+                              fontWeight: '600',
+                              color: explorerGender === 'male' ? '#FFFFFF' : '#6B7280',
+                              marginTop: 4,
+                            }}>
+                              Garçon
+                            </Text>
+                          </TouchableOpacity>
+                          <TouchableOpacity 
+                            onPress={() => setExplorerGender('female')}
+                            style={{
+                              backgroundColor: explorerGender === 'female' ? '#6366F1' : '#FFFFFF',
+                              borderRadius: 16,
+                              padding: 12,
+                              alignItems: 'center',
+                              borderWidth: 2,
+                              borderColor: explorerGender === 'female' ? '#6366F1' : '#E5E7EB',
+                              width: 100,
+                            }}
+                          >
+                            <Image 
+                              source={require('../assets/Exploratrice-removebg-preview.png')}
+                              style={{ width: 50, height: 50, resizeMode: 'contain' }}
+                            />
+                            <Text style={{
+                              fontSize: 12,
+                              fontWeight: '600',
+                              color: explorerGender === 'female' ? '#FFFFFF' : '#6B7280',
+                              marginTop: 4,
+                            }}>
+                              Fille
+                            </Text>
+                          </TouchableOpacity>
+                        </View>
+                      </View>
+
+                      {/* Partie droite : Formulaire */}
+                      <View style={{ flex: 1, padding: 28 }}>
                       {/* Info text - simple et élégant */}
                       <Text style={{
-                        fontSize: 14,
-                        color: ApexTheme2025.colors.gray600,
-                        marginBottom: 32,
+                        fontSize: 13,
+                        color: ApexTheme2025.colors.gray500,
+                        marginBottom: 20,
                         textAlign: 'center',
-                        lineHeight: 20,
+                        lineHeight: 18,
                       }}>
                         {t('auth.explorer_tip_returning')} • {t('auth.explorer_tip_new')}
                       </Text>
@@ -1212,21 +1327,64 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
                         </LinearGradient>
                       </TouchableOpacity>
                     </View>
+                  </View>
                 </View>
               ) : (
-                // Mobile : Layout Vertical (original)
-                <View style={[styles.container, { maxWidth: MAX_WIDTH }]}>
-                {/* Header */}
+                // Mobile / iPad Portrait : Layout Vertical
+                <View style={[styles.container, { maxWidth: MAX_WIDTH, marginTop: isIpadPortrait ? 40 : 0 }]}>
+                {/* Header avec choix du genre */}
                   <View style={{ alignItems: 'center', marginBottom: isPhone ? 12 : getSpacing(24, deviceType), width: '100%' }}>
-                  <Image 
-                    source={require('../assets/explorer-mascot.png')}
-                    style={{
-                        width: isPhone ? 90 : 140,
-                        height: isPhone ? 90 : 140,
-                      resizeMode: 'contain',
-                        marginBottom: isPhone ? 6 : 12,
-                    }}
-                  />
+                  {/* Choix du genre Explorer */}
+                  <Text style={{ 
+                    fontSize: isPhone ? 14 : 16, 
+                    color: '#6B7280', 
+                    marginBottom: 8,
+                    fontWeight: '600',
+                  }}>
+                    {t('auth.choose_avatar') || 'Choisis ton avatar'}
+                  </Text>
+                  <View style={{ flexDirection: 'row', marginBottom: isPhone ? 8 : 12, gap: 16 }}>
+                    <TouchableOpacity 
+                      onPress={() => setExplorerGender('male')}
+                      style={{
+                        opacity: explorerGender === 'male' ? 1 : 0.5,
+                        transform: [{ scale: explorerGender === 'male' ? 1.05 : 1 }],
+                        borderWidth: explorerGender === 'male' ? 3 : 0,
+                        borderColor: '#6366F1',
+                        borderRadius: 50,
+                        padding: 4,
+                      }}
+                    >
+                      <Image 
+                        source={require('../assets/explorateur-removebg-preview.png')}
+                        style={{
+                            width: isPhone ? 60 : 80,
+                            height: isPhone ? 60 : 80,
+                          resizeMode: 'contain',
+                        }}
+                      />
+                    </TouchableOpacity>
+                    <TouchableOpacity 
+                      onPress={() => setExplorerGender('female')}
+                      style={{
+                        opacity: explorerGender === 'female' ? 1 : 0.5,
+                        transform: [{ scale: explorerGender === 'female' ? 1.05 : 1 }],
+                        borderWidth: explorerGender === 'female' ? 3 : 0,
+                        borderColor: '#6366F1',
+                        borderRadius: 50,
+                        padding: 4,
+                      }}
+                    >
+                      <Image 
+                        source={require('../assets/Exploratrice-removebg-preview.png')}
+                        style={{
+                            width: isPhone ? 60 : 80,
+                            height: isPhone ? 60 : 80,
+                          resizeMode: 'contain',
+                        }}
+                      />
+                    </TouchableOpacity>
+                  </View>
                   <Text style={{
                       fontSize: showBackgroundImage && isPortrait ? 38 : (isPhone ? 22 : getFontSize(26, deviceType)),
                     fontWeight: '800',
@@ -1545,35 +1703,116 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
             
             <KeyboardAwareScrollView 
               contentContainerStyle={[styles.scrollContent, { 
-                paddingTop: isLargeScreen ? (isIpadLandscape ? 100 : 40) : (isIpadPortrait ? 80 : 8),
+                paddingTop: isLargeScreen ? (isIpadLandscape ? 40 : 40) : (isIpadPortrait ? 40 : 8),
+                paddingBottom: 40,
                 paddingHorizontal: isLargeScreen ? 80 : 20,
-                justifyContent: isLargeScreen ? 'center' : (isIpadPortrait ? 'center' : 'flex-start'),
-                flexGrow: isIpadPortrait ? 1 : (isLargeScreen ? 1 : undefined),
+                justifyContent: 'flex-start',
+                flexGrow: 1,
               }]}
-              showsVerticalScrollIndicator={false}
+              showsVerticalScrollIndicator={true}
               keyboardShouldPersistTaps="handled"
               enableOnAndroid={true}
               extraScrollHeight={20}
             >
               {isLargeScreen ? (
-                // iPad Paysage : Formulaire centré (sans mascotte)
+                // iPad Paysage / Desktop : Carte horizontale (avatar gauche, formulaire droite)
                 <View style={{ 
-                  maxWidth: 500,
+                  maxWidth: 750,
                   width: '100%',
                   alignSelf: 'center',
+                  marginTop: isDesktopWeb ? 200 : 100,
                 }}>
-                    <View style={{
-                      backgroundColor: 'rgba(255, 255, 255, 0.98)',
-                      borderRadius: 28,
-                      padding: 40,
-                      ...ApexTheme2025.shadows.xl,
-                      borderWidth: 1,
-                      borderColor: 'rgba(16, 185, 129, 0.15)',
-                      shadowColor: '#000',
-                      shadowOffset: { width: 0, height: 10 },
-                      shadowOpacity: 0.25,
-                      shadowRadius: 20,
-                    }}>
+                  <View style={{
+                    flexDirection: 'row',
+                    backgroundColor: 'rgba(255, 255, 255, 0.98)',
+                    borderRadius: 28,
+                    overflow: 'hidden',
+                    ...ApexTheme2025.shadows.xl,
+                    borderWidth: 1,
+                    borderColor: 'rgba(16, 185, 129, 0.15)',
+                  }}>
+                      {/* Partie gauche : Choix d'avatar */}
+                      <View style={{ 
+                        width: 200,
+                        backgroundColor: '#ECFDF5',
+                        padding: 24,
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        borderRightWidth: 1,
+                        borderRightColor: '#E5E7EB',
+                      }}>
+                        <Text style={{
+                          fontSize: 20,
+                          fontWeight: '800',
+                          color: ApexTheme2025.colors.success,
+                          marginBottom: 4,
+                          textAlign: 'center',
+                        }}>
+                          {t('auth.mentor_title')}
+                        </Text>
+                        <Text style={{
+                          fontSize: 13,
+                          color: ApexTheme2025.colors.gray500,
+                          marginBottom: 20,
+                        }}>
+                          {t('auth.choose_avatar')}
+                        </Text>
+                        <View style={{ gap: 12 }}>
+                          <TouchableOpacity 
+                            onPress={() => setMentorGender('male')}
+                            style={{
+                              backgroundColor: mentorGender === 'male' ? '#10B981' : '#FFFFFF',
+                              borderRadius: 16,
+                              padding: 12,
+                              alignItems: 'center',
+                              borderWidth: 2,
+                              borderColor: mentorGender === 'male' ? '#10B981' : '#E5E7EB',
+                              width: 100,
+                            }}
+                          >
+                            <Image 
+                              source={require('../assets/mentorhomme-removebg-preview.png')}
+                              style={{ width: 50, height: 50, resizeMode: 'contain' }}
+                            />
+                            <Text style={{
+                              fontSize: 12,
+                              fontWeight: '600',
+                              color: mentorGender === 'male' ? '#FFFFFF' : '#6B7280',
+                              marginTop: 4,
+                            }}>
+                              Homme
+                            </Text>
+                          </TouchableOpacity>
+                          <TouchableOpacity 
+                            onPress={() => setMentorGender('female')}
+                            style={{
+                              backgroundColor: mentorGender === 'female' ? '#10B981' : '#FFFFFF',
+                              borderRadius: 16,
+                              padding: 12,
+                              alignItems: 'center',
+                              borderWidth: 2,
+                              borderColor: mentorGender === 'female' ? '#10B981' : '#E5E7EB',
+                              width: 100,
+                            }}
+                          >
+                            <Image 
+                              source={require('../assets/mentorfemme-removebg-preview.png')}
+                              style={{ width: 50, height: 50, resizeMode: 'contain' }}
+                            />
+                            <Text style={{
+                              fontSize: 12,
+                              fontWeight: '600',
+                              color: mentorGender === 'female' ? '#FFFFFF' : '#6B7280',
+                              marginTop: 4,
+                            }}>
+                              Femme
+                            </Text>
+                          </TouchableOpacity>
+                        </View>
+                      </View>
+
+                      {/* Partie droite : Formulaire */}
+                      <View style={{ flex: 1, padding: 28 }}>
                       {/* Tabs Connexion/Inscription */}
                       <View style={{
                         flexDirection: 'row',
@@ -1860,22 +2099,65 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
                         </>
                       )}
                     </View>
+                  </View>
                 </View>
               ) : (
-                // Mobile : Layout Vertical (inchangé)
-                <View style={[styles.container, { maxWidth: MAX_WIDTH }]}>
+                // Mobile / iPad Portrait : Layout Vertical
+                <View style={[styles.container, { maxWidth: MAX_WIDTH, marginTop: isIpadPortrait ? 60 : 0 }]}>
 
-                {/* Header */}
+                {/* Header avec choix du genre */}
                 <View style={{ alignItems: 'center', marginBottom: getSpacing(16, deviceType), width: '100%' }}>
-                  <Image 
-                    source={require('../assets/mascot-pointing.png')}
-                    style={{
-                      width: 130,
-                      height: 130,
-                      resizeMode: 'contain',
-                      marginBottom: 8,
-                    }}
-                  />
+                  {/* Choix du genre Mentor */}
+                  <Text style={{ 
+                    fontSize: 16, 
+                    color: '#6B7280', 
+                    marginBottom: 8,
+                    fontWeight: '600',
+                  }}>
+                    {t('auth.choose_avatar') || 'Choisissez votre avatar'}
+                  </Text>
+                  <View style={{ flexDirection: 'row', marginBottom: 8, gap: 16 }}>
+                    <TouchableOpacity 
+                      onPress={() => setMentorGender('male')}
+                      style={{
+                        opacity: mentorGender === 'male' ? 1 : 0.5,
+                        transform: [{ scale: mentorGender === 'male' ? 1.05 : 1 }],
+                        borderWidth: mentorGender === 'male' ? 3 : 0,
+                        borderColor: '#10B981',
+                        borderRadius: 50,
+                        padding: 4,
+                      }}
+                    >
+                      <Image 
+                        source={require('../assets/mentorhomme-removebg-preview.png')}
+                        style={{
+                          width: 80,
+                          height: 80,
+                          resizeMode: 'contain',
+                        }}
+                      />
+                    </TouchableOpacity>
+                    <TouchableOpacity 
+                      onPress={() => setMentorGender('female')}
+                      style={{
+                        opacity: mentorGender === 'female' ? 1 : 0.5,
+                        transform: [{ scale: mentorGender === 'female' ? 1.05 : 1 }],
+                        borderWidth: mentorGender === 'female' ? 3 : 0,
+                        borderColor: '#10B981',
+                        borderRadius: 50,
+                        padding: 4,
+                      }}
+                    >
+                      <Image 
+                        source={require('../assets/mentorfemme-removebg-preview.png')}
+                        style={{
+                          width: 80,
+                          height: 80,
+                          resizeMode: 'contain',
+                        }}
+                      />
+                    </TouchableOpacity>
+                  </View>
                   <Text style={{
                     fontSize: showBackgroundImage && isPortrait ? 38 : getFontSize(26, deviceType),
                     fontWeight: '800',

@@ -1548,6 +1548,7 @@
   "auth": {
     "welcome_title": "Bienvenue dans l'aventure !",
     "who_are_you": "Qui es-tu ?",
+    "choose_avatar": "Choisis ton avatar",
     "role_helper": "Choisis le mode qui te ressemble pour vivre ou guider l'aventure.",
     "choose_role": "Prêt pour l'aventure ? 🚀",
     "explorer_title": "Un Explorateur",
