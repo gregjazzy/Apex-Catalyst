@@ -1383,6 +1383,61 @@ export interface EarnedBadge extends BadgeConfig {
 }
 
 /**
+ * Calcule le nombre de jours consécutifs d'activité
+ * basé sur les défis complétés
+ */
+const getConsecutiveDays = (completedDefis: ExplorerProgressItem[]): number => {
+    if (completedDefis.length === 0) return 0;
+    
+    // Créer un Set de dates uniques (format YYYY-MM-DD)
+    const uniqueDates = new Set<string>();
+    completedDefis.forEach(d => {
+        if (d.completedAt) {
+            const date = new Date(d.completedAt);
+            uniqueDates.add(date.toISOString().split('T')[0]);
+        }
+    });
+    
+    if (uniqueDates.size === 0) return 0;
+    
+    // Trier les dates
+    const sortedDates = Array.from(uniqueDates).sort();
+    
+    // Compter les jours consécutifs en partant d'aujourd'hui
+    const today = new Date().toISOString().split('T')[0];
+    let consecutiveDays = 0;
+    let currentDate = new Date(today);
+    
+    // Vérifier si aujourd'hui ou hier a une activité
+    const todayStr = currentDate.toISOString().split('T')[0];
+    const yesterday = new Date(currentDate);
+    yesterday.setDate(yesterday.getDate() - 1);
+    const yesterdayStr = yesterday.toISOString().split('T')[0];
+    
+    if (!uniqueDates.has(todayStr) && !uniqueDates.has(yesterdayStr)) {
+        return 0; // Pas d'activité récente, streak cassé
+    }
+    
+    // Commencer le comptage
+    if (uniqueDates.has(todayStr)) {
+        consecutiveDays = 1;
+        currentDate.setDate(currentDate.getDate() - 1);
+    } else {
+        currentDate = yesterday;
+        consecutiveDays = 1;
+        currentDate.setDate(currentDate.getDate() - 1);
+    }
+    
+    // Remonter dans le temps
+    while (uniqueDates.has(currentDate.toISOString().split('T')[0])) {
+        consecutiveDays++;
+        currentDate.setDate(currentDate.getDate() - 1);
+    }
+    
+    return consecutiveDays;
+};
+
+/**
  * Calcule tous les badges avec leur statut (gagné/non gagné)
  * et détecte les nouveaux badges débloqués
  */
@@ -1626,11 +1681,284 @@ export const calculateAdvancedBadges = async (
                     const completedDefisInModule = progressItems.filter((p: ExplorerProgressItem) => 
                         p.moduleId === mid && p.status === 'completed'
                     );
-                    // Un module est complété si TOUS ses défis sont complétés
                     return totalDefisInModule > 0 && completedDefisInModule.length >= totalDefisInModule;
                 });
                 earned = completedAIModules.length === 6;
                 badgeProgress = Math.min(100, (completedAIModules.length / 6) * 100);
+                break;
+            
+            // ===== BADGES MODULES M1-M11 =====
+            case 'module_m1':
+                const m1Defis = progressItems.filter(p => p.moduleId === 'm1' && p.status === 'completed');
+                const m1Total = (BASE_DEFIS_SIM['m1'] || []).length || 4;
+                earned = m1Defis.length >= m1Total;
+                badgeProgress = Math.min(100, (m1Defis.length / m1Total) * 100);
+                break;
+            case 'module_m2':
+                const m2Defis = progressItems.filter(p => p.moduleId === 'm2' && p.status === 'completed');
+                const m2Total = (BASE_DEFIS_SIM['m2'] || []).length || 4;
+                earned = m2Defis.length >= m2Total;
+                badgeProgress = Math.min(100, (m2Defis.length / m2Total) * 100);
+                break;
+            case 'module_m3':
+                const m3Defis = progressItems.filter(p => p.moduleId === 'm3' && p.status === 'completed');
+                const m3Total = (BASE_DEFIS_SIM['m3'] || []).length || 4;
+                earned = m3Defis.length >= m3Total;
+                badgeProgress = Math.min(100, (m3Defis.length / m3Total) * 100);
+                break;
+            case 'module_m4':
+                const m4Defis = progressItems.filter(p => p.moduleId === 'm4' && p.status === 'completed');
+                const m4Total = (BASE_DEFIS_SIM['m4'] || []).length || 4;
+                earned = m4Defis.length >= m4Total;
+                badgeProgress = Math.min(100, (m4Defis.length / m4Total) * 100);
+                break;
+            case 'module_m5':
+                const m5Defis = progressItems.filter(p => p.moduleId === 'm5' && p.status === 'completed');
+                const m5Total = (BASE_DEFIS_SIM['m5'] || []).length || 4;
+                earned = m5Defis.length >= m5Total;
+                badgeProgress = Math.min(100, (m5Defis.length / m5Total) * 100);
+                break;
+            case 'module_m6':
+                const m6Defis = progressItems.filter(p => p.moduleId === 'm6' && p.status === 'completed');
+                const m6Total = (BASE_DEFIS_SIM['m6'] || []).length || 4;
+                earned = m6Defis.length >= m6Total;
+                badgeProgress = Math.min(100, (m6Defis.length / m6Total) * 100);
+                break;
+            case 'module_m7':
+                const m7Defis = progressItems.filter(p => p.moduleId === 'm7' && p.status === 'completed');
+                const m7Total = (BASE_DEFIS_SIM['m7'] || []).length || 4;
+                earned = m7Defis.length >= m7Total;
+                badgeProgress = Math.min(100, (m7Defis.length / m7Total) * 100);
+                break;
+            case 'module_m8':
+                const m8Defis = progressItems.filter(p => p.moduleId === 'm8' && p.status === 'completed');
+                const m8Total = (BASE_DEFIS_SIM['m8'] || []).length || 4;
+                earned = m8Defis.length >= m8Total;
+                badgeProgress = Math.min(100, (m8Defis.length / m8Total) * 100);
+                break;
+            case 'module_m9':
+                const m9Defis = progressItems.filter(p => p.moduleId === 'm9' && p.status === 'completed');
+                const m9Total = (BASE_DEFIS_SIM['m9'] || []).length || 4;
+                earned = m9Defis.length >= m9Total;
+                badgeProgress = Math.min(100, (m9Defis.length / m9Total) * 100);
+                break;
+            case 'module_m10':
+                const m10Defis = progressItems.filter(p => p.moduleId === 'm10' && p.status === 'completed');
+                const m10Total = (BASE_DEFIS_SIM['m10'] || []).length || 4;
+                earned = m10Defis.length >= m10Total;
+                badgeProgress = Math.min(100, (m10Defis.length / m10Total) * 100);
+                break;
+            case 'module_m11':
+                const m11Defis = progressItems.filter(p => p.moduleId === 'm11' && p.status === 'completed');
+                const m11Total = (BASE_DEFIS_SIM['m11'] || []).length || 4;
+                earned = m11Defis.length >= m11Total;
+                badgeProgress = Math.min(100, (m11Defis.length / m11Total) * 100);
+                break;
+            
+            // ===== BADGES MODULES M20-M47 =====
+            case 'module_m20':
+            case 'module_m21':
+            case 'module_m22':
+            case 'module_m23':
+            case 'module_m24':
+            case 'module_m25':
+            case 'module_m26':
+            case 'module_m27':
+            case 'module_m28':
+            case 'module_m29':
+            case 'module_m30':
+            case 'module_m31':
+            case 'module_m32':
+            case 'module_m33':
+            case 'module_m34':
+            case 'module_m35':
+            case 'module_m36':
+            case 'module_m37':
+            case 'module_m38':
+            case 'module_m39':
+            case 'module_m40':
+            case 'module_m41':
+            case 'module_m42':
+            case 'module_m43':
+            case 'module_m44':
+            case 'module_m45':
+            case 'module_m46':
+            case 'module_m47':
+                // Extraire l'ID du module (ex: 'module_m20' -> 'm20')
+                const moduleIdFromBadge = badge.id.replace('module_', '');
+                const moduleDefis = progressItems.filter(p => p.moduleId === moduleIdFromBadge && p.status === 'completed');
+                const moduleTotalDefis = (BASE_DEFIS_SIM[moduleIdFromBadge] || []).length || 4;
+                earned = moduleDefis.length >= moduleTotalDefis;
+                badgeProgress = Math.min(100, (moduleDefis.length / moduleTotalDefis) * 100);
+                break;
+            
+            // ===== BADGES STREAK =====
+            case 'streak_3':
+                // Calculé via user_streaks table - approximation basée sur activité
+                const recentDays3 = getConsecutiveDays(completedDefis);
+                earned = recentDays3 >= 3;
+                badgeProgress = Math.min(100, (recentDays3 / 3) * 100);
+                break;
+            case 'streak_7':
+                const recentDays7 = getConsecutiveDays(completedDefis);
+                earned = recentDays7 >= 7;
+                badgeProgress = Math.min(100, (recentDays7 / 7) * 100);
+                break;
+            case 'streak_30':
+                const recentDays30 = getConsecutiveDays(completedDefis);
+                earned = recentDays30 >= 30;
+                badgeProgress = Math.min(100, (recentDays30 / 30) * 100);
+                break;
+            case 'streak_365':
+                const recentDays365 = getConsecutiveDays(completedDefis);
+                earned = recentDays365 >= 365;
+                badgeProgress = Math.min(100, (recentDays365 / 365) * 100);
+                break;
+            
+            // ===== BADGES DAILY CHALLENGES =====
+            case 'daily_first':
+                // Compter les défis hebdo (daily_challenges complétés)
+                const dailyChallengesCount = completedDefis.filter(d => d.source === 'daily_challenge').length;
+                earned = dailyChallengesCount >= 1;
+                badgeProgress = earned ? 100 : 0;
+                break;
+            case 'daily_week':
+                const dailyWeekCount = completedDefis.filter(d => d.source === 'daily_challenge').length;
+                earned = dailyWeekCount >= 7;
+                badgeProgress = Math.min(100, (dailyWeekCount / 7) * 100);
+                break;
+            case 'daily_month':
+                const dailyMonthCount = completedDefis.filter(d => d.source === 'daily_challenge').length;
+                earned = dailyMonthCount >= 30;
+                badgeProgress = Math.min(100, (dailyMonthCount / 30) * 100);
+                break;
+            case 'daily_master':
+                const dailyMasterCount = completedDefis.filter(d => d.source === 'daily_challenge').length;
+                earned = dailyMasterCount >= 100;
+                badgeProgress = Math.min(100, (dailyMasterCount / 100) * 100);
+                break;
+            
+            // ===== BADGES PAR ÂGE =====
+            case 'explorer_champion':
+                // Pour les 10-12 ans - modules M1-M11
+                const explorerModules = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8', 'm9', 'm10', 'm11'];
+                const explorerDefis = completedDefis.filter(d => explorerModules.includes(d.moduleId));
+                earned = explorerDefis.length >= 20;
+                badgeProgress = Math.min(100, (explorerDefis.length / 20) * 100);
+                break;
+            case 'challenger_champion':
+                // Pour les 13-15 ans - modules M12-M31
+                const challengerModules = ['m12', 'm13', 'm14', 'm15', 'm16', 'm17', 'm18', 'm19', 'm20', 'm21', 'm22', 'm23', 'm24', 'm25', 'm26', 'm27', 'm28', 'm29', 'm30', 'm31'];
+                const challengerDefis = completedDefis.filter(d => challengerModules.includes(d.moduleId));
+                earned = challengerDefis.length >= 20;
+                badgeProgress = Math.min(100, (challengerDefis.length / 20) * 100);
+                break;
+            case 'leader_champion':
+                // Pour les 16-18 ans - modules M32-M47
+                const leaderModules = ['m32', 'm33', 'm34', 'm35', 'm36', 'm37', 'm38', 'm39', 'm40', 'm41', 'm42', 'm43', 'm44', 'm45', 'm46', 'm47'];
+                const leaderDefis = completedDefis.filter(d => leaderModules.includes(d.moduleId));
+                earned = leaderDefis.length >= 20;
+                badgeProgress = Math.min(100, (leaderDefis.length / 20) * 100);
+                break;
+            
+            // ===== BADGES SOCIAUX =====
+            case 'mentor_favorite':
+                // Compter les feedbacks positifs du mentor (score >= 4/5)
+                const positiveFeedbacks = progressItems.filter(p => 
+                    p.mentorScore && p.mentorScore >= 4
+                ).length;
+                earned = positiveFeedbacks >= 5;
+                badgeProgress = Math.min(100, (positiveFeedbacks / 5) * 100);
+                break;
+            case 'hall_of_fame':
+                // Sera vérifié côté leaderboard - pour l'instant basé sur XP élevé
+                // Approximation: si plus de 5000 XP, probablement dans le top 10
+                const totalXP = completedDefis.length * 50; // Approximation
+                earned = totalXP >= 5000;
+                badgeProgress = Math.min(100, (totalXP / 5000) * 100);
+                break;
+            case 'helping_hand':
+                // Feature communautaire non implémentée - badge manuel
+                earned = false;
+                badgeProgress = 0;
+                break;
+            
+            // ===== BADGES SPÉCIAUX BONUS =====
+            case 'weekend_warrior':
+                const weekendDefis = completedDefis.filter(d => {
+                    const day = new Date(d.completedAt).getDay();
+                    return day === 0 || day === 6; // Dimanche ou Samedi
+                });
+                earned = weekendDefis.length >= 10;
+                badgeProgress = Math.min(100, (weekendDefis.length / 10) * 100);
+                break;
+            case 'fast_learner':
+                // 5 modules en 30 jours
+                const thirtyDaysAgo = new Date();
+                thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+                const recentCompletedModules = allModuleIds.filter(mid => {
+                    const defisInModuleConfig = BASE_DEFIS_SIM[mid] || [];
+                    const totalDefisInModule = defisInModuleConfig.length;
+                    const completedRecently = progressItems.filter((p: ExplorerProgressItem) => 
+                        p.moduleId === mid && 
+                        p.status === 'completed' &&
+                        new Date(p.completedAt) >= thirtyDaysAgo
+                    );
+                    return totalDefisInModule > 0 && completedRecently.length >= totalDefisInModule;
+                }).length;
+                earned = recentCompletedModules >= 5;
+                badgeProgress = Math.min(100, (recentCompletedModules / 5) * 100);
+                break;
+            case 'comeback_kid':
+                // Revenu après 7+ jours - vérifié via les dates des défis
+                if (completedDefis.length >= 2) {
+                    const sortedDates = completedDefis
+                        .map(d => new Date(d.completedAt).getTime())
+                        .sort((a, b) => a - b);
+                    for (let i = 1; i < sortedDates.length; i++) {
+                        const gap = (sortedDates[i] - sortedDates[i-1]) / (1000 * 60 * 60 * 24);
+                        if (gap >= 7) {
+                            earned = true;
+                            break;
+                        }
+                    }
+                }
+                badgeProgress = earned ? 100 : 0;
+                break;
+            
+            // ===== BADGES COMPLETION AVANCÉS =====
+            case 'quiz_master':
+                // 20 QCM réussis du premier coup
+                const qcmDefis = progressItems.filter(p => 
+                    p.status === 'completed' && 
+                    p.isQcm === true &&
+                    p.attempts === 1
+                );
+                earned = qcmDefis.length >= 20;
+                badgeProgress = Math.min(100, (qcmDefis.length / 20) * 100);
+                break;
+            case 'writer_pro':
+                // 15 missions rédaction terminées
+                const writingDefis = progressItems.filter(p => 
+                    p.status === 'completed' && 
+                    p.isQcm === false
+                );
+                earned = writingDefis.length >= 15;
+                badgeProgress = Math.min(100, (writingDefis.length / 15) * 100);
+                break;
+            
+            // ===== BADGES LÉGENDAIRES =====
+            case 'grand_master':
+                // Tous les badges débloqués
+                // On ne peut pas vérifier ça ici car c'est circulaire
+                // Ce badge sera attribué manuellement ou via un check séparé
+                earned = false;
+                badgeProgress = 0;
+                break;
+            case 'challenge_100':
+                // 100 défis complétés au total
+                earned = completedDefis.length >= 100;
+                badgeProgress = Math.min(100, (completedDefis.length / 100) * 100);
                 break;
         }
         

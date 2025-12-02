@@ -610,20 +610,24 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                 allProgress,
                 undefined
             );
-            setBadges(allBadges);
+            setBadges(allBadges || []);
             
-            console.log('🏆 Badges calculés:', allBadges.filter(b => b.earned).length, '/', allBadges.length);
-            console.log('🎉 Nouveaux badges à afficher:', newlyUnlocked.length);
-            if (newlyUnlocked.length > 0) {
-                console.log('🎁 Détail nouveaux badges:', newlyUnlocked.map(b => b.id));
-            }
-            
-            // Si nouveaux badges, les afficher
-            if (newlyUnlocked.length > 0) {
-                console.log('✨ Déclenchement de triggerBadgeUnlock...');
-                triggerBadgeUnlock(newlyUnlocked);
+            if (allBadges) {
+                console.log('🏆 Badges calculés:', allBadges.filter(b => b.earned).length, '/', allBadges.length);
+                console.log('🎉 Nouveaux badges à afficher:', newlyUnlocked.length);
+                if (newlyUnlocked.length > 0) {
+                    console.log('🎁 Détail nouveaux badges:', newlyUnlocked.map(b => b.id));
+                }
+                
+                // Si nouveaux badges, les afficher
+                if (newlyUnlocked.length > 0) {
+                    console.log('✨ Déclenchement de triggerBadgeUnlock...');
+                    triggerBadgeUnlock(newlyUnlocked);
+                } else {
+                    console.log('⚠️ Aucun nouveau badge à afficher');
+                }
             } else {
-                console.log('⚠️ Aucun nouveau badge à afficher');
+                console.log('⚠️ allBadges est undefined');
             }
             
             // NOUVEAU : Mettre à jour et récupérer le streak

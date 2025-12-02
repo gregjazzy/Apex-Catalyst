@@ -15,6 +15,9 @@ import { getSpacing, getFontSize, getBorderRadius } from '../config/responsive';
 
 const isWeb = Platform.OS === 'web';
 const MAX_WIDTH = 550; 
+const portraitBackgroundImage = require('../assets/auth-background-portrait.png');
+const landscapeBackgroundImage = require('../assets/auth-background-landscape.png');
+const defaultBackgroundImage = require('../assets/auth-background.jpg');
 
 const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation }) => {
   const { t, i18n } = useTranslation();
@@ -26,15 +29,37 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
   const screenWidth = dimensions.width;
   const screenHeight = dimensions.height;
   const isPortrait = screenHeight > screenWidth;
+  // Sur iPad/tablette, toujours utiliser l'image paysage (père et fils devant la montagne)
+  const backgroundImageSource = (isTablet || isDesktop) ? landscapeBackgroundImage : (isPortrait ? portraitBackgroundImage : landscapeBackgroundImage);
   
   // Pour la page d'accueil, on considère iPad et Desktop comme "large screen"
   // MAIS en mode portrait sur iPad, on utilise le layout vertical comme sur mobile
   // FIX: Détection plus robuste basée sur les dimensions réelles
   const isActuallyLandscape = screenWidth > screenHeight && screenWidth > 900;
   const isLargeScreen = (isTablet || isDesktop || screenWidth > 900) && isActuallyLandscape;
+  // Fallback iOS/Android : si écran >= 900px de large en paysage sur mobile (pas web), c'est une tablette en paysage
+  const isIpadLandscape = (isTablet && !isPortrait) || (Platform.OS !== 'web' && !isPortrait && screenWidth >= 900);
+  // Fallback iOS/Android : si écran >= 700px de large en portrait sur mobile (pas web), c'est une tablette
+  const isTabletPortrait = (isTablet && isPortrait) || (Platform.OS !== 'web' && isPortrait && screenWidth >= 700);
+  const isIpadPortrait = isTabletPortrait;
   
   // Image de fond : toujours visible sur iPad/Desktop (même en portrait)
   const showBackgroundImage = isTablet || isDesktop;
+  
+  // iPad Portrait : dézoom maximal + image descendue
+  const roleBackgroundDimensions = {
+    width: isPortrait ? screenWidth * 1.0 : screenWidth * 1.2,
+    left: isPortrait ? 0 : -screenWidth * 0.12,
+  };
+  // Pour desktop web, pas de décalage en haut
+  const isDesktopWeb = Platform.OS === 'web' && screenWidth > 900;
+  const roleBackgroundOffset = isPortrait ? screenHeight * 0.12 : (isDesktopWeb ? 0 : screenHeight * 0.08);
+
+  const formBackgroundDimensions = {
+    width: isPortrait ? screenWidth * 1.2 : screenWidth * 1.25,
+    left: isPortrait ? -screenWidth * 0.1 : -screenWidth * 0.12,
+  };
+  const formBackgroundOffset = isPortrait ? screenHeight * 0.1 : screenHeight * 0.05;
   
   // Sélecteur de langue visible sur iPad (portrait ET paysage) et Desktop
   const showLanguageSelector = isTablet || isDesktop || screenWidth >= 768;
@@ -89,7 +114,12 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
   // Configuration du header selon l'étape
   useEffect(() => {
     if (isLargeScreen) {
-      // Sur iPad/Desktop : masquer complètement le header
+      // Sur iPad/Desktop paysage : masquer complètement le header
+      navigation.setOptions({
+        headerShown: false,
+      });
+    } else if ((step === 'explorer' || step === 'mentor') && isIpadPortrait) {
+      // Sur iPad portrait pages connexion : masquer le header (on utilise le bouton personnalisé)
       navigation.setOptions({
         headerShown: false,
       });
@@ -174,14 +204,40 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
       <View style={{ flex: 1, backgroundColor: ApexTheme2025.colors.background, overflow: 'visible' }}>
         <LinearGradient
           colors={[
-            '#F0F9FF', // Bleu ciel très pâle
-            '#FCE7F3', // Rose très pâle
-            '#FEF9C3', // Jaune très pâle
+            '#EEF2FF', // Indigo très pâle
+            '#F5F3FF', // Violet très pâle
+            '#FDF4FF', // Fuchsia très pâle
             '#FFFFFF', // Blanc
           ]}
-          locations={[0, 0.3, 0.7, 1]}
+          locations={[0, 0.35, 0.65, 1]}
           style={{ flex: 1, overflow: 'visible' }}
         >
+          {/* Cercle décoratif en haut à droite - mobile uniquement */}
+          {isPhone && (
+            <View style={{
+              position: 'absolute',
+              top: -80,
+              right: -80,
+              width: 200,
+              height: 200,
+              borderRadius: 100,
+              backgroundColor: '#6366F1',
+              opacity: 0.04,
+            }} />
+          )}
+          {/* Cercle décoratif en bas à gauche - mobile uniquement */}
+          {isPhone && (
+            <View style={{
+              position: 'absolute',
+              bottom: -60,
+              left: -60,
+              width: 160,
+              height: 160,
+              borderRadius: 80,
+              backgroundColor: '#10B981',
+              opacity: 0.04,
+            }} />
+          )}
           {/* Sélecteur de langue pour iPad (portrait ET paysage) et Desktop */}
           {showLanguageSelector && (
             <TouchableOpacity 
@@ -192,7 +248,7 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
               }}
               style={{ 
                 position: 'absolute',
-                top: 50,
+                top: isIpadLandscape ? 105 : 50,
                 right: 32,
                 zIndex: 100,
                 flexDirection: 'row',
@@ -223,19 +279,33 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
 
           {/* Background image UNIQUEMENT sur iPad/Desktop (même en portrait) */}
           {showBackgroundImage && (
-            <Image 
-              source={require('../assets/auth-background.jpg')}
-              style={{
-                position: 'absolute',
-                top: 0,
-                left: 0,
-                right: isPortrait ? -500 : 0,
-                width: isPortrait ? screenWidth + 500 : '100%',
-                height: '100%',
-                opacity: 0.85,
-              }}
-              resizeMode="cover"
-            />
+            <>
+              <Image 
+                source={backgroundImageSource}
+                style={{
+                  position: 'absolute',
+                  // En portrait : image étirée, alignée sur le bord gauche pour garder le mentor visible
+                  // En paysage iPad : décalée vers la gauche pour dégager la montagne à droite
+                  top: isPortrait ? -screenHeight * 0.12 : roleBackgroundOffset,
+                  left: isIpadLandscape ? -screenWidth * 0.25 : (isPortrait ? 0 : roleBackgroundDimensions.left),
+                  width: isIpadLandscape ? screenWidth * 1.4 : (isPortrait ? screenWidth * 1.2 : roleBackgroundDimensions.width),
+                  height: isPortrait ? screenHeight * 1.25 : screenHeight,
+                  opacity: (isIpadPortrait || isIpadLandscape) ? 0.75 : 0.85,
+                }}
+                resizeMode="cover"
+              />
+              {/* Overlay pour atténuer les couleurs vives sur iPad */}
+              {(isIpadPortrait || isIpadLandscape) && (
+                <View style={{
+                  position: 'absolute',
+                  top: 0,
+                  left: 0,
+                  right: 0,
+                  bottom: 0,
+                  backgroundColor: 'rgba(0, 0, 0, 0.15)',
+                }} />
+              )}
+            </>
           )}
           
       <SafeAreaView style={styles.safeArea}>
@@ -243,7 +313,7 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
               contentContainerStyle={{
                 flexGrow: 1,
                 paddingHorizontal: isLargeScreen ? 80 : (isWeb ? 40 : 20),
-                paddingTop: isLargeScreen ? 50 : (isWeb ? 80 : 20),
+                paddingTop: isDesktopWeb ? 20 : (isLargeScreen ? 50 : (isWeb ? 80 : 20)),
                 paddingBottom: isLargeScreen ? 30 : (isWeb ? 40 : 20),
                 alignItems: 'center',
                 justifyContent: isLargeScreen ? 'flex-start' : 'flex-start',
@@ -256,65 +326,195 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
                 maxWidth: isLargeScreen ? 950 : (isWeb ? 600 : MAX_WIDTH),
                 alignItems: 'center',
               }}>
-                <Text style={{
-                  fontSize: isLargeScreen ? 56 : (isWeb ? 42 : 36),
-                  fontWeight: '900',
-                  color: showBackgroundImage ? '#FFFFFF' : '#6366F1',
-                  marginBottom: isLargeScreen ? 12 : 6,
-                  textAlign: 'center',
-                  letterSpacing: 2,
-                  marginTop: isLargeScreen ? 20 : 0,
-                  marginLeft: isLargeScreen ? '10%' : 0,
-                  textShadowColor: showBackgroundImage ? 'rgba(0, 0, 0, 0.8)' : 'transparent',
-                  textShadowOffset: showBackgroundImage ? { width: 0, height: 3 } : { width: 0, height: 0 },
-                  textShadowRadius: showBackgroundImage ? 8 : 0,
-                }}>APEX JUNIOR</Text>
-                <Text style={{
-                  fontSize: isLargeScreen ? 24 : (isWeb ? 18 : 16),
-                  color: showBackgroundImage ? '#FFFFFF' : '#6B7280',
-                  marginBottom: isLargeScreen ? 48 : (isWeb ? 48 : 32),
-                  textAlign: 'center',
-                  fontWeight: isLargeScreen ? '600' : '500',
-                  marginLeft: isLargeScreen ? '10%' : 0,
-                  textShadowColor: showBackgroundImage ? 'rgba(0, 0, 0, 0.7)' : 'transparent',
-                  textShadowOffset: showBackgroundImage ? { width: 1, height: 1 } : { width: 0, height: 0 },
-                  textShadowRadius: showBackgroundImage ? 4 : 0,
-                }}>{t('auth.welcome_title')}</Text>
+                <View style={{
+                  alignItems: 'center',
+                  marginTop: isLargeScreen ? 24 : 0,
+                  marginLeft: isIpadLandscape ? '10%' : (isLargeScreen ? '10%' : 0),
+                  marginBottom: isLargeScreen ? 24 : (isPhone ? 4 : 8),
+                  overflow: 'visible',
+                }}>
+                  {isPhone ? (
+                    // iPhone : Design simple et élégant
+                    <View style={{ alignItems: 'center' }}>
+                      <Text style={{
+                        fontSize: 38,
+                        fontWeight: '900',
+                        color: '#6366F1',
+                        letterSpacing: 4,
+                        textAlign: 'center',
+                        marginBottom: -2,
+                      }}>
+                        APEX
+                      </Text>
+                      <Text style={{
+                        fontSize: 24,
+                        fontWeight: '700',
+                        color: '#8B5CF6',
+                        textAlign: 'center',
+                        fontStyle: 'italic',
+                        letterSpacing: 2,
+                        transform: [{ rotate: '-4deg' }],
+                        fontFamily: Platform.select({
+                          ios: 'Georgia',
+                          android: 'serif',
+                          default: undefined,
+                        }),
+                        marginTop: 2,
+                      }}>
+                        Explorer
+                      </Text>
+                      <LinearGradient
+                        colors={['#6366F1', '#8B5CF6', '#A78BFA']}
+                        start={{ x: 0, y: 0 }}
+                        end={{ x: 1, y: 0 }}
+                        style={{
+                          width: 80,
+                          height: 4,
+                          borderRadius: 2,
+                          marginTop: 8,
+                          transform: [{ rotate: '-2deg' }],
+                        }}
+                      />
+                    </View>
+                  ) : (
+                    // iPad/Desktop : Design original
+                    <>
+                      <Text style={{
+                        fontSize: showBackgroundImage ? (isPortrait ? 68 : (isIpadLandscape ? 72 : 92)) : (isLargeScreen ? 66 : (isWeb ? 48 : 32)),
+                        fontWeight: '900',
+                        color: showBackgroundImage ? '#FFFFFF' : '#6366F1',
+                        letterSpacing: 4,
+                        textAlign: 'center',
+                        textShadowColor: showBackgroundImage ? 'rgba(0, 0, 0, 0.8)' : 'transparent',
+                        textShadowOffset: showBackgroundImage ? { width: 0, height: 3 } : { width: 0, height: 0 },
+                        textShadowRadius: showBackgroundImage ? 8 : 0,
+                        marginBottom: 2,
+                      }}>
+                        APEX
+                      </Text>
+                      <Text style={{
+                        fontSize: showBackgroundImage ? (isPortrait ? 40 : (isIpadLandscape ? 42 : 54)) : (isLargeScreen ? 38 : (isWeb ? 28 : 20)),
+                        fontWeight: '700',
+                        color: showBackgroundImage ? '#FDFDFD' : '#5B21B6',
+                        textAlign: 'center',
+                        fontStyle: 'italic',
+                        letterSpacing: 1.5,
+                        transform: [{ rotate: '-5deg' }],
+                        marginTop: 0,
+                        marginBottom: isLargeScreen ? 18 : 6,
+                        fontFamily: Platform.select({
+                          ios: 'Georgia',
+                          android: 'serif',
+                          default: undefined,
+                        }),
+                        textShadowColor: showBackgroundImage ? 'rgba(0, 0, 0, 0.65)' : 'transparent',
+                        textShadowOffset: showBackgroundImage ? { width: 0, height: 2 } : { width: 0, height: 0 },
+                        textShadowRadius: showBackgroundImage ? 5 : 0,
+                      }}>
+                        Explorer
+                      </Text>
+                      <LinearGradient
+                        colors={['rgba(255,255,255,0.9)', 'rgba(255,255,255,0.2)']}
+                        start={{ x: 0, y: 0.5 }}
+                        end={{ x: 1, y: 0.5 }}
+                        style={{
+                          width: showBackgroundImage ? (isPortrait ? 130 : 150) : 120,
+                          height: 4,
+                          borderRadius: 4,
+                          transform: [{ rotate: '-2deg' }],
+                          shadowColor: '#000',
+                          shadowOpacity: showBackgroundImage ? 0.2 : 0.05,
+                          shadowOffset: { width: 0, height: 2 },
+                          shadowRadius: 4,
+                          marginBottom: isLargeScreen ? 12 : 4,
+                        }}
+                      />
+                    </>
+                  )}
+                </View>
+                {/* "Bienvenue dans l'aventure" - masqué sur mobile, visible sur desktop web */}
+                {isIpadLandscape ? null : isIpadPortrait ? null : isDesktopWeb ? (
+                  <Text style={{
+                    fontSize: showBackgroundImage ? (isLargeScreen ? 30 : 22) : (isLargeScreen ? 24 : (isWeb ? 18 : 16)),
+                    color: showBackgroundImage ? '#FFFFFF' : '#6B7280',
+                    marginBottom: isLargeScreen ? 52 : (isWeb ? 48 : 34),
+                    textAlign: 'center',
+                    fontWeight: isLargeScreen ? '600' : '500',
+                    marginLeft: isLargeScreen ? '10%' : 0,
+                    textShadowColor: showBackgroundImage ? 'rgba(0, 0, 0, 0.7)' : 'transparent',
+                    textShadowOffset: showBackgroundImage ? { width: 1, height: 1 } : { width: 0, height: 0 },
+                    textShadowRadius: showBackgroundImage ? 4 : 0,
+                    marginTop: isLargeScreen ? 4 : 0,
+                  }}>{t('auth.welcome_title')}</Text>
+                ) : null}
 
                 <View style={{
                   width: '100%',
                   maxWidth: isLargeScreen ? 900 : (isWeb ? 500 : 400),
-                  marginLeft: isLargeScreen ? '5%' : 0,
+                  marginLeft: isIpadPortrait ? '68%' : (isLargeScreen ? '5%' : 0),
+                  marginTop: isIpadPortrait ? 460 : 0,
                 }}>
+                  {!isIpadLandscape && (
+                  <View style={{
+                    ...(isIpadPortrait ? {
+                      alignSelf: 'center',
+                      marginBottom: 28,
+                      marginTop: 0,
+                    } : {}),
+                  }}>
                   <Text style={{
-                    fontSize: isLargeScreen ? 32 : (isWeb ? 26 : 22),
+                    fontSize: isIpadPortrait ? 34 : (isLargeScreen ? 32 : (isWeb ? 26 : 20)),
                     fontWeight: '800',
                     color: showBackgroundImage ? '#FFFFFF' : '#1F2937',
-                    marginBottom: isLargeScreen ? 80 : (isWeb ? 32 : 20),
-                    marginTop: isLargeScreen ? 170 : 0,
-                    textAlign: isLargeScreen ? 'left' : 'center',
-                    paddingLeft: isLargeScreen ? '45%' : 0,
-                    textShadowColor: showBackgroundImage ? 'rgba(0, 0, 0, 0.8)' : 'transparent',
+                    marginBottom: isIpadPortrait ? 0 : (isLargeScreen ? 80 : (isWeb ? 32 : 12)),
+                    marginTop: isIpadPortrait ? 0 : (isLargeScreen ? 170 : (isPhone ? 28 : 0)),
+                    textAlign: 'center',
+                    paddingLeft: isLargeScreen && !isIpadPortrait ? '45%' : 0,
+                    textShadowColor: showBackgroundImage ? 'rgba(0, 0, 0, 0.85)' : 'transparent',
                     textShadowOffset: showBackgroundImage ? { width: 0, height: 2 } : { width: 0, height: 0 },
                     textShadowRadius: showBackgroundImage ? 6 : 0,
-                    ...(showBackgroundImage && isPortrait ? {
+                    textTransform: isIpadPortrait ? 'uppercase' : 'none',
+                    letterSpacing: isIpadPortrait ? 2 : undefined,
+                    ...(showBackgroundImage && isPortrait && !isIpadPortrait ? {
                       position: 'absolute',
                       top: 320,
                       right: '-50%',
                       width: '65%',
                     } : {}),
                   }}>{t('auth.who_are_you')}</Text>
+                  </View>
+                  )}
                   <View style={{ 
-                    flexDirection: isLargeScreen ? 'row' : 'column',
-                    justifyContent: isLargeScreen ? 'space-between' : 'flex-start',
-                    alignItems: isLargeScreen ? 'flex-end' : 'stretch',
-                    gap: isLargeScreen ? 60 : 0,
+                    flexDirection: isIpadPortrait ? 'column' : (isLargeScreen ? 'row' : 'column'),
+                    justifyContent: isLargeScreen && !isIpadPortrait ? 'space-between' : 'flex-start',
+                    alignItems: isIpadPortrait ? 'center' : (isLargeScreen ? 'flex-end' : 'stretch'),
+                    gap: isIpadPortrait ? 0 : (isLargeScreen ? 60 : 0),
                     width: '100%',
-                    minHeight: isLargeScreen ? 400 : (showBackgroundImage && isPortrait ? 700 : undefined),
-                    paddingHorizontal: isLargeScreen ? '5%' : 0,
-                    position: showBackgroundImage && isPortrait ? 'relative' : undefined,
+                    minHeight: isLargeScreen && !isIpadPortrait ? 400 : (showBackgroundImage && isPortrait && !isIpadPortrait ? 700 : undefined),
+                    paddingHorizontal: isIpadPortrait ? 0 : (isLargeScreen ? '5%' : 0),
+                    position: showBackgroundImage && isPortrait && !isIpadPortrait ? 'relative' : undefined,
                   }}>
-                  {/* Bouton Explorateur */}
+                  {/* Titre "Qui es-tu ?" pour iPad paysage */}
+                  {isIpadLandscape && (
+                    <Text style={{
+                      position: 'absolute',
+                      left: '54%',
+                      bottom: '35%',
+                      width: 360,
+                      fontSize: 28,
+                      fontWeight: '800',
+                      color: '#FFFFFF',
+                      textTransform: 'uppercase',
+                      letterSpacing: 3,
+                      textAlign: 'center',
+                      textShadowColor: 'rgba(0, 0, 0, 0.85)',
+                      textShadowOffset: { width: 0, height: 2 },
+                      textShadowRadius: 6,
+                    }}>
+                      {t('auth.who_are_you')}
+                    </Text>
+                  )}
+                  {/* Bouton Explorateur - EN PREMIER sur iPad Portrait */}
                   <TouchableOpacity 
                     activeOpacity={0.9}
                     onPress={() => setStep('explorer')}
@@ -324,26 +524,33 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
                       alignItems: 'center',
                       justifyContent: 'flex-end',
                       paddingBottom: isLargeScreen && !isPortrait ? 0 : (isLargeScreen ? 60 : 0),
-                      position: showBackgroundImage && isPortrait ? 'absolute' : undefined,
-                      top: showBackgroundImage && isPortrait ? 620 : undefined,
-                      right: showBackgroundImage && isPortrait ? '-50%' : undefined,
-
+                      ...(isIpadPortrait ? {
+                        width: '95%',
+                        alignSelf: 'center',
+                        marginBottom: 24,
+                      } : {}),
+                      ...(showBackgroundImage && isPortrait && !isIpadPortrait ? {
+                        position: 'absolute',
+                        top: 620,
+                        right: '-50%',
+                        width: '65%',
+                      } : {}),
                       ...(showBackgroundImage && isLargeScreen && !isPortrait ? {
                         position: 'absolute',
-                        left: '44%',
-                        bottom: '60%',
-                        width: '32%',
-                      } : {
-                        width: showBackgroundImage && isPortrait ? '65%' : undefined,
-                      })
+                        left: isDesktopWeb ? '50%' : '54%',
+                        bottom: isIpadLandscape ? '-10%' : '70%',
+                        width: isDesktopWeb ? 400 : 360,
+                      } : {}),
                     }}
                   >
                     {showBackgroundImage ? (
                       // iPad/Desktop : Badge glassmorphism avec pulsation (paysage ET portrait)
                       <Animated.View style={{
-                        backgroundColor: 'rgba(118, 75, 162, 0.35)',
+                        backgroundColor: 'rgba(118, 75, 162, 0.45)',
                         borderRadius: 20,
-                        padding: 28,
+                        padding: isIpadPortrait ? 24 : 28,
+                        paddingHorizontal: isIpadPortrait ? 40 : (isIpadLandscape ? 36 : 28),
+                        paddingVertical: isIpadPortrait ? 28 : (isIpadLandscape ? 24 : 28),
                         borderWidth: 3,
                         borderColor: 'rgba(255, 255, 255, 0.85)',
                         shadowColor: '#000',
@@ -352,50 +559,93 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
                         shadowRadius: 12,
                         elevation: 8,
                         transform: [{ scale: pulseAnim }],
+                        width: isIpadPortrait ? '100%' : (isIpadLandscape ? '100%' : undefined),
+                        minHeight: isIpadPortrait ? 110 : (isIpadLandscape ? 120 : undefined),
+                        justifyContent: 'center',
+                        alignItems: 'center',
                       }}>
                         <Text style={{ 
-                          fontSize: 32,
+                          fontSize: isIpadPortrait ? 30 : (isIpadLandscape ? 22 : (isDesktopWeb ? 24 : 32)),
                           color: '#FFFFFF',
                           fontWeight: '900',
-                          marginBottom: 8,
+                          marginBottom: isIpadPortrait ? 8 : ((isIpadLandscape) ? 6 : 8),
                           textAlign: 'center',
                           textShadowColor: 'rgba(0, 0, 0, 0.9)',
                           textShadowOffset: { width: 0, height: 2 },
                           textShadowRadius: 8,
+                          letterSpacing: isIpadPortrait ? 1 : (isIpadLandscape ? 2 : 0),
+                          textTransform: isIpadLandscape ? 'uppercase' : 'none',
                         }}>
                           {t('auth.explorer_button')}
                         </Text>
                         <Text style={{ 
-                          fontSize: 17,
+                          fontSize: isIpadPortrait ? 18 : (isIpadLandscape ? 20 : (isDesktopWeb ? 15 : 17)),
                           color: '#FFFFFF',
                           textAlign: 'center',
-                          textShadowColor: 'rgba(0, 0, 0, 0.8)',
-                          textShadowOffset: { width: 0, height: 1 },
-                          textShadowRadius: 6,
+                          textShadowColor: 'rgba(0, 0, 0, 0.9)',
+                          textShadowOffset: { width: 0, height: 2 },
+                          textShadowRadius: 8,
+                          fontStyle: 'italic',
+                          fontWeight: '600',
+                          lineHeight: isIpadPortrait ? 24 : undefined,
                         }}>
                           {t('auth.explorer_subtitle')}
                         </Text>
                       </Animated.View>
                     ) : (
-                      // Mobile : Carte classique avec mascotte
+                      // Mobile : Carte avec effet glow et profondeur
                     <View style={[
                       styles.roleButton,
                       {
                         backgroundColor: '#FFFFFF',
-                          borderRadius: getBorderRadius(20, deviceType),
-                          padding: getSpacing(24, deviceType),
-                          borderWidth: 3,
-                          borderColor: ApexTheme2025.colors.primary + '30',
-                        ...ApexTheme2025.shadows.lg,
+                          borderRadius: getBorderRadius(24, deviceType),
+                          padding: isPhone ? 20 : getSpacing(24, deviceType),
+                          borderWidth: 0,
+                        shadowColor: '#6366F1',
+                        shadowOffset: { width: 0, height: 8 },
+                        shadowOpacity: 0.25,
+                        shadowRadius: 24,
+                        elevation: 10,
+                        width: '100%',
+                        overflow: 'hidden',
                       }
                     ]}>
+                      {/* Effet glow en haut de la carte */}
+                      <View style={{
+                        position: 'absolute',
+                        top: -30,
+                        left: '50%',
+                        marginLeft: -60,
+                        width: 120,
+                        height: 60,
+                        backgroundColor: '#6366F1',
+                        borderRadius: 60,
+                        opacity: 0.12,
+                        transform: [{ scaleX: 2 }],
+                      }} />
+                      
+                      {/* Bordure dégradée simulée */}
                       <LinearGradient
-                          colors={['#F0F0FF', '#FAFAFE']}
+                          colors={['#E0E7FF', '#F5F3FF', '#FFFFFF']}
+                          start={{ x: 0, y: 0 }}
+                          end={{ x: 0, y: 1 }}
                           style={[StyleSheet.absoluteFill, { 
-                            borderRadius: getBorderRadius(20, deviceType),
-                            opacity: 0.95,
+                            borderRadius: getBorderRadius(24, deviceType),
                           }]}
                         />
+                      
+                      {/* Ligne décorative en haut */}
+                      <View style={{
+                        position: 'absolute',
+                        top: 0,
+                        left: 20,
+                        right: 20,
+                        height: 3,
+                        backgroundColor: '#6366F1',
+                        borderBottomLeftRadius: 3,
+                        borderBottomRightRadius: 3,
+                        opacity: 0.6,
+                      }} />
                         <View style={{ 
                           position: 'relative', 
                           zIndex: 1, 
@@ -406,10 +656,10 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
                         <Image 
                           source={require('../assets/explorer-mascot.png')}
                           style={{
-                              width: 100,
-                              height: 100,
+                              width: 80,
+                              height: 80,
                             resizeMode: 'contain',
-                              marginBottom: 12,
+                              marginBottom: 8,
                           }}
                         />
                         <Text style={[styles.roleButtonText, { 
@@ -433,7 +683,7 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
                     </View>
                     )}
                   </TouchableOpacity>
-                  {/* Bouton Mentor */}
+                  {/* Bouton Mentor - EN SECOND sur iPad Portrait */}
                   <TouchableOpacity 
                     activeOpacity={0.9}
                     onPress={() => setStep('mentor')}
@@ -442,27 +692,32 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
                       alignItems: 'center',
                       justifyContent: 'flex-end',
                       paddingBottom: isLargeScreen && !isPortrait ? 0 : (isLargeScreen ? 60 : 0),
-                      position: showBackgroundImage && isPortrait ? 'absolute' : undefined,
-                      top: showBackgroundImage && isPortrait ? 400 : undefined,
-                      right: showBackgroundImage && isPortrait ? '-50%' : undefined,
-
+                      ...(isIpadPortrait ? {
+                        width: '95%',
+                        alignSelf: 'center',
+                      } : {}),
+                      ...(showBackgroundImage && isPortrait && !isIpadPortrait ? {
+                        position: 'absolute',
+                        top: 400,
+                        right: '-50%',
+                        width: '65%',
+                      } : {}),
                       ...(showBackgroundImage && isLargeScreen && !isPortrait ? {
                         position: 'absolute',
-                        left: '44%',
-                        bottom: '8%',
-                        width: '32%',
-                      } : {
-                        width: showBackgroundImage && isPortrait ? '65%' : undefined,
-                        top: showBackgroundImage && isPortrait ? 400 : undefined,
-                      })
+                        left: isDesktopWeb ? '50%' : '54%',
+                        bottom: isIpadLandscape ? '-48%' : '33%',
+                        width: isDesktopWeb ? 400 : 360,
+                      } : {}),
                     }}
                   >
                     {showBackgroundImage ? (
                       // iPad/Desktop : Badge glassmorphism avec pulsation (paysage ET portrait)
                       <Animated.View style={{
-                        backgroundColor: 'rgba(17, 153, 142, 0.35)',
+                        backgroundColor: 'rgba(17, 153, 142, 0.45)',
                         borderRadius: 20,
-                        padding: 28,
+                        padding: isIpadPortrait ? 24 : 28,
+                        paddingHorizontal: isIpadPortrait ? 40 : (isIpadLandscape ? 36 : 28),
+                        paddingVertical: isIpadPortrait ? 28 : (isIpadLandscape ? 24 : 28),
                         borderWidth: 3,
                         borderColor: 'rgba(255, 255, 255, 0.85)',
                         shadowColor: '#000',
@@ -471,50 +726,93 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
                         shadowRadius: 12,
                         elevation: 8,
                         transform: [{ scale: pulseAnim }],
+                        width: isIpadPortrait ? '100%' : (isIpadLandscape ? '100%' : undefined),
+                        minHeight: isIpadPortrait ? 110 : (isIpadLandscape ? 120 : undefined),
+                        justifyContent: 'center',
+                        alignItems: 'center',
                       }}>
                         <Text style={{ 
-                          fontSize: 32,
+                          fontSize: isIpadPortrait ? 30 : (isIpadLandscape ? 22 : (isDesktopWeb ? 24 : 32)),
                           color: '#FFFFFF',
                           fontWeight: '900',
-                          marginBottom: 8,
+                          marginBottom: isIpadPortrait ? 8 : ((isIpadLandscape) ? 6 : 8),
                           textAlign: 'center',
                           textShadowColor: 'rgba(0, 0, 0, 0.9)',
                           textShadowOffset: { width: 0, height: 2 },
                           textShadowRadius: 8,
+                          letterSpacing: isIpadPortrait ? 1 : (isIpadLandscape ? 2 : 0),
+                          textTransform: isIpadLandscape ? 'uppercase' : 'none',
                         }}>
                           {t('auth.mentor_button')}
                         </Text>
                         <Text style={{ 
-                          fontSize: 17,
+                          fontSize: isIpadPortrait ? 18 : (isIpadLandscape ? 20 : (isDesktopWeb ? 15 : 17)),
                           color: '#FFFFFF',
                           textAlign: 'center',
-                          textShadowColor: 'rgba(0, 0, 0, 0.8)',
-                          textShadowOffset: { width: 0, height: 1 },
-                          textShadowRadius: 6,
+                          textShadowColor: 'rgba(0, 0, 0, 0.9)',
+                          textShadowOffset: { width: 0, height: 2 },
+                          textShadowRadius: 8,
+                          fontStyle: 'italic',
+                          fontWeight: '600',
+                          lineHeight: isIpadPortrait ? 24 : undefined,
                         }}>
                           {t('auth.mentor_subtitle')}
                         </Text>
                       </Animated.View>
                     ) : (
-                      // Mobile : Carte classique avec mascotte
+                      // Mobile : Carte avec effet glow et profondeur
                     <View style={[
                       styles.roleButton,
                       {
                         backgroundColor: '#FFFFFF',
-                          borderRadius: getBorderRadius(20, deviceType),
-                          padding: getSpacing(24, deviceType),
-                          borderWidth: 3,
-                          borderColor: ApexTheme2025.colors.success + '30',
-                        ...ApexTheme2025.shadows.lg,
+                          borderRadius: getBorderRadius(24, deviceType),
+                          padding: isPhone ? 20 : getSpacing(24, deviceType),
+                          borderWidth: 0,
+                        shadowColor: '#10B981',
+                        shadowOffset: { width: 0, height: 8 },
+                        shadowOpacity: 0.25,
+                        shadowRadius: 24,
+                        elevation: 10,
+                        width: '100%',
+                        overflow: 'hidden',
                       }
                     ]}>
+                      {/* Effet glow en haut de la carte */}
+                      <View style={{
+                        position: 'absolute',
+                        top: -30,
+                        left: '50%',
+                        marginLeft: -60,
+                        width: 120,
+                        height: 60,
+                        backgroundColor: '#10B981',
+                        borderRadius: 60,
+                        opacity: 0.12,
+                        transform: [{ scaleX: 2 }],
+                      }} />
+                      
+                      {/* Bordure dégradée simulée */}
                       <LinearGradient
-                          colors={['#F0FFF4', '#FAFEFE']}
+                          colors={['#D1FAE5', '#ECFDF5', '#FFFFFF']}
+                          start={{ x: 0, y: 0 }}
+                          end={{ x: 0, y: 1 }}
                           style={[StyleSheet.absoluteFill, { 
-                            borderRadius: getBorderRadius(20, deviceType),
-                            opacity: 0.95,
+                            borderRadius: getBorderRadius(24, deviceType),
                           }]}
                         />
+                      
+                      {/* Ligne décorative en haut */}
+                      <View style={{
+                        position: 'absolute',
+                        top: 0,
+                        left: 20,
+                        right: 20,
+                        height: 3,
+                        backgroundColor: '#10B981',
+                        borderBottomLeftRadius: 3,
+                        borderBottomRightRadius: 3,
+                        opacity: 0.6,
+                      }} />
                         <View style={{ 
                           position: 'relative', 
                           zIndex: 1, 
@@ -525,10 +823,10 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
                         <Image 
                           source={require('../assets/mascot-pointing.png')}
                           style={{
-                              width: 100,
-                              height: 100,
+                              width: 80,
+                              height: 80,
                             resizeMode: 'contain',
-                              marginBottom: 12,
+                              marginBottom: 8,
                           }}
                         />
                         <Text style={[styles.roleButtonText, { 
@@ -555,33 +853,53 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
           </View>
           </View>
 
-                {/* Texte "Prêt pour l'aventure" - mobile uniquement */}
+                {/* Texte "Prêt pour l'aventure" - mobile uniquement, stylisé */}
                 {!showBackgroundImage && (
-                  <Text style={[styles.footer, { 
-                    color: ApexTheme2025.colors.gray500,
-                    fontSize: getFontSize(12, deviceType),
-                    marginTop: getSpacing(24, deviceType),
-                  }]}>
-                    {t('auth.choose_role')}
-                  </Text>
+                  <View style={{
+                    flexDirection: 'row',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    marginTop: getSpacing(28, deviceType),
+                    gap: 8,
+                  }}>
+                    <View style={{
+                      width: 30,
+                      height: 1,
+                      backgroundColor: '#A78BFA',
+                      opacity: 0.4,
+                    }} />
+                    <Text style={{ 
+                      color: '#6366F1',
+                      fontSize: getFontSize(13, deviceType),
+                      fontWeight: '600',
+                      letterSpacing: 1,
+                    }}>
+                      {t('auth.choose_role')}
+                    </Text>
+                    <Text style={{ fontSize: 16 }}>🚀</Text>
+                    <View style={{
+                      width: 30,
+                      height: 1,
+                      backgroundColor: '#A78BFA',
+                      opacity: 0.4,
+                    }} />
+                  </View>
                 )}
         </View>
             </ScrollView>
             
-            {/* Texte "Prêt pour l'aventure" - iPad uniquement, en bas de l'écran */}
-            {showBackgroundImage && (
+            {/* Texte "Prêt pour l'aventure" - iPad paysage uniquement */}
+            {showBackgroundImage && !isIpadPortrait && (
               <View style={{
                 position: 'absolute',
-                bottom: isPortrait ? 20 : 15,
-                left: '60%',
-                right: 0,
-                alignItems: 'flex-start',
-                paddingHorizontal: 20,
+                bottom: 20,
+                right: 30,
+                alignItems: 'flex-end',
               }}>
                 <Text style={{
                   color: '#FFFFFF',
-                  fontSize: isPortrait ? 26 : 20,
-                  fontWeight: '700',
+                  fontSize: 18,
+                  fontWeight: '600',
                   textAlign: 'center',
                   textShadowColor: 'rgba(0, 0, 0, 0.9)',
                   textShadowOffset: { width: 0, height: 2 },
@@ -610,12 +928,14 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
             overflow: 'hidden',
           }}>
             <Image 
-              source={require('../assets/auth-background.jpg')}
+              source={backgroundImageSource}
               blurRadius={3}
               style={{
-                width: isPortrait ? '250%' : '100%',
+                position: 'absolute',
+                top: 0,
+                left: 0,
+                width: '100%',
                 height: '100%',
-                left: isPortrait ? '-150%' : '0%',
                 resizeMode: 'cover',
                 opacity: 0.6,
               }}
@@ -642,12 +962,12 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
         >
       <SafeAreaView style={[styles.safeArea, { backgroundColor: 'transparent' }]}>
             {/* Bouton Retour pour iPad - positionné sous la barre d'état */}
-            {isLargeScreen && (
+            {(isLargeScreen || isIpadPortrait) && (
               <TouchableOpacity 
                 onPress={() => setStep('role_choice')}
                 style={{
                   position: 'absolute',
-                  top: 50,
+                  top: isIpadLandscape ? 90 : (isIpadPortrait ? 70 : 50),
                   left: 32,
                   zIndex: 10,
                   backgroundColor: 'rgba(255, 255, 255, 0.95)',
@@ -684,7 +1004,7 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
                 }}
                 style={{ 
                   position: 'absolute',
-                  top: 50,
+                  top: isIpadLandscape ? 90 : (isIpadPortrait ? 70 : 50),
                   right: 32,
                   zIndex: 10,
                   flexDirection: 'row',
@@ -715,9 +1035,10 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
             
             <KeyboardAwareScrollView 
               contentContainerStyle={[styles.scrollContent, { 
-                paddingTop: isLargeScreen ? 40 : 5,
+                paddingTop: isLargeScreen ? (isIpadLandscape ? 100 : 40) : (isIpadPortrait ? 80 : 5),
                 paddingHorizontal: isLargeScreen ? 80 : 20,
-                justifyContent: isLargeScreen ? 'center' : 'flex-start',
+                justifyContent: isLargeScreen ? 'center' : (isIpadPortrait ? 'center' : 'flex-start'),
+                flexGrow: isIpadPortrait ? 1 : (isLargeScreen ? 1 : undefined),
               }]}
               showsVerticalScrollIndicator={false}
               keyboardShouldPersistTaps="handled"
@@ -725,63 +1046,12 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
               extraScrollHeight={20}
             >
               {isLargeScreen ? (
-                // iPad : Layout Horizontal Split
+                // iPad Paysage : Formulaire centré (sans mascotte)
                 <View style={{ 
-                  flexDirection: 'row', 
-                  gap: 60,
-                  maxWidth: 1200,
+                  maxWidth: 500,
                   width: '100%',
                   alignSelf: 'center',
-                  alignItems: 'center',
-                  minHeight: 500,
                 }}>
-                  {/* Partie Gauche : Mascotte + Texte */}
-                  <View style={{ 
-                    flex: 1,
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                  }}>
-                    <Image 
-                      source={require('../assets/explorer-mascot.png')}
-                      style={{
-                        width: 280,
-                        height: 280,
-                        resizeMode: 'contain',
-                        marginBottom: 24,
-                      }}
-                    />
-                    <Text style={{
-                      fontSize: 42,
-                      fontWeight: '900',
-                      color: '#FFFFFF',
-                      marginBottom: 12,
-                      textAlign: 'center',
-                      textShadowColor: 'rgba(0, 0, 0, 0.8)',
-                      textShadowOffset: { width: 0, height: 3 },
-                      textShadowRadius: 8,
-                    }}>
-                      {t('auth.explorer_space')}
-                    </Text>
-                    <Text style={{
-                      fontSize: 20,
-                      color: '#FFFFFF',
-                      textAlign: 'center',
-                      lineHeight: 28,
-                      paddingHorizontal: 20,
-                      textShadowColor: 'rgba(0, 0, 0, 0.7)',
-                      textShadowOffset: { width: 0, height: 2 },
-                      textShadowRadius: 6,
-                    }}>
-                      {t('auth.explorer_instructions')}
-                    </Text>
-                  </View>
-
-                  {/* Partie Droite : Formulaire - DESCENDU */}
-                  <View style={{ 
-                    flex: 1,
-                    maxWidth: 500,
-                    marginTop: 80, // Descendu pour éviter superposition
-                  }}>
                     <View style={{
                       backgroundColor: 'rgba(255, 255, 255, 0.98)',
                       borderRadius: 28,
@@ -942,27 +1212,26 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
                         </LinearGradient>
                       </TouchableOpacity>
                     </View>
-                  </View>
                 </View>
               ) : (
                 // Mobile : Layout Vertical (original)
                 <View style={[styles.container, { maxWidth: MAX_WIDTH }]}>
                 {/* Header */}
-                  <View style={{ alignItems: 'center', marginBottom: getSpacing(24, deviceType), width: '100%' }}>
+                  <View style={{ alignItems: 'center', marginBottom: isPhone ? 12 : getSpacing(24, deviceType), width: '100%' }}>
                   <Image 
                     source={require('../assets/explorer-mascot.png')}
                     style={{
-                        width: 140,
-                        height: 140,
+                        width: isPhone ? 90 : 140,
+                        height: isPhone ? 90 : 140,
                       resizeMode: 'contain',
-                        marginBottom: 12,
+                        marginBottom: isPhone ? 6 : 12,
                     }}
                   />
                   <Text style={{
-                      fontSize: showBackgroundImage && isPortrait ? 38 : getFontSize(26, deviceType),
+                      fontSize: showBackgroundImage && isPortrait ? 38 : (isPhone ? 22 : getFontSize(26, deviceType)),
                     fontWeight: '800',
                     color: showBackgroundImage && isPortrait ? '#FFFFFF' : ApexTheme2025.colors.primary,
-                      marginBottom: 6,
+                      marginBottom: isPhone ? 2 : 6,
                     textShadowColor: showBackgroundImage && isPortrait ? 'rgba(0, 0, 0, 0.8)' : 'transparent',
                     textShadowOffset: showBackgroundImage && isPortrait ? { width: 0, height: 2 } : { width: 0, height: 0 },
                     textShadowRadius: showBackgroundImage && isPortrait ? 6 : 0,
@@ -970,7 +1239,7 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
                     {t('auth.explorer_space')}
                   </Text>
                   <Text style={{
-                      fontSize: showBackgroundImage && isPortrait ? 18 : getFontSize(15, deviceType),
+                      fontSize: showBackgroundImage && isPortrait ? 18 : (isPhone ? 13 : getFontSize(15, deviceType)),
                     color: showBackgroundImage && isPortrait ? '#FFFFFF' : ApexTheme2025.colors.gray600,
                     textAlign: 'center',
                     paddingHorizontal: 20,
@@ -986,27 +1255,27 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
                 <View style={{
                   backgroundColor: '#FFFFFF',
                     borderRadius: getBorderRadius(20, deviceType),
-                    padding: getSpacing(24, deviceType),
+                    padding: isPhone ? 16 : getSpacing(24, deviceType),
                   ...ApexTheme2025.shadows.lg,
                   borderWidth: 2,
                   borderColor: ApexTheme2025.colors.primary + '20',
                   width: '100%',
                 }}>
-                  {/* Info box */}
+                  {/* Info box - plus compact sur iPhone */}
                   <View style={{
                     backgroundColor: ApexTheme2025.colors.primaryLight + '15',
                       borderRadius: getBorderRadius(12, deviceType),
-                      padding: getSpacing(14, deviceType),
-                      marginBottom: getSpacing(18, deviceType),
+                      padding: isPhone ? 10 : getSpacing(14, deviceType),
+                      marginBottom: isPhone ? 12 : getSpacing(18, deviceType),
                     borderLeftWidth: 4,
                     borderLeftColor: ApexTheme2025.colors.primary,
                   }}>
                     <Text style={{
-                        fontSize: getFontSize(14, deviceType),
+                        fontSize: isPhone ? 12 : getFontSize(14, deviceType),
                       color: ApexTheme2025.colors.gray700,
-                        lineHeight: 20,
+                        lineHeight: isPhone ? 16 : 20,
                     }}>
-                      💡 <Text style={{ fontWeight: '600' }}>{t('auth.explorer_tip_title')}</Text>{'\n\n'}
+                      💡 <Text style={{ fontWeight: '600' }}>{t('auth.explorer_tip_title')}</Text>{'\n'}
                       • {t('auth.explorer_tip_returning')}{'\n'}
                       • {t('auth.explorer_tip_new')}
                     </Text>
@@ -1169,12 +1438,14 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
             overflow: 'hidden',
           }}>
             <Image 
-              source={require('../assets/auth-background.jpg')}
+              source={backgroundImageSource}
               blurRadius={6}
               style={{
-                width: isPortrait ? '250%' : '100%',
+                position: 'absolute',
+                top: 0,
+                left: 0,
+                width: '100%',
                 height: '100%',
-                left: isPortrait ? '-150%' : '0%',
                 resizeMode: 'cover',
                 opacity: 0.6,
               }}
@@ -1201,12 +1472,12 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
         >
       <SafeAreaView style={[styles.safeArea, { backgroundColor: 'transparent' }]}>
             {/* Bouton Retour pour iPad - positionné sous la barre d'état */}
-            {isLargeScreen && (
+            {(isLargeScreen || isIpadPortrait) && (
               <TouchableOpacity 
                 onPress={() => setStep('role_choice')}
                 style={{
                   position: 'absolute',
-                  top: 50,
+                  top: isIpadLandscape ? 90 : (isIpadPortrait ? 70 : 50),
                   left: 32,
                   zIndex: 10,
                   backgroundColor: 'rgba(255, 255, 255, 0.95)',
@@ -1243,7 +1514,7 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
                 }}
                 style={{ 
                   position: 'absolute',
-                  top: 50,
+                  top: isIpadLandscape ? 90 : (isIpadPortrait ? 70 : 50),
                   right: 32,
                   zIndex: 10,
                   flexDirection: 'row',
@@ -1274,9 +1545,10 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
             
             <KeyboardAwareScrollView 
               contentContainerStyle={[styles.scrollContent, { 
-                paddingTop: isLargeScreen ? 40 : 8,
+                paddingTop: isLargeScreen ? (isIpadLandscape ? 100 : 40) : (isIpadPortrait ? 80 : 8),
                 paddingHorizontal: isLargeScreen ? 80 : 20,
-                justifyContent: isLargeScreen ? 'center' : 'flex-start',
+                justifyContent: isLargeScreen ? 'center' : (isIpadPortrait ? 'center' : 'flex-start'),
+                flexGrow: isIpadPortrait ? 1 : (isLargeScreen ? 1 : undefined),
               }]}
               showsVerticalScrollIndicator={false}
               keyboardShouldPersistTaps="handled"
@@ -1284,62 +1556,12 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
               extraScrollHeight={20}
             >
               {isLargeScreen ? (
-                // iPad : Layout Horizontal Split
+                // iPad Paysage : Formulaire centré (sans mascotte)
                 <View style={{ 
-                  flexDirection: 'row', 
-                  gap: 60,
-                  maxWidth: 1200,
+                  maxWidth: 500,
                   width: '100%',
                   alignSelf: 'center',
-                  alignItems: 'center',
-                  minHeight: 500,
                 }}>
-                  {/* Partie Gauche : Mascotte + Texte */}
-                  <View style={{ 
-                    flex: 1,
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                  }}>
-                    <Image 
-                      source={require('../assets/mascot-pointing.png')}
-                      style={{
-                        width: 280,
-                        height: 280,
-                        resizeMode: 'contain',
-                        marginBottom: 24,
-                      }}
-                    />
-                    <Text style={{
-                      fontSize: 42,
-                      fontWeight: '900',
-                      color: '#FFFFFF',
-                      marginBottom: 12,
-                      textAlign: 'center',
-                      textShadowColor: 'rgba(0, 0, 0, 0.8)',
-                      textShadowOffset: { width: 0, height: 3 },
-                      textShadowRadius: 8,
-                    }}>
-                      {t('auth.mentor_space')}
-                    </Text>
-                    <Text style={{
-                      fontSize: 20,
-                      color: '#FFFFFF',
-                      textAlign: 'center',
-                      lineHeight: 28,
-                      paddingHorizontal: 20,
-                      textShadowColor: 'rgba(0, 0, 0, 0.7)',
-                      textShadowOffset: { width: 0, height: 2 },
-                      textShadowRadius: 6,
-                    }}>
-                      {t('auth.mentor_subtitle')}
-                    </Text>
-                  </View>
-
-                  {/* Partie Droite : Formulaire */}
-                  <View style={{ 
-                    flex: 1,
-                    maxWidth: 500,
-                  }}>
                     <View style={{
                       backgroundColor: 'rgba(255, 255, 255, 0.98)',
                       borderRadius: 28,
@@ -1638,7 +1860,6 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
                         </>
                       )}
                     </View>
-                  </View>
                 </View>
               ) : (
                 // Mobile : Layout Vertical (inchangé)
@@ -2036,7 +2257,7 @@ const styles = StyleSheet.create({
     position: 'relative',
     overflow: 'hidden',
     borderRadius: 15,
-    marginBottom: 20,
+    marginBottom: 12,
     alignItems: 'center',
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },

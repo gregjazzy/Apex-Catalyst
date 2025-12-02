@@ -49,6 +49,7 @@ import DailyRewardScreen from './screens/DailyRewardScreen';
 import DailyRewardScreenDesktop from './screens/DailyRewardScreenDesktop';
 import ExplorerSettingsScreen from './screens/ExplorerSettingsScreen'; 
 import PrivacyPolicyScreen from './screens/PrivacyPolicyScreen';
+import AdminDashboardScreen from './screens/AdminDashboardScreen';
 
 const Stack = createNativeStackNavigator();
 
@@ -445,6 +446,14 @@ const AppContent: React.FC = () => {
               headerShown: false,
               animation: 'slide_from_bottom',
               presentation: 'modal',
+            }}
+          />
+          <Stack.Screen 
+            name="AdminDashboard" 
+            component={AdminDashboardScreen}
+            options={{ 
+              headerShown: false,
+              animation: 'slide_from_right',
             }}
           />
         </>

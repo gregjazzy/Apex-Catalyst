@@ -74,3 +74,4 @@ Ces fichiers contiennent du code conditionnel `isIPadLandscape` et `isIPadPortra
 
 Pour toute modification de la configuration iPad, consulter d'abord ce document.
 
+

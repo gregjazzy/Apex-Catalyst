@@ -1586,6 +1586,29 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
             {/* Espace flexible */}
             <View style={{ flex: 1 }} />
             
+            {/* Lien Dashboard Admin (statistiques) */}
+            <TouchableOpacity
+              onPress={() => navigation.navigate('AdminDashboard' as never)}
+              activeOpacity={0.6}
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: 6,
+                paddingVertical: 10,
+                marginBottom: 4,
+              }}
+            >
+              <Ionicons name="stats-chart-outline" size={16} color="#94A3B8" />
+              <Text style={{
+                fontSize: 13,
+                fontFamily: 'PlusJakartaSans_500Medium',
+                color: '#94A3B8',
+              }}>
+                Statistiques
+              </Text>
+            </TouchableOpacity>
+
             {/* Lien Politique de Confidentialité */}
             <TouchableOpacity
               onPress={() => navigation.navigate('PrivacyPolicy' as never)}

@@ -1580,12 +1580,13 @@
   "auth": {
     "welcome_title": "Welcome to the adventure!",
     "who_are_you": "Who are you?",
-    "choose_role": "Please choose your profile to start.",
+    "role_helper": "Pick the mode that matches how you want to live or guide the adventure.",
+    "choose_role": "Ready for adventure? 🚀",
     "explorer_title": "An Explorer",
-    "explorer_subtitle": "I want to learn and discover new things!",
+    "explorer_subtitle": "Ready to take on challenges!",
     "explorer_button": "I am an explorer",
     "mentor_title": "A Mentor",
-    "mentor_subtitle": "I accompany and guide explorers",
+    "mentor_subtitle": "To follow my explorers",
     "mentor_button": "I am a mentor",
     "explorer_space": "Explorer Space",
     "explorer_instructions": "Enter your name and PIN code",
@@ -4571,6 +4572,61 @@
       "description": "All modules with 100% success!",
       "requirement": "Absolute perfection"
     },
+    "module_m1": {
+      "title": "Mathematician",
+      "description": "Module M1 \"The Math Toolbox\" completed!",
+      "requirement": "Complete M1"
+    },
+    "module_m2": {
+      "title": "Time Master",
+      "description": "Module M2 \"The Stakes of Time\" completed!",
+      "requirement": "Complete M2"
+    },
+    "module_m3": {
+      "title": "Young Physicist",
+      "description": "Module M3 \"The Framework of Action\" completed!",
+      "requirement": "Complete M3"
+    },
+    "module_m4": {
+      "title": "Geographer",
+      "description": "Module M4 \"Locating Action\" completed!",
+      "requirement": "Complete M4"
+    },
+    "module_m5": {
+      "title": "Scientist",
+      "description": "Module M5 \"The Living World\" completed!",
+      "requirement": "Complete M5"
+    },
+    "module_m6": {
+      "title": "Coder",
+      "description": "Module M6 \"The Code of the Future\" completed!",
+      "requirement": "Complete M6"
+    },
+    "module_m7": {
+      "title": "Critical Thinker",
+      "description": "Module M7 \"The Art of Thinking\" completed!",
+      "requirement": "Complete M7"
+    },
+    "module_m8": {
+      "title": "Strategist",
+      "description": "Module M8 \"Strategy and Decision\" completed!",
+      "requirement": "Complete M8"
+    },
+    "module_m9": {
+      "title": "Creative",
+      "description": "Module M9 \"Creativity\" completed!",
+      "requirement": "Complete M9"
+    },
+    "module_m10": {
+      "title": "Social Leader",
+      "description": "Module M10 \"Leadership and Influence\" completed!",
+      "requirement": "Complete M10"
+    },
+    "module_m11": {
+      "title": "Entrepreneur",
+      "description": "Module M11 \"The Entrepreneurial Spirit\" completed!",
+      "requirement": "Complete M11"
+    },
     "m12_defi1": {
       "title": "Open Ears",
       "description": "Challenge 1: You now know how to listen actively!",
@@ -4631,10 +4687,240 @@
       "description": "Module M19 \"Mastering Dependencies\" completed!",
       "requirement": "Complete M19"
     },
+    "module_m20": {
+      "title": "Fake News Hunter",
+      "description": "Module M20 \"Fake News and Disinformation\" completed!",
+      "requirement": "Complete M20"
+    },
+    "module_m21": {
+      "title": "Bias Detector",
+      "description": "Module M21 \"Cognitive Biases\" completed!",
+      "requirement": "Complete M21"
+    },
+    "module_m22": {
+      "title": "Master Debater",
+      "description": "Module M22 \"The Art of Argumentation\" completed!",
+      "requirement": "Complete M22"
+    },
+    "module_m23": {
+      "title": "Divergent Thinker",
+      "description": "Module M23 \"Divergent Thinking\" completed!",
+      "requirement": "Complete M23"
+    },
+    "module_m24": {
+      "title": "Creative Solver",
+      "description": "Module M24 \"Creative Problem Solving\" completed!",
+      "requirement": "Complete M24"
+    },
+    "module_m25": {
+      "title": "Innovator",
+      "description": "Module M25 \"Daily Innovation\" completed!",
+      "requirement": "Complete M25"
+    },
+    "module_m26": {
+      "title": "Assertive",
+      "description": "Module M26 \"Saying No\" completed!",
+      "requirement": "Complete M26"
+    },
+    "module_m27": {
+      "title": "Resilient",
+      "description": "Module M27 \"Resisting Pressure\" completed!",
+      "requirement": "Complete M27"
+    },
+    "module_m28": {
+      "title": "Confident",
+      "description": "Module M28 \"Advanced Confidence\" completed!",
+      "requirement": "Complete M28"
+    },
+    "module_m29": {
+      "title": "Digital Citizen",
+      "description": "Module M29 \"Your Digital Identity\" completed!",
+      "requirement": "Complete M29"
+    },
+    "module_m30": {
+      "title": "Network Master",
+      "description": "Module M30 \"Mastering Social Networks\" completed!",
+      "requirement": "Complete M30"
+    },
+    "module_m31": {
+      "title": "Digital Balancer",
+      "description": "Module M31 \"Digital Balance\" completed!",
+      "requirement": "Complete M31"
+    },
+    "module_m32": {
+      "title": "Introspective",
+      "description": "Module M32 \"Know Yourself\" completed!",
+      "requirement": "Complete M32"
+    },
+    "module_m33": {
+      "title": "Path Explorer",
+      "description": "Module M33 \"Exploring Paths\" completed!",
+      "requirement": "Complete M33"
+    },
+    "module_m34": {
+      "title": "Planner",
+      "description": "Module M34 \"My Action Plan\" completed!",
+      "requirement": "Complete M34"
+    },
+    "module_m35": {
+      "title": "Inspirer",
+      "description": "Module M35 \"Inspiring Others\" completed!",
+      "requirement": "Complete M35"
+    },
+    "module_m36": {
+      "title": "Manager",
+      "description": "Module M36 \"Managing a Team\" completed!",
+      "requirement": "Complete M36"
+    },
+    "module_m37": {
+      "title": "Project Leader",
+      "description": "Module M37 \"Leading a Project\" completed!",
+      "requirement": "Complete M37"
+    },
+    "module_m38": {
+      "title": "Budgeter",
+      "description": "Module M38 \"My First Budget\" completed!",
+      "requirement": "Complete M38"
+    },
+    "module_m39": {
+      "title": "Investor",
+      "description": "Module M39 \"Saving and Investing\" completed!",
+      "requirement": "Complete M39"
+    },
+    "module_m40": {
+      "title": "Pro Entrepreneur",
+      "description": "Module M40 \"Entrepreneurial Spirit\" completed!",
+      "requirement": "Complete M40"
+    },
+    "module_m41": {
+      "title": "CV Master",
+      "description": "Module M41 \"CV and Interviews\" completed!",
+      "requirement": "Complete M41"
+    },
+    "module_m42": {
+      "title": "Networker",
+      "description": "Module M42 \"Effective Networking\" completed!",
+      "requirement": "Complete M42"
+    },
+    "module_m43": {
+      "title": "Pro Ready",
+      "description": "Module M43 \"Professional Entry\" completed!",
+      "requirement": "Complete M43"
+    },
+    "module_m44": {
+      "title": "Zen Master",
+      "description": "Module M44 \"Stress Management\" completed!",
+      "requirement": "Complete M44"
+    },
+    "module_m45": {
+      "title": "Orator",
+      "description": "Module M45 \"Public Speaking\" completed!",
+      "requirement": "Complete M45"
+    },
+    "module_m46": {
+      "title": "Advanced Entrepreneur",
+      "description": "Module M46 \"Entrepreneurship\" completed!",
+      "requirement": "Complete M46"
+    },
+    "module_m47": {
+      "title": "Self-Sufficient",
+      "description": "Module M47 \"Daily Autonomy\" completed!",
+      "requirement": "Complete M47"
+    },
     "ai_master": {
       "title": "Master of the Future",
       "description": "Complete AI block (M14-M19) finished!",
       "requirement": "Complete all AI modules"
+    },
+    "daily_first": {
+      "title": "First Weekly Challenge",
+      "description": "You completed your first weekly challenge!",
+      "requirement": "Complete 1 weekly challenge"
+    },
+    "daily_week": {
+      "title": "Perfect Week",
+      "description": "7 weekly challenges completed in a row!",
+      "requirement": "7 consecutive weekly challenges"
+    },
+    "daily_month": {
+      "title": "Champion's Month",
+      "description": "30 weekly challenges completed!",
+      "requirement": "30 weekly challenges total"
+    },
+    "daily_master": {
+      "title": "Challenge Master",
+      "description": "100 weekly challenges completed!",
+      "requirement": "100 weekly challenges total"
+    },
+    "explorer_champion": {
+      "title": "Explorer Champion",
+      "description": "20 challenges completed as Explorer (10-12 years)!",
+      "requirement": "20 Explorer level challenges"
+    },
+    "challenger_champion": {
+      "title": "Challenger Champion",
+      "description": "20 challenges completed as Challenger (13-15 years)!",
+      "requirement": "20 Challenger level challenges"
+    },
+    "leader_champion": {
+      "title": "Leader Champion",
+      "description": "20 challenges completed as Leader (16-18 years)!",
+      "requirement": "20 Leader level challenges"
+    },
+    "mentor_favorite": {
+      "title": "Mentor's Star",
+      "description": "Received 5 positive evaluations from your mentor!",
+      "requirement": "5 positive feedbacks"
+    },
+    "hall_of_fame": {
+      "title": "Hall of Fame",
+      "description": "Entered the Top 10 leaderboard!",
+      "requirement": "Reach Top 10"
+    },
+    "helping_hand": {
+      "title": "Helping Hand",
+      "description": "Helped another explorer understand a challenge!",
+      "requirement": "Community support"
+    },
+    "weekend_warrior": {
+      "title": "Weekend Warrior",
+      "description": "10 challenges completed on weekends!",
+      "requirement": "10 challenges on Saturday/Sunday"
+    },
+    "fast_learner": {
+      "title": "Fast Learner",
+      "description": "Completed 5 modules in less than a month!",
+      "requirement": "5 modules in 30 days"
+    },
+    "comeback_kid": {
+      "title": "Comeback Kid",
+      "description": "Returned after 7+ days away and completed a challenge!",
+      "requirement": "Resume after a break"
+    },
+    "quiz_master": {
+      "title": "Quiz Master",
+      "description": "20 quizzes passed on the first try!",
+      "requirement": "20 perfect quizzes"
+    },
+    "writer_pro": {
+      "title": "Pro Writer",
+      "description": "15 writing missions completed!",
+      "requirement": "15 writing missions"
+    },
+    "grand_master": {
+      "title": "Grand Master",
+      "description": "All badges unlocked! You are a legend!",
+      "requirement": "Unlock all badges"
+    },
+    "challenge_100": {
+      "title": "Centurion",
+      "description": "100 challenges completed in total!",
+      "requirement": "100 challenges completed"
+    },
+    "streak_365": {
+      "title": "Year of Fire",
+      "description": "365 consecutive days of activity!",
+      "requirement": "1 year streak"
     }
   },
   "mascot": {
