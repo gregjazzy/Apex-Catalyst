@@ -1,7 +1,7 @@
 # Configuration Netlify pour Apex Desktop
 [build]
-  # Commande de build
-  command = "npx expo export --platform web"
+  # Commande de build (inclut copie des fichiers public)
+  command = "npx expo export --platform web && cp -r public/* dist/ 2>/dev/null || true"
   
   # Dossier à publier (résultat du build)
   publish = "dist"
@@ -17,7 +17,13 @@
   # Dossier contenant les fonctions
   directory = "netlify/functions"
 
-# Redirections pour SPA (Single Page Application)
+# Page de confirmation email (ne pas rediriger vers SPA)
+[[redirects]]
+  from = "/auth/confirm"
+  to = "/auth/confirm.html"
+  status = 200
+
+# Redirections pour SPA (Single Page Application) - APRÈS les pages statiques
 [[redirects]]
   from = "/*"
   to = "/index.html"
