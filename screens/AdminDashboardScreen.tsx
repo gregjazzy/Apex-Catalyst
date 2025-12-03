@@ -48,6 +48,10 @@ interface ChallengeTemplate {
   instruction: string;
   theme: string;
   language: string;
+  age_level: string | null; // 'explorer' | 'challenger' | 'leader'
+  lecon_strategique: string | null;
+  conseil_continuite: string | null;
+  impact_long_terme: string[] | null;
   is_priority: boolean;
   priority_start_date: string | null;
   priority_end_date: string | null;
@@ -62,7 +66,15 @@ interface ActivePriorityChallenge {
   video_url: string | null;
   priority_start_date: string;
   priority_end_date: string;
+  language: string;
 }
+
+// Mapping des niveaux d'âge
+const AGE_LEVEL_LABELS: Record<string, { label: string; emoji: string; color: string }> = {
+  'explorer': { label: 'Explorer (6-9 ans)', emoji: '🌱', color: '#10B981' },
+  'challenger': { label: 'Challenger (10-12 ans)', emoji: '⚡', color: '#F59E0B' },
+  'leader': { label: 'Leader (13+ ans)', emoji: '🚀', color: '#8B5CF6' },
+};
 
 const AdminDashboardScreen: React.FC<NativeStackScreenProps<any, 'AdminDashboard'>> = ({ navigation }) => {
   const { width } = useWindowDimensions();
@@ -81,14 +93,20 @@ const AdminDashboardScreen: React.FC<NativeStackScreenProps<any, 'AdminDashboard
   
   // 🎬 Défi Show
   const [showDefiModal, setShowDefiModal] = useState(false);
+  const [showDetailModal, setShowDetailModal] = useState(false);
   const [challengeTemplates, setChallengeTemplates] = useState<ChallengeTemplate[]>([]);
-  const [activePriority, setActivePriority] = useState<ActivePriorityChallenge | null>(null);
+  const [activePriorityFr, setActivePriorityFr] = useState<ActivePriorityChallenge | null>(null);
+  const [activePriorityEn, setActivePriorityEn] = useState<ActivePriorityChallenge | null>(null);
   const [selectedTemplate, setSelectedTemplate] = useState<ChallengeTemplate | null>(null);
-  const [videoUrl, setVideoUrl] = useState('');
+  const [detailTemplate, setDetailTemplate] = useState<ChallengeTemplate | null>(null);
+  const [selectedLanguage, setSelectedLanguage] = useState<'fr' | 'en'>('fr');
+  const [videoUrlFr, setVideoUrlFr] = useState('');
+  const [videoUrlEn, setVideoUrlEn] = useState('');
   const [episodeName, setEpisodeName] = useState('');
   const [startDate, setStartDate] = useState('');
   const [endDate, setEndDate] = useState('');
   const [savingDefi, setSavingDefi] = useState(false);
+  const [ageFilter, setAgeFilter] = useState<string | null>(null);
   
   // Vérifier si l'utilisateur est l'admin
   const isAdminEmail = user?.email === ADMIN_EMAIL;
@@ -106,18 +124,19 @@ const AdminDashboardScreen: React.FC<NativeStackScreenProps<any, 'AdminDashboard
   // 🎬 Charger les templates de défis et le défi prioritaire actif
   const fetchDefiShowData = async () => {
     try {
-      // Charger tous les templates français
+      // Charger tous les templates (FR et EN)
       const { data: templates, error: templatesError } = await supabase
         .from('daily_challenge_templates')
-        .select('id, titre, instruction, theme, language, is_priority, priority_start_date, priority_end_date, show_episode, video_url')
-        .eq('language', 'fr')
-        .order('theme', { ascending: true });
+        .select('id, titre, instruction, theme, language, age_level, lecon_strategique, conseil_continuite, impact_long_terme, is_priority, priority_start_date, priority_end_date, show_episode, video_url')
+        .order('theme', { ascending: true })
+        .order('age_level', { ascending: true });
       
       if (templatesError) throw templatesError;
       setChallengeTemplates(templates || []);
       
-      // Trouver le défi prioritaire actif
-      const active = templates?.find(t => 
+      // Trouver le défi prioritaire actif pour FR
+      const activeFr = templates?.find(t => 
+        t.language === 'fr' &&
         t.is_priority && 
         t.priority_start_date && 
         t.priority_end_date &&
@@ -125,24 +144,49 @@ const AdminDashboardScreen: React.FC<NativeStackScreenProps<any, 'AdminDashboard
         new Date() <= new Date(t.priority_end_date)
       );
       
-      if (active) {
-        setActivePriority({
-          id: active.id,
-          titre: active.titre,
-          show_episode: active.show_episode,
-          video_url: active.video_url,
-          priority_start_date: active.priority_start_date!,
-          priority_end_date: active.priority_end_date!,
+      if (activeFr) {
+        setActivePriorityFr({
+          id: activeFr.id,
+          titre: activeFr.titre,
+          show_episode: activeFr.show_episode,
+          video_url: activeFr.video_url,
+          priority_start_date: activeFr.priority_start_date!,
+          priority_end_date: activeFr.priority_end_date!,
+          language: 'fr',
         });
       } else {
-        setActivePriority(null);
+        setActivePriorityFr(null);
+      }
+      
+      // Trouver le défi prioritaire actif pour EN
+      const activeEn = templates?.find(t => 
+        t.language === 'en' &&
+        t.is_priority && 
+        t.priority_start_date && 
+        t.priority_end_date &&
+        new Date() >= new Date(t.priority_start_date) &&
+        new Date() <= new Date(t.priority_end_date)
+      );
+      
+      if (activeEn) {
+        setActivePriorityEn({
+          id: activeEn.id,
+          titre: activeEn.titre,
+          show_episode: activeEn.show_episode,
+          video_url: activeEn.video_url,
+          priority_start_date: activeEn.priority_start_date!,
+          priority_end_date: activeEn.priority_end_date!,
+          language: 'en',
+        });
+      } else {
+        setActivePriorityEn(null);
       }
     } catch (err) {
       console.error('❌ Erreur chargement défis:', err);
     }
   };
   
-  // 🎬 Activer un défi prioritaire
+  // 🎬 Activer un défi prioritaire (pour les deux langues)
   const activatePriorityChallenge = async () => {
     if (!selectedTemplate) {
       Alert.alert('Erreur', 'Veuillez sélectionner un défi');
@@ -155,29 +199,46 @@ const AdminDashboardScreen: React.FC<NativeStackScreenProps<any, 'AdminDashboard
     
     setSavingDefi(true);
     try {
+      // Trouver l'ID de base du template (sans suffixe langue)
+      const baseId = selectedTemplate.id.replace(/-FR$/i, '').replace(/-EN$/i, '');
+      const frId = `${baseId}-FR`;
+      const enId = `${baseId}-EN`;
+      
       // Désactiver tous les défis prioritaires existants
       await supabase
         .from('daily_challenge_templates')
         .update({ is_priority: false })
         .eq('is_priority', true);
       
-      // Activer le nouveau défi prioritaire
-      const { error } = await supabase
+      // Activer le défi FR
+      await supabase
         .from('daily_challenge_templates')
         .update({
           is_priority: true,
           priority_start_date: new Date(startDate).toISOString(),
           priority_end_date: new Date(endDate + 'T23:59:59').toISOString(),
           show_episode: episodeName || null,
-          video_url: videoUrl || null,
+          video_url: videoUrlFr || null,
           should_blink: true,
           blink_duration_seconds: 4,
         })
-        .eq('id', selectedTemplate.id);
+        .eq('id', frId);
       
-      if (error) throw error;
+      // Activer le défi EN
+      await supabase
+        .from('daily_challenge_templates')
+        .update({
+          is_priority: true,
+          priority_start_date: new Date(startDate).toISOString(),
+          priority_end_date: new Date(endDate + 'T23:59:59').toISOString(),
+          show_episode: episodeName || null,
+          video_url: videoUrlEn || null,
+          should_blink: true,
+          blink_duration_seconds: 4,
+        })
+        .eq('id', enId);
       
-      Alert.alert('✅ Succès', `Défi "${selectedTemplate.titre}" activé pour le Défi Show !`);
+      Alert.alert('✅ Succès', `Défi "${selectedTemplate.titre}" activé pour FR et EN !`);
       setShowDefiModal(false);
       resetDefiForm();
       fetchDefiShowData();
@@ -193,7 +254,7 @@ const AdminDashboardScreen: React.FC<NativeStackScreenProps<any, 'AdminDashboard
   const deactivatePriorityChallenge = async () => {
     Alert.alert(
       'Désactiver le Défi Show',
-      'Voulez-vous vraiment désactiver le défi prioritaire actuel ?',
+      'Voulez-vous vraiment désactiver le défi prioritaire actuel (FR et EN) ?',
       [
         { text: 'Annuler', style: 'cancel' },
         {
@@ -207,7 +268,8 @@ const AdminDashboardScreen: React.FC<NativeStackScreenProps<any, 'AdminDashboard
                 .eq('is_priority', true);
               
               Alert.alert('✅', 'Défi Show désactivé');
-              setActivePriority(null);
+              setActivePriorityFr(null);
+              setActivePriorityEn(null);
               fetchDefiShowData();
             } catch (err) {
               console.error('❌ Erreur désactivation:', err);
@@ -221,10 +283,26 @@ const AdminDashboardScreen: React.FC<NativeStackScreenProps<any, 'AdminDashboard
   // Réinitialiser le formulaire
   const resetDefiForm = () => {
     setSelectedTemplate(null);
-    setVideoUrl('');
+    setDetailTemplate(null);
+    setVideoUrlFr('');
+    setVideoUrlEn('');
     setEpisodeName('');
     setStartDate('');
     setEndDate('');
+    setAgeFilter(null);
+  };
+  
+  // Filtrer les templates par langue et âge
+  const filteredTemplates = challengeTemplates.filter(t => {
+    if (t.language !== 'fr') return false; // Afficher uniquement FR (le EN sera auto-sélectionné)
+    if (ageFilter && t.age_level !== ageFilter) return false;
+    return true;
+  });
+  
+  // Ouvrir les détails d'un template
+  const openTemplateDetail = (template: ChallengeTemplate) => {
+    setDetailTemplate(template);
+    setShowDetailModal(true);
   };
   
   // Obtenir le prochain dimanche
@@ -541,8 +619,8 @@ const AdminDashboardScreen: React.FC<NativeStackScreenProps<any, 'AdminDashboard
             {/* 🎬 Section Défi Show */}
             <Text style={styles.sectionTitle}>🎬 Défi Show (Hebdomadaire)</Text>
             
-            {/* Défi actif */}
-            {activePriority ? (
+            {/* Défis actifs FR et EN */}
+            {(activePriorityFr || activePriorityEn) ? (
               <View style={styles.activeDefiCard}>
                 <View style={styles.activeDefiHeader}>
                   <View style={styles.activeBadge}>
@@ -556,25 +634,35 @@ const AdminDashboardScreen: React.FC<NativeStackScreenProps<any, 'AdminDashboard
                   </TouchableOpacity>
                 </View>
                 
-                <Text style={styles.activeDefiTitle}>{activePriority.titre}</Text>
+                <Text style={styles.activeDefiTitle}>{activePriorityFr?.titre || activePriorityEn?.titre}</Text>
                 
-                {activePriority.show_episode && (
-                  <Text style={styles.activeDefiEpisode}>📺 {activePriority.show_episode}</Text>
+                {(activePriorityFr?.show_episode || activePriorityEn?.show_episode) && (
+                  <Text style={styles.activeDefiEpisode}>📺 {activePriorityFr?.show_episode || activePriorityEn?.show_episode}</Text>
                 )}
                 
                 <Text style={styles.activeDefiDates}>
-                  📅 {new Date(activePriority.priority_start_date).toLocaleDateString('fr-FR')} → {new Date(activePriority.priority_end_date).toLocaleDateString('fr-FR')}
+                  📅 {new Date((activePriorityFr || activePriorityEn)!.priority_start_date).toLocaleDateString('fr-FR')} → {new Date((activePriorityFr || activePriorityEn)!.priority_end_date).toLocaleDateString('fr-FR')}
                 </Text>
                 
-                {activePriority.video_url && (
-                  <TouchableOpacity 
-                    style={styles.videoLinkButton}
-                    onPress={() => Linking.openURL(activePriority.video_url!)}
-                  >
-                    <Ionicons name="play-circle" size={20} color="#FFFFFF" />
-                    <Text style={styles.videoLinkText}>Voir la vidéo</Text>
-                  </TouchableOpacity>
-                )}
+                {/* Vidéos par langue */}
+                <View style={{ flexDirection: 'row', gap: 10, marginTop: 12 }}>
+                  {activePriorityFr?.video_url && (
+                    <TouchableOpacity 
+                      style={[styles.videoLinkButton, { flex: 1 }]}
+                      onPress={() => Linking.openURL(activePriorityFr.video_url!)}
+                    >
+                      <Text style={styles.videoLinkText}>🇫🇷 Vidéo FR</Text>
+                    </TouchableOpacity>
+                  )}
+                  {activePriorityEn?.video_url && (
+                    <TouchableOpacity 
+                      style={[styles.videoLinkButton, { flex: 1, backgroundColor: '#3B82F6' }]}
+                      onPress={() => Linking.openURL(activePriorityEn.video_url!)}
+                    >
+                      <Text style={styles.videoLinkText}>🇬🇧 Vidéo EN</Text>
+                    </TouchableOpacity>
+                  )}
+                </View>
               </View>
             ) : (
               <View style={styles.noActiveDefiCard}>
@@ -594,7 +682,7 @@ const AdminDashboardScreen: React.FC<NativeStackScreenProps<any, 'AdminDashboard
             >
               <Ionicons name="add-circle" size={24} color="#FFFFFF" />
               <Text style={styles.createDefiButtonText}>
-                {activePriority ? 'Modifier / Remplacer' : 'Créer un Défi Show'}
+                {(activePriorityFr || activePriorityEn) ? 'Modifier / Remplacer' : 'Créer un Défi Show'}
               </Text>
             </TouchableOpacity>
 
@@ -625,33 +713,75 @@ const AdminDashboardScreen: React.FC<NativeStackScreenProps<any, 'AdminDashboard
           </View>
           
           <ScrollView style={styles.modalContent}>
-            {/* Sélection du défi */}
-            <Text style={styles.modalLabel}>1. Choisir un défi</Text>
-            <View style={styles.templateList}>
-              {challengeTemplates.map((template) => (
+            {/* Filtre par âge */}
+            <Text style={styles.modalLabel}>1. Filtrer par niveau d'âge</Text>
+            <View style={{ flexDirection: 'row', gap: 8, marginBottom: 16 }}>
+              <TouchableOpacity
+                style={[styles.ageFilterButton, !ageFilter && styles.ageFilterButtonActive]}
+                onPress={() => setAgeFilter(null)}
+              >
+                <Text style={[styles.ageFilterText, !ageFilter && styles.ageFilterTextActive]}>Tous</Text>
+              </TouchableOpacity>
+              {Object.entries(AGE_LEVEL_LABELS).map(([key, value]) => (
                 <TouchableOpacity
-                  key={template.id}
+                  key={key}
                   style={[
-                    styles.templateItem,
-                    selectedTemplate?.id === template.id && styles.templateItemSelected
+                    styles.ageFilterButton, 
+                    ageFilter === key && { backgroundColor: value.color }
                   ]}
-                  onPress={() => setSelectedTemplate(template)}
+                  onPress={() => setAgeFilter(key)}
                 >
-                  <View style={styles.templateItemContent}>
-                    <Text style={styles.templateTheme}>{template.theme}</Text>
-                    <Text style={styles.templateTitle} numberOfLines={2}>{template.titre}</Text>
-                  </View>
-                  {selectedTemplate?.id === template.id && (
-                    <Ionicons name="checkmark-circle" size={24} color="#10B981" />
-                  )}
+                  <Text style={[styles.ageFilterText, ageFilter === key && styles.ageFilterTextActive]}>
+                    {value.emoji} {key.charAt(0).toUpperCase() + key.slice(1)}
+                  </Text>
                 </TouchableOpacity>
               ))}
+            </View>
+            
+            {/* Sélection du défi */}
+            <Text style={styles.modalLabel}>2. Choisir un défi ({filteredTemplates.length} disponibles)</Text>
+            <View style={styles.templateList}>
+              {filteredTemplates.map((template) => {
+                const ageInfo = AGE_LEVEL_LABELS[template.age_level || 'explorer'];
+                return (
+                  <View key={template.id} style={[
+                    styles.templateItem,
+                    selectedTemplate?.id === template.id && styles.templateItemSelected
+                  ]}>
+                    <TouchableOpacity 
+                      style={{ flex: 1 }}
+                      onPress={() => setSelectedTemplate(template)}
+                    >
+                      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 4 }}>
+                        <Text style={styles.templateTheme}>{template.theme}</Text>
+                        <View style={[styles.ageBadge, { backgroundColor: ageInfo?.color || '#6B7280' }]}>
+                          <Text style={styles.ageBadgeText}>{ageInfo?.emoji} {template.age_level || '?'}</Text>
+                        </View>
+                      </View>
+                      <Text style={styles.templateTitle} numberOfLines={2}>{template.titre}</Text>
+                    </TouchableOpacity>
+                    
+                    {/* Boutons actions */}
+                    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                      <TouchableOpacity 
+                        onPress={() => openTemplateDetail(template)}
+                        style={styles.detailButton}
+                      >
+                        <Ionicons name="eye" size={18} color="#6366F1" />
+                      </TouchableOpacity>
+                      {selectedTemplate?.id === template.id && (
+                        <Ionicons name="checkmark-circle" size={24} color="#10B981" />
+                      )}
+                    </View>
+                  </View>
+                );
+              })}
             </View>
             
             {selectedTemplate && (
               <>
                 {/* Nom de l'épisode */}
-                <Text style={styles.modalLabel}>2. Nom de l'épisode (optionnel)</Text>
+                <Text style={styles.modalLabel}>3. Nom de l'épisode (optionnel)</Text>
                 <TextInput
                   style={styles.modalInput}
                   value={episodeName}
@@ -660,20 +790,37 @@ const AdminDashboardScreen: React.FC<NativeStackScreenProps<any, 'AdminDashboard
                   placeholderTextColor="#9CA3AF"
                 />
                 
-                {/* URL Vidéo */}
-                <Text style={styles.modalLabel}>3. URL de la vidéo YouTube</Text>
-                <TextInput
-                  style={styles.modalInput}
-                  value={videoUrl}
-                  onChangeText={setVideoUrl}
-                  placeholder="https://youtube.com/watch?v=..."
-                  placeholderTextColor="#9CA3AF"
-                  autoCapitalize="none"
-                  keyboardType="url"
-                />
+                {/* URL Vidéos par langue */}
+                <Text style={styles.modalLabel}>4. URLs des vidéos YouTube</Text>
+                
+                <View style={styles.videoUrlRow}>
+                  <Text style={styles.videoUrlLabel}>🇫🇷 Vidéo Français</Text>
+                  <TextInput
+                    style={styles.modalInput}
+                    value={videoUrlFr}
+                    onChangeText={setVideoUrlFr}
+                    placeholder="https://youtube.com/watch?v=..."
+                    placeholderTextColor="#9CA3AF"
+                    autoCapitalize="none"
+                    keyboardType="url"
+                  />
+                </View>
+                
+                <View style={[styles.videoUrlRow, { marginTop: 12 }]}>
+                  <Text style={styles.videoUrlLabel}>🇬🇧 Vidéo Anglais</Text>
+                  <TextInput
+                    style={styles.modalInput}
+                    value={videoUrlEn}
+                    onChangeText={setVideoUrlEn}
+                    placeholder="https://youtube.com/watch?v=..."
+                    placeholderTextColor="#9CA3AF"
+                    autoCapitalize="none"
+                    keyboardType="url"
+                  />
+                </View>
                 
                 {/* Dates */}
-                <Text style={styles.modalLabel}>4. Période d'activation</Text>
+                <Text style={styles.modalLabel}>5. Période d'activation</Text>
                 <View style={styles.dateRow}>
                   <View style={styles.dateField}>
                     <Text style={styles.dateLabel}>Début (Dimanche)</Text>
@@ -708,16 +855,20 @@ const AdminDashboardScreen: React.FC<NativeStackScreenProps<any, 'AdminDashboard
                   <Text style={styles.previewText}>
                     <Text style={{ fontWeight: '700' }}>Défi:</Text> {selectedTemplate.titre}
                   </Text>
+                  <Text style={styles.previewText}>
+                    <Text style={{ fontWeight: '700' }}>Âge:</Text> {AGE_LEVEL_LABELS[selectedTemplate.age_level || 'explorer']?.label || 'Non défini'}
+                  </Text>
                   {episodeName && (
                     <Text style={styles.previewText}>
                       <Text style={{ fontWeight: '700' }}>Épisode:</Text> {episodeName}
                     </Text>
                   )}
-                  {videoUrl && (
-                    <Text style={styles.previewText}>
-                      <Text style={{ fontWeight: '700' }}>Vidéo:</Text> ✅ Configurée
-                    </Text>
-                  )}
+                  <Text style={styles.previewText}>
+                    <Text style={{ fontWeight: '700' }}>Vidéo FR:</Text> {videoUrlFr ? '✅' : '❌'}
+                  </Text>
+                  <Text style={styles.previewText}>
+                    <Text style={{ fontWeight: '700' }}>Vidéo EN:</Text> {videoUrlEn ? '✅' : '❌'}
+                  </Text>
                   <Text style={styles.previewText}>
                     <Text style={{ fontWeight: '700' }}>Période:</Text> {startDate} → {endDate}
                   </Text>
@@ -746,6 +897,88 @@ const AdminDashboardScreen: React.FC<NativeStackScreenProps<any, 'AdminDashboard
               )}
             </TouchableOpacity>
           </View>
+        </SafeAreaView>
+      </Modal>
+      
+      {/* 🔍 Modal détail du défi */}
+      <Modal
+        visible={showDetailModal}
+        animationType="slide"
+        presentationStyle="pageSheet"
+      >
+        <SafeAreaView style={styles.modalContainer}>
+          <View style={styles.modalHeader}>
+            <TouchableOpacity onPress={() => setShowDetailModal(false)}>
+              <Ionicons name="close" size={28} color="#6B7280" />
+            </TouchableOpacity>
+            <Text style={styles.modalTitle}>📋 Détail du défi</Text>
+            <TouchableOpacity 
+              onPress={() => {
+                if (detailTemplate) {
+                  setSelectedTemplate(detailTemplate);
+                  setShowDetailModal(false);
+                }
+              }}
+            >
+              <Text style={{ color: '#10B981', fontWeight: '600' }}>Choisir</Text>
+            </TouchableOpacity>
+          </View>
+          
+          {detailTemplate && (
+            <ScrollView style={styles.modalContent}>
+              {/* Header avec infos principales */}
+              <View style={styles.detailHeader}>
+                <View style={[
+                  styles.ageBadgeLarge, 
+                  { backgroundColor: AGE_LEVEL_LABELS[detailTemplate.age_level || 'explorer']?.color || '#6B7280' }
+                ]}>
+                  <Text style={styles.ageBadgeLargeText}>
+                    {AGE_LEVEL_LABELS[detailTemplate.age_level || 'explorer']?.emoji} {AGE_LEVEL_LABELS[detailTemplate.age_level || 'explorer']?.label}
+                  </Text>
+                </View>
+                <Text style={styles.detailTheme}>{detailTemplate.theme}</Text>
+                <Text style={styles.detailId}>ID: {detailTemplate.id}</Text>
+              </View>
+              
+              {/* Titre */}
+              <View style={styles.detailSection}>
+                <Text style={styles.detailSectionTitle}>📌 Titre</Text>
+                <Text style={styles.detailSectionText}>{detailTemplate.titre}</Text>
+              </View>
+              
+              {/* Instructions */}
+              <View style={styles.detailSection}>
+                <Text style={styles.detailSectionTitle}>📝 Instructions</Text>
+                <Text style={styles.detailSectionText}>{detailTemplate.instruction}</Text>
+              </View>
+              
+              {/* Leçon stratégique */}
+              {detailTemplate.lecon_strategique && (
+                <View style={styles.detailSection}>
+                  <Text style={styles.detailSectionTitle}>🎓 Leçon stratégique</Text>
+                  <Text style={styles.detailSectionText}>{detailTemplate.lecon_strategique}</Text>
+                </View>
+              )}
+              
+              {/* Conseil continuité */}
+              {detailTemplate.conseil_continuite && (
+                <View style={styles.detailSection}>
+                  <Text style={styles.detailSectionTitle}>💡 Conseil de continuité</Text>
+                  <Text style={styles.detailSectionText}>{detailTemplate.conseil_continuite}</Text>
+                </View>
+              )}
+              
+              {/* Impact long terme */}
+              {detailTemplate.impact_long_terme && detailTemplate.impact_long_terme.length > 0 && (
+                <View style={styles.detailSection}>
+                  <Text style={styles.detailSectionTitle}>🚀 Impact long terme</Text>
+                  {detailTemplate.impact_long_terme.map((impact, idx) => (
+                    <Text key={idx} style={styles.detailImpactItem}>• {impact}</Text>
+                  ))}
+                </View>
+              )}
+            </ScrollView>
+          )}
         </SafeAreaView>
       </Modal>
     </SafeAreaView>
@@ -1223,6 +1456,106 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
     fontSize: 17,
     fontWeight: '700',
+  },
+  // 🎨 Nouveaux styles pour filtres et détails
+  ageFilterButton: {
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    borderRadius: 20,
+    backgroundColor: '#F3F4F6',
+    borderWidth: 1,
+    borderColor: '#E5E7EB',
+  },
+  ageFilterButtonActive: {
+    backgroundColor: '#6366F1',
+    borderColor: '#6366F1',
+  },
+  ageFilterText: {
+    fontSize: 12,
+    fontWeight: '600',
+    color: '#6B7280',
+  },
+  ageFilterTextActive: {
+    color: '#FFFFFF',
+  },
+  ageBadge: {
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: 10,
+  },
+  ageBadgeText: {
+    fontSize: 10,
+    fontWeight: '600',
+    color: '#FFFFFF',
+  },
+  ageBadgeLarge: {
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+    borderRadius: 20,
+    alignSelf: 'flex-start',
+    marginBottom: 12,
+  },
+  ageBadgeLargeText: {
+    fontSize: 14,
+    fontWeight: '700',
+    color: '#FFFFFF',
+  },
+  detailButton: {
+    padding: 8,
+    backgroundColor: '#EEF2FF',
+    borderRadius: 8,
+  },
+  videoUrlRow: {
+    marginBottom: 4,
+  },
+  videoUrlLabel: {
+    fontSize: 13,
+    fontWeight: '600',
+    color: '#374151',
+    marginBottom: 6,
+  },
+  detailHeader: {
+    alignItems: 'center',
+    marginBottom: 24,
+    paddingBottom: 20,
+    borderBottomWidth: 1,
+    borderBottomColor: '#E5E7EB',
+  },
+  detailTheme: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: '#6366F1',
+    textTransform: 'uppercase',
+    marginBottom: 4,
+  },
+  detailId: {
+    fontSize: 12,
+    color: '#9CA3AF',
+  },
+  detailSection: {
+    marginBottom: 20,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 12,
+    padding: 16,
+    borderWidth: 1,
+    borderColor: '#E5E7EB',
+  },
+  detailSectionTitle: {
+    fontSize: 14,
+    fontWeight: '700',
+    color: '#374151',
+    marginBottom: 8,
+  },
+  detailSectionText: {
+    fontSize: 15,
+    color: '#4B5563',
+    lineHeight: 22,
+  },
+  detailImpactItem: {
+    fontSize: 14,
+    color: '#4B5563',
+    lineHeight: 24,
+    marginLeft: 8,
   },
 });
 
