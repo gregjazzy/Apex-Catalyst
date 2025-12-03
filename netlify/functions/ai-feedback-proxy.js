@@ -40,7 +40,7 @@ exports.handler = async (event, context) => {
     }
 
     // Parse la requête
-    const { prompt, model = 'gemini-2.0-flash' } = JSON.parse(event.body);
+    const { prompt, model = 'gemini-2.0-flash', imageBase64, imageMimeType } = JSON.parse(event.body);
 
     if (!prompt) {
       return {
@@ -50,7 +50,20 @@ exports.handler = async (event, context) => {
       };
     }
 
-    console.log('🤖 Appel Gemini via Netlify Function');
+    console.log('🤖 Appel Gemini via Netlify Function', imageBase64 ? '(avec image)' : '(texte seul)');
+
+    // Construire les parts de la requête
+    const parts = [{ text: prompt }];
+    
+    // Ajouter l'image si fournie
+    if (imageBase64) {
+      parts.push({
+        inline_data: {
+          mime_type: imageMimeType || 'image/jpeg',
+          data: imageBase64
+        }
+      });
+    }
 
     // Appeler l'API Gemini
     const geminiResponse = await fetch(
@@ -62,8 +75,12 @@ exports.handler = async (event, context) => {
         },
         body: JSON.stringify({
           contents: [{
-            parts: [{ text: prompt }]
-          }]
+            parts: parts
+          }],
+          generationConfig: {
+            temperature: 0.7,
+            maxOutputTokens: imageBase64 ? 200 : 1024,
+          }
         })
       }
     );

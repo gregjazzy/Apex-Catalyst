@@ -1,6 +1,6 @@
 // screens/DailyReportScreen.tsx - Rapport du défi quotidien (MOBILE + iPad)
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Alert, ActivityIndicator, useWindowDimensions } from 'react-native';
 import { TextInputWithVoice } from '../components/TextInputWithVoice';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -9,11 +9,15 @@ import { useTranslation } from 'react-i18next';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import { submitDailyReport } from '../services/dailyChallengeService';
+import ImageUploadButton from '../components/ImageUploadButton';
+import { getDefiImage, UploadedImage } from '../services/imageUploadService';
+import { useAuth } from '../hooks/useAuth';
 
 type DailyReportScreenProps = NativeStackScreenProps<any, 'DailyReport'>;
 
 const DailyReportScreen: React.FC<DailyReportScreenProps> = ({ navigation, route }) => {
     const { t, i18n } = useTranslation();
+    const { user } = useAuth();
     const { challengeId } = route.params as { challengeId: string };
     
     const [whatDid, setWhatDid] = useState('');
@@ -21,6 +25,18 @@ const DailyReportScreen: React.FC<DailyReportScreenProps> = ({ navigation, route
     const [whatLearned, setWhatLearned] = useState('');
     const [rating, setRating] = useState<number | null>(null);
     const [submitting, setSubmitting] = useState(false);
+    const [uploadedImage, setUploadedImage] = useState<UploadedImage | null>(null);
+    
+    // Charger l'image existante au montage
+    useEffect(() => {
+        const loadExistingImage = async () => {
+            if (user?.id && challengeId) {
+                const existingImage = await getDefiImage(user.id, 'daily', challengeId);
+                setUploadedImage(existingImage);
+            }
+        };
+        loadExistingImage();
+    }, [user?.id, challengeId]);
     
     // Détection iPad paysage et portrait
     const { width, height } = useWindowDimensions();
@@ -187,6 +203,20 @@ const DailyReportScreen: React.FC<DailyReportScreenProps> = ({ navigation, route
                                 </View>
                             </View>
 
+                            {/* Bouton upload image */}
+                            {user?.id && (
+                                <ImageUploadButton
+                                    userId={user.id}
+                                    moduleId="daily"
+                                    defiId={challengeId}
+                                    defiContext={t('daily_challenge.report_title')}
+                                    existingImage={uploadedImage}
+                                    onImageUploaded={(image) => setUploadedImage(image)}
+                                    onImageDeleted={() => setUploadedImage(null)}
+                                    disabled={submitting}
+                                />
+                            )}
+
                             {/* Bouton soumission */}
                             <TouchableOpacity
                                 style={[iPadStyles.submitButton, submitting && iPadStyles.submitButtonDisabled]}
@@ -292,6 +322,20 @@ const DailyReportScreen: React.FC<DailyReportScreenProps> = ({ navigation, route
                             <Text style={styles.ratingLabel}>😊 {t('daily_challenge.rating_very_good')}</Text>
                         </View>
                     </View>
+
+                    {/* Bouton upload image */}
+                    {user?.id && (
+                        <ImageUploadButton
+                            userId={user.id}
+                            moduleId="daily"
+                            defiId={challengeId}
+                            defiContext={t('daily_challenge.report_title')}
+                            existingImage={uploadedImage}
+                            onImageUploaded={(image) => setUploadedImage(image)}
+                            onImageDeleted={() => setUploadedImage(null)}
+                            disabled={submitting}
+                        />
+                    )}
 
                     {/* Bouton soumission */}
                     <TouchableOpacity

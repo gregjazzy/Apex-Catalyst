@@ -1,11 +1,18 @@
 // /components/CollapsibleSidebar.tsx
 // Sidebar repliable pour les dashboards iPad
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { View, Text, TouchableOpacity, Animated, Image } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { ApexTheme2025 } from '../config/premiumTheme2025';
 import { Home, Target, Trophy, Award, LogOut, Flame, Settings } from 'lucide-react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+
+// Images des avatars explorer
+const EXPLORER_AVATARS = {
+  male: require('../assets/explorateur-removebg-preview.png'),
+  female: require('../assets/Exploratrice-removebg-preview.png'),
+};
 
 interface CollapsibleSidebarProps {
   isCollapsed: boolean;
@@ -37,6 +44,16 @@ export const CollapsibleSidebar: React.FC<CollapsibleSidebarProps> = ({
   onLogout,
 }) => {
   const { t } = useTranslation();
+  const [explorerGender, setExplorerGender] = useState<'male' | 'female'>('male');
+
+  // Charger le genre de l'avatar
+  useEffect(() => {
+    AsyncStorage.getItem('@explorer_gender').then((gender) => {
+      if (gender === 'male' || gender === 'female') {
+        setExplorerGender(gender);
+      }
+    });
+  }, []);
 
   return (
     <Animated.View style={{
@@ -83,7 +100,7 @@ export const CollapsibleSidebar: React.FC<CollapsibleSidebarProps> = ({
         <View style={{ flex: 1, alignItems: 'center', gap: 20, paddingTop: 40 }}>
           {/* Avatar mini */}
           <Image 
-            source={require('../assets/explorer-mascot.png')}
+            source={EXPLORER_AVATARS[explorerGender]}
             style={{
               width: 40,
               height: 40,
@@ -229,7 +246,7 @@ export const CollapsibleSidebar: React.FC<CollapsibleSidebarProps> = ({
             borderBottomColor: ApexTheme2025.colors.gray200,
           }}>
             <Image 
-              source={require('../assets/explorer-mascot.png')}
+              source={EXPLORER_AVATARS[explorerGender]}
               style={{
                 width: 50,
                 height: 50,

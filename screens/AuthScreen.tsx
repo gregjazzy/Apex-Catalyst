@@ -12,6 +12,7 @@ import { useAuth } from '../hooks/useAuth';
 import { useResponsive } from '../hooks/useResponsive';
 import { ApexTheme2025 } from '../config/premiumTheme2025';
 import { getSpacing, getFontSize, getBorderRadius } from '../config/responsive';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const isWeb = Platform.OS === 'web';
 const MAX_WIDTH = 550; 
@@ -72,11 +73,36 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
   const [explorerPin, setExplorerPin] = useState('');
   const [explorerAgeLevel, setExplorerAgeLevel] = useState<'explorer' | 'challenger' | 'leader'>('explorer');
   const [explorerGender, setExplorerGender] = useState<'male' | 'female'>('male');
+  const [explorerGenderLoaded, setExplorerGenderLoaded] = useState(false);
   const [mentorEmail, setMentorEmail] = useState('');
   const [mentorPassword, setMentorPassword] = useState('');
   const [mentorName, setMentorName] = useState('');
   const [mentorGender, setMentorGender] = useState<'male' | 'female'>('male');
+  const [mentorGenderLoaded, setMentorGenderLoaded] = useState(false);
   const [privacyConsent, setPrivacyConsent] = useState(false);
+  
+  // Charger les genres sauvegardés au démarrage
+  useEffect(() => {
+    const loadSavedGenders = async () => {
+      try {
+        const [savedExplorerGender, savedMentorGender] = await Promise.all([
+          AsyncStorage.getItem('@explorer_gender'),
+          AsyncStorage.getItem('@mentor_gender'),
+        ]);
+        if (savedExplorerGender === 'male' || savedExplorerGender === 'female') {
+          setExplorerGender(savedExplorerGender);
+          setExplorerGenderLoaded(true);
+        }
+        if (savedMentorGender === 'male' || savedMentorGender === 'female') {
+          setMentorGender(savedMentorGender);
+          setMentorGenderLoaded(true);
+        }
+      } catch (error) {
+        console.error('Erreur chargement genres:', error);
+      }
+    };
+    loadSavedGenders();
+  }, []);
   
   // Animation pulsation pour les badges sur iPad
   const pulseAnim = useState(new Animated.Value(1))[0];
@@ -172,8 +198,9 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
     }
     
     // Le backend déterminera si c'est une connexion ou une création
-    // On passe le niveau d'âge pour les nouveaux comptes
-    login(explorerName, explorerPin, 'explorer_solo', explorerAgeLevel);
+    // On passe le niveau d'âge et le genre pour les nouveaux comptes
+    // Le genre est sauvegardé dans AsyncStorage par useAuth
+    login(explorerName, explorerPin, 'explorer_solo', explorerAgeLevel, explorerGender);
   };
 
   // Gestion Mentor
@@ -1118,10 +1145,10 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
                         </Text>
                         <Text style={{
                           fontSize: 13,
-                          color: ApexTheme2025.colors.gray500,
+                          color: explorerGenderLoaded ? '#10B981' : ApexTheme2025.colors.gray500,
                           marginBottom: 20,
                         }}>
-                          {t('auth.choose_avatar')}
+                          {explorerGenderLoaded ? t('auth.current_avatar') : t('auth.choose_avatar')}
                         </Text>
                         <View style={{ gap: 12 }}>
                           <TouchableOpacity 
@@ -1337,11 +1364,11 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
                   {/* Choix du genre Explorer */}
                   <Text style={{ 
                     fontSize: isPhone ? 14 : 16, 
-                    color: '#6B7280', 
+                    color: explorerGenderLoaded ? '#10B981' : '#6B7280', 
                     marginBottom: 8,
                     fontWeight: '600',
                   }}>
-                    {t('auth.choose_avatar') || 'Choisis ton avatar'}
+                    {explorerGenderLoaded ? t('auth.current_avatar') : (t('auth.choose_avatar') || 'Choisis ton avatar')}
                   </Text>
                   <View style={{ flexDirection: 'row', marginBottom: isPhone ? 8 : 12, gap: 16 }}>
                     <TouchableOpacity 
@@ -1752,10 +1779,10 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
                         </Text>
                         <Text style={{
                           fontSize: 13,
-                          color: ApexTheme2025.colors.gray500,
+                          color: mentorGenderLoaded ? '#10B981' : ApexTheme2025.colors.gray500,
                           marginBottom: 20,
                         }}>
-                          {t('auth.choose_avatar')}
+                          {mentorGenderLoaded ? t('auth.current_avatar') : t('auth.choose_avatar')}
                         </Text>
                         <View style={{ gap: 12 }}>
                           <TouchableOpacity 
@@ -2110,11 +2137,11 @@ const AuthScreen: React.FC<NativeStackScreenProps<any, 'Auth'>> = ({ navigation 
                   {/* Choix du genre Mentor */}
                   <Text style={{ 
                     fontSize: 16, 
-                    color: '#6B7280', 
+                    color: mentorGenderLoaded ? '#10B981' : '#6B7280', 
                     marginBottom: 8,
                     fontWeight: '600',
                   }}>
-                    {t('auth.choose_avatar') || 'Choisissez votre avatar'}
+                    {mentorGenderLoaded ? t('auth.current_avatar') : (t('auth.choose_avatar') || 'Choisissez votre avatar')}
                   </Text>
                   <View style={{ flexDirection: 'row', marginBottom: 8, gap: 16 }}>
                     <TouchableOpacity 

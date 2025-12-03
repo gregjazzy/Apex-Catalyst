@@ -12,6 +12,8 @@ import { useAuth } from '../hooks/useAuth';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import { AudioSection } from '../components/AudioSection';
+import ImageUploadButton from '../components/ImageUploadButton';
+import { getDefiImage, UploadedImage } from '../services/imageUploadService';
 
 const { width, height } = Dimensions.get('window');
 const isWeb = Platform.OS === 'web';
@@ -204,6 +206,7 @@ const DefiScreenDesktop: React.FC<DefiScreenProps> = ({ navigation, route }) => 
     const [submitting, setSubmitting] = useState(false);
     const [isSoloExplorer, setIsSoloExplorer] = useState(false);
     const [quizValidated, setQuizValidated] = useState(false);
+    const [uploadedImage, setUploadedImage] = useState<UploadedImage | null>(null);
     const [showLessonModal, setShowLessonModal] = useState(false);
     const [lessonIsCorrect, setLessonIsCorrect] = useState(false);
     const [hasUnlockedBadge, setHasUnlockedBadge] = useState(false);
@@ -230,6 +233,10 @@ const DefiScreenDesktop: React.FC<DefiScreenProps> = ({ navigation, route }) => 
                 setExistingProgress(progress);
                 setResponseText(progress.responseText || '');
             }
+            
+            // Charger l'image existante
+            const existingImage = await getDefiImage(user.id, moduleId, defiId);
+            setUploadedImage(existingImage);
         } catch (error) {
             console.error("Erreur de chargement:", error);
         } finally {
@@ -294,7 +301,8 @@ const DefiScreenDesktop: React.FC<DefiScreenProps> = ({ navigation, route }) => 
                 defiId, 
                 responseText, 
                 evaluationStatus, 
-                isSoloExplorer ? 100 : 0
+                isSoloExplorer ? 100 : 0,
+                uploadedImage?.url || null
             );
 
             // 🆕 Si l'IA a refusé la validation (mode solo) → Afficher le modal élégant
@@ -614,6 +622,20 @@ const DefiScreenDesktop: React.FC<DefiScreenProps> = ({ navigation, route }) => 
                                 onQuizValidation={handleQuizValidation}
                                 onQuizError={handleQuizError}
                             />
+                            
+                            {/* Bouton upload image - uniquement pour défis texte */}
+                            {isTextDefi && user?.id && (
+                                <ImageUploadButton
+                                    userId={user.id}
+                                    moduleId={moduleId}
+                                    defiId={defiId}
+                                    defiContext={defiContent.instruction || defiTitle}
+                                    existingImage={uploadedImage}
+                                    onImageUploaded={(image) => setUploadedImage(image)}
+                                    onImageDeleted={() => setUploadedImage(null)}
+                                    disabled={!canSubmit}
+                                />
+                            )}
                         </View>
 
                         {/* Boutons de soumission */}

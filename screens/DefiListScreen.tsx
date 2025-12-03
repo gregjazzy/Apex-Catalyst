@@ -14,8 +14,15 @@ import { useAuth } from '../hooks/useAuth';
 import { useResponsive } from '../hooks/useResponsive';
 import PremiumTheme from '../config/premiumTheme';
 import { ApexTheme2025 } from '../config/premiumTheme2025';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const { width } = Dimensions.get('window');
+
+// Images des avatars explorer
+const EXPLORER_AVATARS = {
+  male: require('../assets/explorateur-removebg-preview.png'),
+  female: require('../assets/Exploratrice-removebg-preview.png'),
+};
 const isWeb = Platform.OS === 'web';
 const MAX_WIDTH = 900;
 
@@ -36,6 +43,16 @@ const DefiListScreen: React.FC<DefiListScreenProps> = ({ navigation, route }) =>
     const isLargeScreen = isTablet || isDesktop;
     const { moduleId, moduleTitle, defis: initialDefis } = route.params;
     const [defis, setDefis] = useState<Defi[]>(initialDefis || []);
+    const [explorerGender, setExplorerGender] = useState<'male' | 'female'>('male');
+    
+    // Charger le genre de l'avatar
+    React.useEffect(() => {
+        AsyncStorage.getItem('@explorer_gender').then((gender) => {
+            if (gender === 'male' || gender === 'female') {
+                setExplorerGender(gender);
+            }
+        });
+    }, []);
     
     // Détection iPad paysage et portrait
     const { width: screenWidth, height: screenHeight } = useWindowDimensions();
@@ -277,7 +294,7 @@ const DefiListScreen: React.FC<DefiListScreenProps> = ({ navigation, route }) =>
                     <View style={iPadStyles.header}>
                         <View style={iPadStyles.headerLeft}>
                             <Image
-                                source={require('../assets/explorer-mascot.png')}
+                                source={EXPLORER_AVATARS[explorerGender]}
                                 style={iPadStyles.mascot}
                             />
                             <View style={iPadStyles.headerText}>
@@ -383,7 +400,7 @@ const DefiListScreen: React.FC<DefiListScreenProps> = ({ navigation, route }) =>
                                     duration={2000}
                                 >
                                     <Image
-                                        source={require('../assets/explorer-mascot.png')}
+                                        source={EXPLORER_AVATARS[explorerGender]}
                                         style={{
                                             width: 70,
                                             height: 70,

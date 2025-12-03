@@ -1,12 +1,13 @@
 // /components/MentorEvaluationModal.tsx
 
 import React, { useState } from 'react';
-import { View, Text, Modal, ScrollView, StyleSheet, Button, Dimensions, Platform, TextInput, Alert, ActivityIndicator, TouchableOpacity } from 'react-native';
+import { View, Text, Modal, ScrollView, StyleSheet, Button, Dimensions, Platform, TextInput, Alert, ActivityIndicator, TouchableOpacity, Image, Linking } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { ExplorerProgressItem, validateDefi, requestRevision } from '../services/dataService';
 import { DiscussionModal } from './DiscussionModal';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useResponsive } from '../hooks/useResponsive';
+import { Ionicons } from '@expo/vector-icons';
 
 const { width } = Dimensions.get('window');
 const isWeb = Platform.OS === 'web';
@@ -46,6 +47,9 @@ export const MentorEvaluationModal: React.FC<EvaluationModalProps> = ({ isVisibl
   
   // NOUVEL ÉTAT pour l'assistance IA
   const [isGeneratingAI, setIsGeneratingAI] = useState(false);
+  
+  // NOUVEL ÉTAT pour afficher l'image en grand
+  const [showImagePreview, setShowImagePreview] = useState(false);
   
   const isPendingReview = progressItem.evaluationStatus === 'SOUMIS';
   const isRevisionRequested = progressItem.evaluationStatus === 'REVISION_DEMANDEE';
@@ -264,6 +268,28 @@ export const MentorEvaluationModal: React.FC<EvaluationModalProps> = ({ isVisibl
               </Text>
             </View>
 
+            {/* BOUTON VOIR L'IMAGE - si une image a été uploadée */}
+            {(progressItem as any).imageUrl && (
+              <TouchableOpacity
+                style={{
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  backgroundColor: '#EEF2FF',
+                  padding: 14,
+                  borderRadius: 12,
+                  marginBottom: 16,
+                  gap: 10,
+                }}
+                onPress={() => setShowImagePreview(true)}
+                activeOpacity={0.7}
+              >
+                <Ionicons name="image" size={22} color="#6366F1" />
+                <Text style={{ fontSize: 15, fontWeight: '600', color: '#6366F1' }}>
+                  {t('mentor.view_image') || "Voir l'image jointe"}
+                </Text>
+              </TouchableOpacity>
+            )}
+
             {/* BOUTON GUIDE DE DISCUSSION */}
             <TouchableOpacity
               style={styles.discussionButton}
@@ -403,6 +429,46 @@ export const MentorEvaluationModal: React.FC<EvaluationModalProps> = ({ isVisibl
           questions={discussionQuestions as string[]}
         />
       )}
+
+      {/* MODAL APERÇU IMAGE */}
+      <Modal
+        visible={showImagePreview}
+        transparent
+        animationType="fade"
+        onRequestClose={() => setShowImagePreview(false)}
+      >
+        <TouchableOpacity 
+          style={{
+            flex: 1,
+            backgroundColor: 'rgba(0, 0, 0, 0.9)',
+            justifyContent: 'center',
+            alignItems: 'center',
+          }} 
+          activeOpacity={1} 
+          onPress={() => setShowImagePreview(false)}
+        >
+          {(progressItem as any).imageUrl && (
+            <Image 
+              source={{ uri: (progressItem as any).imageUrl }} 
+              style={{
+                width: '90%',
+                height: '70%',
+                resizeMode: 'contain',
+              }}
+            />
+          )}
+          <TouchableOpacity 
+            style={{
+              position: 'absolute',
+              top: 50,
+              right: 20,
+            }}
+            onPress={() => setShowImagePreview(false)}
+          >
+            <Ionicons name="close-circle" size={40} color="#FFFFFF" />
+          </TouchableOpacity>
+        </TouchableOpacity>
+      </Modal>
     </Modal>
   );
 };

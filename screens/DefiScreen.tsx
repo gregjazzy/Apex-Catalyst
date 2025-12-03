@@ -14,7 +14,9 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import { AudioSection } from '../components/AudioSection'; 
 import { TextInputWithVoice } from '../components/TextInputWithVoice'; 
-import { ApexTheme2025 } from '../config/premiumTheme2025'; 
+import { ApexTheme2025 } from '../config/premiumTheme2025';
+import ImageUploadButton from '../components/ImageUploadButton';
+import { getDefiImage, UploadedImage } from '../services/imageUploadService'; 
 
 const { width } = Dimensions.get('window');
 const isWeb = Platform.OS === 'web';
@@ -346,6 +348,7 @@ const DefiScreen: React.FC<DefiScreenProps> = ({ navigation, route }) => {
     const [submitting, setSubmitting] = useState(false);
     const [showAIFeedbackModal, setShowAIFeedbackModal] = useState(false);
     const [aiFeedbackData, setAIFeedbackData] = useState<{ feedback: string; score: number } | null>(null);
+    const [uploadedImage, setUploadedImage] = useState<UploadedImage | null>(null);
     
     // États pour les Quiz (QCM) - simplifiés
     const [quizValidated, setQuizValidated] = useState(false);
@@ -452,6 +455,10 @@ const DefiScreen: React.FC<DefiScreenProps> = ({ navigation, route }) => {
             if (progress?.responseText) {
                 setResponseText(progress.responseText);
             }
+            
+            // Charger l'image existante si c'est un défi texte
+            const existingImage = await getDefiImage(user.id, moduleId, defiId);
+            setUploadedImage(existingImage);
         } catch (error) {
             console.error("Erreur lors du chargement de la progression:", error);
         } finally {
@@ -570,7 +577,8 @@ const DefiScreen: React.FC<DefiScreenProps> = ({ navigation, route }) => {
                 defiId,
                 responseText,
                 evaluationStatus,
-                100
+                100,
+                uploadedImage?.url || null
             );
             
             // 🆕 Si l'IA a refusé la validation (mode solo)
@@ -766,7 +774,22 @@ const DefiScreen: React.FC<DefiScreenProps> = ({ navigation, route }) => {
                                 onQuizError={handleQuizError}
                                 moduleId={moduleId}
                                 defiId={defiId}
-                            /> 
+                            />
+                            
+                            {/* Bouton upload image - uniquement pour défis texte */}
+                            {console.log('🖼️ DEBUG Upload Button:', { isTextDefi, userId: user?.id, canSubmit })}
+                            {isTextDefi && user?.id && (
+                                <ImageUploadButton
+                                    userId={user.id}
+                                    moduleId={moduleId}
+                                    defiId={defiId}
+                                    defiContext={defiContent.instruction || defiTitle}
+                                    existingImage={uploadedImage}
+                                    onImageUploaded={(image) => setUploadedImage(image)}
+                                    onImageDeleted={() => setUploadedImage(null)}
+                                    disabled={!canSubmit}
+                                />
+                            )}
                         </View>
                         
                         {/* Feedback pour les Quiz */}
@@ -1018,7 +1041,21 @@ const DefiScreen: React.FC<DefiScreenProps> = ({ navigation, route }) => {
                             onQuizError={handleQuizError}
                             moduleId={moduleId}
                             defiId={defiId}
-                        /> 
+                        />
+                        
+                        {/* Bouton upload image - uniquement pour défis texte */}
+                        {isTextDefi && user?.id && (
+                            <ImageUploadButton
+                                userId={user.id}
+                                moduleId={moduleId}
+                                defiId={defiId}
+                                defiContext={defiContent.instruction || defiTitle}
+                                existingImage={uploadedImage}
+                                onImageUploaded={(image) => setUploadedImage(image)}
+                                onImageDeleted={() => setUploadedImage(null)}
+                                disabled={!canSubmit}
+                            />
+                        )}
                     </View>
                     
                     {/* Feedback pour les Quiz */}

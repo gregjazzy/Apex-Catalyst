@@ -11,8 +11,15 @@ import { useFocusEffect } from '@react-navigation/native';
 import { Defi, fetchModulesWithProgress } from '../services/dataService';
 import { useAuth } from '../hooks/useAuth';
 import PremiumTheme from '../config/premiumTheme';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const { width } = Dimensions.get('window');
+
+// Images des avatars explorer
+const EXPLORER_AVATARS = {
+  male: require('../assets/explorateur-removebg-preview.png'),
+  female: require('../assets/Exploratrice-removebg-preview.png'),
+};
 const isWeb = Platform.OS === 'web';
 const MAX_WIDTH = 1100;
 
@@ -31,6 +38,16 @@ const DefiListDesktopScreen: React.FC<DefiListScreenProps> = ({ navigation, rout
     const { user } = useAuth();
     const { moduleId, moduleTitle, defis: initialDefis } = route.params;
     const [defis, setDefis] = useState<Defi[]>(initialDefis || []);
+    const [explorerGender, setExplorerGender] = useState<'male' | 'female'>('male');
+
+    // Charger le genre de l'avatar
+    React.useEffect(() => {
+        AsyncStorage.getItem('@explorer_gender').then((gender) => {
+            if (gender === 'male' || gender === 'female') {
+                setExplorerGender(gender);
+            }
+        });
+    }, []);
 
     // Fonction pour recharger les défis depuis Supabase
     const loadDefis = useCallback(async () => {
@@ -166,7 +183,7 @@ const DefiListDesktopScreen: React.FC<DefiListScreenProps> = ({ navigation, rout
                                     duration={2000}
                                 >
                                     <Image
-                                        source={require('../assets/explorer-mascot.png')}
+                                        source={EXPLORER_AVATARS[explorerGender]}
                                         style={styles.mascot}
                                     />
                                 </Animatable.View>

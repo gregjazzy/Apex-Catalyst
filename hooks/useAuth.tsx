@@ -4,8 +4,9 @@ import React, { createContext, useContext, useState, useEffect, useCallback } fr
 import { supabase } from '../config/supabase';
 import { Session, User } from '@supabase/supabase-js';
 import { Alert } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import i18n from '../config/i18n';
-import { loginExplorerByPin, createSoloExplorer } from '../services/dataService';
+import { loginExplorerByPin, createSoloExplorer, updateExplorerGender } from '../services/dataService';
 
 interface UserProfile extends User {
     role: 'explorer' | 'mentor';
@@ -16,7 +17,7 @@ interface AuthContextType {
   user: UserProfile | null;
   loading: boolean;
   signUpMentor: (name: string, email: string, password: string) => Promise<void>;
-  login: (nameOrEmail: string, password?: string, role?: 'explorer' | 'explorer_solo' | 'mentor', ageLevel?: 'explorer' | 'challenger' | 'leader') => Promise<void>; 
+  login: (nameOrEmail: string, password?: string, role?: 'explorer' | 'explorer_solo' | 'mentor', ageLevel?: 'explorer' | 'challenger' | 'leader', gender?: 'male' | 'female') => Promise<void>; 
   logout: () => Promise<void>;
 }
 
@@ -82,7 +83,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   }, []);
 
-  const login = useCallback(async (nameOrEmail: string, password?: string, role?: 'explorer' | 'explorer_solo' | 'mentor', ageLevel?: 'explorer' | 'challenger' | 'leader') => {
+  const login = useCallback(async (nameOrEmail: string, password?: string, role?: 'explorer' | 'explorer_solo' | 'mentor', ageLevel?: 'explorer' | 'challenger' | 'leader', gender?: 'male' | 'female') => {
       setLoading(true);
       await new Promise(resolve => setTimeout(resolve, 500)); 
       
@@ -117,10 +118,19 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
               } as UserProfile;
               setSession({ ...SIM_SESSION_BASE, user: loggedInUser });
               setUser(loggedInUser);
+              
+              // Sauvegarder le genre dans AsyncStorage (depuis Supabase ou le choix actuel)
+              const explorerGender = (existingExplorer as any).gender || gender || 'male';
+              await AsyncStorage.setItem('@explorer_gender', explorerGender);
+              
+              // Si le genre a changé, le mettre à jour dans Supabase
+              if (gender && (existingExplorer as any).gender !== gender) {
+                  await updateExplorerGender(existingExplorer.explorer_uuid, gender);
+              }
               // Pas d'alerte - la navigation se fait automatiquement
           } else {
-              // 2. Si connexion échoue, essayer de créer le compte avec le niveau d'âge
-              const newExplorer = await createSoloExplorer(nameOrEmail, password, ageLevel);
+              // 2. Si connexion échoue, essayer de créer le compte avec le niveau d'âge et le genre
+              const newExplorer = await createSoloExplorer(nameOrEmail, password, ageLevel, gender);
               
               if (newExplorer) {
                   const loggedInUser: UserProfile = { 
@@ -131,6 +141,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
                   } as UserProfile;
                   setSession({ ...SIM_SESSION_BASE, user: loggedInUser });
                   setUser(loggedInUser);
+                  
+                  // Sauvegarder le genre dans AsyncStorage
+                  await AsyncStorage.setItem('@explorer_gender', gender || 'male');
                   // Pas d'alerte - la navigation se fait automatiquement
               } else {
                   Alert.alert(i18n.t('global.error'), "Impossible de créer le compte. Ce nom est peut-être déjà pris.");

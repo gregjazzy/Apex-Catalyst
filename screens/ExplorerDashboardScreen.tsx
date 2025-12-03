@@ -22,8 +22,15 @@ import PremiumTheme from '../config/premiumTheme';
 import { CollapsibleSidebar } from '../components/CollapsibleSidebar';
 import { Check, Rocket, Trophy, Crown, Target, Flame, Award, Brain } from 'lucide-react-native';
 import { supabase } from '../config/supabase';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const { width } = Dimensions.get('window');
+
+// Images des avatars explorer
+const EXPLORER_AVATARS = {
+  male: require('../assets/explorateur-removebg-preview.png'),
+  female: require('../assets/Exploratrice-removebg-preview.png'),
+};
 const isWeb = Platform.OS === 'web';
 const MAX_WIDTH = 900;
 
@@ -499,6 +506,7 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
     const [streak, setStreak] = useState<UserStreak | null>(null);
     const [isSoloExplorer, setIsSoloExplorer] = useState(false);
     const [explorerAgeLevel, setExplorerAgeLevel] = useState<'explorer' | 'challenger' | 'leader'>('explorer');
+    const [explorerGender, setExplorerGender] = useState<'male' | 'female'>('male');
     const [loading, setLoading] = useState(true);
     const [showMascot, setShowMascot] = useState(false);
     const [mascotAnimation, setMascotAnimation] = useState<'fadeInDown' | 'fadeOutUp'>('fadeInDown');
@@ -583,11 +591,12 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
             }
             
             const fetchedModules = await fetchModulesWithProgress(userId);
-            setModules(fetchedModules);
+            const safeModules = fetchedModules || [];
+            setModules(safeModules);
             
             // Calculer la progression
-            const allProgress: ExplorerProgressItem[] = fetchedModules.flatMap(module => 
-                (module.defis || [])
+            const allProgress: ExplorerProgressItem[] = safeModules.flatMap(module => 
+                (module?.defis || [])
                     .filter(defi => defi.status === 'completed')
                     .map(defi => ({
                         id: Math.random(),
@@ -649,8 +658,9 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                 setHasCheckedTodayState(checkedToday);
             }
             
-        } catch (error) {
+        } catch (error: any) {
             console.error("Erreur de chargement des modules:", error);
+            console.error("Stack trace:", error?.stack);
             Alert.alert(t('dashboard.load_error') || "Erreur", "Problème de chargement des données.");
         } finally {
             setLoading(false);
@@ -723,6 +733,13 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
         if (user) {
             loadModules();
             loadLiveShowPreference(); // ✨ NOUVEAU : Charger la préférence
+            
+            // Charger le genre de l'avatar
+            AsyncStorage.getItem('@explorer_gender').then((gender) => {
+                if (gender === 'male' || gender === 'female') {
+                    setExplorerGender(gender);
+                }
+            });
         }
     }, [user, loadModules, loadLiveShowPreference]);
 
@@ -931,7 +948,7 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                                     {/* Avatar + Name (compact) */}
                                     <View style={{ flexDirection: 'row', alignItems: 'center', flex: isLargeScreen ? 0 : 0 }}>
                                         <Image 
-                                            source={require('../assets/explorer-mascot.png')}
+                                            source={EXPLORER_AVATARS[explorerGender]}
                                             style={{
                                                 width: getFontSize(isLargeScreen ? 60 : (isPhone ? 44 : 40), deviceType),
                                                 height: getFontSize(isLargeScreen ? 60 : (isPhone ? 44 : 40), deviceType),
@@ -1196,7 +1213,7 @@ const ExplorerDashboardScreen: React.FC<NativeStackScreenProps<any, 'Explorer'>>
                             }}>
                                 <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 8 }}>
                                     <Image 
-                                        source={require('../assets/explorer-mascot.png')}
+                                        source={EXPLORER_AVATARS[explorerGender]}
                                         style={{ 
                                             width: 50, 
                                             height: 50,
