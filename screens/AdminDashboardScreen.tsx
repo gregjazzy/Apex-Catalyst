@@ -799,7 +799,7 @@ const AdminDashboardScreen: React.FC<NativeStackScreenProps<any, 'AdminDashboard
                     style={styles.modalInput}
                     value={videoUrlFr}
                     onChangeText={setVideoUrlFr}
-                    placeholder="https://youtube.com/watch?v=..."
+                    placeholder="YouTube, Vimeo ou autre URL vidéo..."
                     placeholderTextColor="#9CA3AF"
                     autoCapitalize="none"
                     keyboardType="url"
@@ -812,7 +812,7 @@ const AdminDashboardScreen: React.FC<NativeStackScreenProps<any, 'AdminDashboard
                     style={styles.modalInput}
                     value={videoUrlEn}
                     onChangeText={setVideoUrlEn}
-                    placeholder="https://youtube.com/watch?v=..."
+                    placeholder="YouTube, Vimeo ou autre URL vidéo..."
                     placeholderTextColor="#9CA3AF"
                     autoCapitalize="none"
                     keyboardType="url"

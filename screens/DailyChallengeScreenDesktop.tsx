@@ -1,10 +1,11 @@
 // screens/DailyChallengeScreenDesktop.tsx - Écran du défi quotidien (DESKTOP)
 
 import React, { useState, useEffect } from 'react';
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity, ActivityIndicator, Alert } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, ActivityIndicator, Alert, Linking } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { LinearGradient } from 'expo-linear-gradient';
+import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../hooks/useAuth';
 import { getTodayDailyChallenge, generateDailyChallenge, DailyChallenge, getDailyCheckins, addDailyCheckin, getWeekStartDate, DailyCheckinEntry } from '../services/dailyChallengeService';
@@ -156,6 +157,16 @@ const DailyChallengeScreen: React.FC<DailyChallengeScreenProps> = ({ navigation 
     }
 
     const isCompleted = challenge.status === 'completed';
+    const isPriority = (challenge as any).isPriority || false;
+    const showEpisode = (challenge as any).showEpisode;
+    const videoUrl = (challenge as any).videoUrl;
+    
+    // 🎬 Ouvrir la vidéo YouTube/Vimeo du Défi Show
+    const handleOpenVideo = () => {
+        if (videoUrl) {
+            Linking.openURL(videoUrl);
+        }
+    };
 
     return (
         <SafeAreaView style={styles.safeArea}>
@@ -165,15 +176,36 @@ const DailyChallengeScreen: React.FC<DailyChallengeScreenProps> = ({ navigation 
                     <View style={styles.header}>
                         <Text style={styles.dateText}>📅 {new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}</Text>
                         <Text style={styles.headerTitle}>{t('daily_challenge.title')}</Text>
+                        {isPriority && showEpisode && (
+                            <View style={styles.priorityBadge}>
+                                <Text style={styles.priorityBadgeText}>🎬 {showEpisode}</Text>
+                            </View>
+                        )}
                     </View>
 
                     {/* Card du défi */}
                     <LinearGradient
-                        colors={isCompleted ? ['#10B981', '#059669'] : ['#4F46E5', '#7C3AED']}
+                        colors={isPriority ? ['#F59E0B', '#EF4444'] : isCompleted ? ['#10B981', '#059669'] : ['#4F46E5', '#7C3AED']}
                         style={styles.challengeCard}
                     >
+                        {isPriority && (
+                            <Text style={styles.priorityLabel}>⭐ DÉFI LIVE SHOW ⭐</Text>
+                        )}
                         <Text style={styles.challengeEmoji}>🎯</Text>
                         <Text style={styles.challengeTitle}>{challenge.title}</Text>
+                        
+                        {/* 🎬 Bouton vidéo du Défi Show */}
+                        {isPriority && videoUrl && (
+                            <TouchableOpacity
+                                style={styles.videoButton}
+                                onPress={handleOpenVideo}
+                                activeOpacity={0.8}
+                            >
+                                <Ionicons name="play-circle" size={20} color="#FFFFFF" />
+                                <Text style={styles.videoButtonText}>Voir la vidéo</Text>
+                            </TouchableOpacity>
+                        )}
+                        
                         <View style={styles.xpBadge}>
                             <Text style={styles.xpText}>{challenge.xp_earned || 30} XP</Text>
                         </View>
@@ -264,6 +296,48 @@ const styles = StyleSheet.create({
     header: { marginBottom: 24 },
     dateText: { fontSize: 14, color: '#6B7280', marginBottom: 8 },
     headerTitle: { fontSize: 28, fontWeight: 'bold', color: '#1F2937' },
+    priorityBadge: {
+        backgroundColor: '#FEF3C7',
+        paddingHorizontal: 16,
+        paddingVertical: 8,
+        borderRadius: 20,
+        marginTop: 12,
+        alignSelf: 'flex-start',
+        borderWidth: 2,
+        borderColor: '#F59E0B',
+    },
+    priorityBadgeText: {
+        fontSize: 14,
+        fontWeight: 'bold',
+        color: '#F59E0B',
+    },
+    priorityLabel: {
+        fontSize: 16,
+        fontWeight: '900',
+        color: '#fff',
+        marginBottom: 12,
+        letterSpacing: 1,
+        textShadowColor: 'rgba(0,0,0,0.3)',
+        textShadowOffset: { width: 0, height: 2 },
+        textShadowRadius: 4,
+    },
+    videoButton: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        backgroundColor: 'rgba(255,255,255,0.25)',
+        paddingHorizontal: 20,
+        paddingVertical: 12,
+        borderRadius: 25,
+        marginBottom: 16,
+        gap: 8,
+        borderWidth: 2,
+        borderColor: 'rgba(255,255,255,0.4)',
+    },
+    videoButtonText: {
+        color: '#FFFFFF',
+        fontSize: 16,
+        fontWeight: '700',
+    },
     audioButtonContainer: {
         marginLeft: 8,
     },
