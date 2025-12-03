@@ -900,10 +900,10 @@ export const saveDefiProgress = async (
             if (aiEnabled) {
                 console.log('🤖 AI validation activée, génération du feedback...');
                 
-                // Récupérer le profil explorateur pour le nom
+                // Récupérer le profil explorateur pour le nom et le niveau d'âge
                 const { data: explorerData } = await supabase
                     .from('explorers')
-                    .select('name')
+                    .select('name, age_level')
                     .eq('explorer_uuid', userId)
                     .single();
                 
@@ -914,7 +914,8 @@ export const saveDefiProgress = async (
                 const defiTitle = i18n.t(`${moduleId}.${defiId}.titre`) || `Défi ${defiId}`;
                 const defiDescription = i18n.t(`${moduleId}.${defiId}.defi`) || '';
                 
-                // Appeler l'AI pour générer un feedback
+                // Appeler l'AI pour générer un feedback (texte + image si fournie)
+                // Le niveau d'âge adapte les critères d'évaluation et le ton
                 const aiResponse = await generateAIFeedback({
                     explorerId: userId,
                     moduleId,
@@ -924,6 +925,8 @@ export const saveDefiProgress = async (
                     explorerResponse: responseText,
                     explorerName: explorerData?.name || 'Explorateur',
                     language: currentLanguage, // Langue de l'interface
+                    imageUrl: imageUrl, // Image jointe (si fournie)
+                    ageLevel: explorerData?.age_level || 'explorer', // Niveau d'âge pour adapter l'évaluation
                 });
                 
                 // Décision de validation basée sur l'analyse de l'IA

@@ -25,6 +25,8 @@ export interface AIFeedbackRequest {
   leconStrategique?: string; // Objectif pédagogique du défi
   conseilContinuite?: string; // Conseils pour continuer
   impactLongTerme?: string[]; // Impacts à long terme
+  imageUrl?: string | null; // URL de l'image jointe (si fournie)
+  ageLevel?: 'explorer' | 'challenger' | 'leader'; // Niveau d'âge pour adapter l'évaluation
 }
 
 export interface AIFeedbackResponse {
@@ -37,12 +39,14 @@ export interface AIFeedbackResponse {
 
 /**
  * Génère un feedback personnalisé avec Gemini via Netlify Function (sécurisé)
+ * Prend en compte le texte ET l'image si fournie
  */
 export async function generateAIFeedback(
   request: AIFeedbackRequest
 ): Promise<AIFeedbackResponse> {
   try {
     console.log('🤖 Génération feedback IA pour', request.explorerName);
+    console.log('   - Image fournie:', request.imageUrl ? 'Oui' : 'Non');
 
     // 1. Récupérer le profil de l'enfant (questionnaire parent)
     const profile = await getChildProfile(request.explorerId);
@@ -50,16 +54,52 @@ export async function generateAIFeedback(
     // 2. Construire le prompt personnalisé
     const prompt = buildPersonalizedPrompt(request, profile);
 
-    // 3. Appeler la Netlify Function (qui appelle Gemini de façon sécurisée)
+    // 3. Préparer les données pour l'appel API
+    const requestBody: any = {
+      prompt,
+      model: 'gemini-2.0-flash'
+    };
+
+    // 4. Si une image est fournie, la télécharger et la convertir en base64
+    if (request.imageUrl) {
+      try {
+        console.log('🖼️ Téléchargement de l\'image pour analyse...');
+        const imageResponse = await fetch(request.imageUrl);
+        
+        if (imageResponse.ok) {
+          const imageBlob = await imageResponse.blob();
+          
+          // Convertir le blob en base64
+          const base64Image = await new Promise<string>((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onloadend = () => {
+              const result = reader.result as string;
+              const base64 = result.split(',')[1];
+              resolve(base64);
+            };
+            reader.onerror = reject;
+            reader.readAsDataURL(imageBlob);
+          });
+
+          requestBody.imageBase64 = base64Image;
+          requestBody.imageMimeType = 'image/jpeg';
+          console.log('✅ Image convertie en base64');
+        } else {
+          console.warn('⚠️ Impossible de télécharger l\'image, analyse texte uniquement');
+        }
+      } catch (imageError) {
+        console.warn('⚠️ Erreur téléchargement image:', imageError);
+        // Continue sans l'image
+      }
+    }
+
+    // 5. Appeler la Netlify Function (qui appelle Gemini de façon sécurisée)
     const response = await fetch(NETLIFY_FUNCTION_URL, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({
-        prompt,
-        model: 'gemini-2.0-flash'
-      })
+      body: JSON.stringify(requestBody)
     });
 
     if (!response.ok) {
@@ -69,7 +109,7 @@ export async function generateAIFeedback(
     const data = await response.json();
     const text = data.text;
 
-    // 4. Parser la réponse de l'IA
+    // 6. Parser la réponse de l'IA
     const parsedResponse = parseAIResponse(text);
 
     console.log('✅ Feedback IA généré avec succès');
@@ -85,6 +125,121 @@ export async function generateAIFeedback(
 }
 
 /**
+ * Génère les instructions adaptées au niveau d'âge
+ */
+function getAgeLevelInstructions(ageLevel: 'explorer' | 'challenger' | 'leader' | undefined, isEnglish: boolean): {
+  ageDescription: string;
+  evaluationCriteria: string;
+  tonInstructions: string;
+  minWordsExpected: number;
+} {
+  const level = ageLevel || 'explorer';
+  
+  if (isEnglish) {
+    switch (level) {
+      case 'leader':
+        return {
+          ageDescription: '16-18 year old teenager (Leader level)',
+          evaluationCriteria: `
+   ✓ Response must be STRUCTURED and THOUGHTFUL
+   ✓ Expect MATURE reasoning and ANALYSIS
+   ✓ Details should show DEPTH of reflection
+   ✓ Language should be ARTICULATE
+   ✓ Score 4+ required for validation (higher standards)`,
+          tonInstructions: `
+   ✓ Speak like a COACH or PROFESSIONAL mentor
+   ✓ Use vocabulary appropriate for a young adult
+   ✓ Be DIRECT and CONSTRUCTIVE
+   ✓ Challenge them to think DEEPER
+   ✓ Reference real-world applications`,
+          minWordsExpected: 30,
+        };
+      case 'challenger':
+        return {
+          ageDescription: '13-15 year old teenager (Challenger level)',
+          evaluationCriteria: `
+   ✓ Response should show EFFORT and some REFLECTION
+   ✓ Expect EXPLANATIONS, not just statements
+   ✓ Details should be SPECIFIC
+   ✓ Score 3+ validates (moderate standards)`,
+          tonInstructions: `
+   ✓ Speak like an OLDER SIBLING or COOL teacher
+   ✓ Be FRIENDLY but not childish
+   ✓ Use casual but respectful language
+   ✓ Acknowledge their growing maturity`,
+          minWordsExpected: 20,
+        };
+      default: // explorer
+        return {
+          ageDescription: '10-12 year old child (Explorer level)',
+          evaluationCriteria: `
+   ✓ Response shows they TRIED (effort matters most)
+   ✓ Some details are enough
+   ✓ Simple explanations are OK
+   ✓ Score 3+ validates (encouraging standards)`,
+          tonInstructions: `
+   ✓ Speak like a WARM, encouraging mentor
+   ✓ Use SIMPLE language (not baby talk)
+   ✓ Be very ENCOURAGING and positive
+   ✓ Celebrate small wins`,
+          minWordsExpected: 10,
+        };
+    }
+  } else {
+    // French version
+    switch (level) {
+      case 'leader':
+        return {
+          ageDescription: 'adolescent de 16-18 ans (niveau Leader)',
+          evaluationCriteria: `
+   ✓ Réponse STRUCTURÉE et RÉFLÉCHIE attendue
+   ✓ Raisonnement MATURE et ANALYSE requis
+   ✓ Détails montrant une PROFONDEUR de réflexion
+   ✓ Langage ARTICULÉ attendu
+   ✓ Score 4+ requis pour valider (exigences élevées)`,
+          tonInstructions: `
+   ✓ Parle comme un COACH ou mentor PROFESSIONNEL
+   ✓ Vocabulaire adapté à un jeune adulte
+   ✓ Sois DIRECT et CONSTRUCTIF
+   ✓ Pousse-le à réfléchir plus PROFONDÉMENT
+   ✓ Fais référence au monde réel`,
+          minWordsExpected: 30,
+        };
+      case 'challenger':
+        return {
+          ageDescription: 'adolescent de 13-15 ans (niveau Challenger)',
+          evaluationCriteria: `
+   ✓ Réponse montrant un EFFORT et de la RÉFLEXION
+   ✓ Des EXPLICATIONS attendues, pas juste des affirmations
+   ✓ Détails SPÉCIFIQUES requis
+   ✓ Score 3+ valide (exigences modérées)`,
+          tonInstructions: `
+   ✓ Parle comme un GRAND FRÈRE/SŒUR ou prof COOL
+   ✓ Sois AMICAL mais pas enfantin
+   ✓ Langage décontracté mais respectueux
+   ✓ Reconnais sa maturité grandissante`,
+          minWordsExpected: 20,
+        };
+      default: // explorer
+        return {
+          ageDescription: 'enfant de 10-12 ans (niveau Explorer)',
+          evaluationCriteria: `
+   ✓ Réponse montrant qu'il a ESSAYÉ (l'effort compte)
+   ✓ Quelques détails suffisent
+   ✓ Explications simples acceptées
+   ✓ Score 3+ valide (exigences encourageantes)`,
+          tonInstructions: `
+   ✓ Parle comme un mentor CHALEUREUX et encourageant
+   ✓ Langage SIMPLE (pas bébé non plus)
+   ✓ Sois très ENCOURAGEANT et positif
+   ✓ Célèbre les petites victoires`,
+          minWordsExpected: 10,
+        };
+    }
+  }
+}
+
+/**
  * Construit un prompt personnalisé basé sur le profil de l'enfant
  * IMPORTANT : Ton HUMAIN, personnalisé, inspirant
  */
@@ -93,6 +248,7 @@ function buildPersonalizedPrompt(
   profile: ChildProfile | null
 ): string {
   const isEnglish = request.language === 'en';
+  const ageLevelInfo = getAgeLevelInstructions(request.ageLevel, isEnglish);
   
   // Construire le contexte personnel pour l'humanisation
   let personalContext = '';
@@ -114,9 +270,11 @@ function buildPersonalizedPrompt(
   if (isEnglish) {
     return `IMPORTANT: You MUST respond ONLY in English. Your entire feedback must be in English.
 
-You are the personal mentor of ${request.explorerName}, an 8-10 year old child doing this excellence program.
+You are the personal mentor of ${request.explorerName}, a ${ageLevelInfo.ageDescription} doing this excellence program.
 
 You know them well and you speak like a REAL human mentor (not like an AI).${personalContext}
+
+AGE-ADAPTED TONE:${ageLevelInfo.tonInstructions}
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -135,7 +293,18 @@ ${request.impactLongTerme.map(impact => `• ${impact}`).join('\n')}` : ''}
 
 ${request.moduleId === 'daily_challenge' ? 'THEIR COMPLETE RESPONSE (daily challenge):' : 'THEIR RESPONSE:'}
 "${request.explorerResponse}"
+${request.imageUrl ? `
+📷 IMAGE ATTACHED: The child has included a photo with their response.
 
+IMPORTANT - GLOBAL EVALUATION (text + image together):
+- The image is a COMPLEMENT to the text, not a replacement
+- Evaluate if the image SUPPORTS what the child wrote
+- Check if the image shows they ACTUALLY did the challenge
+- If the image adds value (proof of action, creativity, effort), mention it positively
+- If the image is irrelevant or doesn't match the text, note it gently
+- The text response remains the PRIMARY element of evaluation
+- A good image can BOOST a score, but a missing/bad image shouldn't penalize if the text is good
+` : ''}
 ${request.moduleId === 'daily_challenge' ? `
 NOTE: For daily challenges, the child fills in multiple fields.
 Analyze the ENTIRE response (what they did, how it went, what they learned).
@@ -150,7 +319,12 @@ YOUR ROLE (demanding but caring mentor):
    ✓ Did they REALLY do the challenge? (not just "I did it")
    ✓ Are there CONCRETE details?
    ✓ Do they show they THOUGHT about it?
-   ✓ Is it appropriate for their age (8-10)?
+   ${request.imageUrl ? `✓ Does the IMAGE support/prove what they wrote?
+   ✓ Does the image show effort or creativity?` : ''}
+   
+   AGE-SPECIFIC CRITERIA (${ageLevelInfo.ageDescription}):${ageLevelInfo.evaluationCriteria}
+   
+   MINIMUM EXPECTED: ${ageLevelInfo.minWordsExpected}+ words (adapt to age)
 
 2. DECIDE (be encouraging but honest):
    → Score 3-5: VALIDATE if the response shows effort
@@ -167,6 +341,7 @@ YOUR ROLE (demanding but caring mentor):
    
    IF VALIDATED (score 3-5):
    ✓ Say what's GOOD in their response (specific)
+   ${request.imageUrl ? `✓ If the image adds value, mention it briefly ("I see you really did it!", "Nice photo!")` : ''}
    ✓ Encourage with YOUR OWN words (vary your phrases)
    ✓ End with ONE inspiring phrase that makes them want to grow
    
@@ -225,9 +400,11 @@ Generate now your REAL human mentor feedback IN ENGLISH:`;
   }
 
   // PROMPT EN FRANÇAIS (original)
-  const prompt = `Tu es le mentor personnel de ${request.explorerName}, un enfant de 8-10 ans qui fait ce programme d'excellence.
+  const prompt = `Tu es le mentor personnel de ${request.explorerName}, un ${ageLevelInfo.ageDescription} qui fait ce programme d'excellence.
 
 Tu le connais bien et tu parles comme un VRAI mentor humain (pas comme une IA).${personalContext}
+
+TON ADAPTÉ À L'ÂGE :${ageLevelInfo.tonInstructions}
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -246,7 +423,18 @@ ${request.impactLongTerme.map(impact => `• ${impact}`).join('\n')}` : ''}
 
 ${request.moduleId === 'daily_challenge' ? 'SA RÉPONSE COMPLÈTE (défi quotidien) :' : 'SA RÉPONSE :'}
 "${request.explorerResponse}"
+${request.imageUrl ? `
+📷 IMAGE JOINTE : L'enfant a inclus une photo avec sa réponse.
 
+IMPORTANT - ÉVALUATION GLOBALE (texte + image ensemble) :
+- L'image est un COMPLÉMENT au texte, pas un remplacement
+- Évalue si l'image APPUIE ce que l'enfant a écrit
+- Vérifie si l'image montre qu'il a VRAIMENT fait le défi
+- Si l'image ajoute de la valeur (preuve d'action, créativité, effort), mentionne-le positivement
+- Si l'image est hors-sujet ou ne correspond pas au texte, note-le gentiment
+- La réponse texte reste l'élément PRINCIPAL de l'évaluation
+- Une bonne image peut AMÉLIORER un score, mais une image absente/mauvaise ne doit pas pénaliser si le texte est bon
+` : ''}
 ${request.moduleId === 'daily_challenge' ? `
 NOTE : Pour les défis quotidiens, l'enfant remplit plusieurs champs.
 Analyse TOUTE la réponse (ce qu'il a fait, comment ça s'est passé, ce qu'il a appris).
@@ -261,7 +449,12 @@ TON RÔLE (mentor exigeant mais bienveillant) :
    ✓ A-t-il/elle VRAIMENT fait le défi ? (pas juste "j'ai fait")
    ✓ Y a-t-il des DÉTAILS concrets ?
    ✓ Montre-t-il/elle qu'il/elle a RÉFLÉCHI ?
-   ✓ Est-ce adapté à son âge (8-10 ans) ?
+   ${request.imageUrl ? `✓ L'IMAGE appuie-t-elle/prouve-t-elle ce qui est écrit ?
+   ✓ L'image montre-t-elle un effort ou de la créativité ?` : ''}
+   
+   CRITÈRES SPÉCIFIQUES À L'ÂGE (${ageLevelInfo.ageDescription}) :${ageLevelInfo.evaluationCriteria}
+   
+   MINIMUM ATTENDU : ${ageLevelInfo.minWordsExpected}+ mots (adapté à l'âge)
 
 2. DÉCIDE (sois encourageant mais honnête) :
    → Score 3-5 : VALIDE si la réponse montre un effort
@@ -278,6 +471,7 @@ TON RÔLE (mentor exigeant mais bienveillant) :
    
    SI VALIDÉ (score 3-5) :
    ✓ Dis ce qui est BIEN dans sa réponse (précis)
+   ${request.imageUrl ? `✓ Si l'image apporte de la valeur, mentionne-la brièvement ("Je vois que tu l'as vraiment fait !", "Belle photo !")` : ''}
    ✓ Encourage avec tes PROPRES mots (varie les phrases)
    ✓ Termine par UNE phrase inspirante qui donne envie de grandir
    

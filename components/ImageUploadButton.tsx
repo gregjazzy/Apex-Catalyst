@@ -20,18 +20,16 @@ import {
   takePhoto,
   uploadDefiImage,
   deleteDefiImage,
-  analyzeImageWithAI,
   UploadedImage,
-  ImageAnalysis,
 } from '../services/imageUploadService';
 
 interface ImageUploadButtonProps {
   userId: string;
   moduleId: string;
   defiId: string;
-  defiContext: string; // Description du défi pour l'analyse IA
+  defiContext?: string; // Gardé pour référence future (analyse lors de l'évaluation)
   existingImage?: UploadedImage | null;
-  onImageUploaded?: (image: UploadedImage, analysis?: ImageAnalysis) => void;
+  onImageUploaded?: (image: UploadedImage) => void;
   onImageDeleted?: () => void;
   disabled?: boolean;
 }
@@ -40,7 +38,6 @@ const ImageUploadButton: React.FC<ImageUploadButtonProps> = ({
   userId,
   moduleId,
   defiId,
-  defiContext,
   existingImage,
   onImageUploaded,
   onImageDeleted,
@@ -48,9 +45,7 @@ const ImageUploadButton: React.FC<ImageUploadButtonProps> = ({
 }) => {
   const { t } = useTranslation();
   const [uploading, setUploading] = useState(false);
-  const [analyzing, setAnalyzing] = useState(false);
   const [currentImage, setCurrentImage] = useState<UploadedImage | null>(existingImage || null);
-  const [analysis, setAnalysis] = useState<ImageAnalysis | null>(null);
   const [showOptions, setShowOptions] = useState(false);
   const [showPreview, setShowPreview] = useState(false);
 
@@ -69,18 +64,13 @@ const ImageUploadButton: React.FC<ImageUploadButtonProps> = ({
 
       setUploading(true);
 
-      // Upload l'image
+      // Upload l'image (sans analyse IA immédiate)
+      // L'analyse IA se fera au moment de l'évaluation de la mission
       const uploadedImage = await uploadDefiImage(imageUri, userId, moduleId, defiId);
       setCurrentImage(uploadedImage);
 
-      // Analyser avec l'IA
-      setAnalyzing(true);
-      const imageAnalysis = await analyzeImageWithAI(uploadedImage.url, defiContext);
-      setAnalysis(imageAnalysis);
-      setAnalyzing(false);
-
       // Callback
-      onImageUploaded?.(uploadedImage, imageAnalysis);
+      onImageUploaded?.(uploadedImage);
 
     } catch (error: any) {
       console.error('Erreur upload:', error);
@@ -90,7 +80,6 @@ const ImageUploadButton: React.FC<ImageUploadButtonProps> = ({
       );
     } finally {
       setUploading(false);
-      setAnalyzing(false);
     }
   };
 
@@ -109,7 +98,6 @@ const ImageUploadButton: React.FC<ImageUploadButtonProps> = ({
             try {
               await deleteDefiImage(currentImage.path);
               setCurrentImage(null);
-              setAnalysis(null);
               onImageDeleted?.();
             } catch (error) {
               console.error('Erreur suppression:', error);
@@ -131,21 +119,11 @@ const ImageUploadButton: React.FC<ImageUploadButtonProps> = ({
           
           <View style={styles.imageInfo}>
             <Text style={styles.imageLabel}>
-              {t('defi.image_attached') || 'Image jointe'} 📸
+              {t('defi.image_attached') || 'Photo ajoutée'} ✓
             </Text>
-            {analysis && (
-              <Text style={styles.analysisFeedback} numberOfLines={2}>
-                {analysis.feedback}
-              </Text>
-            )}
-            {analyzing && (
-              <View style={styles.analyzingContainer}>
-                <ActivityIndicator size="small" color="#6366F1" />
-                <Text style={styles.analyzingText}>
-                  {t('defi.analyzing_image') || 'Analyse en cours...'}
-                </Text>
-              </View>
-            )}
+            <Text style={styles.imageHint}>
+              {t('defi.image_will_be_analyzed') || 'Sera analysée lors de l\'évaluation'}
+            </Text>
           </View>
 
           {!disabled && (
@@ -298,21 +276,10 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     color: '#10B981',
   },
-  analysisFeedback: {
+  imageHint: {
     fontSize: 12,
     color: '#6B7280',
-    marginTop: 4,
-    lineHeight: 16,
-  },
-  analyzingContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-    marginTop: 4,
-  },
-  analyzingText: {
-    fontSize: 12,
-    color: '#6366F1',
+    marginTop: 2,
     fontStyle: 'italic',
   },
   deleteButton: {
