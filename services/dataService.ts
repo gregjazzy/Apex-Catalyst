@@ -1106,7 +1106,8 @@ export const createSoloExplorer = async (name: string, pin: string, ageLevel?: A
         .maybeSingle();
     
     if (duplicateExists) {
-        console.error("Ce nom avec ce PIN existe déjà");
+        // Pas une erreur critique, juste un cas de validation
+        console.log("ℹ️ Ce nom avec ce PIN existe déjà");
         return null; // La combinaison nom+PIN est déjà prise
     }
     
@@ -1171,13 +1172,14 @@ export const linkExistingExplorer = async (
         .maybeSingle();
     
     if (findError || !explorer) {
-        console.error("Explorateur non trouvé ou PIN incorrect:", findError);
+        // Pas une erreur critique, juste un cas normal (mauvais nom/PIN)
+        console.log("ℹ️ Explorateur non trouvé ou PIN incorrect");
         return null;
     }
     
     // 2. Vérifier que l'explorateur n'a pas déjà un mentor
     if (explorer.mentor_id && !explorer.is_solo) {
-        console.error("Cet explorateur a déjà un mentor");
+        console.log("ℹ️ Cet explorateur a déjà un mentor");
         return null;
     }
     
