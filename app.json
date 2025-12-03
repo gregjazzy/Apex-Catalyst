@@ -2,7 +2,7 @@
   "expo": {
     "name": "Apex Junior Explorer",
     "slug": "apex-junior-explorer",
-    "version": "1.0.0",
+    "version": "2.5.0",
     "orientation": "default",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -22,6 +22,8 @@
       "infoPlist": {
         "NSMicrophoneUsageDescription": "L'application a besoin d'accéder au microphone pour la saisie vocale.",
         "NSSpeechRecognitionUsageDescription": "L'application a besoin d'accéder à la reconnaissance vocale pour t'aider à écrire.",
+        "NSCameraUsageDescription": "L'application a besoin d'accéder à la caméra pour prendre des photos de tes défis.",
+        "NSPhotoLibraryUsageDescription": "L'application a besoin d'accéder à ta galerie pour ajouter des photos à tes défis.",
         "ITSAppUsesNonExemptEncryption": false,
         "UIBackgroundModes": []
       },
@@ -47,7 +49,9 @@
       "permissions": [
         "android.permission.RECORD_AUDIO",
         "android.permission.INTERNET",
-        "android.permission.ACCESS_NETWORK_STATE"
+        "android.permission.ACCESS_NETWORK_STATE",
+        "android.permission.CAMERA",
+        "android.permission.READ_MEDIA_IMAGES"
       ],
       "blockedPermissions": [
         "android.permission.READ_EXTERNAL_STORAGE",
@@ -66,6 +70,13 @@
     "plugins": [
       "expo-font",
       "expo-audio",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "L'application a besoin d'accéder à ta galerie pour ajouter des photos à tes défis.",
+          "cameraPermission": "L'application a besoin d'accéder à la caméra pour prendre des photos de tes défis."
+        }
+      ],
       [
         "expo-splash-screen",
         {
