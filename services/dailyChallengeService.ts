@@ -82,7 +82,8 @@ export async function getTodayDailyChallenge(explorerId: string, language: strin
                     priorityType: 'live_show',
                     showEpisode: liveShowChallenge.showEpisode,
                     shouldBlink: liveShowChallenge.shouldBlink,
-                    blinkDurationSeconds: liveShowChallenge.blinkDurationSeconds
+                    blinkDurationSeconds: liveShowChallenge.blinkDurationSeconds,
+                    videoUrl: liveShowChallenge.videoUrl
                 } as any;
             }
         }

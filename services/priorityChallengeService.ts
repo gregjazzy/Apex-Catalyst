@@ -7,6 +7,7 @@ export interface PriorityChallengeInfo {
     showEpisode: string | null;
     shouldBlink: boolean;
     blinkDurationSeconds: number;
+    videoUrl: string | null;
 }
 
 /**
@@ -16,23 +17,37 @@ export async function getActivePriorityChallenge(
     language: 'fr' | 'en' = 'fr'
 ): Promise<PriorityChallengeInfo | null> {
     try {
+        const now = new Date().toISOString();
+        
+        // Query direct pour inclure video_url
         const { data, error } = await supabase
-            .rpc('get_active_priority_challenge', { p_language: language });
+            .from('daily_challenge_templates')
+            .select('id, show_episode, should_blink, blink_duration_seconds, video_url')
+            .eq('language', language)
+            .eq('is_priority', true)
+            .lte('priority_start_date', now)
+            .gte('priority_end_date', now)
+            .limit(1)
+            .single();
         
         if (error) {
+            // PGRST116 = no rows returned (pas une erreur, juste pas de défi actif)
+            if (error.code === 'PGRST116') {
+                return null;
+            }
             console.error('❌ Erreur récupération défi prioritaire:', error);
             return null;
         }
         
-        if (data && data.length > 0) {
-            const challenge = data[0];
-            console.log('🎬 Défi prioritaire actif:', challenge.show_episode || challenge.id);
+        if (data) {
+            console.log('🎬 Défi prioritaire actif:', data.show_episode || data.id);
             
             return {
-                templateId: challenge.id,
-                showEpisode: challenge.show_episode,
-                shouldBlink: challenge.should_blink,
-                blinkDurationSeconds: challenge.blink_duration_seconds
+                templateId: data.id,
+                showEpisode: data.show_episode,
+                shouldBlink: data.should_blink ?? true,
+                blinkDurationSeconds: data.blink_duration_seconds ?? 4,
+                videoUrl: data.video_url
             };
         }
         

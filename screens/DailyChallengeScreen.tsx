@@ -205,6 +205,14 @@ const DailyChallengeScreen: React.FC<DailyChallengeScreenProps> = ({ navigation 
     const isCompleted = challenge.status === 'completed';
     const isPriority = (challenge as any).isPriority || false;
     const showEpisode = (challenge as any).showEpisode;
+    const videoUrl = (challenge as any).videoUrl;
+    
+    // 🎬 Ouvrir la vidéo YouTube du Défi Show
+    const handleOpenVideo = () => {
+        if (videoUrl) {
+            Linking.openURL(videoUrl);
+        }
+    };
 
     // ═══════════════════════════════════════════════════════════════
     // 🖥️ VERSION iPAD PAYSAGE - Layout 2 colonnes (couleurs cohérentes)
@@ -268,6 +276,18 @@ const DailyChallengeScreen: React.FC<DailyChallengeScreenProps> = ({ navigation 
                                             <Ionicons name="star" size={14} color="#D97706" />
                                             <Text style={styles.iPadPriorityLabel}>DÉFI LIVE SHOW</Text>
                                         </View>
+                                    )}
+                                    
+                                    {/* 🎬 Bouton vidéo du Défi Show */}
+                                    {isPriority && videoUrl && (
+                                        <TouchableOpacity
+                                            style={styles.iPadVideoButton}
+                                            onPress={handleOpenVideo}
+                                            activeOpacity={0.8}
+                                        >
+                                            <Ionicons name="play-circle" size={18} color="#FFFFFF" />
+                                            <Text style={styles.iPadVideoButtonText}>Voir la vidéo</Text>
+                                        </TouchableOpacity>
                                     )}
                                     
                                     {/* Icône Double Chevron Up */}
@@ -513,6 +533,28 @@ const DailyChallengeScreen: React.FC<DailyChallengeScreenProps> = ({ navigation 
                                         ⭐ DÉFI LIVE SHOW ⭐
                                     </Text>
                                 )}
+                                
+                                {/* 🎬 Bouton vidéo du Défi Show - iPad Portrait */}
+                                {isPriority && videoUrl && (
+                                    <TouchableOpacity
+                                        style={{
+                                            flexDirection: 'row',
+                                            alignItems: 'center',
+                                            backgroundColor: '#DC2626',
+                                            paddingHorizontal: 14,
+                                            paddingVertical: 8,
+                                            borderRadius: 20,
+                                            marginBottom: 14,
+                                            gap: 6,
+                                        }}
+                                        onPress={handleOpenVideo}
+                                        activeOpacity={0.8}
+                                    >
+                                        <Ionicons name="play-circle" size={18} color="#FFFFFF" />
+                                        <Text style={{ color: '#FFFFFF', fontSize: 13, fontWeight: '600' }}>Voir la vidéo</Text>
+                                    </TouchableOpacity>
+                                )}
+                                
                                 <View style={{
                                     width: 72,
                                     height: 72,
@@ -868,6 +910,30 @@ const DailyChallengeScreen: React.FC<DailyChallengeScreenProps> = ({ navigation 
                             {isPriority && (
                                 <Text style={[styles.priorityLabel, isIPhone && { fontFamily: 'PlusJakartaSans_700Bold', fontSize: 11, letterSpacing: 1 }]}>⭐ DÉFI LIVE SHOW ⭐</Text>
                             )}
+                            
+                            {/* 🎬 Bouton vidéo du Défi Show - Mobile */}
+                            {isPriority && videoUrl && (
+                                <TouchableOpacity
+                                    style={{
+                                        flexDirection: 'row',
+                                        alignItems: 'center',
+                                        backgroundColor: 'rgba(255,255,255,0.25)',
+                                        paddingHorizontal: 12,
+                                        paddingVertical: 6,
+                                        borderRadius: 16,
+                                        marginBottom: 12,
+                                        gap: 6,
+                                        borderWidth: 1,
+                                        borderColor: 'rgba(255,255,255,0.4)',
+                                    }}
+                                    onPress={handleOpenVideo}
+                                    activeOpacity={0.8}
+                                >
+                                    <Ionicons name="play-circle" size={16} color="#FFFFFF" />
+                                    <Text style={{ color: '#FFFFFF', fontSize: 12, fontWeight: '600' }}>Voir la vidéo</Text>
+                                </TouchableOpacity>
+                            )}
+                            
                             {isIPhone ? (
                                 <View style={{ 
                                     width: 52, 
@@ -1185,6 +1251,27 @@ const styles = StyleSheet.create({
         fontWeight: '700', 
         color: '#B45309', 
         letterSpacing: 0.5,
+    },
+    iPadVideoButton: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        backgroundColor: '#DC2626',
+        paddingHorizontal: 16,
+        paddingVertical: 10,
+        borderRadius: 22,
+        marginTop: 10,
+        marginBottom: 4,
+        gap: 8,
+        shadowColor: '#DC2626',
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.3,
+        shadowRadius: 4,
+        elevation: 3,
+    },
+    iPadVideoButtonText: {
+        color: '#FFFFFF',
+        fontSize: 14,
+        fontWeight: '600',
     },
     iPadChallengeIcon: {
         width: 56,
