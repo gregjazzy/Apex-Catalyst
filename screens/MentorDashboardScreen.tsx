@@ -65,6 +65,12 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
   const [isDailyChallengeModalVisible, setIsDailyChallengeModalVisible] = useState(false);
   const [selectedDailyChallenge, setSelectedDailyChallenge] = useState<ExplorerDailyChallenge | null>(null);
 
+  // Obtenir l'explorateur sélectionné (défini tôt pour être utilisé dans useEffect)
+  const selectedExplorer = useMemo(() => {
+    if (!selectedExplorerId) return null;
+    return explorersWithProgress.find(exp => exp.explorer_uuid === selectedExplorerId) || null;
+  }, [selectedExplorerId, explorersWithProgress]);
+
   const handleExplorerCreated = () => {
     loadExplorers();
   };
@@ -269,12 +275,6 @@ const MentorDashboardScreen: React.FC<NativeStackScreenProps<any, 'Mentor'>> = (
       return sum + exp.progress.filter(p => p.evaluationStatus === 'VALIDE').length;
     }, 0);
   }, [explorersWithProgress]);
-
-  // Obtenir l'explorateur sélectionné
-  const selectedExplorer = useMemo(() => {
-    if (!selectedExplorerId) return null;
-    return explorersWithProgress.find(exp => exp.explorer_uuid === selectedExplorerId) || null;
-  }, [selectedExplorerId, explorersWithProgress]);
 
   // Revenir à la liste (mobile)
   const handleBackToList = () => {
